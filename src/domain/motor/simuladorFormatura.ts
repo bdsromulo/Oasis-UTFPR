@@ -1049,6 +1049,27 @@ export function simularFormatura(
 
   const pendentes = new Set(candidatas.map((d) => d.codigo));
   const porCodigo = new Map(matriz.disciplinas.map((d) => [d.codigo, d]));
+
+  /**
+   * Horas que as matérias pedidas e ainda não planejadas vão entregar à categoria.
+   *
+   * A pedida pode só abrir num semestre seguinte, como Metropolização, ofertada
+   * em semestre par. Sem descontar essas horas, o preenchimento automático fecha
+   * a categoria antes com outra matéria, e a pedida chega depois como excedente.
+   * Pedida sem oferta conhecida não reserva nada, porque talvez nunca entre.
+   */
+  const reservadoParaPedidas = (cat: IdCategoria) => {
+    let horas = 0;
+    for (const codigo of desejadas) {
+      const d = porCodigo.get(codigo);
+      if (!d || !pendentes.has(codigo) || categoriaDe(d, matriz) !== cat) continue;
+      if (saz.de(codigo) === "sem_oferta") continue;
+      horas += d.horas.total;
+    }
+    return horas;
+  };
+  /** O que falta na categoria depois de contar as pedidas que ainda vão entrar. */
+  const faltaSemPedidas = (cat: IdCategoria) => Math.max(0, falta(cat) - reservadoParaPedidas(cat));
   const periodoAluno = perfil?.periodo ?? 1;
   /**
    * O período que o histórico declara, sem o `?? 1` acima.
@@ -1134,7 +1155,7 @@ export function simularFormatura(
         } else if (cat === "opcoes") {
           const grupo = grupoOpcaoDe(cursoDesc, d.conjunto);
           if (grupo === null || (faltaNoGrupo(grupo) === 0 && !pedida)) return false;
-        } else if (cat !== "obrigatorias" && falta(cat) === 0 && !pedida) {
+        } else if (cat !== "obrigatorias" && faltaSemPedidas(cat) === 0 && !pedida) {
           return false;
         }
 
@@ -1282,7 +1303,7 @@ export function simularFormatura(
       const grupoDaOpcao = cat === "opcoes" ? grupoOpcaoDe(cursoDesc, d.conjunto) : null;
       const pedida = desejadas.has(d.codigo);
       if (cat === "opcoes" && (grupoDaOpcao === null || (faltaNoGrupo(grupoDaOpcao) === 0 && !pedida))) continue;
-      if (cat !== "obrigatorias" && cat !== "trilhas" && cat !== "opcoes" && falta(cat) === 0 && !pedida) continue;
+      if (cat !== "obrigatorias" && cat !== "trilhas" && cat !== "opcoes" && faltaSemPedidas(cat) === 0 && !pedida) continue;
 
       // ---- filtro realista para o semestre atual ---------------------------
       // Para o semestre IMEDIATO (passo 0), sugerir uma matéria que sabidamente

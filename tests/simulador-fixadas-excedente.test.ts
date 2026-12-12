@@ -119,3 +119,48 @@ describe("veto por semestre", () => {
     expect(r.exclusoesImpossiveis).toEqual([]);
   });
 });
+
+describe("troca por matéria que só abre num semestre seguinte", () => {
+  /**
+   * Caso real (matriz 981, faltando 45h de Humanidades): o aluno troca a
+   * matéria de Humanidades de 2027.1 por Metropolização (FCH7GA), que só é
+   * ofertada em semestre par. A escolhida vai para 2027.2, e 2027.1 não pode
+   * ganhar outra de Humanidades no lugar, porque a pedida já fecha a categoria.
+   */
+  // ritmo 8 deixa vaga em 2027.1, onde o plano automático põe uma de Humanidades
+  const trocar = () => {
+    const base = simular({ ritmo: 8 });
+    const sai = base.semestres
+      .find((s) => s.semestre === "2027-1")!
+      .disciplinas.find((d) => d.categoria === "humanidades")!;
+    return simular({
+      ritmo: 8,
+      disciplinasFixadas: ["FCH7GA"],
+      vetosPorSemestre: { "2027-1": [sai.codigo] },
+    });
+  };
+
+  it("a escolhida vai para o semestre em que abre e nenhuma outra entra antes", () => {
+    const r = trocar();
+    expect(codigosDe(r, "humanidades")).toEqual(["FCH7GA"]);
+    expect(r.semestres.find((s) => s.disciplinas.some((d) => d.codigo === "FCH7GA"))!.semestre).toBe("2027-2");
+  });
+
+  it("não sobra excedente nem aviso de horas a mais", () => {
+    const r = trocar();
+    expect(humanidades(r).excedente).toBe(0);
+    expect(r.avisos.some((a) => a.startsWith("Ciclo de Humanidades"))).toBe(false);
+  });
+
+  it("só fixar, sem vetar nada, também não põe outra antes", () => {
+    const r = simular({ ritmo: 8, disciplinasFixadas: ["FCH7GA"] });
+    expect(codigosDe(r, "humanidades")).toEqual(["FCH7GA"]);
+  });
+
+  it("pedida sem oferta conhecida não trava a categoria", () => {
+    // FCH7FC não aparece em nenhuma oferta: reservar as horas dela deixaria a
+    // categoria aberta para sempre
+    const r = simular({ disciplinasFixadas: ["FCH7FC"] });
+    expect(humanidades(r).atendido).toBe(true);
+  });
+});
