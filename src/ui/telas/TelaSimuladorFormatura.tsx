@@ -45,7 +45,7 @@ import {
 import { useToasts } from "../toasts/contexto";
 import { PainelAprovacaoPresumida } from "./PainelAprovacaoPresumida";
 import { avisarProjecao, avisarRemocao } from "../toasts/avisos";
-import { Barra, Card, Chevron } from "../componentes";
+import { Barra, Botao, Card, Chevron } from "../componentes";
 import {
   IconBan,
   IconCheck,
@@ -56,8 +56,15 @@ import {
   IconInfo,
   IconX,
   IconCalendar,
+  IconGrade,
 } from "../icons";
 import { ModalExplicacaoCalculos } from "../componentes/ModalExplicacaoCalculos";
+import { vocabularioDeDocentes } from "../../domain/reviews/professores";
+import {
+  ModalGradeProjetada,
+  professoresDaTurma,
+  type ItemGradeProjetada,
+} from "./ModalGradeProjetada";
 import {
   EXCLUSOES_VAZIAS,
   SeletorExclusoes,
@@ -319,6 +326,8 @@ export function TelaSimuladorFormatura(props: {
   const [painelAvancadoAberto, setPainelAvancadoAberto] = useState(false);
   /** disciplina cuja lista de substitutas está aberta (camada 2) */
   const [trocando, setTrocando] = useState<string | null>(null);
+  // semestre cuja grade prevista está aberta no modal
+  const [gradeAberta, setGradeAberta] = useState<string | null>(null);
   /** semestre com o menu "adicionar matéria" aberto (TASK-50) */
   const [adicionandoEm, setAdicionandoEm] = useState<string | null>(null);
   /**
@@ -357,6 +366,34 @@ export function TelaSimuladorFormatura(props: {
       }),
     [perfil, matriz, ofertas, ritmo, semestreDePartida, gradeFixada, exclusoes, modelagem],
   );
+
+  // vocabulário de docentes do curso, para separar duplas gravadas
+  // sem vírgula na fonte ("Fulano De Tal Sicrano Da Silva").
+  const vocabularioDocentes = useMemo(
+    () =>
+      vocabularioDeDocentes(
+        ofertas.flatMap((o) => o.disciplinas.flatMap((d) => d.turmas.map((t) => t.professores_raw ?? ""))).filter(Boolean),
+      ),
+    [ofertas],
+  );
+
+  // a turma que o motor reservou para cada matéria, resolvida na
+  // oferta-espelho do semestre. Dá horário e professor sem mexer no motor.
+  const gradePorSemestre = useMemo(() => {
+    const mapa = new Map<string, ItemGradeProjetada[]>();
+    for (const s of resultado.semestres) {
+      const oferta = ofertas.find((o) => o.semestre === s.semestreReferencia);
+      const itens: ItemGradeProjetada[] = [];
+      for (const d of s.disciplinas) {
+        if (!oferta || !d.turma || !d.codigoOferta) continue;
+        const disciplina = oferta.disciplinas.find((x) => x.codigo === d.codigoOferta);
+        const turma = disciplina?.turmas.find((t) => t.codigo === d.turma);
+        if (disciplina && turma) itens.push({ disciplina, turma, codigoMatriz: d.codigo, nomeMatriz: d.nome });
+      }
+      mapa.set(s.semestre, itens);
+    }
+    return mapa;
+  }, [resultado, ofertas]);
 
   // Todo aviso e todo pedido negado sobem para a pilha de notificações. A
   // dependência é a lista de chaves, e não o resultado: a projeção é um objeto
@@ -1015,6 +1052,12 @@ export function TelaSimuladorFormatura(props: {
                           horários espelhados de {formatarSemestre(s.semestreReferencia)}
                         </span>
                       )}
+                    {(gradePorSemestre.get(s.semestre)?.length ?? 0) > 0 && (
+                      <Botao variante="sutil" onClick={() => setGradeAberta(s.semestre)} classe="mt-1.5 !py-1.5 !text-xs">
+                        <IconGrade className="h-4 w-4" />
+                        Ver grade
+                      </Botao>
+                    )}
                   </div>
                 </div>
 
@@ -1162,6 +1205,15 @@ export function TelaSimuladorFormatura(props: {
                           : ROTULO_CURTO[d.categoria]}
                       </span>
                       <span className="text-[11px] text-zinc-400">{d.horas}h</span>
+                      {(() => {
+                        const item = gradePorSemestre.get(s.semestre)?.find((x) => x.codigoMatriz === d.codigo);
+                        if (!item) return null;
+                        return (
+                          <span className="basis-full pl-6 text-[11px] text-zinc-500 dark:text-zinc-400 sm:basis-auto sm:pl-0">
+                            {item.turma.codigo} · {professoresDaTurma(item, vocabularioDocentes)}
+                          </span>
+                        );
+                      })()}
                       {d.sazonalidade !== "ambos" && d.ocupaVaga && (
                         <span className="rounded bg-zinc-100 px-1.5 text-[10px] font-bold text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
                           {d.sazonalidade === "primeiro"
@@ -1392,6 +1444,35 @@ export function TelaSimuladorFormatura(props: {
           {nomeLegivel(arrasto.nome)}
         </div>
       )}
+
+      {/* Prévia da grade de um semestre projetado. Fica sempre
+          montado e só alterna `aberto`, como o ModalExplicacaoCalculos: nascer
+          já aberto faz o StrictMode repetir o efeito da camada de histórico, e o
+          "voltar" falso fecha o modal na mesma hora. */}
+      {(() => {
+        const s = resultado.semestres.find((x) => x.semestre === gradeAberta);
+        const itens = s ? gradePorSemestre.get(s.semestre) ?? [] : [];
+        const naGrade = new Set(itens.map((x) => x.codigoMatriz));
+        return (
+          <ModalGradeProjetada
+            aberto={Boolean(s)}
+            semestre={s?.semestre ?? ""}
+            semestreReferencia={s?.semestreReferencia ?? null}
+            itens={itens}
+            semHorario={(s?.disciplinas ?? [])
+              .filter((d) => !naGrade.has(d.codigo) && !d.codigo.startsWith("PLACEHOLDER_") && d.codigo !== "EXTENSAO")
+              .map((d) => ({
+                codigo: d.codigo,
+                nome: d.nome,
+                motivo: d.ocupaVaga
+                  ? "Sem turma com horário na oferta usada como base"
+                  : "Fora da grade, não ocupa horário de aula",
+              }))}
+            vocabulario={vocabularioDocentes}
+            onFechar={() => setGradeAberta(null)}
+          />
+        );
+      })()}
     </div>
   );
 }

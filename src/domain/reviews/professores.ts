@@ -64,7 +64,7 @@ export function docentesDaTurma(turma: Turma, vocabulario?: string[]): string[] 
  * inteiro seguido de espaço), para o vocabulário não se contaminar com os
  * próprios defeitos que ele serve para corrigir.
  */
-function vocabularioDeDocentes(brutos: string[]): string[] {
+export function vocabularioDeDocentes(brutos: string[]): string[] {
   const individuais = new Set<string>();
   for (const raw of brutos) {
     for (const parte of raw.split(/\s*,\s*/)) {

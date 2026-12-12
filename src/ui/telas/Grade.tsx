@@ -47,7 +47,7 @@ const SLOTS = [
  * eram dez cores 400 saturadas, que liam como arco-íris. O amarelo da UTFPR
  * não entra, para não competir com a ação principal da tela.
  */
-const CORES = [
+export const CORES = [
   "bg-sky-200 text-sky-950 dark:bg-sky-900 dark:text-sky-50",
   "bg-emerald-200 text-emerald-950 dark:bg-emerald-900 dark:text-emerald-50",
   "bg-rose-200 text-rose-950 dark:bg-rose-900 dark:text-rose-50",

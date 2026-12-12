@@ -142,6 +142,11 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-87 — Prévia da grade com professores no Simulador:**
+  - **Registrado em 12/12/2026.** Nasceu no protótipo `spike/simulador-previa-grade` e foi separada da fase de inclusão, para subir sozinha. Fica fora da promoção de dezembro (TASK-70), por decisão do dono.
+  - **Entregue.** Cada semestre projetado ganha o botão "Ver grade", que abre a grade de dias e aulas com a turma que o motor reservou, a sala e a legenda com turma, professor e horários. Matéria sem horário aparece na legenda com o motivo. Na lista do semestre, cada matéria mostra a turma e o professor. Os horários vêm da oferta usada como base, e o modal avisa quando a oferta do semestre ainda não saiu. O modal usa a paleta da Grade, fecha com Esc e com o voltar do Android, e prende o foco do teclado enquanto está aberto. Testes em `tests/grade-projetada.test.ts`.
+  - **Pendência.** Conferir no celular (390px) e promover depois da TASK-70.
+
 - **TASK-86 — Matéria cancelada no semestre em curso:**
   - **Registrado em 12/12/2026.** O Portal mantém a matéria cancelada em "Disciplinas Matriculadas", com a situação "Cancelado" no lugar de "Cursando". O Oásis ignorava a situação, presumia a aprovação e tirava a matéria da grade do semestre seguinte. O formato foi confirmado em um histórico real, que fica fora do repositório.
   - **Entregue.** A regra fica em `src/domain/motor/matriculas.ts` e vale para a aprovação presumida, a elegibilidade, o Catálogo e o progresso da grade. Como é aplicada na hora de usar o dado, vale para históricos já importados. O quadro Matérias em curso mostra a cancelada em vermelho, desmarcada, com o texto "Matéria Cancelada", e pede para desmarcar o que foi cancelado depois da emissão do PDF. A leitura das cursadas passou a aceitar "Cancelada". Testes em `tests/materia-cancelada.test.ts`.
