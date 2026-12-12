@@ -39,6 +39,21 @@ describe("conteúdo das novidades", () => {
     expect(renderizar()).not.toContain("virou de semestre");
   });
 
+  it("tem só o botão Fechar no rodapé", () => {
+    const html = renderToStaticMarkup(
+      createElement(ModalNovidades, {
+        aberto: true,
+        onFechar: () => undefined,
+        // mesmo que alguém volte a passar a ação, o modal não a oferece
+        ...{ onAvaliar: () => undefined },
+      }),
+    );
+
+    expect(html.match(/<button/g)).toHaveLength(1);
+    expect(html).toContain("Fechar");
+    expect(html).not.toContain("Avaliar uma disciplina");
+  });
+
   it("renderiza um cartão por item, na ordem do arquivo de conteúdo", () => {
     const html = renderizar();
     const posicoes = NOVIDADES.map((n) => html.indexOf(`data-novidade="${n.id}"`));

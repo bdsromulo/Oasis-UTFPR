@@ -1720,9 +1720,6 @@ function Aplicacao() {
       <ModalNovidades
         aberto={modalNovidadesAberto}
         onFechar={fecharNovidades}
-        onAvaliar={
-          perfil && coletaHabilitada() ? () => setModalAvaliacoesAberto(true) : undefined
-        }
       />
 
       {/* Modal de Configurações Centralizadas (TASK-01) */}

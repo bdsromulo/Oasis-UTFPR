@@ -25,12 +25,8 @@ const ICONES: Record<IconeNovidade, (p: { className?: string }) => ReactNode> = 
   arquivo: IconFileText,
 };
 
-export function ModalNovidades(props: {
-  aberto: boolean;
-  onFechar: () => void;
-  onAvaliar?: () => void;
-}) {
-  const { aberto, onFechar, onAvaliar } = props;
+export function ModalNovidades(props: { aberto: boolean; onFechar: () => void }) {
+  const { aberto, onFechar } = props;
 
   useEffect(() => {
     if (!aberto) return;
@@ -101,20 +97,6 @@ export function ModalNovidades(props: {
           <Botao variante="sutil" onClick={onFechar}>
             Fechar
           </Botao>
-          {/* Só aparece para quem tem avaliações habilitadas: o modal em si não
-              depende disso, e por isso o botão do cabeçalho também não depende. */}
-          {onAvaliar && (
-            <Botao
-              variante="primario"
-              onClick={() => {
-                onFechar();
-                onAvaliar();
-              }}
-            >
-              <IconStar className="h-4 w-4 shrink-0" />
-              Avaliar uma disciplina
-            </Botao>
-          )}
         </div>
       </div>
     </div>
