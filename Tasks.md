@@ -143,9 +143,9 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 ### Em Revisão
 
 - **TASK-87 — Prévia da grade com professores no Simulador:**
-  - **Registrado em 12/12/2026.** Nasceu no protótipo `spike/simulador-previa-grade` e foi separada da fase de inclusão, para subir sozinha. Fica fora da promoção de dezembro (TASK-70), por decisão do dono.
+  - **Registrado em 12/12/2026.** Nasceu no protótipo `spike/simulador-previa-grade` e foi separada da fase de inclusão, para subir sozinha. Entra na promoção de dezembro (TASK-70), por decisão do dono em 12/12/2026.
   - **Entregue.** Cada semestre projetado ganha o botão "Ver grade", que abre a grade de dias e aulas com a turma que o motor reservou, a sala e a legenda com turma, professor e horários. Matéria sem horário aparece na legenda com o motivo. Na lista do semestre, cada matéria mostra a turma e o professor. Os horários vêm da oferta usada como base, e o modal avisa quando a oferta do semestre ainda não saiu. O modal usa a paleta da Grade, fecha com Esc e com o voltar do Android, e prende o foco do teclado enquanto está aberto. Testes em `tests/grade-projetada.test.ts`.
-  - **Pendência.** Conferir no celular (390px) e promover depois da TASK-70.
+  - **Conferido em 12/12/2026.** Em 390px, sem rolagem lateral, e com histórico real de BSI 981 junto da correção de matéria pedida que abre depois.
 
 - **TASK-86 — Matéria cancelada no semestre em curso:**
   - **Registrado em 12/12/2026.** O Portal mantém a matéria cancelada em "Disciplinas Matriculadas", com a situação "Cancelado" no lugar de "Cursando". O Oásis ignorava a situação, presumia a aprovação e tirava a matéria da grade do semestre seguinte. O formato foi confirmado em um histórico real, que fica fora do repositório.
@@ -447,6 +447,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Zona de arquivos.** `src/ui/**` exceto `src/ui/telas/Checkin.tsx`, e `src/ui/novidades.ts`.
   - **Preparação em 12/12/2026 (branch `task-70-preparar-promocao`).** O dono definiu o corte. Sobe tudo o que está na `main` do sandbox, com a TASK-71 e a TASK-86. Ficam de fora a fase de inclusão e a prévia de grade com professores. Feito: Design citado em Como usar, Gestão da Informação e README, roadmap do Sobre sem os itens de inclusão e Novidades reescrita. Falta o dono validar no beta e autorizar o merge na produção.
   - **Ajuste antes da promoção (12/12/2026).** O dono achou um caso no Simulador. Trocar a Humanidades de 2027.1 por Metropolização, que só abre em semestre par, levava a escolhida para 2027.2 e punha outra de Humanidades em 2027.1, com 45h de excedente. O preenchimento automático passou a descontar as horas das matérias pedidas que ainda vão entrar. O aviso de Novidades ficou só com o botão Fechar.
+  - **Prévia de grade incluída (12/12/2026).** O dono mudou o corte e a TASK-87 entra no pacote. O roadmap do Sobre a dá como entregue, e a escolha de professor segue planejada.
   - **Pronto quando.** A produção serve o redesign e o dono aprovou no beta.
 
 - **TASK-71 — Curso de Design, matriz 976 (Câmpus Curitiba):**

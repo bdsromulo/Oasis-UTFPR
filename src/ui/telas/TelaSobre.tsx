@@ -187,10 +187,17 @@ const ROADMAP: Marco[] = [
     estado: "concluido",
   },
   {
-    data: "Etapa 1",
-    titulo: "Grade e professores no Simulador",
+    data: "12 dez 2026",
+    titulo: "Prévia da grade no Simulador",
     descricao:
-      "Ver a grade prevista de cada semestre projetado e o professor de cada matéria. Quando houver outro professor, escolher com quem cursar e ver o plano se reorganizar sozinho.",
+      "Cada semestre projetado mostra a grade prevista, com a turma, a sala e o professor de cada matéria. Matérias trocadas que só abrem num semestre seguinte passam a ocupar o lugar certo, sem gerar excedente.",
+    estado: "concluido",
+  },
+  {
+    data: "Etapa 1",
+    titulo: "Escolher o professor no Simulador",
+    descricao:
+      "Quando houver mais de uma turma, escolher com quem cursar e ver o plano se reorganizar sozinho.",
     estado: "aberto",
   },
   {

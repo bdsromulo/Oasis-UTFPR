@@ -32,6 +32,7 @@ describe("conteúdo das novidades", () => {
     expect(html).toContain("trocar");
     expect(html).toContain("Matéria Cancelada");
     expect(html).toContain("extensão");
+    expect(html).toContain("Ver grade");
   });
 
   it("não anuncia o que ficou de fora do lançamento", () => {

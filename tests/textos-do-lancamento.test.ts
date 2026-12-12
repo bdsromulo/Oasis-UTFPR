@@ -52,7 +52,12 @@ describe("roadmap do Sobre no lançamento", () => {
     expect(sobre()).not.toContain("Design e redesign no site oficial");
   });
 
-  it("mantém a prévia de grade com professores como planejada", () => {
-    expect(sobre()).toContain("Grade e professores no Simulador");
+  it("dá a prévia de grade do Simulador como entregue", () => {
+    expect(sobre()).toContain("Prévia da grade no Simulador");
+    expect(sobre()).not.toContain("Grade e professores no Simulador");
+  });
+
+  it("mantém a escolha de professor no Simulador como planejada", () => {
+    expect(sobre()).toContain("Escolher o professor no Simulador");
   });
 });

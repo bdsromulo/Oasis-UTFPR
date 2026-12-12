@@ -57,6 +57,7 @@ export const NOVIDADES: ItemNovidade[] = [
     resumo:
       "Dá para excluir a matéria do plano, tirar só daquele semestre ou trocar por outra. As três ações têm Desfazer.",
     detalhes: [
+      "Ver grade mostra os horários previstos de cada semestre, com turma, sala e professor.",
       "A matéria que você pede entra mesmo com a categoria já completa, e o site avisa o excedente.",
     ],
   },
