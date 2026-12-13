@@ -142,6 +142,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-88 — Tirar as reviews da interface:**
+  - **Registrado em 13/12/2026.** Um usuário encontrou problemas nas avaliações da comunidade, e o dono avaliou que a primeira rodada ficou solta, com pouco sentido e com barreira alta para avaliar. A decisão foi tirar as reviews de todas as telas e repensar a feature depois.
+  - **Entregue.** Saem a estrela do cabeçalho e do menu mobile, a seção "Avaliar o semestre" da Situação, as estrelas com contagem no Catálogo, em Matérias abertas e na Grade, os painéis de disciplina e de professor, e os textos de Como usar e Sobre. O formulário continua aberto, e a ingestão semanal e o domínio `src/domain/reviews/` continuam no repositório.
+  - **Arquivo.** A v1 completa fica na tag `arquivo/reviews-v1`, e `docs/arquivo/reviews-v1.md` explica o que saiu, o que ficou e como recuperar.
+  - **Pendência.** O dono avalia no sandbox e decide a promoção à produção.
+
 - **TASK-87 — Prévia da grade com professores no Simulador:**
   - **Registrado em 12/12/2026.** Nasceu no protótipo `spike/simulador-previa-grade` e foi separada da fase de inclusão, para subir sozinha. Entra na promoção de dezembro (TASK-70), por decisão do dono em 12/12/2026.
   - **Entregue.** Cada semestre projetado ganha o botão "Ver grade", que abre a grade de dias e aulas com a turma que o motor reservou, a sala e a legenda com turma, professor e horários. Matéria sem horário aparece na legenda com o motivo. Na lista do semestre, cada matéria mostra a turma e o professor. Os horários vêm da oferta usada como base, e o modal avisa quando a oferta do semestre ainda não saiu. O modal usa a paleta da Grade, fecha com Esc e com o voltar do Android, e prende o foco do teclado enquanto está aberto. Testes em `tests/grade-projetada.test.ts`.

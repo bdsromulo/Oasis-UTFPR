@@ -44,7 +44,6 @@ const TELAS: Tela[] = [
     interacoes: [
       "Abrir cada categoria para ver o que já conta e o que ainda falta",
       "Saltar direto para o Catálogo a partir de uma pendência",
-      "Avaliar matérias aprovadas ou concluídas por consignação, nunca reprovações",
     ],
     alimenta:
       "Os quadros-resumo do seu histórico, cruzados com as exigências da sua matriz.",
@@ -86,7 +85,6 @@ const TELAS: Tela[] = [
       "Ocultar automaticamente turmas que conflitam com o que já está na grade",
       "Alternar entre o Layout Oásis e o Layout Grade na Hora",
       "Abrir a Grade Mágica para montar combinações automaticamente",
-      "Abrir, pelo professor ou pelo botão com estrela, as avaliações da comunidade",
     ],
     alimenta:
       "A relação de Turmas Abertas do semestre. Com histórico, o motor também confere os seus pré-requisitos cumpridos.",
@@ -128,18 +126,6 @@ const TELAS: Tela[] = [
       "Um código gerado no seu navegador e trocado direto entre vocês. Não existe servidor no meio. Nada é publicado, nada fica hospedado.",
   },
   {
-    nome: "Avaliações da Comunidade",
-    mostra:
-      "Relatos de estudantes sobre personalidade, didática, dificuldade e carga de trabalho. As notas ficam separadas para uma disciplina difícil não parecer automaticamente mal ministrada.",
-    interacoes: [
-      "Ler avaliações pelo professor ou pelo botão com estrela nas turmas do Planejamento",
-      "Com histórico carregado, escolher uma disciplina concluída e abrir o formulário preenchido",
-      "Nas consignações, conferir o código realmente cursado e o professor recuperado do PDF",
-    ],
-    alimenta:
-      "O acervo comunitário moderado, as ofertas oficiais de professores e apenas as aprovações ou consignações do seu histórico. Reprovações, estágio, ENADE e atividades complementares ficam fora.",
-  },
-  {
     nome: "Configurações",
     mostra:
       "O controle da sessão local. Reúne tema, layout, importação e troca de histórico, savefile, filtros de conflito e limpeza dos dados.",
@@ -173,7 +159,7 @@ const FONTES: Fonte[] = [
     titulo: "Coleta coletiva de vivências",
     etiqueta: "Comunidade",
     texto:
-      "O que os estudantes relatam da prática e o documento oficial não mostra: pré-requisito que não trava, equivalência aceita, eletiva validada e experiência com uma turma. Correções curriculares ficam numa camada separada da fonte; avaliações só entram no acervo depois de moderação.",
+      "O que os estudantes relatam da prática e o documento oficial não mostra: pré-requisito que não trava, equivalência aceita e eletiva validada. Correções curriculares ficam numa camada separada da fonte.",
   },
   {
     titulo: "Projetos Pedagógicos de Curso (PPCs)",
@@ -340,8 +326,8 @@ export function TelaComoUsar() {
               Saem daí as disciplinas cursadas, com código, nome, carga, nota, frequência
               e situação. Saem também as pendências por período e os quadros-resumo de
               obrigatórias, optativas, eletivas, extensão e estágio. Quando há
-              consignação, o parser preserva o código da matriz para o progresso e o
-              código realmente cursado, com o professor impresso, para a avaliação.
+              consignação, o parser preserva o código da matriz, que é o que conta
+              para o progresso.
             </Passo>
             <Passo n={4} titulo="O motor cruza com a sua matriz">
               O motor compara o que foi extraído com a matriz curricular e as regras do

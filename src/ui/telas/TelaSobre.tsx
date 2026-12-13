@@ -152,13 +152,6 @@ const ROADMAP: Marco[] = [
     estado: "concluido",
   },
   {
-    data: "06 ago 2026",
-    titulo: "Avaliações da comunidade",
-    descricao:
-      "Quem importou o histórico avalia as disciplinas que cursou e os professores delas. As avaliações passam por revisão e entram no site uma vez por semana.",
-    estado: "concluido",
-  },
-  {
     data: "07 ago 2026",
     titulo: "Simulador de Formatura que o aluno modela",
     descricao:

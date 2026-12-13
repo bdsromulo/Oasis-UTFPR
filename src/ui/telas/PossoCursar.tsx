@@ -36,8 +36,6 @@ import {
   IconGrade,
 } from "../icons";
 import { renderizarTextoComCodigos } from "./Situacao";
-import { BotaoReviews, useContagemPorTurma } from "./reviewsComuns";
-import { PainelDisciplina, type AlvoPainelDisciplina } from "./PainelDisciplina";
 import {
   creditaExtensao,
   descricaoDoCurso,
@@ -117,8 +115,6 @@ function CardDisciplinaPossoCursar({
 }) {
   const isMobile = useIsMobile();
   const temHistorico = Boolean(perfil && perfil.cursadas && perfil.cursadas.length > 0);
-  const reviews = useContagemPorTurma(matriz);
-  const [revisando, setRevisando] = useState<AlvoPainelDisciplina | null>(null);
   const [statusHoverTurma, setStatusHoverTurma] = useState<string | null>(null);
   const [progressoCarregadoTurma, setProgressoCarregadoTurma] = useState<string | null>(null);
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -315,28 +311,6 @@ function CardDisciplinaPossoCursar({
                         </div>
 
                         <div className="flex shrink-0 items-center gap-1.5">
-                          {/* Junto de "Status", e não colado ao nome do professor:
-                              ali a estrela se perdia entre os botões de ação, e
-                              quem escolhe turma consulta a opinião no mesmo gesto
-                              em que consulta o progresso. O ajuste de tamanho
-                              acompanha os vizinhos desta tela, que são maiores
-                              que os do Planejamento. */}
-                          {reviews.habilitado && (
-                            <BotaoReviews
-                              variante="acao"
-                              classe="!rounded-xl !px-2.5 !py-1 !text-xs"
-                              n={reviews.contar(e.disciplina.codigo, t.professores_raw ?? "")}
-                              rotuloAlvo="desta turma"
-                              onAbrir={() =>
-                                setRevisando({
-                                  codigo: e.disciplina.codigo,
-                                  nome: e.disciplina.nome,
-                                  professorId: reviews.idDaTurma(t.professores_raw ?? ""),
-                                  nomeProfessor: t.professores_raw || "professor a definir",
-                                })
-                              }
-                            />
-                          )}
                           {isMobile && (
                             <button
                               type="button"
@@ -427,15 +401,6 @@ function CardDisciplinaPossoCursar({
       )}
 
     </Card>
-    {/* Fora do cartão: o cartão tem content-visibility, que contém a pintura
-        e prenderia este painel de posição fixa dentro dele. */}
-    {matriz && (
-      <PainelDisciplina
-        alvo={revisando}
-        matriz={matriz}
-        onFechar={() => setRevisando(null)}
-      />
-    )}
     </>
   );
 }

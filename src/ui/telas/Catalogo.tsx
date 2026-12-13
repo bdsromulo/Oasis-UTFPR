@@ -5,14 +5,7 @@ import { montarPainel } from "../../domain/motor/situacao";
 import { Badge, Barra, Card, MenuOrdenacao } from "../componentes";
 import { IconCheck, IconSearch } from "../icons";
 import { renderizarTextoComCodigos } from "./Situacao";
-import { PainelDisciplina, type AlvoPainelDisciplina } from "./PainelDisciplina";
-import { BotaoReviews } from "./reviewsComuns";
-import { criarConsulta } from "../../domain/reviews/acervo";
-import { criarMapaIdentidade } from "../../domain/motor/identidade";
-import { reviewsHabilitadasPara } from "../../domain/reviews/config";
-import type { AcervoReviews } from "../../domain/reviews/tipos";
 import { matriculasAtivas } from "../../domain/motor/matriculas";
-import acervoReviews from "../../../data/reviews.json";
 import {
   contaNoBlocoOptativo,
   creditaExtensao,
@@ -112,28 +105,6 @@ export function TelaCatalogo(props: {
   >(props.categoriaInicial && props.categoriaInicial !== "todas" ? "pendentes" : "todas");
   const [busca, setBusca] = useState(props.buscaInicial ?? "");
   const [ordenacao, setOrdenacao] = useState<string>("az");
-  const [revisando, setRevisando] = useState<AlvoPainelDisciplina | null>(null);
-
-  /**
-   * Quantas avaliações cada disciplina tem, pela identidade do curso de quem lê.
-   *
-   * Calculado uma vez para a tela inteira: o catálogo renderiza centenas de
-   * cards, e consultar o acervo dentro de cada um seria refazer o mesmo índice
-   * a cada card.
-   */
-  const contagemReviews = useMemo(() => {
-    if (!reviewsHabilitadasPara(matriz.matriz)) return new Map<string, number>();
-    const consulta = criarConsulta(
-      (acervoReviews as AcervoReviews).reviews,
-      criarMapaIdentidade(matriz),
-    );
-    const mapa = new Map<string, number>();
-    for (const d of matriz.disciplinas) {
-      const n = consulta.daDisciplina(d.codigo).length;
-      if (n > 0) mapa.set(d.codigo, n);
-    }
-    return mapa;
-  }, [matriz]);
 
   const painel = useMemo(() => (perfil ? montarPainel(perfil, matriz) : null), [perfil, matriz]);
   const periodosDisponiveis = useMemo(() => {
@@ -819,12 +790,6 @@ export function TelaCatalogo(props: {
                       <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
                         {d.periodo ? `${d.periodo}º Período` : "Optativa"}
                       </span>
-                      {reviewsHabilitadasPara(matriz.matriz) && (
-                        <BotaoReviews
-                          n={contagemReviews.get(d.codigo) ?? 0}
-                          onAbrir={() => setRevisando({ codigo: d.codigo, nome: d.nome })}
-                        />
-                      )}
                     </div>
                     {concluida ? (
                       <Badge tom="ok" icon={<IconCheck className="h-3 w-3" />}>
@@ -908,12 +873,6 @@ export function TelaCatalogo(props: {
           })}
         </div>
       )}
-
-      <PainelDisciplina
-        alvo={revisando}
-        matriz={matriz}
-        onFechar={() => setRevisando(null)}
-      />
     </div>
   );
 }

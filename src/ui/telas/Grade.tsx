@@ -21,10 +21,6 @@ import { IconCalendar, IconCheck, IconCopy, IconDownload, IconGraduationCap, Ico
 import { ModalGradeMagica } from "./ModalGradeMagica";
 import { useToasts } from "../toasts/contexto";
 import { avisarRemocao } from "../toasts/avisos";
-import { PainelProfessor, type AlvoPainelProfessor } from "./PainelProfessor";
-import { reviewsHabilitadasPara } from "../../domain/reviews/config";
-import { PainelDisciplina, type AlvoPainelDisciplina } from "./PainelDisciplina";
-import { useContagemPorTurma } from "./reviewsComuns";
 import { descricaoDoCurso, ehTrilha } from "../../domain/cursos";
 import { nomeLegivel } from "../textos";
 
@@ -248,12 +244,6 @@ export function TelaGrade(props: {
   const { oferta, selecao, setSelecao } = props;
   const [copiado, setCopiado] = useState(false);
   const [modalGradeMagica, setModalGradeMagica] = useState(false);
-  // painel lateral de avaliações do docente (RF17) — por enquanto só na BSI 981
-  const [profPainel, setProfPainel] = useState<AlvoPainelProfessor | null>(null);
-  const reviewsLigadas = reviewsHabilitadasPara(props.matriz?.matriz);
-  const [turmaRevisada, setTurmaRevisada] = useState<AlvoPainelDisciplina | null>(null);
-
-  const reviews = useContagemPorTurma(props.matriz);
   const [disciplinaHoverId, setDisciplinaHoverId] = useState<string | null>(null);
   const [elementoHoverKey, setElementoHoverKey] = useState<string | null>(null);
   const [progressoCarregadoKey, setProgressoCarregadoKey] = useState<string | null>(null);
@@ -536,21 +526,6 @@ export function TelaGrade(props: {
 
   const modaisJSX = (
     <>
-      {props.matriz && reviewsLigadas && (
-        <>
-          <PainelDisciplina
-            alvo={turmaRevisada}
-            matriz={props.matriz}
-            onFechar={() => setTurmaRevisada(null)}
-          />
-          <PainelProfessor
-            alvo={profPainel}
-            matriz={props.matriz}
-            onFechar={() => setProfPainel(null)}
-          />
-        </>
-      )}
-
       <ModalGradeMagica
         aberto={modalGradeMagica}
         onFechar={() => setModalGradeMagica(false)}
@@ -1147,10 +1122,8 @@ export function TelaGrade(props: {
                 ? catRaw.charAt(0).toUpperCase() + catRaw.slice(1)
                 : "Eletiva";
 
-            // A turma inteira é a unidade avaliada: quem divide a mesma turma no
-            // mesmo horário é avaliado junto, porque a didática que o aluno viveu
-            // é a da dupla. `professores_raw` é o campo completo da fonte (2575
-            // das 2618 turmas), então ele vem primeiro.
+            // `professores_raw` é o campo completo da fonte (2575 das 2618
+            // turmas), então ele vem primeiro.
             const listaProfessores: string[] =
               item.turma.professores_raw?.trim()
                 ? item.turma.professores_raw.split(/\s*,\s*/).filter(Boolean)
@@ -1223,67 +1196,8 @@ export function TelaGrade(props: {
                       </div>
                       <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-300 font-medium">
                         <IconUser className="h-4 w-4 shrink-0" />
-                        {reviewsLigadas && listaProfessores.length > 0 ? (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              // o card inteiro alterna o balão de progresso; abrir
-                              // o painel não pode disparar isso junto
-                              e.stopPropagation();
-                              setProfPainel({
-                                nomes: listaProfessores,
-                                codigo: codigoCurricular,
-                                nomeDisciplina: discMatriz?.nome ?? item.disciplina.nome,
-                              });
-                            }}
-                            className="cursor-pointer truncate underline decoration-dotted decoration-utfpr-500 underline-offset-2 transition-colors hover:text-utfpr-600 dark:hover:text-utfpr-400"
-                            title={
-                              listaProfessores.length > 1
-                                ? `Ver avaliações desta turma (${nomesProfessores})`
-                                : `Ver avaliações de ${nomesProfessores}`
-                            }
-                          >
-                            {nomesProfessores}
-                          </button>
-                        ) : (
-                          <span className="truncate">{nomesProfessores}</span>
-                        )}
+                        <span className="truncate">{nomesProfessores}</span>
                       </div>
-
-                      {reviewsLigadas && listaProfessores.length > 0 && (() => {
-                        const professoresRaw = item.turma.professores_raw ?? "";
-                        const quantas = reviews.contar(codigoCurricular, professoresRaw);
-                        return (
-                          <button
-                            type="button"
-                            disabled={quantas === 0}
-                            onClick={(e) => {
-                              // o card inteiro alterna o balão de progresso
-                              e.stopPropagation();
-                              setTurmaRevisada({
-                                codigo: codigoCurricular,
-                                nome: discMatriz?.nome ?? item.disciplina.nome,
-                                professorId: reviews.idDaTurma(professoresRaw),
-                                nomeProfessor: nomesProfessores,
-                              });
-                            }}
-                            title={
-                              quantas === 0
-                                ? "Ainda não há avaliações desta turma"
-                                : `Ver ${quantas} avaliação${quantas > 1 ? "ões" : ""} desta turma`
-                            }
-                            className={`mt-2 rounded-lg border px-2 py-1 text-[11px] font-bold transition ${
-                              quantas === 0
-                                ? "cursor-not-allowed border-zinc-200 text-zinc-300 dark:border-zinc-800 dark:text-zinc-600"
-                                : "border-utfpr-500/40 bg-utfpr-500/10 text-utfpr-700 hover:bg-utfpr-500/20 dark:text-utfpr-400"
-                            }`}
-                          >
-                            {quantas === 0
-                              ? "Sem avaliações"
-                              : `${quantas} avaliação${quantas > 1 ? "ões" : ""}`}
-                          </button>
-                        );
-                      })()}
                     </div>
                   </div>
                   <Botao

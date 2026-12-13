@@ -94,7 +94,7 @@ Regras de composição:
 
 - Remover turma, limpar grade, excluir cenário: execute na hora e mostre aviso com **"Desfazer" por 8 segundos** (`avisarRemocao`). Nada de modal "Tem certeza?".
 - Toda via de remoção passa pelo mesmo aviso, inclusive atalhos pequenos como o × da célula da grade. Já houve bug por um caminho esquecer.
-- Ação que dispara algo externo ou irreversível (abrir o formulário de avaliação, importar savefile) é **idempotente**: ignore o segundo clique (`jaAbriuRef` em `ModalEnvioForms.tsx`).
+- Ação que dispara algo externo ou irreversível (abrir um formulário externo, importar savefile) é **idempotente**: ignore o segundo clique, por exemplo com um `useRef` que marca a ação como já disparada.
 - Modal e gaveta fecham com o "voltar" do Android: use `useCamadaHistorico` (`src/ui/hooks/`).
 
 ## 8. Movimento

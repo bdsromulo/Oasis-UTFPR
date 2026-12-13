@@ -68,13 +68,11 @@ import {
   IconMoon,
   IconSearch,
   IconSettings,
-  IconStar,
   IconSun,
   IconWarning,
   LogoUTFPR,
   IconX,
 } from "./icons";
-import { ModalMinhasAvaliacoes } from "./telas/ModalMinhasAvaliacoes";
 import { ModalNovidades } from "./telas/ModalNovidades";
 import { MenuComandos } from "./MenuComandos";
 import { atalhoAbreMenu, GRUPO_DISCIPLINAS, type Comando } from "./comandos";
@@ -84,8 +82,6 @@ import { AvisoBeta } from "./telas/AvisoBeta";
 import { ProvedorToasts, useToasts } from "./toasts/contexto";
 import { avisarRemocao } from "./toasts/avisos";
 import { PilhaToasts } from "./toasts/PilhaToasts";
-import { reviewsHabilitadasPara } from "../domain/reviews/config";
-import { coletaHabilitada } from "../domain/reviews/forms";
 import {
   criarSavefile,
   desserializarPerfil,
@@ -263,7 +259,6 @@ function Aplicacao() {
   const [menuComandosAberto, setMenuComandosAberto] = useState(false);
   // termo levado do menu de comandos ao Catálogo; muda a chave e remonta a tela
   const [buscaCatalogo, setBuscaCatalogo] = useState("");
-  const [modalAvaliacoesAberto, setModalAvaliacoesAberto] = useState(false);
   const [modalNovidadesAberto, setModalNovidadesAberto] = useState(false);
   // O realce vale uma vez. Depois de aberto o botão continua lá, porém calado:
   // um destaque permanente vira mobília e deixa de ser notado.
@@ -1201,8 +1196,8 @@ function Aplicacao() {
                 {temaEscuroAtivo ? <IconSun className="h-4 w-4" /> : <IconMoon className="h-4 w-4" />}
               </BotaoIconeComDica>
 
-              {/* Não depende de avaliações: o modal abre sozinho para todo
-                  mundo, e sem o botão não haveria como reabri-lo. */}
+              {/* O modal abre sozinho para todo mundo, e sem o botão não haveria
+                  como reabri-lo. */}
               <BotaoIconeComDica dica="Novidades" onClick={abrirNovidades}>
                 <span className="relative flex">
                   <IconBell className="h-4 w-4" />
@@ -1210,16 +1205,6 @@ function Aplicacao() {
                 </span>
               </BotaoIconeComDica>
 
-              {/* Avaliar não vive só na tela de progresso: quem quer opinar sobre
-                  uma matéria antiga precisa de um caminho direto (RF15). */}
-              {perfil && reviewsHabilitadasPara(matriz.matriz) && coletaHabilitada() && (
-                <BotaoIconeComDica
-                  dica="Avaliar uma disciplina"
-                  onClick={() => setModalAvaliacoesAberto(true)}
-                >
-                  <IconStar className="h-4 w-4" />
-                </BotaoIconeComDica>
-              )}
             </>
           )}
 
@@ -1715,8 +1700,6 @@ function Aplicacao() {
         comandos={comandos}
       />
 
-      {/* Apresentação do sistema de avaliações. "Avaliar" só existe com
-          histórico, que é o que prova ter cursado a matéria. */}
       <ModalNovidades
         aberto={modalNovidadesAberto}
         onFechar={fecharNovidades}
@@ -1738,13 +1721,6 @@ function Aplicacao() {
         onTrocarUsuario={handleTrocarUsuario}
         onLimparDados={handleLimparDados}
         carregandoPDF={carregando}
-      />
-
-      <ModalMinhasAvaliacoes
-        aberto={modalAvaliacoesAberto}
-        perfil={perfil}
-        matriz={matriz}
-        onFechar={() => setModalAvaliacoesAberto(false)}
       />
 
       {/* Barra flutuante inferior para mobile e Bottom Sheet (Gaveta).
@@ -1865,10 +1841,6 @@ function Aplicacao() {
         temaAtivo={preferencias.tema}
         onMudarTema={(t) => setPreferencias({ ...preferencias, tema: t })}
         mostrarConfiguracoes={!!perfil || checkinConcluido}
-        mostrarAvaliar={
-          !!perfil && reviewsHabilitadasPara(matriz.matriz) && coletaHabilitada()
-        }
-        onAvaliar={() => setModalAvaliacoesAberto(true)}
         onAbrirConfiguracoes={() => setModalConfigAberto(true)}
         onAbrirComoUsar={() => {
           setGiAberta(false);

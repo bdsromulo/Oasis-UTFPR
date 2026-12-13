@@ -1,19 +1,10 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import type { Matriz, PerfilAluno } from "../../domain/tipos";
 import { montarPainel, progressoGlobalDoCurso } from "../../domain/motor/situacao";
 import { nomeDeEletiva } from "../../domain/eletivas";
-import { Badge, Barra, Botao, Card, Rosca } from "../componentes";
+import { Badge, Barra, Card, Rosca } from "../componentes";
 import { IconCheck, IconWarning } from "../icons";
 import type { CategoriaCatalogo } from "./Catalogo";
-import { ModalEnvioForms } from "./ModalEnvioForms";
-import { coletaHabilitada, type AlvoAvaliacao } from "../../domain/reviews/forms";
-import { criarAlvoAvaliacao } from "../../domain/reviews/alvos";
-import { reviewsHabilitadasPara } from "../../domain/reviews/config";
-import { codigosJaAvaliadosPor } from "../../domain/reviews/acervo";
-import { criarMapaIdentidade } from "../../domain/motor/identidade";
-import { CURSOS } from "../../domain/dadosCurso";
-import type { AcervoReviews } from "../../domain/reviews/tipos";
-import acervoReviews from "../../../data/reviews.json";
 import {
   contaNoBlocoOptativo,
   creditaExtensao,
@@ -113,39 +104,6 @@ export function TelaSituacao(props: {
   onAbrirCatalogo?: (cat: CategoriaCatalogo) => void;
 }) {
   const { perfil, matriz, onAbrirCatalogo } = props;
-  const [avaliando, setAvaliando] = useState<AlvoAvaliacao | null>(null);
-
-  /** O que esta pessoa já avaliou — ver `codigosJaAvaliadosPor` para os limites. */
-  const jaAvaliadas = useMemo(() => {
-    if (!perfil?.nome) return new Set<string>();
-    return codigosJaAvaliadosPor(
-      (acervoReviews as AcervoReviews).reviews,
-      perfil.nome,
-      criarMapaIdentidade(matriz),
-    );
-  }, [perfil?.nome, matriz]);
-
-  /**
-   * Disciplinas do último semestre do histórico — o conjunto que a RF16 convida a
-   * avaliar. O semestre vem pronto de `DisciplinaCursada`, sem inferência.
-   *
-   * O que entra é decidido por `criarAlvoAvaliacao`, no domínio: aprovações e
-   * consignações representam conclusão; reprovações continuam fora.
-   */
-  const doUltimoSemestre = useMemo(() => {
-    if (!perfil) return { semestre: null as string | null, itens: [] as AlvoAvaliacao[] };
-    const codigosDeEstagio = descricaoDoCurso(matriz).estagios.map((e) => e.codigo);
-    const avaliaveis = perfil.cursadas
-      .map((c) => criarAlvoAvaliacao(c, matriz, CURSOS, codigosDeEstagio))
-      .filter((alvo): alvo is AlvoAvaliacao => alvo !== null);
-    if (!avaliaveis.length) return { semestre: null, itens: [] };
-    const ultimo = avaliaveis.map((alvo) => alvo.semestre).sort().at(-1)!;
-    const itens = avaliaveis
-      .filter((alvo) => alvo.semestre === ultimo)
-      .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
-    return { semestre: ultimo, itens };
-  }, [perfil, matriz]);
-
   const concluidasMapa = useMemo(() => {
     const mapa: Record<string, { codigo: string; nome: string; cht?: number | null }[]> = {
       obrigatorias: [],
@@ -570,66 +528,6 @@ export function TelaSituacao(props: {
           </div>
         </Card>
       </section>}
-
-      {/* por enquanto só a BSI 981 expõe a camada de avaliações (§6.10) */}
-      {reviewsHabilitadasPara(matriz.matriz) && coletaHabilitada() && doUltimoSemestre.itens.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="font-display text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-            Avaliar o semestre {doUltimoSemestre.semestre}
-          </h2>
-          <Card>
-            <p className="mb-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
-              Sua experiência ajuda quem vai escolher turma. A avaliação é pública e
-              assinada com o seu nome; seu RA não é publicado.
-            </p>
-            {/* Mesmo aviso dos outros dois pontos de entrada da avaliação: o campo
-                editado só cobra o preço dias depois, quando a resposta é recusada. */}
-            <p className="mb-3 text-xs font-semibold leading-relaxed text-amber-700 dark:text-amber-400">
-              O formulário abre com disciplina, semestre, professor e seu nome já
-              preenchidos. Não altere esses campos.
-            </p>
-            <div className="space-y-1.5">
-              {doUltimoSemestre.itens.map((d) => (
-                <div
-                  key={`${d.codigo}-${d.semestre}`}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-zinc-200/70 px-3 py-2 dark:border-zinc-800/70"
-                >
-                  {/* mesma estrutura de duas linhas do seletor completo: o código
-                      inline fazia a altura do item variar com o comprimento do nome */}
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-1.5">
-                      <span className="font-mono text-xs font-bold text-zinc-500 dark:text-zinc-400">
-                        {d.codigo}
-                      </span>
-                    </span>
-                    <span className="block truncate text-sm text-zinc-700 dark:text-zinc-200">
-                      {nomeLegivel(d.nome)}
-                    </span>
-                  </span>
-                  {jaAvaliadas.has(d.codigoCanonico) ? (
-                    <span
-                      title="Você já avaliou esta disciplina. Para mudar, edite sua resposta no formulário."
-                      className="shrink-0 cursor-help rounded-lg bg-emerald-500/10 px-2 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400"
-                    >
-                      <IconCheck className="inline h-3.5 w-3.5 align-[-0.15em]" /> avaliada
-                    </span>
-                  ) : (
-                    <Botao onClick={() => setAvaliando(d)} variante="sutil" classe="shrink-0 !px-3 !py-1.5 !text-xs">
-                      Avaliar
-                    </Botao>
-                  )}
-                </div>
-              ))}
-            </div>
-          </Card>
-        </section>
-      )}
-
-      <ModalEnvioForms
-        alvo={avaliando}
-        autor={perfil.nome}
-        onFechar={() => setAvaliando(null)}
-      />
 
       {perfil.dependencias.length > 0 && (
         <section className="space-y-3">

@@ -5,8 +5,7 @@ curricular, o que podem cursar e a grade do semestre. Hoje cobre **Sistemas de
 Informação (matrizes 981 e 806)**, **Engenharia de Computação (844 e 962)**,
 **Engenharia Eletrônica (968)**, **Engenharia de Controle e Automação (978)**,
 **Engenharia Mecatrônica (823 e 973)** e **Design (976)**, preservando as exigências próprias de
-cada matriz. Inclui também uma camada de avaliações de disciplinas e professores
-mantida pela própria comunidade (ver Estrategia.md §6).
+cada matriz.
 
 Princípios:
 
@@ -115,9 +114,9 @@ Requisitos das ferramentas: Python 3 + `pdfplumber`.
   ligação entre ofertas externas, equivalências e categorias das matrizes.
 - **Atualização semestral** — importar e homologar as ofertas oficiais de cada curso.
 
-Entregue: a camada de comunidade (avaliações de disciplinas e professores, ver
-Estrategia.md §6) está em produção desde agosto de 2026, cobrindo todas as
-matrizes listadas acima.
+A primeira versão das avaliações de disciplinas e professores esteve no ar de agosto a
+dezembro de 2026 e saiu da interface para ser repensada. O registro está em
+`docs/arquivo/reviews-v1.md`.
 
 ## Aviso
 
