@@ -412,23 +412,13 @@ export function TelaFluxograma(props: {
             placeholder="Buscar matéria por nome ou código…"
             className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-3 text-sm text-zinc-900 outline-none transition-colors placeholder:text-zinc-400 focus:border-utfpr-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
           />
-          <IconSearch className="h-4 w-4 shrink-0" />
+          <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
         </div>
 
         {busca && (
           <span className="font-mono text-xs font-bold text-zinc-500 dark:text-zinc-400">
             {resultados.length} {resultados.length === 1 ? "resultado" : "resultados"}
           </span>
-        )}
-
-        {selecionado && (
-          <button
-            type="button"
-            onClick={() => setSelecionado(null)}
-            className="rounded-xl bg-utfpr-500/20 px-3 py-1.5 font-display text-xs font-bold text-utfpr-700 transition-colors hover:bg-utfpr-500/30 dark:text-utfpr-400 cursor-pointer"
-          >
-            Limpar cadeia
-          </button>
         )}
 
         <div className="ml-auto flex items-center gap-1.5">
@@ -633,6 +623,18 @@ export function TelaFluxograma(props: {
             );
           })}
         </div>
+
+        {/* Flutua no canvas em vez de entrar na barra de cima. Lá ele quebrava linha
+            no celular, empurrava o canvas e o toque seguinte caía em outro bloco. */}
+        {selecionado && (
+          <button
+            type="button"
+            onClick={() => setSelecionado(null)}
+            className="absolute right-3 top-3 z-10 min-h-11 rounded-xl border border-zinc-200 bg-white px-4 font-display text-xs font-bold text-zinc-800 shadow-sm transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+          >
+            Limpar cadeia
+          </button>
+        )}
 
         {/* dica de navegação */}
         <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-zinc-900/80 px-3.5 py-1.5 text-[11px] font-semibold text-zinc-300">

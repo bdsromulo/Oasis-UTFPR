@@ -41,6 +41,16 @@ describe("contratos da interface móvel", () => {
     expect(tela).toContain("pinça");
   });
 
+  it("não desloca o canvas do fluxograma ao selecionar um bloco", () => {
+    const tela = fonte("src/ui/telas/TelaFluxograma.tsx");
+
+    // Na barra de cima, o botão quebrava linha no celular e empurrava o canvas,
+    // e o toque seguinte caía em outro bloco. Ele flutua dentro do canvas.
+    const inicioCanvas = tela.indexOf("{/* Canvas navegável */}");
+    expect(inicioCanvas).toBeGreaterThan(-1);
+    expect(tela.indexOf("Limpar cadeia")).toBeGreaterThan(inicioCanvas);
+  });
+
   it("torna as tabelas largas navegáveis e explicadas no celular", () => {
     const grade = fonte("src/ui/telas/Grade.tsx");
     const gestao = fonte("src/ui/telas/TelaGestaoInformacao.tsx");
