@@ -35,6 +35,13 @@ describe("conteúdo das novidades", () => {
     expect(html).toContain("Ver grade");
   });
 
+  it("avisa que as avaliações saíram do ar temporariamente", () => {
+    const html = renderizar();
+
+    expect(html).toContain('data-novidade="avaliacoes-em-ajuste"');
+    expect(html).toContain("removido temporariamente");
+  });
+
   it("não anuncia o que ficou de fora do lançamento", () => {
     expect(renderizar()).not.toMatch(/inclus[ãa]o/i);
     expect(renderizar()).not.toContain("virou de semestre");
@@ -69,6 +76,7 @@ describe("a versão dispara o modal de novo", () => {
     // a chave do localStorage carrega a versão no nome: uma chave nova nunca
     // foi lida por ninguém, e o destaque volta para toda a base
     expect(VERSAO_NOVIDADES).not.toBe("cursos_matrizes_2026_08_v1");
+    expect(VERSAO_NOVIDADES).not.toBe("redesign_design_2026_12_v1");
   });
 
   it("a chave do App interpola a versão, em vez de repetir o slug à mão", () => {

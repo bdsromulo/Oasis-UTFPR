@@ -24,9 +24,16 @@ export interface ItemNovidade {
  * Trocar isto re-dispara o modal para toda a base — `App.tsx` monta a chave do
  * `localStorage` a partir daqui, e uma chave nova nunca foi lida por ninguém.
  */
-export const VERSAO_NOVIDADES = "redesign_design_2026_12_v1";
+export const VERSAO_NOVIDADES = "reviews_pausa_2026_12_v1";
 
 export const NOVIDADES: ItemNovidade[] = [
+  {
+    id: "avaliacoes-em-ajuste",
+    titulo: "Avaliações de professores fora do ar por enquanto",
+    icone: "aviso",
+    resumo:
+      "O sistema de avaliações está em processo de ajuste e melhoria e foi removido temporariamente do site. As avaliações já enviadas continuam guardadas.",
+  },
   {
     id: "curso-design",
     titulo: "O Oásis agora atende Design",

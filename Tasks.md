@@ -145,13 +145,14 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 - **TASK-90 — Matéria já aprovada no quadro de matérias em curso e fim do aviso de horas a mais:**
   - **Registrado em 13/12/2026.** Um aluno matriculado em 8 matérias via 7 no quadro, porque a matéria de meio semestre já tinha saído como aprovada em "Disciplinas Matriculadas". Ele também recebia avisos de 15h e 30h a mais em 2º Estrato e Humanidades sem ter cursado nada nesses ciclos, só pelo tamanho das matérias que a projeção escolhe.
   - **Entregue.** A matéria já aprovada aparece no quadro marcada, travada e com o texto "Já aprovada", e entra na contagem. O Simulador não gera mais aviso de horas a mais em nenhuma categoria. O número continua no cartão do requisito, e os avisos de horas que faltam e de pedidos não atendidos seguem iguais. Testes em `tests/materia-aprovada-na-matricula.test.ts` e `tests/simulador-fixadas-excedente.test.ts`.
-  - **Pendência.** O dono avalia no sandbox e decide a promoção à produção.
+  - **Promovida à produção em 13/12/2026**, junto da TASK-88.
 
 - **TASK-88 — Tirar as reviews da interface:**
   - **Registrado em 13/12/2026.** Um usuário encontrou problemas nas avaliações da comunidade, e o dono avaliou que a primeira rodada ficou solta, com pouco sentido e com barreira alta para avaliar. A decisão foi tirar as reviews de todas as telas e repensar a feature depois.
   - **Entregue.** Saem a estrela do cabeçalho e do menu mobile, a seção "Avaliar o semestre" da Situação, as estrelas com contagem no Catálogo, em Matérias abertas e na Grade, os painéis de disciplina e de professor, e os textos de Como usar e Sobre. O formulário continua aberto, e a ingestão semanal e o domínio `src/domain/reviews/` continuam no repositório.
   - **Arquivo.** A v1 completa fica na tag `arquivo/reviews-v1`, e `docs/arquivo/reviews-v1.md` explica o que saiu, o que ficou e como recuperar.
-  - **Pendência.** O dono avalia no sandbox e decide a promoção à produção.
+  - **Novidades.** Um aviso nas Novidades diz que o sistema de avaliações está em ajuste e melhoria e foi removido temporariamente. A versão das Novidades mudou para `reviews_pausa_2026_12_v1`, então o modal abre de novo para todos.
+  - **Promovida à produção em 13/12/2026**, por decisão do dono.
 
 - **TASK-87 — Prévia da grade com professores no Simulador:**
   - **Registrado em 12/12/2026.** Nasceu no protótipo `spike/simulador-previa-grade` e foi separada da fase de inclusão, para subir sozinha. Entra na promoção de dezembro (TASK-70), por decisão do dono em 12/12/2026.
