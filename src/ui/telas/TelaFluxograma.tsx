@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   IconGraduationCap,
   IconSearch,
@@ -20,11 +20,20 @@ import {
 } from "../../domain/motor/fluxograma";
 import { descricaoDoCurso } from "../../domain/cursos";
 import { nomeLegivel } from "../textos";
+import {
+  limitarZoom,
+  passouDoLimiar,
+  vistaDaPinca,
+  zoomAncorado,
+  type InicioPinca,
+  type Ponto,
+} from "../gestos-canvas";
 
 type AbaBoard = "obrigatorias" | "opcoes" | "trilhas";
 
-const ZOOM_MIN = 0.35;
-const ZOOM_MAX = 1.8;
+type Gesto =
+  | { tipo: "arrasto"; inicio: Ponto; pan: Ponto }
+  | { tipo: "pinca"; inicio: InicioPinca; ids: [number, number] };
 
 /** Paleta por eixo de formação — a cor é o que dá leitura rápida ao board. */
 const CORES: Record<GrupoCor, { no: string; barra: string; rotulo: string }> = {
@@ -109,8 +118,18 @@ export function TelaFluxograma(props: {
   const [selecionado, setSelecionado] = useState<string | null>(null);
   const [zoom, setZoom] = useState(0.72);
   const [pan, setPan] = useState({ x: 0, y: 0 });
-  const arrastando = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
+  /** pan e zoom vigentes, lidos pelos ouvintes nativos sem esperar o render */
+  const vistaRef = useRef({ pan, zoom });
+  /** ponteiros (mouse, dedo, caneta) pressionados no canvas, em coordenadas do viewport */
+  const ponteiros = useRef(new Map<number, Ponto>());
+  const gesto = useRef<Gesto | null>(null);
+  /** o gesto atual moveu o board, então o clique que vier no fim não abre o bloco */
+  const moveu = useRef(false);
+
+  useLayoutEffect(() => {
+    vistaRef.current = { pan, zoom };
+  }, [pan, zoom]);
 
   const temOferta = ofertas.some((oferta) => oferta.disciplinas.length > 0);
   const abertos = useMemo(
@@ -202,26 +221,92 @@ export function TelaFluxograma(props: {
     return !arestaAtiva(de, para);
   }
 
-  function iniciarArrasto(e: React.MouseEvent) {
-    if ((e.target as HTMLElement).closest("[data-no]")) return;
-    arrastando.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y };
+  function aplicarVista(novoPan: Ponto, novoZoom: number) {
+    vistaRef.current = { pan: novoPan, zoom: novoZoom };
+    setPan(novoPan);
+    setZoom(novoZoom);
+  }
+
+  function pontoNoViewport(e: { clientX: number; clientY: number }): Ponto {
+    const caixa = viewportRef.current?.getBoundingClientRect();
+    return { x: e.clientX - (caixa?.left ?? 0), y: e.clientY - (caixa?.top ?? 0) };
+  }
+
+  /**
+   * Recomeça o gesto a partir dos ponteiros que ficaram e da vista atual. Assim,
+   * tirar um dedo da pinça segue como arrasto sem o board pular.
+   */
+  function recomecarGesto() {
+    const lista = [...ponteiros.current.entries()];
+    const { pan: panAtual, zoom: zoomAtual } = vistaRef.current;
+    if (lista.length === 0) {
+      gesto.current = null;
+    } else if (lista.length === 1) {
+      gesto.current = { tipo: "arrasto", inicio: lista[0][1], pan: panAtual };
+    } else {
+      const [[idA, a], [idB, b]] = lista;
+      gesto.current = {
+        tipo: "pinca",
+        ids: [idA, idB],
+        inicio: { a, b, pan: panAtual, zoom: zoomAtual },
+      };
+    }
+  }
+
+  // Pointer Events cobrem mouse, toque e caneta. O arrasto pode começar em cima de
+  // um bloco (no celular o board é quase todo blocos), e o clique só é cancelado
+  // se o gesto de fato mover o board.
+  function iniciarGesto(e: React.PointerEvent) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (ponteiros.current.size === 0) moveu.current = false;
+    ponteiros.current.set(e.pointerId, pontoNoViewport(e));
+    recomecarGesto();
+  }
+
+  function cancelarCliqueAposArrasto(e: React.MouseEvent) {
+    if (!moveu.current) return;
+    moveu.current = false;
+    e.stopPropagation();
+    e.preventDefault();
   }
 
   useEffect(() => {
-    function mover(e: MouseEvent) {
-      const a = arrastando.current;
-      if (!a) return;
-      setPan({ x: a.panX + (e.clientX - a.x), y: a.panY + (e.clientY - a.y) });
+    function mover(e: PointerEvent) {
+      if (!ponteiros.current.has(e.pointerId)) return;
+      ponteiros.current.set(e.pointerId, pontoNoViewport(e));
+      const g = gesto.current;
+      if (!g) return;
+      if (g.tipo === "arrasto") {
+        const atual = ponteiros.current.get(e.pointerId)!;
+        const deslocamento = { x: atual.x - g.inicio.x, y: atual.y - g.inicio.y };
+        if (!moveu.current && !passouDoLimiar(deslocamento)) return;
+        moveu.current = true;
+        aplicarVista(
+          { x: g.pan.x + deslocamento.x, y: g.pan.y + deslocamento.y },
+          vistaRef.current.zoom,
+        );
+        return;
+      }
+      const a = ponteiros.current.get(g.ids[0]);
+      const b = ponteiros.current.get(g.ids[1]);
+      if (!a || !b) return;
+      moveu.current = true;
+      const vista = vistaDaPinca(g.inicio, a, b);
+      aplicarVista(vista.pan, vista.zoom);
     }
-    function soltar() {
-      arrastando.current = null;
+    function soltar(e: PointerEvent) {
+      if (!ponteiros.current.delete(e.pointerId)) return;
+      recomecarGesto();
     }
-    window.addEventListener("mousemove", mover);
-    window.addEventListener("mouseup", soltar);
+    window.addEventListener("pointermove", mover);
+    window.addEventListener("pointerup", soltar);
+    window.addEventListener("pointercancel", soltar);
     return () => {
-      window.removeEventListener("mousemove", mover);
-      window.removeEventListener("mouseup", soltar);
+      window.removeEventListener("pointermove", mover);
+      window.removeEventListener("pointerup", soltar);
+      window.removeEventListener("pointercancel", soltar);
     };
+    // os ouvintes leem tudo por refs, então basta registrá-los uma vez
   }, []);
 
   // zoom na roda do mouse ancorado no cursor (listener nativo: precisa ser não-passivo)
@@ -230,17 +315,9 @@ export function TelaFluxograma(props: {
     if (!el) return;
     function naRoda(e: WheelEvent) {
       e.preventDefault();
-      const caixa = el!.getBoundingClientRect();
-      const cx = e.clientX - caixa.left;
-      const cy = e.clientY - caixa.top;
-      setZoom((z) => {
-        const novo = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z * (e.deltaY < 0 ? 1.1 : 1 / 1.1)));
-        setPan((p) => ({
-          x: cx - ((cx - p.x) / z) * novo,
-          y: cy - ((cy - p.y) / z) * novo,
-        }));
-        return novo;
-      });
+      const { pan: panAtual, zoom: zoomAtual } = vistaRef.current;
+      const novo = limitarZoom(zoomAtual * (e.deltaY < 0 ? 1.1 : 1 / 1.1));
+      aplicarVista(zoomAncorado(panAtual, zoomAtual, novo, pontoNoViewport(e)), novo);
     }
     el.addEventListener("wheel", naRoda, { passive: false });
     return () => el.removeEventListener("wheel", naRoda);
@@ -357,7 +434,7 @@ export function TelaFluxograma(props: {
         <div className="ml-auto flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setZoom((z) => Math.max(ZOOM_MIN, z / 1.15))}
+            onClick={() => setZoom((z) => limitarZoom(z / 1.15))}
             title="Reduzir"
             className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-100 font-bold text-zinc-600 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 cursor-pointer"
           >
@@ -368,7 +445,7 @@ export function TelaFluxograma(props: {
           </span>
           <button
             type="button"
-            onClick={() => setZoom((z) => Math.min(ZOOM_MAX, z * 1.15))}
+            onClick={() => setZoom((z) => limitarZoom(z * 1.15))}
             title="Ampliar"
             className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-100 font-bold text-zinc-600 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 cursor-pointer"
           >
@@ -409,8 +486,12 @@ export function TelaFluxograma(props: {
       {/* Canvas navegável */}
       <div
         ref={viewportRef}
-        onMouseDown={iniciarArrasto}
-        className="relative h-[620px] cursor-grab overflow-hidden rounded-xl border-2 border-zinc-200/90 bg-zinc-50 shadow-inner active:cursor-grabbing dark:border-zinc-800/90 dark:bg-zinc-950/60"
+        onPointerDown={iniciarGesto}
+        onClickCapture={cancelarCliqueAposArrasto}
+        // touch-none entrega arrasto e pinça ao canvas em vez de rolar ou ampliar a
+        // página. Por isso, no celular, o canvas não ocupa a tela inteira e sobra
+        // área fora dele para rolar a página.
+        className="relative h-[min(620px,65svh)] touch-none select-none cursor-grab overflow-hidden sm:h-[620px] rounded-xl border-2 border-zinc-200/90 bg-zinc-50 shadow-inner active:cursor-grabbing dark:border-zinc-800/90 dark:bg-zinc-950/60"
         style={{
           backgroundImage:
             "radial-gradient(circle, rgb(161 161 170 / 0.28) 1px, transparent 1px)",
@@ -555,7 +636,12 @@ export function TelaFluxograma(props: {
 
         {/* dica de navegação */}
         <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-zinc-900/80 px-3.5 py-1.5 text-[11px] font-semibold text-zinc-300">
-          Arraste para mover · roda do mouse para zoom · clique num bloco para ver a cadeia de pré-requisitos
+          <span className="pointer-coarse:hidden">
+            Arraste para mover · roda do mouse para zoom · clique num bloco para ver a cadeia de pré-requisitos
+          </span>
+          <span className="hidden whitespace-nowrap pointer-coarse:inline">
+            Arraste para mover · pinça para zoom · toque num bloco
+          </span>
         </div>
       </div>
 

@@ -142,6 +142,11 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-89 — Arrastar e zoom de pinça no fluxograma pelo celular:**
+  - **Registrado em 13/12/2026.** Um usuário avisou que, no celular, não dava para arrastar nem dar zoom nas telas de árvore e trilhas. O canvas só escutava eventos de mouse e a roda do mouse. No toque, arrastar rolava a página e a pinça ampliava a página inteira.
+  - **Entregue.** O canvas passou a usar Pointer Events e `touch-none`. Um dedo arrasta e dois dedos dão zoom e movem ao mesmo tempo. O arrasto pode começar em cima de um bloco, e o toque só abre a cadeia de pré-requisitos se o dedo ficar parado. No celular o canvas ocupa até 65% da altura da tela, para sobrar área onde rolar a página. A dica de navegação muda em tela de toque. O cálculo fica em `src/ui/gestos-canvas.ts`, com testes em `tests/gestos-canvas.test.ts` e um contrato em `tests/mobile-ui.test.ts`.
+  - **Pendência.** Conferir num celular real pelo beta.
+
 - **TASK-88 — Tirar as reviews da interface:**
   - **Registrado em 13/12/2026.** Um usuário encontrou problemas nas avaliações da comunidade, e o dono avaliou que a primeira rodada ficou solta, com pouco sentido e com barreira alta para avaliar. A decisão foi tirar as reviews de todas as telas e repensar a feature depois.
   - **Entregue.** Saem a estrela do cabeçalho e do menu mobile, a seção "Avaliar o semestre" da Situação, as estrelas com contagem no Catálogo, em Matérias abertas e na Grade, os painéis de disciplina e de professor, e os textos de Como usar e Sobre. O formulário continua aberto, e a ingestão semanal e o domínio `src/domain/reviews/` continuam no repositório.

@@ -28,6 +28,19 @@ describe("contratos da interface móvel", () => {
     expect(fonte("src/ui/telas/Contato.tsx")).toContain("min-h-11");
   });
 
+  it("deixa arrastar e dar zoom de pinça no canvas do fluxograma pelo toque", () => {
+    const tela = fonte("src/ui/telas/TelaFluxograma.tsx");
+
+    // Pointer Events cobrem mouse, toque e caneta. Só mouse deixava o celular parado.
+    expect(tela).toContain("onPointerDown={iniciarGesto}");
+    expect(tela).not.toContain("onMouseDown");
+    expect(tela).not.toContain('"mousemove"');
+    expect(tela).toContain("vistaDaPinca(");
+    // Sem isso o navegador toma o gesto para rolar ou ampliar a página.
+    expect(tela).toMatch(/ref=\{viewportRef\}[\s\S]{0,200}touch-none/);
+    expect(tela).toContain("pinça");
+  });
+
   it("torna as tabelas largas navegáveis e explicadas no celular", () => {
     const grade = fonte("src/ui/telas/Grade.tsx");
     const gestao = fonte("src/ui/telas/TelaGestaoInformacao.tsx");
