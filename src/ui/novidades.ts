@@ -58,7 +58,7 @@ export const NOVIDADES: ItemNovidade[] = [
       "Dá para excluir a matéria do plano, tirar só daquele semestre ou trocar por outra. As três ações têm Desfazer.",
     detalhes: [
       "Ver grade mostra os horários previstos de cada semestre, com turma, sala e professor.",
-      "A matéria que você pede entra mesmo com a categoria já completa, e o site avisa o excedente.",
+      "A matéria que você pede entra mesmo com a categoria já completa.",
     ],
   },
   {
@@ -69,6 +69,7 @@ export const NOVIDADES: ItemNovidade[] = [
       "Se o histórico mostra o cancelamento, a matéria aparece desmarcada no quadro de matérias em curso, com o texto Matéria Cancelada.",
     detalhes: [
       "Confira o quadro em Minha Situação e desmarque o que você cancelou depois de gerar o PDF.",
+      "A matéria que já saiu com aprovação aparece marcada e fixa, e entra na contagem.",
     ],
   },
   {

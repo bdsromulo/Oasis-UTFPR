@@ -1,6 +1,6 @@
 import type { Matriz, PerfilAluno } from "../../domain/tipos";
 import { matriculadasPresumiveis } from "../../domain/motor/presuncao";
-import { matriculasCanceladas } from "../../domain/motor/matriculas";
+import { matriculasAtivas, matriculasCanceladas } from "../../domain/motor/matriculas";
 import { disciplinaCanonicaDaOferta } from "../../domain/motor/identidade";
 import {
   formatarSemestre,
@@ -19,29 +19,33 @@ import { IconCheck, IconWarning } from "../icons";
  * precisa ver a projeção honesta — e é justamente essa pessoa que mais precisa
  * do simulador.
  *
- * A matéria que o Portal marca como cancelada aparece na lista, em vermelho e
- * sem poder ser marcada: sumir com ela deixaria a pessoa sem saber se o Oásis
- * leu o cancelamento.
+ * Duas situações do Portal não admitem escolha, e as duas aparecem travadas na
+ * lista. A matéria cancelada fica em vermelho e desmarcada. A que já saiu com
+ * aprovação (nota lançada antes das outras) fica marcada e entra na contagem.
+ * Sumir com qualquer uma delas deixaria a pessoa sem saber se o Oásis a leu.
  */
 
 function ListaDeMaterias(props: {
   perfil: PerfilAluno;
   matriz: Matriz;
-  candidatas: PerfilAluno["matriculadas"];
+  ativas: PerfilAluno["matriculadas"];
   canceladas: PerfilAluno["matriculadas"];
   presumidas: string[];
   onAlternar: (codigo: string) => void;
 }) {
   return (
     <ul className="space-y-1.5">
-      {props.candidatas.map((m) => {
-        const marcada = props.presumidas.includes(m.codigo);
+      {props.ativas.map((m) => {
+        const aprovada = props.perfil.aprovadas.has(m.codigo);
+        const marcada = aprovada || props.presumidas.includes(m.codigo);
         const dm = disciplinaCanonicaDaOferta(props.matriz, m.codigo, m.nome);
         const horas = dm?.horas?.total ?? null;
         return (
           <li key={m.codigo}>
             <label
-              className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border p-2.5 text-xs transition-colors ${
+              className={`flex min-h-11 items-center gap-3 rounded-xl border p-2.5 text-xs transition-colors ${
+                aprovada ? "" : "cursor-pointer "
+              }${
                 marcada
                   ? "border-emerald-400/60 bg-emerald-50/70 dark:border-emerald-800/70 dark:bg-emerald-950/40"
                   : "border-zinc-200/90 bg-white/60 dark:border-zinc-800 dark:bg-zinc-900/60"
@@ -50,20 +54,28 @@ function ListaDeMaterias(props: {
               <input
                 type="checkbox"
                 checked={marcada}
+                disabled={aprovada}
                 onChange={() => props.onAlternar(m.codigo)}
-                className="h-4 w-4 shrink-0 cursor-pointer accent-emerald-600"
+                className={`h-4 w-4 shrink-0 accent-emerald-600 ${aprovada ? "" : "cursor-pointer"}`}
               />
               <span className="font-mono text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
                 {m.codigo}
               </span>
-              <span
-                className={`min-w-0 flex-1 truncate font-semibold ${
-                  marcada
-                    ? "text-zinc-900 dark:text-zinc-100"
-                    : "text-zinc-500 line-through dark:text-zinc-500"
-                }`}
-              >
-                {dm?.nome ?? m.nome}
+              <span className="min-w-0 flex-1">
+                <span
+                  className={`block truncate font-semibold ${
+                    marcada
+                      ? "text-zinc-900 dark:text-zinc-100"
+                      : "text-zinc-500 line-through dark:text-zinc-500"
+                  }`}
+                >
+                  {dm?.nome ?? m.nome}
+                </span>
+                {aprovada && (
+                  <span className="block font-semibold text-emerald-700 dark:text-emerald-400">
+                    Já aprovada
+                  </span>
+                )}
               </span>
               {horas !== null && (
                 <span className="shrink-0 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
@@ -126,17 +138,22 @@ export function PainelAprovacaoPresumida(props: {
   /** versão enxuta, para o topo do Simulador; abre no clique */
   compacto?: boolean;
 }) {
+  const ativas = matriculasAtivas(props.perfil);
   const candidatas = matriculadasPresumiveis(props.perfil);
   const canceladas = matriculasCanceladas(props.perfil);
-  if (candidatas.length === 0 && canceladas.length === 0) return null;
+  if (ativas.length === 0 && canceladas.length === 0) return null;
 
   // O semestre vem do cabeçalho da tabela do PDF. Quando ele não é o corrente,
   // o histórico foi emitido em outro período e presumir sobre ele seria contar
   // como futuro algo que já tem nota lançada em algum lugar.
   const semestreDoPdf =
-    [...candidatas, ...canceladas].find((m) => m.semestre)?.semestre ?? null;
+    [...ativas, ...canceladas].find((m) => m.semestre)?.semestre ?? null;
   const desatualizado = semestreDoPdf !== null && semestreDoPdf !== SEMESTRE_CORRENTE;
-  const marcadas = candidatas.filter((m) => props.presumidas.includes(m.codigo));
+  // a já aprovada conta sempre: não depende da marcação salva no navegador
+  const temAprovada = candidatas.length < ativas.length;
+  const marcadas = ativas.filter(
+    (m) => props.perfil.aprovadas.has(m.codigo) || props.presumidas.includes(m.codigo),
+  );
 
   function alternar(codigo: string) {
     props.onMudar(
@@ -147,11 +164,11 @@ export function PainelAprovacaoPresumida(props: {
   }
 
   const resumo =
-    candidatas.length === 0
+    ativas.length === 0
       ? "Nenhuma matéria conta como aprovada"
-      : `${marcadas.length} de ${candidatas.length} ${
-          candidatas.length === 1 ? "matéria conta" : "matérias contam"
-        } como aprovadas`;
+      : `${marcadas.length} de ${ativas.length} ${
+          ativas.length === 1 ? "matéria conta como aprovada" : "matérias contam como aprovadas"
+        }`;
 
   const aviso = desatualizado && (
     <div className="flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-white p-3 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
@@ -193,12 +210,13 @@ export function PainelAprovacaoPresumida(props: {
             Você está cursando estas matérias agora. Marcadas, a projeção assume que você passa
             nelas e parte de {formatarSemestre(SEMESTRE_PLANEJAMENTO)} já com elas cumpridas.
             Desmarque as que você cancelou e ainda aparecem marcadas, ou acha que não vai passar.
+            {temAprovada && " As que o histórico já dá por aprovadas ficam fixas."}
           </p>
           {aviso}
           <ListaDeMaterias
             perfil={props.perfil}
             matriz={props.matriz}
-            candidatas={candidatas}
+            ativas={ativas}
             canceladas={canceladas}
             presumidas={props.presumidas}
             onAlternar={alternar}
@@ -218,14 +236,17 @@ export function PainelAprovacaoPresumida(props: {
             {semestreDoPdf ? ` · ${formatarSemestre(semestreDoPdf)}` : ""}
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Elas ainda não têm nota. Marcadas, entram no planejamento como aprovadas. Liberam
-            pré-requisitos, somam carga horária e saem da projeção de formatura. Desmarque as que
-            você cancelou e ainda aparecem marcadas, ou acha que não vai passar.
+            {temAprovada
+              ? "As que o histórico já dá por aprovadas ficam fixas. As outras ainda não têm nota."
+              : "Elas ainda não têm nota."}{" "}
+            Marcadas, entram no planejamento como aprovadas. Liberam pré-requisitos, somam carga
+            horária e saem da projeção de formatura. Desmarque as que você cancelou e ainda
+            aparecem marcadas, ou acha que não vai passar.
           </p>
         </div>
-        {candidatas.length > 0 && (
+        {ativas.length > 0 && (
           <Badge tom={marcadas.length > 0 ? "ok" : "neutro"}>
-            {marcadas.length}/{candidatas.length}
+            {marcadas.length}/{ativas.length}
           </Badge>
         )}
       </div>
@@ -236,7 +257,7 @@ export function PainelAprovacaoPresumida(props: {
         <ListaDeMaterias
           perfil={props.perfil}
           matriz={props.matriz}
-          candidatas={candidatas}
+          ativas={ativas}
           canceladas={canceladas}
           presumidas={props.presumidas}
           onAlternar={alternar}

@@ -8,7 +8,7 @@ import type { Matriz, OfertaSemestre, PerfilAluno, ResumoConjunto } from "../src
 
 /**
  * Horas acima do mínimo de uma categoria não são problema: o que o aluno pede
- * entra no plano, e o simulador só avisa quanto passa. Caso real: Humanidades
+ * entra no plano. O quanto passa fica no requisito, sem aviso. Caso real: Humanidades
  * com 90h feitas (faltam 45h) e Planejamento de Carreira (60h, só ofertado em
  * semestre par) pedido pelo aluno. O preenchimento automático fechava a
  * categoria antes, em 2027.1, e a matéria pedida era recusada.
@@ -76,10 +76,10 @@ describe("fixada em categoria que as outras pedidas já fecharam", () => {
     expect(r.exclusoesImpossiveis.filter((x) => x.alvo === "FCH7PC")).toEqual([]);
   });
 
-  it("o excedente (60h entregues para 45h faltantes) vira aviso e dado do requisito", () => {
+  it("o excedente (60h entregues para 45h faltantes) fica no requisito e não vira aviso", () => {
     const r = simular({ disciplinasFixadas: ["FCH7PC"] });
     expect(humanidades(r).excedente).toBe(15);
-    expect(r.avisos.some((a) => a.includes("Ciclo de Humanidades") && a.includes("15h a mais"))).toBe(true);
+    expect(r.avisos.filter((a) => a.includes("a mais"))).toEqual([]);
   });
 
   it("duas fixadas entram mesmo que uma bastasse (caso Presença Africana + Planejamento de Carreira)", () => {
@@ -102,7 +102,7 @@ describe("fixada em categoria que as outras pedidas já fecharam", () => {
   it("sem fixar nada o plano cursa só o necessário: uma matéria para as 45h que faltam", () => {
     const r = simular();
     expect(codigosDe(r, "humanidades")).toHaveLength(1);
-    // a matéria escolhida pode passar de 45h; o aviso diz quanto, e só isso
+    // a matéria escolhida pode passar de 45h; o requisito diz quanto
     expect(humanidades(r).excedente).toBeLessThan(45);
   });
 });
@@ -146,10 +146,9 @@ describe("troca por matéria que só abre num semestre seguinte", () => {
     expect(r.semestres.find((s) => s.disciplinas.some((d) => d.codigo === "FCH7GA"))!.semestre).toBe("2027-2");
   });
 
-  it("não sobra excedente nem aviso de horas a mais", () => {
+  it("não sobra excedente", () => {
     const r = trocar();
     expect(humanidades(r).excedente).toBe(0);
-    expect(r.avisos.some((a) => a.startsWith("Ciclo de Humanidades"))).toBe(false);
   });
 
   it("só fixar, sem vetar nada, também não põe outra antes", () => {
@@ -162,5 +161,18 @@ describe("troca por matéria que só abre num semestre seguinte", () => {
     // categoria aberta para sempre
     const r = simular({ disciplinasFixadas: ["FCH7FC"] });
     expect(humanidades(r).atendido).toBe(true);
+  });
+});
+
+describe("o que falta continua avisado", () => {
+  it("horas de extensão sem disciplina seguem gerando aviso", () => {
+    const base = perfil();
+    const r = simularFormatura(
+      { ...base, extensao: { chTotal: 330, chCursada: 0, chFaltante: 330 } },
+      matriz,
+      ofertas,
+      { ritmo: 6, semestreInicial: "2027-1" },
+    );
+    expect(r.avisos.some((a) => /faltam \d+h de extensão/.test(a))).toBe(true);
   });
 });

@@ -154,7 +154,8 @@ export interface Requisito {
   atendido: boolean;
   /**
    * Horas que o plano entrega acima do que a categoria precisa para fechar.
-   * Não é erro: o aluno pode pedir matérias além do mínimo, e a tela só avisa.
+   * Não é erro e não vira aviso: o tamanho das matérias já produz sobra, e o
+   * número fica no cartão do requisito para quem quiser conferir.
    * Só categorias de carga simples calculam (humanidades, 2º estrato, expressão
    * gráfica, eletivas); nas demais vale 0.
    */
@@ -1748,14 +1749,6 @@ export function simularFormatura(
         : 0,
     }))
     .filter((requisito) => requisito.exigido > 0);
-
-  // Excedente não é erro, só informação: o aluno vê quanto passa do mínimo.
-  for (const r of requisitos) {
-    if (r.excedente <= 0) continue;
-    avisos.push(
-      `${r.nome}: você vai cursar ${r.excedente}h a mais do que o necessário para fechar a carga do curso.`,
-    );
-  }
 
   const trilhasFechadas = [...horasPorTrilha.entries()]
     .filter(([conj, horas]) => horas >= (matriz.conjuntos[String(conj)]?.ch ?? 90))
