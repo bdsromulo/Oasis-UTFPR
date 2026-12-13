@@ -49,7 +49,19 @@ O nível 1 roda hoje com uma matriz carregada. O `LayoutGNH` consulta `matriz.di
 
 **Proposta do assistente, sem confirmação.** Duas portas lado a lado. A escolha de câmpus e curso fica no centro e a área para soltar o PDF fica ao lado, sempre visível. Quem tem o PDF arrasta e o Oásis descobre o curso, como hoje.
 
-O protótipo está em [`2026-12-13-tiers-de-usuario-prototipo.html`](2026-12-13-tiers-de-usuario-prototipo.html). Abra o arquivo no navegador. Ele é avulso, carrega fontes e Tailwind pela internet e usa dados ilustrativos. A lista de cursos dos outros câmpus é inventada para o exemplo. O texto do tier 3 ainda cita avaliações, que saíram do site na TASK-88.
+```
+┌──────────────────────────────┬──────────────────────────────┐
+│  Qual é o seu curso?         │  Tem o histórico do Portal?  │
+│  [ Câmpus ▾ ]  [ Curso ▾ ]   │  Solte o PDF aqui ou escolha │
+│  Matriz (quando há mais      │  o arquivo                   │
+│  de uma)                  ou │                              │
+│  [ Entrar em <curso> ]       │  Lido só no seu navegador    │
+└──────────────────────────────┴──────────────────────────────┘
+```
+
+Na lista de cursos, os mapeados levam a etiqueta "Visão completa".
+
+Há um protótipo navegável com os cenários de cada tier, no arquivo `2026-12-13-tiers-de-usuario-prototipo.html`. Ele fica só no computador do dono, nesta mesma pasta, porque o `.gitignore` deixa fora do repositório todo HTML além do `index.html`. Ele carrega fontes e Tailwind pela internet e usa dados ilustrativos. A lista de cursos dos outros câmpus é inventada para o exemplo. O texto do tier 3 ainda cita avaliações, que saíram do site na TASK-88.
 
 ## 5. Fluxo de cada tier (proposta do assistente)
 

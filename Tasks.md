@@ -862,7 +862,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ## 3. Tarefas em Backlog / Visão Futura (`[ ]`)
 
-- **Três tiers de usuário (brainstorm de 13/12/2026).** Como abrir o Oásis a cursos sem matriz mapeada e levar cada aluno até a visão completa. Registrado para consulta, sem tarefa aberta. Especificação em [`docs/superpowers/specs/2026-12-13-tiers-de-usuario-design.md`](docs/superpowers/specs/2026-12-13-tiers-de-usuario-design.md), com protótipo ao lado.
+- **Três tiers de usuário (brainstorm de 13/12/2026).** Como abrir o Oásis a cursos sem matriz mapeada e levar cada aluno até a visão completa. Registrado para consulta, sem tarefa aberta. Especificação em [`docs/superpowers/specs/2026-12-13-tiers-de-usuario-design.md`](docs/superpowers/specs/2026-12-13-tiers-de-usuario-design.md).
 
 - **TASK-52 — Eletivas e matérias de inclusão** foi promovida a **Pendente** em 2026-10-13 (seção 1, Features), com escopo ampliado: ver lá.
 
