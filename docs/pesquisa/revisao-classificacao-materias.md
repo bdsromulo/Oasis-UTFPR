@@ -105,11 +105,10 @@ Três pontos do texto cru importam para o desenho.
 > Fechada para outros cursos na matrícula fica aberta a qualquer aluno na inclusão, desde que
 > tenha vaga.
 >
-> Isso diverge de dois trechos que ainda não foram revistos. O roadmap
-> (`docs/superpowers/plans/2026-12-10-roadmap-expansao.md` §2.1, linha do Art. 24) diz que a
-> tela da inclusão avisa que a turma de outro curso tem chance menor de vaga. O bloco da
-> TASK-76 no `Tasks.md` prevê filtro por reserva e o aviso de prioridade menor de quem vem de
-> outro curso. Pela regra acima, os dois deixam de valer para a inclusão.
+> O roadmap (`docs/superpowers/plans/2026-12-10-roadmap-expansao.md` §2.1) e o bloco da
+> TASK-76 no `Tasks.md` previam aviso de prioridade menor para quem vem de outro curso e
+> filtro por reserva na inclusão. Os dois foram corrigidos na TASK-91, com aprovação do dono
+> em 15/12/2026. O Art. 24 continua valendo para a matrícula.
 - **A coluna Optativa olha só o código impresso.** Apesar do título "Observar
   Equivalências", ela lista as matrizes em que aquele código exato é optativo. ICSV30
   marca 981 e não marca 806, embora a 806 aceite ICSV30 como equivalente de CSV30. A
