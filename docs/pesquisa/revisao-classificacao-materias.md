@@ -460,6 +460,47 @@ curso.
 2. **Eletivas da 981 (DIN83A, FCH7SB e as demais do 1199).** O aluno da 981 consegue pedir
    essas turmas na matrícula, ou só na inclusão? A resposta decide se o 1199 existe para o
    sistema de matrícula ou só para o crédito.
+
+   **Critério do dono (15/12/2026).** Se o código está na matriz, a matéria pode ser pedida
+   na matrícula, seja eletiva ou não. A conferência foi feita contra a Consulta Curso e
+   Matriz Curricular da 981, a página da matriz no site do DAINF e as Turmas Abertas da BSI
+   (2026/1 e as duas exportações de 2026/2, de 24/07 e de 06/08).
+
+   | Código | Matéria | Na Consulta da 981 | Nas Turmas Abertas da BSI | Na matriz 806 |
+   |---|---|---|---|---|
+   | ED70U | Libras B | não | 2026/1 e 2026/2 | equivalente de ED70H |
+   | FCH7XC | Presença Africana no Brasil | não | 2026/1 e 2026/2 | equivalente de ES70J |
+   | DIN83A | Projeto de Interfaces e Experiências Digitais | não | 2026/1 e 2026/2 | equivalente de CSM44 |
+   | GEE74F | Comportamento Organizacional | não | só 2026/1 | equivalente de GE73A |
+   | GEE73F | Teorias Organizacionais | não | nenhuma | equivalente de GE72A |
+   | MAT7T1 | Tópicos Matemáticos 1 | não | nenhuma | equivalente de MA70E |
+   | FCH7SB | Tecnologia e Sociedade | não | 2026/1 e 2026/2 | não |
+   | FCH7SD | Sociedade e Política no Brasil | não | 2026/1 e 2026/2 | não |
+   | FCH7XE | Políticas Públicas | não | 2026/1 e 2026/2 | não |
+   | GE70H | Gestão Financeira | não | só a exportação de 06/08 | não |
+   | QB54B | Energia e Meio Ambiente | não | só 2026/1 | não |
+   | QB7AH | Educação Ambiental | não | nenhuma | não |
+   | GE79A | Gestão de Pessoas | não | nenhuma | não |
+
+   - **Na matriz 981.** Nenhum dos 13 códigos aparece na Consulta nem na página do DAINF. A
+     Consulta só traz a "Legenda da Eletiva", com 105h, do 4º ao 8º período e pré-requisito
+     de estar no 4º período, sem lista de disciplinas. A página do DAINF define eletiva como
+     "disciplinas das matrizes de outros cursos que o aluno pode escolher livremente (a
+     partir do 4º período)", também chamada de enriquecimento curricular.
+   - **Código e nome.** Onde o código aparece nas Turmas Abertas, o nome é o mesmo da
+     curadoria. Nenhum vem marcado como optativo da 981.
+   - **Pela regra, só inclusão para a 981.** Como nenhum código está na matriz 981, o aluno
+     da 981 só pede essas turmas na inclusão. O conjunto 1199 é uma carga a cumprir, e não
+     uma lista de disciplinas. A curadoria deveria guardar esses 13 códigos como evidência
+     de eletiva ou de humanidade já creditada, e não como disciplinas da matriz.
+   - **Matrícula para a 806 em seis casos.** ED70U, FCH7XC, DIN83A, GEE74F, GEE73F e MAT7T1
+     são equivalentes explícitas na 806, e isso explica a presença das quatro primeiras no
+     PDF de turmas da BSI.
+   - **Ponto em aberto.** FCH7SB, FCH7SD, FCH7XE, GE70H e QB54B aparecem no PDF "Disciplinas
+     da Matriz do Curso" da BSI sem estar na 981 nem na 806. Nenhuma das fontes explica por
+     quê. GE70H entrou entre a exportação de 24/07 e a de 06/08, o que mostra que a lista
+     muda durante o semestre. Só um teste na matrícula responde se o Portal deixa o aluno da
+     981 pedir essas turmas fora da inclusão.
 3. **ED70U e FCH7XC.** A curadoria as coloca nas humanidades da 981, e a coluna Optativa
    diz que não são optativas da 981. Algum histórico mostra como elas foram creditadas?
 4. **Matérias de mesmo nome.** Devem aparecer na inclusão, mesmo sem nenhuma promessa de
