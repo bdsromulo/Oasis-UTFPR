@@ -451,12 +451,23 @@ curso.
    ela entra no nível confirmada da seção 8.1, e as demais consignações ficam como
    provável ou possível.
 
-   **Conferência no acervo.** O histórico de um aluno da 806 que cursou PDI mostra a matéria
-   como CSV30, turma S73, 2023/1, aprovado por nota, contada no 2º estrato (947). Não há
-   registro de consignação nem menção a IF69D. Isso é o esperado para a 806, que já aceita
-   IF69D e ICSV30 como equivalentes de CSV30 na própria matriz. O histórico não serve de prova
-   para as matrizes novas. A confirmação da consignação automática na 981 ou na 962 depende
-   de um histórico de aluno dessas matrizes que tenha cursado IF69D.
+   **Conferência no acervo.** Dois históricos foram lidos, só nas linhas de PDI.
+
+   - **Aluno da 844 que cursou IF69D.** A matéria aparece sob o código da matriz, CSV30, com
+     situação "Crédito Consignado", média 9,6, 2024/2. A linha traz a observação "[disciplina
+     IF69D - Fechamento de Turmas - Cursou Disciplina(s) Equivalente(s)]". O quadro de
+     disciplinas cursadas por equivalência repete o caso, IF69D para CSV30 na Trilha em
+     Processamento Gráfico (961), validado. A consignação foi automática, feita pelo sistema
+     no fechamento de turmas, o que bate com o relato do aluno. Na 844, IF69D é equivalente
+     explícita de CSV30, então essa é a forma como o Portal registra a matéria cursada pelo
+     código equivalente. O parser do histórico já lê essa observação e guarda IF69D como
+     código cursado (`acharCodigoOriginal`).
+   - **Aluno da 806 que cursou PDI.** A matéria aparece como CSV30, turma S73, 2023/1,
+     aprovado por nota, no 2º estrato (947), sem consignação. A turma foi a do próprio
+     código, e não a de IF69D.
+
+   Nenhum dos dois é das matrizes novas. A confirmação de como a consignação aparece na 981
+   ou na 962 ainda depende de um histórico de aluno dessas matrizes que tenha cursado IF69D.
 2. **Eletivas da 981 (DIN83A, FCH7SB e as demais do 1199).** O aluno da 981 consegue pedir
    essas turmas na matrícula, ou só na inclusão? A resposta decide se o 1199 existe para o
    sistema de matrícula ou só para o crédito.
