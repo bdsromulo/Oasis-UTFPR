@@ -1,0 +1,438 @@
+# Revisão metodológica da classificação de matérias, com a BSI como ponto de partida
+
+Feita em 15/12/2026, na TASK-91. Insumo para a TASK-77 (classificação da turma em relação à matriz do
+aluno) e para a retomada da `spike/inclusao`.
+
+## 0. Escopo e método
+
+A revisão cobre como o Oásis lê e usa quatro informações sobre cada matéria.
+
+1. Se o aluno pode pedir a turma na matrícula ou só na inclusão.
+2. O tipo da matéria para aquela matriz (obrigatória, 2º estrato, trilha, humanidades, eletiva).
+3. A modalidade da turma (presencial, online, híbrida, assíncrona).
+4. A relação entre códigos diferentes da mesma matéria (equivalência declarada, curadoria, nome igual).
+
+O ponto de partida foi a BSI. A matriz 981 foi cruzada com as ofertas de 2025/2, 2026/1 e
+2026/2 em `data/turmas/`. A 806 entrou como contraste, porque usa a mesma oferta. Depois o
+mesmo cruzamento foi feito contra a oferta do câmpus inteiro (`data/ofertas/curitiba/2026-2.json`,
+que existe só na `spike/inclusao`) e repetido nas matrizes 962, 844, 968, 978, 973 e 823 para
+medir o alcance de cada lacuna. O texto cru do PDF de Turmas Abertas 2026/2 da BSI foi lido
+para conferir o que o parser descarta. Nenhum histórico de aluno foi aberto.
+
+A regra de partida é a que o dono definiu em 15/12/2026. **A turma só pode ser pedida na
+matrícula quando o código dela aparece na matriz curricular do aluno, como disciplina
+própria ou como equivalente explícita. Fora disso, só na inclusão.** O caso de origem é
+IF69D turma S11 (Processamento Digital de Imagens), detalhado na seção 5.
+
+## 1. Resumo para decisão
+
+1. **A própria fonte confirma a regra.** A legenda de Tipos de Reserva do PDF de Turmas
+   Abertas diz que toda turma, nos três tipos, fica disponível "para todos os cursos que
+   tenham a disciplina na matriz curricular". A presença da matéria no PDF do curso não
+   basta. IF69D aparece no PDF da BSI e mesmo assim não está na matriz 981 oficial.
+2. **A matriz oficial e a coluna Optativa das Turmas Abertas concordam sempre.** Nas três
+   ofertas da BSI e na oferta do câmpus inteiro, para 981, 962 e 806, não há nenhuma
+   divergência entre o que o PDF da matriz diz e o que a coluna Optativa marca. Todas as
+   divergências encontradas vêm da camada de curadoria (`data/anotacoes-981.json`).
+3. **O app lê e descarta metade da informação da oferta.** Enquadramento (modalidade),
+   tipo de reserva, prioridade de cursos e a coluna Optativa são extraídos pelo parser,
+   gravados no JSON e não são usados em nenhum ponto de `src/`.
+4. **A equivalência não guarda a origem.** A curadoria acrescenta equivalências à 981 e o
+   resultado final fica igual a uma equivalência do PDF. É por isso que o app oferece
+   IF69D ao aluno da 981 na matrícula.
+5. **O casamento por nome está ativo na oferta.** Na 962 ele transforma IF69D em turma de
+   PDI. Na 978 há 8 matérias da matriz cuja turma só é achada pelo nome.
+6. **Tudo o que não casa com a matriz vira "eletiva".** Na 823 isso atinge 58 das 176
+   matérias ofertadas, na 978 atinge 30, na 844 atinge 28. Pela regra, essas turmas são
+   de inclusão, e o crédito como eletiva não está garantido.
+7. **A modalidade está invisível e às vezes errada.** A sala "D-PTO" significa aula online
+   (regra do dono, seção 6.1), mas o parser grava sede Centro. A regra vale por horário, e
+   há turmas híbridas com um dia em sala física e outro em D-PTO. O enquadramento não ajuda,
+   porque a própria IF69D S11 está toda em D-PTO e vem rotulada "Presencial". A turma EaD
+   sem horário some do planejador.
+
+## 2. As fontes e o que cada uma diz
+
+### 2.1 Matriz curricular (Consulta Curso e Matriz Curricular)
+
+Por disciplina, a matriz dá código, nome, período, conjunto, modelo, aulas semanais, horas
+(AD, CHEXT, CHEAD), pré-requisitos e a coluna Equivalentes. O conjunto define o tipo.
+Disciplina sem conjunto é obrigatória. Na 981, o 1159 é o 2º estrato, o 1161 é o Ciclo de
+Humanidades, do 1162 ao 1173 são as trilhas do 3º estrato e o 1199 é o de eletivas.
+
+A 981 tem 163 disciplinas no arquivo servido. Dessas, 150 vêm do PDF e 13 da curadoria.
+
+| Tipo na 981 | Do PDF | Da curadoria |
+|---|---|---|
+| Obrigatória (1º estrato) | 34 | 0 |
+| 2º estrato (1159) | 10 | 0 |
+| Humanidades (1161) | 14 | 2 (ED70U, FCH7XC) |
+| Trilhas (1162 a 1173) | 92 | 0 |
+| Eletivas (1199) | 0 | 11 |
+
+O PDF da 981 só mostra o conjunto 1199 no rodapé, com a carga total, sem listar as
+disciplinas. As 11 eletivas foram acrescentadas a partir de Turmas Abertas e de históricos.
+Das 14 equivalências do arquivo, 7 vêm do PDF e 7 da curadoria (EST70B, ES70H, ES81A,
+CSM43, IF69D, CSX41 e QB70J).
+
+### 2.2 Turmas Abertas (Portal do Aluno)
+
+O PDF se chama "Disciplinas da Matriz do Curso" e traz, para cada matéria, um cabeçalho com
+aulas semanais presenciais, aulas assíncronas e horas extensionistas. Para cada turma traz
+estas colunas.
+
+| Coluna | Exemplo | Lida pelo parser | Usada pelo app |
+|---|---|---|---|
+| Turma | S73 | sim | sim |
+| Enquadramento | Presencial, EaD, texto de turma híbrida | sim | **não** |
+| Vagas total e calouros | 44, 0 | sim | não |
+| Reserva | Sem Reserva, Aberta, Fechada | sim | **não** |
+| Prioridade | 1 Sist De Informação, 2 Eng De Computação | sim | **não** |
+| Horário | 4M3(CB-105), sede por asterisco | sim | sim |
+| Professor | texto | sim | sim |
+| Optativa (Observar Equivalências) | Matriz:981 Matriz:962, ou Não | sim | **não** |
+
+Três pontos do texto cru importam para o desenho.
+
+- **A legenda das reservas.** Sem Reserva prioriza só o coeficiente. Aberta e Fechada
+  priorizam os cursos da lista e depois o coeficiente. As três se aplicam aos "cursos que
+  tenham a disciplina na matriz curricular". O parser filtra essa legenda como lixo de
+  cabeçalho.
+- **A coluna Optativa olha só o código impresso.** Apesar do título "Observar
+  Equivalências", ela lista as matrizes em que aquele código exato é optativo. ICSV30
+  marca 981 e não marca 806, embora a 806 aceite ICSV30 como equivalente de CSV30. A
+  coluna também nunca marca obrigatória nem eletiva. Ela serve como validador do código
+  próprio, e não sozinha como classificador.
+- **Não existe menção a estrato nem a eletiva.** A distinção entre 2º estrato, trilha e
+  humanidades vem só da matriz.
+
+### 2.3 Histórico escolar
+
+O parser do histórico separa Obrigatórias Cursadas, Optativas Cursadas, Resumo Optativas
+por conjunto e Resumo Eletiva. Ele registra consignações e guarda o código realmente
+cursado quando o Portal o mostra. É a fonte da verdade sobre o que já foi creditado, e
+também a melhor evidência de equivalências que a matriz não imprime.
+
+### 2.4 Camada de curadoria
+
+`data/anotacoes-981.json` só acrescenta, e `tools/aplicar_anotacoes.py` falha se a fonte
+passar a trazer o mesmo item. O problema está no produto final. `data/matriz-981.json` sai
+sem marca de origem, então o app não distingue uma equivalência do PDF de uma levantada de
+históricos. Só a 981 tem essa camada.
+
+## 3. Como o sistema funciona hoje
+
+1. `parse_turmas_pdf.py` lê o PDF por coordenadas e grava `data/<curso>/turmas/<sem>.json`.
+   A ausência de asterisco no horário vira sede Centro.
+2. `criarMapaIdentidade` (`src/domain/motor/identidade.ts`) monta o mapa de código para
+   código canônico com as disciplinas da matriz e todos os equivalentes, sem distinção de
+   origem. Também monta um índice por nome normalizado.
+3. `buscarOfertaParaPlanejamento` (`src/domain/motor/elegiveis.ts`) acha a turma de cada
+   disciplina da matriz na ordem código próprio, equivalente de mesmo nome, **qualquer
+   oferta de mesmo nome**, demais equivalentes. Turma sem horário é descartada.
+4. O segundo laço de `listarElegiveis` percorre o que sobrou da oferta. A matéria herda a
+   categoria da disciplina da matriz casada por código ou, na falta dele, **por nome**. O
+   que não casa entra com categoria "eletiva".
+5. `cumpre` considera a disciplina cumprida por código, por equivalência ou **pelo nome**
+   de uma cursada no histórico.
+6. A Sugestão de Grade filtra por sede e o detector de conflitos alerta deslocamento entre
+   sedes, ambos lendo `horario.sede`.
+7. Na `spike/inclusao`, `ofertaComInclusao` trata como matrícula toda turma presente na
+   oferta do curso. Do câmpus, só acrescenta como inclusão o que resolve pelo mapa de
+   identidade, ou seja por código ou equivalência, inclusive a curada. Nome igual fica de fora.
+
+## 4. Auditoria da BSI
+
+### 4.1 Oferta 2026/2 contra a 981
+
+As 80 matérias da oferta da BSI casam com a 981 de algum modo.
+
+| Como casa | Matérias |
+|---|---|
+| Código próprio do PDF | 69 |
+| Equivalente do PDF (EST70A, de EST70C) | 1 |
+| Código próprio da curadoria | 7 |
+| Equivalente da curadoria (CSX41, EST70B, IF69D) | 3 |
+| Só pelo nome | 0 |
+| Fora da matriz | 0 |
+
+Nas 70 que casam pelo PDF, a coluna Optativa concorda em 100% dos casos. Obrigatória nunca
+vem marcada como optativa da 981 e toda optativa ofertada vem marcada.
+
+As 8 divergências são todas da curadoria.
+
+| Código | Matéria | Como a curadoria classifica | O que a coluna Optativa diz |
+|---|---|---|---|
+| IF69D | Processamento Digital de Imagens | equivalente de ICSV30 (2º estrato) | não optativa na 981 (marca só 616 e 543) |
+| ED70U | Libras B | humanidades | não optativa na 981 |
+| FCH7XC | Presença Africana no Brasil | humanidades | não optativa na 981 |
+| DIN83A | Projeto de Interfaces e Experiências Digitais | eletiva | sem marca |
+| FCH7SB | Tecnologia e Sociedade | eletiva | sem marca |
+| FCH7SD | Sociedade e Política no Brasil | eletiva | sem marca |
+| FCH7XE | Políticas Públicas | eletiva | sem marca |
+| GE70H | Gestão Financeira | eletiva | sem marca |
+
+Nas eletivas a falta de marca é esperada, porque a coluna não trata de eletiva. As
+divergências que contradizem a fonte de fato são IF69D, ED70U e FCH7XC.
+
+Em 2026/1 o quadro se repete com 9 divergências, todas curadas (entram GEE74F e QB54B). Em
+2025/2 são 16, todas curadas (entram as equivalências CSM43, ES70H, ES81A e QB70J e as
+eletivas GE79A, GEE73F, GEE74F, MAT7T1 e QB7AH).
+
+### 4.2 A mesma oferta lida pela 806
+
+| Como casa | Matérias |
+|---|---|
+| Código próprio | 9 |
+| Equivalente do PDF | 60 |
+| Fora da matriz | 11 |
+
+O aluno da 806 alcança quase tudo por equivalência, o que confirma que a equivalência
+explícita precisa valer para a matrícula. Por isso mesmo, a coluna Optativa diverge em 33
+casos. Ela não marca 806 em ICSB41, ICSV30, ICSR41 e outras optativas que a 806 alcança
+por equivalente.
+
+As 11 fora da matriz (EDU70K, EST70B, FCH7PC, FCH7SB, FCH7SD, FCH7XE, GE70H, GEE7E1, GEE7G1,
+ICSX41 e MAT7C1) aparecem hoje para o aluno da 806 com o rótulo "eletiva". Entre elas estão
+ICSX41 (o TCC 2 da 981) e MAT7C1 (Cálculo 1 da matriz nova).
+
+### 4.3 Coluna Optativa contra a matriz, no câmpus inteiro
+
+Na oferta de 2026/2 do câmpus (1.162 matérias), para 981, 962 e 806, não há nenhum código
+marcado como optativo da matriz que esteja fora dela, nem nenhuma obrigatória marcada como
+optativa. As únicas disciplinas de conjunto ofertadas sem marca são 11 entradas da curadoria
+da 981, sendo 2 de humanidades e 9 de eletivas.
+
+Isso transforma a coluna Optativa num validador gratuito para toda importação de matriz e
+de oferta.
+
+## 5. Processamento Digital de Imagens e os casos parecidos
+
+### 5.1 Como PDI está em cada matriz
+
+| Matriz | Código da disciplina | Equivalentes impressos no PDF | IF69D na matrícula |
+|---|---|---|---|
+| 806 (BSI antiga) | CSV30 | ICSV30, IF69D, IF6BM | sim |
+| 844 (Eng. Comp. antiga) | CSV30 | ICSV30, IF69D, IF6BM | sim |
+| 981 (BSI nova) | ICSV30 | nenhum (IF69D só pela curadoria) | não |
+| 962 (Eng. Comp. nova) | ICSV30 | nenhum | não |
+| 973 (Mecatrônica nova) | ELTD2 "Processamento de Imagens" | CSV30 | não |
+
+A turma IF69D S11 de 2026/2 é Fechada, com prioridade para Eng. de Computação, Eng.
+Eletrônica e Sist. de Informação, e a coluna Optativa marca só as matrizes 616 e 543.
+
+| Situação | 981 | 962 |
+|---|---|---|
+| Regra do dono | só inclusão | só inclusão |
+| App em produção | turma de ICSV30 na matrícula, pela equivalência curada | turma de ICSV30 na matrícula, pelo nome |
+| `spike/inclusao` | matrícula, porque está na oferta do curso | descartada, porque não resolve por código |
+
+Os dois caminhos de hoje erram na mesma direção. A spike erra nas duas matrizes, cada uma de
+um jeito.
+
+### 5.2 Casos parecidos
+
+**Mesmo nome, código fora da 981 oficial.** São 35 na oferta do câmpus de 2026/2. Os que
+mais importam para o planejamento são estes.
+
+| Matéria da 981 | Códigos de outros cursos com o mesmo nome |
+|---|---|
+| ICSW40 Sistemas Microcontrolados | ELEW31, ELF52, ELN76B, ELT73A, ELT83B |
+| ICSW41 Sistemas Embarcados | ELEW32, ELF74 |
+| ICSW42 Lógica Reconfigurável | ELEW33, ELTE3 |
+| ICSR31 Comunicação de Dados | ELET30 |
+| ICSB56 Ciência de Dados | ELN8BA |
+| ICSM45 Computação em Nuvem | ELN8AB |
+| ICSR47 Redes Sem Fio | ELN84A |
+| ICSW4B Eletricidade | ELEB20, ELN81A |
+| ELEW41 Robótica | MEC79B |
+| MAT7AL Álgebra Linear | MAT74C |
+| MAT7GA Geometria Analítica | MAT73C |
+| GEE7A1 Fundamentos de Administração | GEE71D |
+| ICSX40 e ICSX41 (TCC) | FIS77F, FIS85E, FIS86E |
+
+**Nome parecido.** São mais 61, e a maioria são TCCs e estágios de outros cursos. Os que
+merecem atenção são ICSW20 contra ELEW30, ELF61 e ELN8DA (Arquitetura e Organização de
+Computadores), ICSW22 contra ELEB30, ELF41 e ELN75B (Circuitos Digitais), ICSV41 contra ELTD5
+(Visão Computacional) e ICSI50 contra ELT84A (Introdução à Inteligência Artificial).
+
+Nenhum desses casos pode entrar na matrícula. Na inclusão, o crédito de cada um depende de a
+coordenação consignar, e o histórico de alunos que já passaram por isso é a única evidência.
+
+### 5.3 Alcance do casamento por nome nas outras matrizes
+
+| Matriz | Turma da matriz achada só pelo nome | Oferta que herda categoria só pelo nome | Oferta mostrada como eletiva |
+|---|---|---|---|
+| 981 | 0 | 0 | 0 de 80 |
+| 806 | 0 | 0 | 9 de 80 |
+| 962 | 0 | 1 (IF69D) | 6 de 150 |
+| 844 | 1 (MA72A por MAT7C2) | 2 | 28 de 150 |
+| 968 | 2 (ELP65 por ELP62, ELTB8 por ICSR30) | 2 | 16 de 147 |
+| 978 | 8 (GEE7E2 por GEE7E1, GEE7F2, GEE7G2, GEE7M2, ELT7AK, ELT7BN, ELT7FA, ELT7FE) | 10 | 30 de 147 |
+| 973 | 0 | 0 | 7 de 176 |
+| 823 | 1 (MA72A por MAT7C2 e MECP72B) | 3 | 58 de 176 |
+
+O caso da 978 merece conferência com alguém do curso. Ou a matriz oficial lista esses
+códigos e o parser perdeu a coluna, ou os alunos da 978 de fato dependem da inclusão para
+cursar matérias obrigatórias.
+
+## 6. Modalidade
+
+### 6.1 Regra de leitura da sala D-PTO
+
+Regra registrada pelo dono em 15/12/2026. **A sala "D-PTO" significa aula online.** O
+horário existe e é fixo, mas não há sala física. A regra vale para cada horário, e não para
+a turma inteira. Uma turma pode ter um dia em sala de verdade e outro dia em D-PTO.
+
+Os dados confirmam a regra e mostram que o enquadramento não é confiável para isso.
+
+- A maioria das turmas que só têm D-PTO vem rotulada como "Presencial". É o caso da
+  própria IF69D S11 de 2026/2, que tem todos os horários em D-PTO. Também é o caso de TCCs
+  do Design (DIN78A, DI68L), de optativas da Eletrônica (ELTA1, ELTA2, ELTE2, ELTE6) e de
+  ELT77D em Controle.
+- Turmas mistas existem. GEE74F S73 tem dois horários no CC-205 e dois em D-PTO. Em 2025/2
+  ela veio rotulada como turma híbrida, e em 2026/1 a mesma composição veio como
+  "Presencial". Na oferta do câmpus há 15 turmas mistas em 2026/1 e 12 em 2026/2, quase
+  todas de Administração (GEE71D, GEE72D, GEE73E, GEE73F na turma S63).
+- Turmas rotuladas "EaD" com horário também usam D-PTO (ICSE20 S01 e S02, ICSI31 S71,
+  ICSXG0 S71, INF71A S01).
+
+Contagem de turmas com D-PTO em 2026/2.
+
+| Fonte | Só D-PTO | Mistas |
+|---|---|---|
+| Oferta da BSI | 4 | 0 |
+| Oferta do câmpus | 23 | 12 |
+
+### 6.2 Modalidade derivada dos horários
+
+Com a regra acima, a modalidade sai da composição dos horários da turma, e o enquadramento
+fica como informação secundária.
+
+| Modalidade | Como reconhecer | Exemplos |
+|---|---|---|
+| Presencial | todos os horários em sala física | quase todas |
+| Online síncrona | todos os horários em D-PTO | IF69D S11, ICSE20 S01, ICSI31 S71 |
+| Híbrida | parte dos horários em sala física e parte em D-PTO | GEE74F S73, GEE73F S63 |
+| Assíncrona | sem horário, com aulas assíncronas no cabeçalho | EST70A (10 turmas), EST70B (2 turmas) |
+
+No cabeçalho, "aulas semanais presenciais" quer dizer aulas com horário, inclusive as
+online. A turma toda em D-PTO declara 4 aulas presenciais e 0 assíncronas.
+
+### 6.3 O que o app faz
+
+- Nem o enquadramento nem a sala D-PTO chegam à tela como modalidade. O aluno não sabe que
+  a aula é online.
+- Todo horário em D-PTO entra com sede Centro, porque vem sem asterisco. A Sugestão de Grade
+  exclui a turma quando o aluno desmarca o Centro, e o detector de deslocamento pode acusar
+  conflito entre uma aula online e uma aula no Ecoville no mesmo turno. Na turma híbrida o
+  erro atinge só os horários online.
+- A turma EaD assíncrona some do planejamento, porque `buscarOfertaParaPlanejamento` só
+  aceita turma com horário. Ela nunca choca com nada e é justamente a mais fácil de encaixar.
+- O validador aceita só Presencial e EaD (regra R6). A turma híbrida veio de um backup do
+  Grade na Hora, que não passa pelo validador.
+- Os backups em HTML do Grade na Hora usados nas engenharias perdem reserva e a coluna
+  Optativa. Hoje isso atinge Controle, Eletrônica e Mecatrônica em 2025/2 e 2026/1, e Eng.
+  Comp. em 2025/2. Os backups da BSI e do Design preservam os dois campos.
+
+## 7. Lacunas
+
+| # | Lacuna | Efeito para o aluno | Onde mexer |
+|---|---|---|---|
+| L1 | Equivalência sem origem | IF69D oferecida à 981 na matrícula | `aplicar_anotacoes.py`, `tipos.ts`, `identidade.ts` |
+| L2 | Casamento por nome na oferta | IF69D oferecida à 962, 8 obrigatórias da 978 resolvidas por nome | `elegiveis.ts` |
+| L3 | Sobra da oferta vira "eletiva" | 58 matérias rotuladas de eletiva na 823, TCC 2 da 981 como eletiva na 806 | `elegiveis.ts` |
+| L4 | Oferta do curso tratada como matrícula na spike | a regra do dono fica invertida | `ofertaComInclusao` |
+| L5 | Curadoria de humanidades contrariada pela fonte | ED70U e FCH7XC creditadas como humanidades sem confirmação | `anotacoes-981.json` |
+| L6 | Eletivas da 981 dentro da matriz | DIN83A e as demais podem parecer pedíveis na matrícula | `anotacoes-981.json`, classificação |
+| L7 | Modalidade invisível | aluno não vê aula online nem turma híbrida | parser, tipos, tela |
+| L8 | Horário em D-PTO com sede Centro | filtro de sede e alerta de deslocamento errados, inclusive em turma rotulada "Presencial" | `parse_turmas_pdf.py`, `grade.ts`, `grade-magica.ts` |
+| L9 | EaD assíncrona fora do planejamento | Estatística EaD não aparece como opção | `elegiveis.ts`, grade |
+| L10 | Reserva e prioridade ignoradas | nenhuma noção de chance de vaga | classificação, tela da inclusão |
+| L11 | Coluna Optativa não validada | erro de matriz ou de curadoria passa calado | novo validador em `tools/` |
+| L12 | Backups perdem campos | três cursos sem reserva nem marca de optativa em semestres antigos | captação (TASK-74) |
+| L13 | `cumpre` aceita nome igual no histórico | risco baixo, porque o histórico registra consignação | `elegiveis.ts` |
+
+## 8. Proposta de modelo para a TASK-77
+
+### 8.1 Uma função de classificação por turma e matriz
+
+Para cada par (turma ofertada, matriz do aluno), a função devolve quatro respostas
+independentes.
+
+**Pertencimento**, em ordem de força.
+
+1. `propria` quando o código está na matriz oficial.
+2. `equivalente_oficial` quando o código está na coluna Equivalentes do PDF.
+3. `equivalente_curada` quando a equivalência só existe na curadoria.
+4. `mesmo_nome` quando só o nome bate.
+5. `fora` nos demais casos.
+
+**Fase.** Matrícula para `propria` e `equivalente_oficial`. Inclusão para todo o resto.
+
+**Crédito esperado.**
+
+| Pertencimento | Crédito |
+|---|---|
+| `propria`, `equivalente_oficial` | categoria da disciplina da matriz, garantido |
+| `equivalente_curada` | categoria da disciplina da matriz, provável por consignação, com a evidência citada |
+| `mesmo_nome` | depende da coordenação, sem promessa |
+| `fora` | eletiva quando a matriz tem carga eletiva, ou enriquecimento curricular |
+
+**Modalidade.** Presencial, online síncrona, híbrida ou assíncrona, derivada dos horários
+pela regra da seção 6.1. Cada horário em D-PTO é online e não tem sede. A sede só vale para
+os horários em sala física.
+
+**Vaga.** Tipo de reserva e posição do curso do aluno na lista de prioridade. Na inclusão,
+vale o relatório de vagas restantes (há dois exemplos de 2024/2 no acervo do Drive).
+
+### 8.2 Mudanças de dado
+
+1. Cada equivalente ganha `origem` com valor `pdf` ou `curadoria`. Cada disciplina acrescentada
+   pela curadoria ganha a mesma marca. A mudança é no `aplicar_anotacoes.py`, que já sabe a
+   origem de tudo o que acrescenta.
+2. **Feito na TASK-91.** A regra D-PTO entrou sem mudar o dado. `src/domain/motor/modalidade.ts`
+   reconhece o horário online pela sala e calcula a modalidade da turma. O detector de
+   deslocamento e o filtro de sedes ignoram os horários online, e as telas mostram "Online".
+   A regra está registrada como R10 em `tools/validate_turmas.py`. Se um dia o parser passar
+   a gravar a sede vazia no horário online, o módulo continua valendo.
+3. Um validador novo cruza a coluna Optativa com a matriz a cada importação. A regra é que
+   todo código próprio optativo ofertado precisa vir marcado, e nenhum código marcado pode
+   estar fora da matriz ou ser obrigatório nela. O conjunto de eletivas fica de fora da
+   checagem. Hoje ele passaria limpo no dado oficial e apontaria só ED70U e FCH7XC, as duas
+   humanidades da curadoria.
+4. O parser passa a guardar a legenda de reservas com a data do arquivo, para detectar se a
+   UTFPR mudar a regra.
+
+### 8.3 Ordem sugerida
+
+1. Marca de origem e validador da coluna Optativa. Não mudam nada na tela e protegem o resto.
+2. Função de classificação com testes, cobrindo IF69D na 806, 844, 981 e 962 como casos de
+   referência.
+3. Trocar o casamento por nome de `elegiveis.ts` pela classificação. O nome passa a gerar só
+   sugestão de inclusão.
+4. Modalidade no parser, na sede e na tela.
+5. Retomar a spike sobre essa função, quando o dono liberar.
+
+## 9. Perguntas para o dono
+
+1. **IF69D para a 962.** Ela não aparece nem na curadoria. Deve aparecer como opção de
+   inclusão com o aviso de que o crédito depende de consignação?
+2. **Eletivas da 981 (DIN83A, FCH7SB e as demais do 1199).** O aluno da 981 consegue pedir
+   essas turmas na matrícula, ou só na inclusão? A resposta decide se o 1199 existe para o
+   sistema de matrícula ou só para o crédito.
+3. **ED70U e FCH7XC.** A curadoria as coloca nas humanidades da 981, e a coluna Optativa
+   diz que não são optativas da 981. Algum histórico mostra como elas foram creditadas?
+4. **Matérias de mesmo nome.** Devem aparecer na inclusão, mesmo sem nenhuma promessa de
+   crédito, ou só quando houver evidência de consignação?
+5. **Turma EaD sem horário.** Deve entrar no planejamento como item sem horário, que soma
+   carga e não ocupa a grade?
+6. **Controle 978.** Vale pedir a alguém do curso que confirme se GEE7E2, GEE7F2, GEE7G2 e
+   GEE7M2 estão de fato sem turma própria.
+
+## 10. Reprodução
+
+Os números deste relatório saíram de três scripts de auditoria rodados fora do repositório,
+em pasta temporária, sobre os JSON de `data/`. Os critérios são os da seção 3. Se a
+TASK-77 for adiante, vale transformar a auditoria da seção 4 em ferramenta de `tools/`, ao
+lado do validador da coluna Optativa.

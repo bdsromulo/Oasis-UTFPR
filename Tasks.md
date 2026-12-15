@@ -440,7 +440,14 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - O Roadmap mantém a matriz 708 de Controle e Automação como objetivo planejado após as matrizes já implementadas, enquanto sua implementação não é iniciada.
 
 ### Em Andamento
-*(nenhuma no momento)*
+
+- **TASK-91 — Regras de leitura e de classificação da oferta:**
+  - **Registrado em 15/12/2026.** Branch `task-91-regras-oferta`. Reúne as regras de leitura de Turmas Abertas e de classificação das matérias levantadas em `docs/pesquisa/revisao-classificacao-materias.md`, revisão que parte da BSI. Prepara a TASK-77 e a retomada da inclusão.
+  - **Regras do dono.** (1) A turma só pode ser pedida na matrícula quando o código dela está na matriz do aluno, como disciplina própria ou como equivalente explícita. Fora disso, só na inclusão. O caso de origem é IF69D S11. (2) A sala D-PTO é aula online, avaliada por horário. Uma turma pode ter um dia em sala física e outro em D-PTO.
+  - **Feito.** A regra D-PTO vive em `src/domain/motor/modalidade.ts`. A aula online saiu do alerta de deslocamento e do filtro de sedes da Sugestão de Grade, e as telas mostram "Online" no lugar de Centro ou D-PTO. A regra também entrou como R10 em `tools/validate_turmas.py`. Testes em `tests/modalidade-turma.test.ts`.
+  - **Falta.** Respostas do dono às perguntas da seção 9 da revisão. Depois delas, marca de origem nas equivalências, validador da coluna Optativa e fim do casamento por nome na oferta.
+  - **Pendência.** Conferir as telas com turma online no tema claro e no escuro, no celular e no desktop.
+  - **Zona de arquivos.** `src/domain/motor/modalidade.ts`, `src/domain/motor/grade.ts`, `src/domain/motor/grade-magica.ts`, as telas que mostram sede ou sala, `tools/validate_turmas.py` e o relatório da revisão.
 
 ### Pendente
 
