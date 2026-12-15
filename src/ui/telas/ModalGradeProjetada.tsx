@@ -2,6 +2,7 @@
 // (TASK-87). Mostra dias, aulas, turma e professor de cada matéria, com
 // legenda. Os horários vêm da oferta-espelho (semestre
 // passado de mesma paridade), então a tela diz que são prováveis.
+import { ROTULO_ONLINE, salaVisivel } from "../../domain/motor/modalidade";
 import { useEffect, useMemo, useRef } from "react";
 import type { Horario } from "../../domain/tipos";
 import { chaveSlot, horariosUnicos, type ItemGrade } from "../../domain/motor/grade";
@@ -111,7 +112,7 @@ export function ModalGradeProjetada(props: {
         turnosUsados.add(h.turno);
         if (h.dia === 7) usaSabado = true;
         const lista = mapa.get(chaveSlot(h)) ?? [];
-        lista.push({ indice, codigo: item.codigoMatriz, sala: h.sala ?? null });
+        lista.push({ indice, codigo: item.codigoMatriz, sala: salaVisivel(h) });
         mapa.set(chaveSlot(h), lista);
       }
     });
@@ -212,7 +213,7 @@ export function ModalGradeProjetada(props: {
                                   <div
                                     key={o.codigo}
                                     className={`flex h-8 flex-col justify-center rounded-md px-1 text-center ${CORES_GRADE[o.indice % CORES_GRADE.length]}`}
-                                    title={`${o.codigo}${o.sala ? ` · sala ${o.sala}` : ""}`}
+                                    title={`${o.codigo}${o.sala ? ` · ${o.sala === ROTULO_ONLINE ? "aula online" : `sala ${o.sala}`}` : ""}`}
                                   >
                                     <span className="truncate font-mono text-[10px] font-bold">{o.codigo}</span>
                                     {o.sala && <span className="hidden truncate text-[9px] opacity-80 sm:block">{o.sala}</span>}

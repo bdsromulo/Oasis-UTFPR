@@ -1,10 +1,12 @@
 // Sidebar de feedback contínuo (inspirada na minigrade do Grade na Hora):
 // grade semanal compacta sempre visível com as turmas escolhidas, preview da
 // turma sob o mouse, contador de aulas e alerta de conflitos.
+import { localDoHorario, ROTULO_ONLINE } from "../domain/motor/modalidade";
 import { useState, useMemo } from "react";
 import {
   IconClipboard,
   IconInfo,
+  IconMonitor,
   IconPin,
   IconTrash,
   IconX,
@@ -157,7 +159,7 @@ export function MiniGrade(props: {
           codigoSelecao: item.selecaoOriginal?.codDisciplina ?? item.disciplina.codigo,
           nome: item.disciplina.nome,
           turma: item.turma.codigo,
-          sede: h.sede,
+          sede: localDoHorario(h),
         });
         mapa.set(k, lista);
       }
@@ -599,7 +601,7 @@ export function MiniGrade(props: {
                                       </div>
                                       {ocup.sede && (
                                         <div className="mt-1 text-[10px] font-semibold opacity-90 flex items-center gap-0.5">
-                                          <span>{<IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} {ocup.sede}</span>
+                                          <span>{ocup.sede === ROTULO_ONLINE ? <IconMonitor className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> : <IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} {ocup.sede}</span>
                                         </div>
                                       )}
                                       {onRemoverTurma && (

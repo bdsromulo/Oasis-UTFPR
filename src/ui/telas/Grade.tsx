@@ -1,3 +1,4 @@
+import { salaVisivel } from "../../domain/motor/modalidade";
 import { useMemo, useState, useRef } from "react";
 import { toPng } from "html-to-image";
 import type { OfertaSemestre } from "../../domain/tipos";
@@ -321,7 +322,7 @@ export function TelaGrade(props: {
       for (const h of horariosUnicos(item.turma)) {
         const k = chaveSlot(h);
         const lista = mapa.get(k) ?? [];
-        lista.push({ item, cor: CORES[i % CORES.length], sala: h.sala });
+        lista.push({ item, cor: CORES[i % CORES.length], sala: salaVisivel(h) });
         mapa.set(k, lista);
       }
     });

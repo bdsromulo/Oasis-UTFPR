@@ -2,6 +2,7 @@ import type { Matriz, OfertaSemestre, PerfilAluno, SelecaoTurma, Turma } from ".
 import { listarElegiveis } from "./elegiveis";
 import { haveriaConflito, itensDaSelecao } from "./grade";
 import { criarMapaIdentidade } from "./identidade";
+import { horarioOnline } from "./modalidade";
 import { indiceDoSlot, SLOTS_ORDENADOS } from "../horarios";
 import {
   cargaAprovadaBlocoOptativo,
@@ -115,6 +116,8 @@ export function turmaViolaSedes(
   const n = restricoes.sedeNeoville ?? false;
 
   for (const h of turma.horarios) {
+    // aula online (sala D-PTO) não depende de sede
+    if (horarioOnline(h)) continue;
     if (h.sede === "Centro" && !c) return true;
     if (h.sede === "Ecoville" && !e) return true;
     if (h.sede === "Neoville" && !n) return true;

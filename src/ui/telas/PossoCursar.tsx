@@ -1,3 +1,4 @@
+import { localDoHorario, ROTULO_ONLINE } from "../../domain/motor/modalidade";
 import { useMemo, useState, useRef } from "react";
 import type { Matriz, OfertaSemestre, PerfilAluno, Turma } from "../../domain/tipos";
 import { listarElegiveis, type Elegivel } from "../../domain/motor/elegiveis";
@@ -29,6 +30,7 @@ import {
   IconEye,
   IconFilter,
   IconLock,
+  IconMonitor,
   IconPin,
   IconPlus,
   IconTrash,
@@ -278,7 +280,7 @@ function CardDisciplinaPossoCursar({
                               <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">
                                 {t.professores_raw || "Professor a definir"}
                               </span>
-                              {Array.from(new Set(horariosUnicos(t).map((h) => h.sede)))
+                              {Array.from(new Set(horariosUnicos(t).map((h) => localDoHorario(h))))
                                 .filter(Boolean)
                                 .map((s) => (
                                   <span
@@ -289,7 +291,7 @@ function CardDisciplinaPossoCursar({
                                         : "bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300"
                                     }`}
                                   >
-                                    {<IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} {s}
+                                    {s === ROTULO_ONLINE ? <IconMonitor className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> : <IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} {s}
                                   </span>
                                 ))}
                             </div>

@@ -20,6 +20,13 @@ Regras aprendidas na auditoria de 2026/1 (cada uma verificada no texto cru do PD
   R9. A oferta 2026/2 de Mecatrônica publica ME79B S01 como Presencial, com quatro
       aulas semanais, mas deixa a coluna Horário vazia. Preservar a turma sem inventar
       slots e registrar a anomalia como aviso.
+  R10. Sala "D-PTO" é aula online (regra do dono, 15/12/2026). O horário é fixo, mas
+      não há sala física. Vale por horário, e não pela turma: GEE74F S73 tem dois
+      horários no CC-205 e dois em D-PTO. O enquadramento não indica isso, porque
+      IF69D S11 (2026/2) está toda em D-PTO e vem rotulada Presencial. A fonte não
+      imprime asterisco nesses horários e o parser grava sede Centro, que ali não
+      significa nada. Preservar a leitura como está. Quem compara sedes ou mostra o
+      local usa src/domain/motor/modalidade.ts.
 
 Uso: python tools/validate_turmas.py <turmas.pdf> <turmas.json>
 """

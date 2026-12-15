@@ -2,11 +2,13 @@
 // disciplinas com turmas abertas no semestre, marcação direta e preview na
 // minigrade lateral — com as melhorias que o nosso motor permite (filtro de
 // pendentes do MEU curso, liberadas por pré-requisito, busca).
+import { localDoHorario, ROTULO_ONLINE, salaVisivel } from "../../domain/motor/modalidade";
 import { useMemo, useState, useRef } from "react";
 import {
   IconBarChart,
   IconEye,
   IconLock,
+  IconMonitor,
   IconPin,
   IconWarning,
   IconGrade,
@@ -226,7 +228,7 @@ function DisciplinaGNHItem({
                       )}
                     </div>
                   )}
-                  {Array.from(new Set(horariosUnicos(t).map((h) => h.sede)))
+                  {Array.from(new Set(horariosUnicos(t).map((h) => localDoHorario(h))))
                     .filter(Boolean)
                     .map((s) => (
                       <span
@@ -237,7 +239,7 @@ function DisciplinaGNHItem({
                             : "bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300"
                         }`}
                       >
-                        {<IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} {s}
+                        {s === ROTULO_ONLINE ? <IconMonitor className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> : <IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} {s}
                       </span>
                     ))}
                   <span
@@ -245,13 +247,13 @@ function DisciplinaGNHItem({
                     title={horariosUnicos(t)
                       .map((h) => {
                         const f = faixaDoSlot(h.turno, h.aula);
-                        return `${h.dia}${h.turno}${h.aula} (${h.sede})${f ? ` ${f.inicio}–${f.fim}` : ""}`;
+                        return `${h.dia}${h.turno}${h.aula} (${localDoHorario(h)})${f ? ` ${f.inicio}–${f.fim}` : ""}`;
                       })
                       .join("  ")}
                   >
                     [{" "}
                     {horariosUnicos(t)
-                      .map((h) => `${h.dia}${h.turno}${h.aula} ${h.sala ?? ""}`)
+                      .map((h) => `${h.dia}${h.turno}${h.aula} ${salaVisivel(h) ?? ""}`)
                       .join(" - ") || "sem horário"}{" "}
                     ]
                   </span>
