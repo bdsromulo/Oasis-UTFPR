@@ -97,7 +97,19 @@ Três pontos do texto cru importam para o desenho.
 - **A legenda das reservas.** Sem Reserva prioriza só o coeficiente. Aberta e Fechada
   priorizam os cursos da lista e depois o coeficiente. As três se aplicam aos "cursos que
   tenham a disciplina na matriz curricular". O parser filtra essa legenda como lixo de
-  cabeçalho.
+  cabeçalho. Essas regras valem só na matrícula (ver o quadro abaixo).
+
+> **Regra do dono, registrada em 15/12/2026.** Na inclusão não existe regra de reserva.
+> Entram as turmas que ficaram com vaga sobrando, e a vaga vai por ordem de chegada. Tipo de
+> reserva, lista de prioridade de cursos e coeficiente deixam de valer nessa etapa. Uma turma
+> Fechada para outros cursos na matrícula fica aberta a qualquer aluno na inclusão, desde que
+> tenha vaga.
+>
+> Isso diverge de dois trechos que ainda não foram revistos. O roadmap
+> (`docs/superpowers/plans/2026-12-10-roadmap-expansao.md` §2.1, linha do Art. 24) diz que a
+> tela da inclusão avisa que a turma de outro curso tem chance menor de vaga. O bloco da
+> TASK-76 no `Tasks.md` prevê filtro por reserva e o aviso de prioridade menor de quem vem de
+> outro curso. Pela regra acima, os dois deixam de valer para a inclusão.
 - **A coluna Optativa olha só o código impresso.** Apesar do título "Observar
   Equivalências", ela lista as matrizes em que aquele código exato é optativo. ICSV30
   marca 981 e não marca 806, embora a 806 aceite ICSV30 como equivalente de CSV30. A
@@ -348,7 +360,7 @@ online. A turma toda em D-PTO declara 4 aulas presenciais e 0 assíncronas.
 | L7 | Modalidade invisível | aluno não vê aula online nem turma híbrida | parser, tipos, tela |
 | L8 | Horário em D-PTO com sede Centro | filtro de sede e alerta de deslocamento errados, inclusive em turma rotulada "Presencial" | `parse_turmas_pdf.py`, `grade.ts`, `grade-magica.ts` |
 | L9 | EaD assíncrona fora do planejamento | Estatística EaD não aparece como opção | `elegiveis.ts`, grade |
-| L10 | Reserva e prioridade ignoradas | nenhuma noção de chance de vaga | classificação, tela da inclusão |
+| L10 | Reserva e prioridade ignoradas na matrícula | nenhuma noção de chance de vaga na fase em que elas valem. Na inclusão elas não valem, e o que importa é a vaga restante | classificação, tela da inclusão |
 | L11 | Coluna Optativa não validada | erro de matriz ou de curadoria passa calado | novo validador em `tools/` |
 | L12 | Backups perdem campos | três cursos sem reserva nem marca de optativa em semestres antigos | captação (TASK-74) |
 | L13 | `cumpre` aceita nome igual no histórico | risco baixo, porque o histórico registra consignação | `elegiveis.ts` |
@@ -383,8 +395,12 @@ independentes.
 pela regra da seção 6.1. Cada horário em D-PTO é online e não tem sede. A sede só vale para
 os horários em sala física.
 
-**Vaga.** Tipo de reserva e posição do curso do aluno na lista de prioridade. Na inclusão,
-vale o relatório de vagas restantes (há dois exemplos de 2024/2 no acervo do Drive).
+**Vaga.** Depende da fase. Na matrícula contam o tipo de reserva, a posição do curso do
+aluno na lista de prioridade e o coeficiente. Na inclusão nenhuma dessas regras vale. A
+turma entra se sobrou vaga, e a vaga vai por ordem de chegada. A fonte para essa etapa é o
+relatório de vagas restantes (há dois exemplos de 2024/2 no acervo do Drive), e não a coluna
+Reserva. A tela da inclusão não deve esconder turma Fechada nem ordenar por prioridade de
+curso.
 
 ### 8.2 Mudanças de dado
 
