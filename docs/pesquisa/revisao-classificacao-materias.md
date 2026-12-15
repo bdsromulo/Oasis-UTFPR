@@ -386,9 +386,21 @@ independentes.
 | Pertencimento | Crédito |
 |---|---|
 | `propria`, `equivalente_oficial` | categoria da disciplina da matriz, garantido |
-| `equivalente_curada` | categoria da disciplina da matriz, provável por consignação, com a evidência citada |
-| `mesmo_nome` | depende da coordenação, sem promessa |
+| `equivalente_curada` | categoria da disciplina da matriz por consignação, com o nível de certeza abaixo |
+| `mesmo_nome` | depende da coordenação, nível possível |
 | `fora` | eletiva quando a matriz tem carga eletiva, ou enriquecimento curricular |
+
+Pedido do dono em 15/12/2026. O crédito por consignação ganha três níveis, para a tela
+diferenciar o caso conhecido do caso incerto.
+
+| Nível | Quando | Exemplo |
+|---|---|---|
+| Confirmada | há convalidação real conhecida, por histórico ou por relato verificado | IF69D S11 vale como PDI (ICSV30) para as matrizes novas |
+| Provável | a curadoria ou o catálogo indicam a equivalência, sem caso confirmado | demais equivalências da `anotacoes-981.json` |
+| Possível | só o nome bate | ELEW31 para Sistemas Microcontrolados, MAT74C para Álgebra Linear |
+
+O nível precisa morar no dado, junto da evidência que o sustenta. A camada de curadoria é o
+lugar natural, e ela vale para qualquer matriz, e não só para a 981.
 
 **Modalidade.** Presencial, online síncrona, híbrida ou assíncrona, derivada dos horários
 pela regra da seção 6.1. Cada horário em D-PTO é online e não tem sede. A sede só vale para
@@ -433,6 +445,18 @@ curso.
 
 1. **IF69D para a 962.** Ela não aparece nem na curadoria. Deve aparecer como opção de
    inclusão com o aviso de que o crédito depende de consignação?
+
+   **Resposta do dono (15/12/2026).** Sim. No caso de IF69D a convalidação com PDI (ICSV30,
+   turma S73) é conhecida e, segundo um aluno que passou por ela, foi automática. Por isso
+   ela entra no nível confirmada da seção 8.1, e as demais consignações ficam como
+   provável ou possível.
+
+   **Conferência no acervo.** O histórico de um aluno da 806 que cursou PDI mostra a matéria
+   como CSV30, turma S73, 2023/1, aprovado por nota, contada no 2º estrato (947). Não há
+   registro de consignação nem menção a IF69D. Isso é o esperado para a 806, que já aceita
+   IF69D e ICSV30 como equivalentes de CSV30 na própria matriz. O histórico não serve de prova
+   para as matrizes novas. A confirmação da consignação automática na 981 ou na 962 depende
+   de um histórico de aluno dessas matrizes que tenha cursado IF69D.
 2. **Eletivas da 981 (DIN83A, FCH7SB e as demais do 1199).** O aluno da 981 consegue pedir
    essas turmas na matrícula, ou só na inclusão? A resposta decide se o 1199 existe para o
    sistema de matrícula ou só para o crédito.
