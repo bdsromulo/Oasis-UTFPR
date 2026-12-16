@@ -658,6 +658,31 @@ curso.
    completar pela matrícula. A trilha 1170 (Redes) tem três disciplinas próprias abertas,
    então o caso de ICSR31 é menos urgente.
 
+   **Regra informada pelo dono (16/12/2026).** Essas disciplinas são convalidadas
+   manualmente pela coordenação da BSI quando o aluno pede por e-mail. O histórico de um
+   aluno da 981 confirma o caso de Eletricidade. A disciplina aparece com o código da 981,
+   ICSW4B, situação "Crédito Consignado", 2024/2, contada na trilha 1171. A observação da
+   linha é ">> Consignação Manual - Programa de Convalidação", sem turma e sem o código da
+   disciplina cursada de fato, que foi a ELEB20 de Engenharia de Computação.
+
+   Há portanto duas formas de consignação no histórico.
+
+   | Forma | Como aparece | Código cursado | Exemplo |
+   |---|---|---|---|
+   | Automática | "[disciplina CÓDIGO - Fechamento de Turmas - Cursou Disciplina(s) Equivalente(s)]" | presente | IF69D como CSV30 na 844 |
+   | Manual | ">> Consignação Manual - Programa de Convalidação" | ausente | ELEB20 como ICSW4B na 981 |
+
+   Consequências para o sistema.
+
+   - A automática só ocorre quando a matriz do aluno declara a equivalência. Sem ela, o
+     caminho é o pedido manual à coordenação, e a turma é de inclusão.
+   - Para o aluno da 981, os pares da tabela acima entram no nível provável, com a ressalva
+     de que o crédito depende de pedido por e-mail. ICSW4B por ELEB20 sobe para confirmada.
+   - O parser do histórico só lê a forma automática (`acharCodigoOriginal`). A forma manual
+     não traz o código cursado, então a camada de avaliações não consegue ligar a
+     experiência à turma real. Vale registrar a observação "Consignação Manual" como
+     consignação, mesmo sem código de origem.
+
    Pares com carga diferente ficam no nível possível. São ICSM45 Computação em Nuvem (60h)
    com ELN8AB (2 aulas), ICSR44 Segurança de Redes e Sistemas (60h) com ELN83A Segurança de
    Redes (2 aulas) e ICSR47 Redes Sem Fio (45h) com ELN84A (2 aulas). As obrigatórias de
