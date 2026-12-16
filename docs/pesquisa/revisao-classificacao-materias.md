@@ -753,6 +753,46 @@ curso.
    981 declara EST70A como equivalente de EST70C. As turmas S61, S63 e S71 continuam na oferta
    de 2026/2, todas EaD e sem horário, entre as dez turmas de EST70A.
 
+   **Cenário completo das turmas sem horário (16/12/2026).** Base de 2026/2, com as seis
+   ofertas por curso tiradas dos PDFs oficiais (904 turmas únicas). O texto cru do PDF foi
+   conferido em EST70A e ME79B, e a coluna de horário está vazia de fato. As Turmas Abertas
+   dão três sinais independentes por turma. O enquadramento (Presencial, EaD ou o texto longo
+   de híbrida), o cabeçalho da disciplina com aulas semanais presenciais e assíncronas, e a
+   presença de horário, com a sala.
+
+   | Grupo | Sinais | Turmas em 2026/2 | Exemplos |
+   |---|---|---|---|
+   | Assíncrona | sem horário, EaD, 0 aulas presenciais e aulas assíncronas acima de 0 | 12 | EST70A (10 turmas), EST70B (2) |
+   | Horário a combinar | sem horário, Presencial, disciplina de TCC | 10 | ICSX41 S73, CSX41 S73, ET79I S01 |
+   | Horário não informado | sem horário, Presencial, aulas presenciais acima de 0, sem ser TCC | 1 | ME79B S01 (4 aulas presenciais) |
+   | Online síncrona | com horário, todos em sala D-PTO | 17 | ICSE20 S01, ICSI31 S71, DIN78A S01 |
+   | Presencial com parte assíncrona | com horário em sala física, aulas assíncronas acima de 0 | 121 | ELT74E S21 |
+   | Presencial | com horário em sala física, sem aula assíncrona | 742 | |
+   | Anomalia | EaD com horário em sala física | 1 | INF71A S01 |
+
+   Leitura dos grupos.
+
+   - **Assíncrona tem confirmação dupla.** Nas 12 turmas o enquadramento EaD e o cabeçalho
+     de 0 aulas presenciais concordam. O histórico ainda marca a turma como tipo "S, sem
+     horário". Com os dois sinais juntos a classificação é segura.
+   - **Enquadramento sozinho não basta.** Das 17 turmas online síncronas, 12 dizem
+     "Presencial". A sala D-PTO decide, como já está na regra R10.
+   - **Sem horário não quer dizer assíncrona.** Os TCCs são presenciais por orientação, sem
+     aula fixa. ME79B tem 4 aulas presenciais e nenhum horário publicado, o que parece
+     informação que falta na fonte.
+   - **2026/1 repete o padrão,** com 11 turmas EaD assíncronas e as demais de TCC, mais três
+     disciplinas sem horário que não são TCC (QB54B E01, QBI76K S01 e GEE7AA S63). Parte das
+     ofertas de 2026/1 veio de backup do Grade na Hora, que não traz as aulas assíncronas.
+
+   **Rótulo proposto.** O termo neutro para o grupo inteiro é "Sem horário na grade". O
+   subtipo só aparece quando os sinais confirmam.
+
+   | Subtipo | Regra | Como entra no planejamento |
+   |---|---|---|
+   | Assíncrona | EaD e 0 aulas presenciais e aulas assíncronas acima de 0 | item à parte, soma carga, sem aviso |
+   | Horário a combinar | Presencial, disciplina de TCC ou estágio | item à parte, soma carga, sem aviso |
+   | Horário não informado | qualquer outro caso sem horário | item à parte, soma carga, com aviso de que o horário pode aparecer depois e chocar com a grade |
+
    **O que muda no app.** `buscarOfertaParaPlanejamento` e `listarElegiveis` deixam de
    descartar turma sem horário. Ela aparece numa lista abaixo da grade, soma na carga do
    semestre e no limite de carga máxima, não entra na verificação de choque e leva o rótulo
