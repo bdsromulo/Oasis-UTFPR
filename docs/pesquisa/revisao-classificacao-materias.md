@@ -691,6 +691,12 @@ curso.
 
 4. **Matérias de mesmo nome.** Devem aparecer na inclusão, mesmo sem nenhuma promessa de
    crédito, ou só quando houver evidência de consignação?
+
+   **Resposta do dono (16/12/2026).** Por ora fica a regra que o site já usa. O casamento por
+   nome na oferta continua como está, sem remoção nem mudança de rótulo. A proposta de
+   mostrar as turmas de mesmo nome na inclusão com nível de certeza (confirmada, provável,
+   possível) e com o aviso de pedido à coordenação fica registrada para quando a inclusão
+   for retomada.
 5. **Turma EaD sem horário.** Deve entrar no planejamento como item sem horário, que soma
    carga e não ocupa a grade?
 6. **Controle 978.** Vale pedir a alguém do curso que confirme se GEE7E2, GEE7F2, GEE7G2 e
