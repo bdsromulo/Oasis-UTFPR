@@ -699,6 +699,30 @@ curso.
    for retomada.
 5. **Turma EaD sem horário.** Deve entrar no planejamento como item sem horário, que soma
    carga e não ocupa a grade?
+
+   **Resposta do dono (16/12/2026).** Sim. A turma EaD sem horário é uma matéria de verdade,
+   não ocupa horário na semana e vale no histórico do mesmo jeito. Ela deve entrar no
+   planejamento como item à parte, somando carga e sem ocupar a grade.
+
+   **Conferência nos históricos da 981.** Estatística confirma a regra.
+
+   | Aluno | Código cursado | Turma | Tipo de turma | Semestre | Como entrou |
+   |---|---|---|---|---|---|
+   | A | EST70A | S61 | S, sem horário | 2025/1 | EST70C, Crédito Consignado automático |
+   | B | EST70A | S63 | S, sem horário | 2025/1 | EST70C, Crédito Consignado automático |
+   | C | EST70A | S71 | S, sem horário | 2025/2 | EST70C, Crédito Consignado automático |
+   | D | EST70A | S71 | em curso | 2026/2 | ainda em "Disciplinas Matriculadas" |
+
+   O histórico marca a turma com o tipo "S - Sem horário" e lança a matéria como a
+   obrigatória EST70C, no quadro de equivalentes cursadas. A consignação é automática porque a
+   981 declara EST70A como equivalente de EST70C. As turmas S61, S63 e S71 continuam na oferta
+   de 2026/2, todas EaD e sem horário, entre as dez turmas de EST70A.
+
+   **O que muda no app.** `buscarOfertaParaPlanejamento` e `listarElegiveis` deixam de
+   descartar turma sem horário. Ela aparece numa lista abaixo da grade, soma na carga do
+   semestre e no limite de carga máxima, não entra na verificação de choque e leva o rótulo
+   de EaD sem horário fixo, ou de TCC e estágio com horário a combinar. A EST70A aparece como
+   alternativa à EST70C, ao lado das turmas presenciais.
 6. **Controle 978.** Vale pedir a alguém do curso que confirme se GEE7E2, GEE7F2, GEE7G2 e
    GEE7M2 estão de fato sem turma própria.
 
