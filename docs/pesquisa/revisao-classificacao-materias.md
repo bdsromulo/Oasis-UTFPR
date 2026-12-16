@@ -406,6 +406,22 @@ escala e são tratados como disciplina fora da matriz, e não como consignação
 pares de nome igual e mesma carga continuam dependendo de pedido à coordenação, como no caso
 confirmado de Eletricidade.
 
+**Regra geral e aviso na tela (dono, 16/12/2026).** A convalidação direta só existe quando a
+equivalência está declarada no sistema, ou seja, na matriz do aluno. Fora disso, alguns casos
+podem ser convalidados por pedido à coordenação do curso. O site expressa isso assim.
+
+| Situação | Rótulo | Aviso |
+|---|---|---|
+| Equivalência declarada na matriz | categoria da disciplina da matriz | nenhum |
+| Mesmo nome e mesma carga, sem equivalência declarada (ELEW31 para ICSW40, ELEB20 para ICSW4B) | eletiva | ícone de ajuda (`IconHelp`) que abre a explicação de que a matéria pode ser convalidada junto à coordenação do curso |
+| Carga ou extensão diferente (ED70U, FCH7XC) | eletiva | nenhum |
+
+O ícone segue o guia de interface. É `BotaoIconeComDica`, com cor neutra, e o texto completo
+abre por clique, em revelação progressiva. A frase curta pode ser "Pode valer como ICSW40 se a
+coordenação convalidar". A explicação diz que o crédito como eletiva é o garantido, que a
+convalidação depende de pedido por e-mail à coordenação e que ela não acontece quando a carga
+horária ou a extensão diferem.
+
 O nível precisa morar no dado, junto da evidência que o sustenta. A camada de curadoria é o
 lugar natural, e ela vale para qualquer matriz, e não só para a 981.
 

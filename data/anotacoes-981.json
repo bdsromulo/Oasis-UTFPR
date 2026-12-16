@@ -4,7 +4,7 @@
  "notas": {
   "cabecalho": "O PDF abrevia o nome do curso; a plataforma usa o nome por extenso.",
   "conjuntos": "O conjunto 1199 (Disciplinas Eletivas) só aparece no rodapé, com a CH total: a Consulta não lista as disciplinas dele.",
-  "disciplinas": "As 11 eletivas do 1199 e as humanidades ED70U/FCH7XC, observadas nas Turmas Abertas e nos históricos reais. 'apos' fixa a posição na lista; sem ele a disciplina vai para o fim.",
+  "disciplinas": "As 13 eletivas do 1199, observadas nas Turmas Abertas e nos históricos reais. ED70U e FCH7XC eram humanidades até 16/12/2026. A coordenação da BSI respondeu que não valem como EDU70J e FCH7XB, por carga horária e extensão diferentes, e elas passaram a eletivas com a carga publicada (30h). 'apos' fixa a posição na lista. Sem ele, a disciplina vai para o fim.",
   "equivalentes": "Equivalências levantadas do catálogo e dos históricos, ausentes da coluna Equivalentes do PDF."
  },
  "cabecalho": {
@@ -20,52 +20,6 @@
   }
  },
  "disciplinas": [
-  {
-   "codigo": "ED70U",
-   "nome": "Libras B",
-   "periodo": 3,
-   "conjunto": 1161,
-   "modelo": "Formação Básica E Científica",
-   "aulas_semanais": {
-    "teoricas": 3,
-    "praticas": 0,
-    "total": 3,
-    "aps": 0,
-    "apcc": 0
-   },
-   "horas": {
-    "ad": 0,
-    "chext": 0,
-    "chead": 0,
-    "total": 45
-   },
-   "prerequisitos": [],
-   "equivalentes": [],
-   "apos": "EDU70J"
-  },
-  {
-   "codigo": "FCH7XC",
-   "nome": "Presença Africana No Brasil",
-   "periodo": 3,
-   "conjunto": 1161,
-   "modelo": "Formação Básica E Científica",
-   "aulas_semanais": {
-    "teoricas": 3,
-    "praticas": 0,
-    "total": 3,
-    "aps": 0,
-    "apcc": 0
-   },
-   "horas": {
-    "ad": 0,
-    "chext": 0,
-    "chead": 0,
-    "total": 45
-   },
-   "prerequisitos": [],
-   "equivalentes": [],
-   "apos": "QBI7CA"
-  },
   {
    "codigo": "FCH7SB",
    "nome": "Tecnologia E Sociedade",
@@ -304,6 +258,50 @@
     "chext": 0,
     "chead": 0,
     "total": 90
+   },
+   "prerequisitos": [],
+   "equivalentes": []
+  },
+  {
+   "codigo": "ED70U",
+   "nome": "Libras B",
+   "periodo": 4,
+   "conjunto": 1199,
+   "modelo": "Eletiva",
+   "aulas_semanais": {
+    "teoricas": 2,
+    "praticas": 0,
+    "total": 2,
+    "aps": 0,
+    "apcc": 0
+   },
+   "horas": {
+    "ad": 30,
+    "chext": 0,
+    "chead": 0,
+    "total": 30
+   },
+   "prerequisitos": [],
+   "equivalentes": []
+  },
+  {
+   "codigo": "FCH7XC",
+   "nome": "Presença Africana No Brasil",
+   "periodo": 4,
+   "conjunto": 1199,
+   "modelo": "Eletiva",
+   "aulas_semanais": {
+    "teoricas": 2,
+    "praticas": 0,
+    "total": 2,
+    "aps": 0,
+    "apcc": 0
+   },
+   "horas": {
+    "ad": 30,
+    "chext": 0,
+    "chead": 0,
+    "total": 30
    },
    "prerequisitos": [],
    "equivalentes": []
