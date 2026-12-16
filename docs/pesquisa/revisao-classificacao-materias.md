@@ -597,6 +597,30 @@ curso.
    | Histórico de aluno da 981 | cursada pelo próprio código, turma S03 de 2026/1, aprovada por nota, no [1161] | não aparece |
    | Curadoria (`anotacoes-981.json`) | vem certa da matriz | posta em [1161] com 45h |
 
+   **Família Libras completa.** Existem três gerações de código.
+
+   | Código | Nome | Carga | Onde está na matriz | Equivale a | Turmas 2025/2 | Turmas 2026/1 | Turmas 2026/2 |
+   |---|---|---|---|---|---|---|---|
+   | ED70G | Libras 1 | 30h | 806, 823 | ED60F, ED70T, EDU70J | nenhuma | nenhuma | nenhuma |
+   | ED70H | Libras 2 | 30h | 806, 823 | ED60G, ED70U | nenhuma | nenhuma | nenhuma |
+   | ED70T | Libras A | 30h | 844 | ED60F, ED70G, ED70V, EDU70J | nenhuma | nenhuma | nenhuma |
+   | ED70U | Libras B | 30h | 844 (e equivalente nas 806 e 823) | ED60G, ED70H | nenhuma | S01, S83 | S83 |
+   | EDU70J | Libras | 45h | 981, 962, 968, 973, 976, 978 | nenhuma declarada | S01, S02 | 8 turmas | 9 turmas |
+
+   - **Libras A não abre mais.** ED70T só existe na matriz 844. Não tem turma em nenhum dos
+     três semestres, nem na oferta do câmpus de 2026. O sucessor dela é EDU70J, que a 844
+     aceita como equivalente.
+   - **Libras B continua aberta.** ED70U teve turma em 2026/1 e 2026/2. A coluna Optativa
+     marca a 844 e matrizes antigas de licenciatura (547, 616, 678, 843, 867, 906, 919), e
+     a prioridade vai para as licenciaturas. Ela é o segundo semestre de Libras do modelo
+     antigo, ligada a Libras 2.
+   - **Libras (EDU70J) é a versão única das matrizes novas.** Tem 45h, junta o conteúdo de
+     Libras 1 e A num código só e é a humanidade da 981. A coluna Optativa marca 981 em
+     todas as turmas.
+   - **Nas matrizes novas não há Libras B.** Nenhuma matriz nova lista ED70U nem declara
+     equivalência com ela. Para o aluno da 981, ED70U é matéria fora da matriz, só de
+     inclusão e com crédito de eletiva.
+
    O aluno cursou a disciplina da própria matriz e não houve convalidação. A curadoria repete
    o erro de Presença Africana. Ela pôs ED70U nas humanidades com a carga de EDU70J, quando as
    fontes publicam 30h e não a marcam como optativa da 981.
