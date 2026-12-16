@@ -524,6 +524,21 @@ curso.
    Turmas Abertas e contradiz a curadoria, que põe FCH7XC no conjunto 1161. A recomendação é
    tirar ED70U e FCH7XC das humanidades da 981 e tratá-las como eletivas, como as outras
    onze da pergunta 2.
+
+   **Segunda conferência, a pedido do dono.** Presença Africana existe em duas versões, com
+   códigos diferentes.
+
+   | Código | Nome completo | Carga | Na Consulta da 981 | Coluna Optativa nas Turmas Abertas |
+   |---|---|---|---|---|
+   | FCH7XB | Presença Africana no Brasil: Tecnologia, Trabalho e Cultura | 3 aulas, 45h, todas extensionistas | humanidades [1161], sem equivalentes | marca 981 (turma S01 de 2026/1) |
+   | FCH7XC | Presença Africana no Brasil | 2 aulas, 30h | não aparece | 17 matrizes, sem 981 nem 806 (turma S01 de 2026/2) |
+
+   A humanidade da 981 é a FCH7XB. A FCH7XC é outra matéria para a matriz, sem equivalência
+   declarada, e por isso entrou como eletiva no histórico do aluno. A Consulta e a coluna
+   Optativa concordam com isso. A curadoria errou duas vezes ao incluir FCH7XC. Ela a pôs nas
+   humanidades e copiou a carga de 3 aulas e 45h, quando a fonte publica 2 aulas e 30h. Em
+   2026/2 só a FCH7XC tem turma, e o aluno da 981 que a cursar recebe eletiva, e não
+   humanidade.
 4. **Matérias de mesmo nome.** Devem aparecer na inclusão, mesmo sem nenhuma promessa de
    crédito, ou só quando houver evidência de consignação?
 5. **Turma EaD sem horário.** Deve entrar no planejamento como item sem horário, que soma
