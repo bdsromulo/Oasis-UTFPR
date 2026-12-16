@@ -579,6 +579,12 @@ curso.
      uma versão nova, com extensão. O nome parecido e a mesma professora não bastam como
      evidência de equivalência.
 
+   **Turmas abertas por semestre.** FCH7XB só teve turma em 2026/1 (S01 e S02). Em 2025/2 e
+   em 2026/2 só abriu FCH7XC, com S01 e S02 em 2025/2 e S01 em 2026/2. Para 2025/2 a fonte
+   são os backups do Grade na Hora de 04/08/2025 da 962, 978, 973, 844 e 823. As três
+   primeiras têm FCH7XB na matriz e mesmo assim não a listam, o que indica que ela não abriu
+   nesse semestre. Para 2026/1 e 2026/2 a fonte são as Turmas Abertas oficiais.
+
    **Libras segue o mesmo padrão.** A humanidade da 981 é EDU70J, Libras, 45h, que está na
    matriz no [1161]. ED70U, Libras B, é outra disciplina de 30h, ligada a Libras 2.
 
