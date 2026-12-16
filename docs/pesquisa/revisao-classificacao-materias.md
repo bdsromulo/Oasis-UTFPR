@@ -466,8 +466,10 @@ curso.
      aprovado por nota, no 2º estrato (947), sem consignação. A turma foi a do próprio
      código, e não a de IF69D.
 
-   Nenhum dos dois é das matrizes novas. A confirmação de como a consignação aparece na 981
-   ou na 962 ainda depende de um histórico de aluno dessas matrizes que tenha cursado IF69D.
+   Nenhum dos dois é das matrizes novas. Nos cinco históricos da 981 e nos três da 962 do
+   acervo, IF69D só aparece em "Disciplinas Matriculadas - 2026/2", turma S11, situação
+   Cursando, em dois alunos da 981. A forma como a consignação aparece na matriz nova só vai
+   ser vista quando esses históricos forem gerados de novo, depois do fechamento de 2026/2.
 2. **Eletivas da 981 (DIN83A, FCH7SB e as demais do 1199).** O aluno da 981 consegue pedir
    essas turmas na matrícula, ou só na inclusão? A resposta decide se o 1199 existe para o
    sistema de matrícula ou só para o crédito.
@@ -514,6 +516,14 @@ curso.
      981 pedir essas turmas fora da inclusão.
 3. **ED70U e FCH7XC.** A curadoria as coloca nas humanidades da 981, e a coluna Optativa
    diz que não são optativas da 981. Algum histórico mostra como elas foram creditadas?
+
+   **Conferência no acervo (16/12/2026).** Nos cinco históricos da 981 e nos três da 962,
+   ED70U não aparece. FCH7XC aparece uma vez, num aluno da 981, turma S02 de 2025/2, com
+   situação Cancelado, dentro de "Detalhes das Disciplinas Eletivas". O Portal tratou a
+   matéria como eletiva da 981, e não como humanidades. Isso confirma a coluna Optativa das
+   Turmas Abertas e contradiz a curadoria, que põe FCH7XC no conjunto 1161. A recomendação é
+   tirar ED70U e FCH7XC das humanidades da 981 e tratá-las como eletivas, como as outras
+   onze da pergunta 2.
 4. **Matérias de mesmo nome.** Devem aparecer na inclusão, mesmo sem nenhuma promessa de
    crédito, ou só quando houver evidência de consignação?
 5. **Turma EaD sem horário.** Deve entrar no planejamento como item sem horário, que soma
