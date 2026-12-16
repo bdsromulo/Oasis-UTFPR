@@ -563,6 +563,38 @@ curso.
    eletiva, e o Oásis hoje mostra humanidade. Pela regra do dono, FCH7XC é de inclusão para a
    981, e um pedido de consignação para FCH7XB fica no nível possível da seção 8.1, porque
    nome e professora batem e a carga e a extensão não.
+   **Existe ligação entre FCH7XB e FCH7XC?** Não foi achada em nenhuma fonte. A busca cobriu
+   todas as matrizes em `data/`, a oferta do câmpus de 2026/1 e 2026/2 e os 138 PDFs do
+   acervo que não são históricos. Nenhum documento lista uma como equivalente da outra.
+
+   - **Matrizes novas listam as duas lado a lado.** A 962 traz FCH7XB (45h, extensionista) e
+     FCH7XC (30h) no mesmo conjunto de humanidades [1080], como optativas separadas. A 978 faz
+     o mesmo no [1136]. A 973 põe as duas em conjuntos diferentes ([1224] e [1135]).
+   - **As matrizes antigas apontam para FCH7XC.** Na 806 e na 844, ES70J (A Presença
+     Africana no Brasil: Tecnologia e Trabalho, 30h) tem FCH7XC como equivalente. Na 708 e na
+     823, ES70T (História e Cultura Afro-Brasileira, 30h) também. FCH7XB não aparece como
+     equivalente em matriz nenhuma.
+   - **Leitura.** São duas disciplinas distintas, e nas matrizes que trazem as duas elas
+     somam créditos separados. A FCH7XC é a sucessora das matérias antigas de 30h. A FCH7XB é
+     uma versão nova, com extensão. O nome parecido e a mesma professora não bastam como
+     evidência de equivalência.
+
+   **Libras segue o mesmo padrão.** A humanidade da 981 é EDU70J, Libras, 45h, que está na
+   matriz no [1161]. ED70U, Libras B, é outra disciplina de 30h, ligada a Libras 2.
+
+   | Fonte | EDU70J, Libras | ED70U, Libras B |
+   |---|---|---|
+   | Matriz 981 | [1161] humanidades, 45h | não aparece |
+   | Matrizes 806 e 823 | equivalente de Libras 1 (ED70G) | equivalente de Libras 2 (ED70H) |
+   | Matriz 844 | equivalente de Libras A (ED70T) | disciplina própria, Libras B, 30h |
+   | Turmas Abertas 2026/1 e 2026/2 | oito e nove turmas, todas com a coluna Optativa marcando 981 | S01 e S83 em 2026/1, S83 em 2026/2, nenhuma marca 981 |
+   | Histórico de aluno da 981 | cursada pelo próprio código, turma S03 de 2026/1, aprovada por nota, no [1161] | não aparece |
+   | Curadoria (`anotacoes-981.json`) | vem certa da matriz | posta em [1161] com 45h |
+
+   O aluno cursou a disciplina da própria matriz e não houve convalidação. A curadoria repete
+   o erro de Presença Africana. Ela pôs ED70U nas humanidades com a carga de EDU70J, quando as
+   fontes publicam 30h e não a marcam como optativa da 981.
+
 4. **Matérias de mesmo nome.** Devem aparecer na inclusão, mesmo sem nenhuma promessa de
    crédito, ou só quando houver evidência de consignação?
 5. **Turma EaD sem horário.** Deve entrar no planejamento como item sem horário, que soma
