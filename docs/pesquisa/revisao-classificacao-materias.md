@@ -639,6 +639,31 @@ curso.
    o erro de Presença Africana. Ela pôs ED70U nas humanidades com a carga de EDU70J, quando as
    fontes publicam 30h e não a marcam como optativa da 981.
 
+   **Outros pares de nome igual sem equivalência na 981 (16/12/2026).** O cruzamento da
+   matriz 981 com a oferta do câmpus de 2026/1 e 2026/2 achou o mesmo padrão de IF69D em
+   duas trilhas. A 806 declarava a equivalência e a 981 deixou de declarar.
+
+   | Código da 981 | Trilha | Abriu em 2026 | Versão que abriu | Na 806 |
+   |---|---|---|---|---|
+   | ICSW40 Sistemas Microcontrolados, 60h | 1171 | não | ELEW31, 60h, 2026/1 e 2026/2 | CSW40 aceita ELEW31 |
+   | ICSW41 Sistemas Embarcados, 60h | 1171 | não | ELEW32, 60h, 2026/1 e 2026/2 | CSW41 aceita ELEW32 |
+   | ICSW42 Lógica Reconfigurável, 60h | 1171 | não | ELEW33, 60h, 2026/1 e 2026/2 | CSW42 aceita ELEW33 |
+   | ICSW4B Eletricidade, 45h | 1171 | não | ELEB20, 45h, 2026/1 e 2026/2 | não tem a disciplina |
+   | ELEW41 Robótica, 75h | 1171 | não | MEC79B, 60h, 2026/1 e 2026/2 | não tem a disciplina |
+   | ICSR31 Comunicação de Dados, 30h | 1170 | não | ELET30, 30h, 2026/1 e 2026/2 | CSR31 aceita ELET30 |
+
+   Nenhuma das 11 disciplinas da trilha 1171 (Sistemas Embarcados e Robótica) teve turma
+   própria em 2026. O único caminho declarado é ELEW40 por ELN7AB, com 45h, e a trilha pede
+   90h. Sem convalidação das versões da Engenharia de Computação, a trilha fica impossível de
+   completar pela matrícula. A trilha 1170 (Redes) tem três disciplinas próprias abertas,
+   então o caso de ICSR31 é menos urgente.
+
+   Pares com carga diferente ficam no nível possível. São ICSM45 Computação em Nuvem (60h)
+   com ELN8AB (2 aulas), ICSR44 Segurança de Redes e Sistemas (60h) com ELN83A Segurança de
+   Redes (2 aulas) e ICSR47 Redes Sem Fio (45h) com ELN84A (2 aulas). As obrigatórias de
+   mesmo nome em outros cursos (Álgebra Linear, Geometria Analítica, Arquitetura e
+   Organização de Computadores) não pesam, porque a versão da 981 abre todo semestre.
+
 4. **Matérias de mesmo nome.** Devem aparecer na inclusão, mesmo sem nenhuma promessa de
    crédito, ou só quando houver evidência de consignação?
 5. **Turma EaD sem horário.** Deve entrar no planejamento como item sem horário, que soma
