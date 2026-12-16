@@ -525,20 +525,44 @@ curso.
    tirar ED70U e FCH7XC das humanidades da 981 e tratá-las como eletivas, como as outras
    onze da pergunta 2.
 
-   **Segunda conferência, a pedido do dono.** Presença Africana existe em duas versões, com
-   códigos diferentes.
+   **Segunda conferência, a pedido do dono (16/12/2026).** A conferência usou a Consulta Curso e
+   Matriz Curricular da 981 exportada em 16/12/2026, a de 15/07/2026, as Turmas Abertas de
+   2026/1 e de 2026/2 e o quadro de eletivas do histórico citado acima. A matriz traz
+   Presença Africana no conjunto [1161], Optativas do Ciclo de Humanidades. O código dessa
+   entrada é FCH7XB. Existe uma segunda matéria com quase o mesmo nome, FCH7XC, que é outra
+   disciplina.
 
-   | Código | Nome completo | Carga | Na Consulta da 981 | Coluna Optativa nas Turmas Abertas |
-   |---|---|---|---|---|
-   | FCH7XB | Presença Africana no Brasil: Tecnologia, Trabalho e Cultura | 3 aulas, 45h, todas extensionistas | humanidades [1161], sem equivalentes | marca 981 (turma S01 de 2026/1) |
-   | FCH7XC | Presença Africana no Brasil | 2 aulas, 30h | não aparece | 17 matrizes, sem 981 nem 806 (turma S01 de 2026/2) |
+   | Fonte | FCH7XB, Presença Africana no Brasil: Tecnologia, Trabalho e Cultura | FCH7XC, Presença Africana no Brasil |
+   |---|---|---|
+   | Matriz 981 (Consulta de 15/07 e de 16/12) | [1161] humanidades, 2 teóricas e 1 prática, 45h, todas extensionistas, sem equivalentes | não aparece |
+   | Turmas Abertas 2026/1 | turmas S01 e S02, coluna Optativa marca 981 | turmas S01 e S02, coluna Optativa sem 981 |
+   | Turmas Abertas 2026/2 (PDF da BSI) | sem turma | turma S01, 2 aulas, sem horas extensionistas, coluna Optativa sem 981 nem 806 |
+   | Histórico de aluno da 981 | não aparece | turma S02 de 2025/2, 30h, em "Detalhes das Disciplinas Eletivas", cancelada |
+   | Curadoria (`anotacoes-981.json`) | não mexe, vem do parse da matriz | posta em [1161] com 3 teóricas, 45h e nenhuma hora extensionista |
 
-   A humanidade da 981 é a FCH7XB. A FCH7XC é outra matéria para a matriz, sem equivalência
-   declarada, e por isso entrou como eletiva no histórico do aluno. A Consulta e a coluna
-   Optativa concordam com isso. A curadoria errou duas vezes ao incluir FCH7XC. Ela a pôs nas
-   humanidades e copiou a carga de 3 aulas e 45h, quando a fonte publica 2 aulas e 30h. Em
-   2026/2 só a FCH7XC tem turma, e o aluno da 981 que a cursar recebe eletiva, e não
-   humanidade.
+   Matriz, Turmas Abertas e histórico concordam entre si. Presença Africana é humanidade da
+   981 pelo código FCH7XB. FCH7XC não está na matriz, não é marcada como optativa da 981 e o
+   Portal a lançou como eletiva.
+
+   A contradição está na curadoria, que diverge das três fontes em três pontos.
+
+   - **Categoria.** Coloca FCH7XC nas humanidades [1161], quando a matriz só tem FCH7XB ali.
+   - **Carga.** Atribui a FCH7XC 3 aulas e 45h, que é a carga da FCH7XB. As Turmas Abertas e
+     o histórico dão 2 aulas e 30h.
+   - **Evidência.** A nota da curadoria diz que ED70U e FCH7XC foram observadas nas Turmas
+     Abertas e nos históricos reais. Os oito históricos de 981 e 962 do acervo só mostram
+     FCH7XC no quadro de eletivas. A entrada veio do commit da9999d de 26/07/2026, que
+     separou a curadoria em camada própria, e provavelmente juntou as duas matérias pelo
+     nome parecido e pela mesma professora.
+
+   Há uma tensão menor nas Turmas Abertas. O PDF "Disciplinas da Matriz do Curso" da BSI
+   lista FCH7XC em 2026/2 sem que ela esteja na 981. A explicação é a 806, onde FCH7XC é
+   equivalente explícita de ES70J.
+
+   Efeito para o aluno da 981. Em 2026/2 não há turma de FCH7XB. Quem cursar FCH7XC recebe
+   eletiva, e o Oásis hoje mostra humanidade. Pela regra do dono, FCH7XC é de inclusão para a
+   981, e um pedido de consignação para FCH7XB fica no nível possível da seção 8.1, porque
+   nome e professora batem e a carga e a extensão não.
 4. **Matérias de mesmo nome.** Devem aparecer na inclusão, mesmo sem nenhuma promessa de
    crédito, ou só quando houver evidência de consignação?
 5. **Turma EaD sem horário.** Deve entrar no planejamento como item sem horário, que soma
