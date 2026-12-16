@@ -68,7 +68,16 @@ function acharCodigo(linhas: string[]): string | null {
 function acharSituacao(linhas: string[]): Situacao | null {
   // linhas do ENADE ("Estudante Dispensado De Realização Do Enade") não têm
   // linha-núcleo própria e vazam para o bloco da disciplina vizinha — ignorá-las
-  const txt = linhas.filter((l) => !/enade/i.test(l)).join(" ");
+  const uteis = linhas.filter((l) => !/enade/i.test(l));
+  // A observação ">> Consignação Manual - Programa de Convalidação" fica abaixo da
+  // disciplina consignada e cai no bloco da seguinte, logo acima da situação dela
+  // ("Aprovado", "Aprovado Por Nota/Frequência"). Ela só decide quando o bloco não
+  // traz nenhuma outra situação.
+  const semObservacao = uteis.filter((l) => !/^\s*>>/.test(l));
+  return situacaoDoTexto(semObservacao.join(" ")) ?? situacaoDoTexto(uteis.join(" "));
+}
+
+function situacaoDoTexto(txt: string): Situacao | null {
   if (/Reprovado/i.test(txt)) return "reprovado";
   if (/Consigna|Crédito Consignado/i.test(txt)) return "consignado";
   if (/Cancelad[oa]/i.test(txt)) return "cancelado";
