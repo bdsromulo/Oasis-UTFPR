@@ -397,7 +397,14 @@ diferenciar o caso conhecido do caso incerto.
 |---|---|---|
 | Confirmada | há convalidação real conhecida, por histórico ou por relato verificado | IF69D S11 vale como PDI (ICSV30) para as matrizes novas |
 | Provável | a curadoria ou o catálogo indicam a equivalência, sem caso confirmado | demais equivalências da `anotacoes-981.json` |
-| Possível | só o nome bate | ELEW31 para Sistemas Microcontrolados, MAT74C para Álgebra Linear |
+| Possível | nome e carga horária iguais, sem caso confirmado, crédito depende de pedido à coordenação | ELEW31 para Sistemas Microcontrolados |
+| Fora da escala | carga ou horas extensionistas diferentes | FCH7XC para FCH7XB, ED70U para EDU70J (negados pela coordenação) |
+
+Critério da coordenação da BSI (16/12/2026). Sem equivalência no sistema, carga horária
+diferente ou horas extensionistas diferentes impedem a convalidação. Esses pares saem da
+escala e são tratados como disciplina fora da matriz, e não como consignação possível. Os
+pares de nome igual e mesma carga continuam dependendo de pedido à coordenação, como no caso
+confirmado de Eletricidade.
 
 O nível precisa morar no dado, junto da evidência que o sustenta. A camada de curadoria é o
 lugar natural, e ela vale para qualquer matriz, e não só para a 981.
@@ -598,6 +605,18 @@ curso.
    mostra só onde o Portal encaixou a matrícula, sem crédito. O único crédito de fato é o da
    973, com FCH7XB contada no conjunto em que a matriz 973 a lista. Nenhum dos 20 históricos
    mostra FCH7XC creditada como humanidade, o que deixa a curadoria da 981 sem evidência.
+
+   **Resposta da coordenação da BSI (16/12/2026, por e-mail ao dono).**
+
+   - **Presença Africana.** FCH7XC não é convalidada como FCH7XB, porque a versão da 981 é
+     extensionista.
+   - **Libras.** Se a equivalência não está no sistema, a disciplina não deve ser
+     equivalente, principalmente por causa da carga horária. ED70U (30h) não vale como
+     EDU70J (45h).
+
+   As duas ficam fora da matriz 981. Para o aluno da 981 são eletivas, só de inclusão. A
+   curadoria precisa tirar FCH7XC e ED70U do conjunto 1161. A pergunta sobre orientação geral
+   para casos parecidos não teve resposta, e a de IF69D não entrou no e-mail.
 
    **Libras segue o mesmo padrão.** A humanidade da 981 é EDU70J, Libras, 45h, que está na
    matriz no [1161]. ED70U, Libras B, é outra disciplina de 30h, ligada a Libras 2.
