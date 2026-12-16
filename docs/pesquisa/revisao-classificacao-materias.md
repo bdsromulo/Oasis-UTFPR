@@ -283,9 +283,9 @@ coordenação consignar, e o histórico de alunos que já passaram por isso é a
 | 973 | 0 | 0 | 7 de 176 |
 | 823 | 1 (MA72A por MAT7C2 e MECP72B) | 3 | 58 de 176 |
 
-O caso da 978 merece conferência com alguém do curso. Ou a matriz oficial lista esses
-códigos e o parser perdeu a coluna, ou os alunos da 978 de fato dependem da inclusão para
-cursar matérias obrigatórias.
+O caso da 978 foi conferido em 16/12/2026 (pergunta 6 da seção 9). O parser não perdeu
+coluna. As oito disciplinas são optativas de trilha, e não obrigatórias, e as versões
+ofertadas têm outro código sem equivalência declarada na 978.
 
 ## 6. Modalidade
 
@@ -760,6 +760,36 @@ curso.
    alternativa à EST70C, ao lado das turmas presenciais.
 6. **Controle 978.** Vale pedir a alguém do curso que confirme se GEE7E2, GEE7F2, GEE7G2 e
    GEE7M2 estão de fato sem turma própria.
+
+   **Conferência no acervo (16/12/2026).** O PDF da matriz 978 traz GEE7E2, GEE7F2, GEE7G2,
+   GEE7M2, ELT7AK, ELT7BN, ELT7FA e ELT7FE e não cita nenhum dos códigos ofertados no lugar
+   delas. O parser leu certo.
+
+   | Disciplina da 978 | Trilha | Carga | Versão ofertada em 2026 | Carga da ofertada |
+   |---|---|---|---|---|
+   | GEE7E2 Fundamentos de Empreendedorismo | 1137 | 30h, 15h EaD | GEE7E1 | 2 aulas presenciais |
+   | GEE7F2 Fundamentos de Finanças | 1137 | 60h, 15h EaD | GEE7F1 | 4 aulas presenciais |
+   | GEE7G2 Fundamentos de Gestão de Pessoas | 1137 | 45h, 15h EaD | GEE7G1 | 3 aulas presenciais |
+   | GEE7M2 Fundamentos de Marketing | 1137 | 45h, 15h EaD | GEE7M1 | 3 aulas presenciais |
+   | ELT7AK Sensores Inteligentes | 1139 | 45h, 15h EaD | ET7GN, ELT8AB | 4 e 3 aulas |
+   | ELT7BN Controle de Carga em Sistemas Elétricos | 1147 | 60h | ET7EB | 4 aulas |
+   | ELT7FA Inversores e Retificadores PWM Trifásicos | 1149 | 60h, 15h EaD | ET7BM | 4 aulas, só 2026/2 |
+   | ELT7FE Lógica Reconfigurável | 1149 | 60h, 15h EaD | ELEW33, ELTE3 | 4 aulas |
+
+   - **Versões com parte EaD.** Os códigos da 978 têm parte da carga a distância. As versões
+     ofertadas são presenciais, com a mesma carga total, exceto ET7GN, que tem 4 aulas
+     contra 45h.
+   - **Indício de equivalência institucional.** As matrizes 962, 968 e 973 declaram GEE7F1 e
+     GEE7F2 como equivalentes. A 978 não declara.
+   - **Trilha 1137 travada.** A trilha Empregabilidade e Empreendedorismo pede 135h. Das 11
+     disciplinas dela, só GEE7G4 (45h) e QBI7CA (30h) abrem com código próprio. As outras três
+     trilhas têm turmas próprias suficientes.
+   - **Pela regra do dono.** Para o aluno da 978, as versões ofertadas são de inclusão e
+     contam como eletiva. Como nome e carga total batem, levam o ícone de ajuda da seção 8.1.
+     Hoje o site as casa pelo nome e mostra a categoria da trilha, comportamento que fica
+     como está por ora (pergunta 4).
+   - **Em aberto.** Só a coordenação da 978 confirma se convalida GEE7E1, GEE7F1, GEE7G1 e
+     GEE7M1 para a trilha 1137.
 
 ## 10. Reprodução
 
