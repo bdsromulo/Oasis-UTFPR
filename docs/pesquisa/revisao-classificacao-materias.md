@@ -585,6 +585,20 @@ curso.
    primeiras têm FCH7XB na matriz e mesmo assim não a listam, o que indica que ela não abriu
    nesse semestre. Para 2026/1 e 2026/2 a fonte são as Turmas Abertas oficiais.
 
+   **Presença Africana nos 20 históricos do acervo.** A busca cobriu FCH7XB, FCH7XC, ES70J,
+   ES70T, ES60E, ES72E e os nomes com "africana" ou "afro". Só três históricos têm a matéria.
+
+   | Matriz do aluno | Código cursado | Semestre | Situação | Quadro do histórico |
+   |---|---|---|---|---|
+   | 981 | FCH7XC, turma S02, 30h | 2025/2 | Cancelado | Detalhes das Disciplinas Eletivas |
+   | 978 | ES70J, turma S01, 30h | 2020/1 | Sem Conclusão (Pandemia) | Enriquecimento Curricular |
+   | 973 | FCH7XB, turma S02, 45h extensionistas | 2026/1 | Aprovado por nota | Optativas Cursadas, conjunto 1224 (Unidades Curriculares Extensionistas) |
+
+   Nenhum histórico da BSI tem Presença Africana validada. O caso da 981 foi cancelado, então
+   mostra só onde o Portal encaixou a matrícula, sem crédito. O único crédito de fato é o da
+   973, com FCH7XB contada no conjunto em que a matriz 973 a lista. Nenhum dos 20 históricos
+   mostra FCH7XC creditada como humanidade, o que deixa a curadoria da 981 sem evidência.
+
    **Libras segue o mesmo padrão.** A humanidade da 981 é EDU70J, Libras, 45h, que está na
    matriz no [1161]. ED70U, Libras B, é outra disciplina de 30h, ligada a Libras 2.
 
