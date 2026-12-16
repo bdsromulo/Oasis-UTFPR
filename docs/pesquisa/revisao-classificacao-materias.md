@@ -793,6 +793,49 @@ curso.
    | Horário a combinar | Presencial, disciplina de TCC ou estágio | item à parte, soma carga, sem aviso |
    | Horário não informado | qualquer outro caso sem horário | item à parte, soma carga, com aviso de que o horário pode aparecer depois e chocar com a grade |
 
+   **TCC de Controle e Automação, pela fonte oficial (16/12/2026).** O DAELT mantém um site
+   de TCC para Engenharia Elétrica e Engenharia de Controle e Automação, com uma página por
+   etapa. A página de TCC 1 aponta para a Instrução Normativa COEAU-CT nº 1, de 26/06/2026,
+   publicada no Boletim de Serviço em 10/07/2026 e assinada pelo coordenador do curso. As
+   fontes estão no fim desta seção. Os pontos que importam para o Oásis são estes.
+
+   - **O TCC não tem aula.** O Art. 12 diz que não há carga horária computada para a
+     disciplina de TCC, "portanto também não há ensalamento", e que os alunos são dispensados
+     de aulas presenciais. Isso explica a ET79I, a ET79L, a ET70I e a ELT79A sem horário nas
+     três ofertas que temos. As 4 ou 5 aulas presenciais do cabeçalho do PDF não viram
+     encontro semanal.
+   - **A aula fica na Metodologia Aplicada ao TCC.** É disciplina própria do 8º período nas
+     matrizes 708, 709, 978 e 979. Nela o aluno escolhe o orientador e entrega a proposta. Ela
+     tem horário em todas as ofertas (ET78I, ET78L e ELT78A).
+   - **Na 978 o TCC é uma disciplina só, de dois semestres.** O Art. 6 lista o TCC da 978 e
+     da 979 no 9º e no 10º período. A apresentação do departamento diz "Duração: 2 semestres".
+     Nas matrizes 708 e 709 são duas disciplinas, TCC 1 no 9º e TCC 2 no 10º. A matriz 978 em
+     `data/` registra a ELT79A só no 9º período. Antes de mudar o simulador, falta confirmar se
+     o aluno fica matriculado na ELT79A nos dois semestres ou se ela aparece uma vez.
+   - **Avaliação parcial.** Na 708 e na 709, o TCC 1 recebe nota numérica. Na 978 e na 979, a
+     avaliação parcial recebe conceito ("apto", "apto com mudanças" ou "não apto") pelo menos
+     dois meses antes da defesa final.
+   - **Sem convalidação.** O Art. 34 proíbe validar ou convalidar o TCC.
+   - **Migração de matriz.** Quem migrou depois de aprovar o TCC 1 não refaz a avaliação
+     parcial. O orientador registra em ata que a equipe está apta.
+
+   Com isso, nos TCCs de Controle e Automação a falta de horário é a regra do curso, e não uma
+   falha da fonte. O rótulo "Horário a combinar" da tabela acima foi inferência e fica em
+   revisão. A proposta é trocar por "Sem aula fixa", à espera da decisão do dono. Nos outros
+   cursos, a regra equivalente ainda não foi lida em fonte oficial.
+
+   Fontes, acessadas em 16/12/2026.
+
+   - Site de TCC do DAELT, página de TCC 1.
+     https://nupet.daelt.ct.utfpr.edu.br/tcc/engenharia/tcc1.html
+   - Páginas irmãs, com prazos de 2026/2.
+     https://nupet.daelt.ct.utfpr.edu.br/tcc/engenharia/metodologia.html e
+     https://nupet.daelt.ct.utfpr.edu.br/tcc/engenharia/tcc2.html
+   - Instrução Normativa COEAU-CT/UTFPR nº 1, de 26/06/2026, SEI nº 5797729, processo
+     23064.015686/2026-31. Link no site, em "Regulamentação do Trabalho de Conclusão de Curso".
+   - Apresentação "Trabalho de Conclusão de Curso, comparação de matrizes" (2026), dos
+     professores responsáveis pelo TCC do DAELT. Link no site, em "Mudança de matriz".
+
    **O que muda no app.** `buscarOfertaParaPlanejamento` e `listarElegiveis` deixam de
    descartar turma sem horário. Ela aparece numa lista abaixo da grade, soma na carga do
    semestre e no limite de carga máxima, não entra na verificação de choque e leva o rótulo
