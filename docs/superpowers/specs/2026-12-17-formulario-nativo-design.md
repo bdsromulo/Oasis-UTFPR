@@ -280,14 +280,15 @@ Outro gatilho diário apaga os anexos e a cópia do Oásis de reportes marcados 
 
 ### 8.7 Configuração que só o dono faz
 
-1. Criar a planilha na conta oasisutfpr@gmail.com e a pasta do Drive.
-2. Colar o script de `tools/apps-script/` e preencher as propriedades (segredo do HMAC, identificador de cliente, e-mail de destino, pasta do Drive).
-3. Publicar como app da web, executando como o dono, com acesso para qualquer pessoa.
-4. Criar os dois gatilhos diários.
-5. Criar o identificador de cliente do Google, com os endereços da produção e do sandbox.
-6. Publicar a aba `Homologado` como CSV e trocar `vars.URL_CSV_REVIEWS` no repositório de produção.
+O script tem uma função `configurar()` que cria sozinha as abas, os cabeçalhos, a fórmula da `Homologado`, a pasta do Drive, o segredo do HMAC e os dois gatilhos diários (decisão minha, para o dono não montar nada à mão). Sobram para o dono estes passos, todos feitos uma vez.
 
-O `README` do diretório `tools/apps-script/` descreve esses passos.
+1. Criar uma planilha em branco na conta oasisutfpr@gmail.com.
+2. Abrir Extensões, Apps Script, colar o código de `tools/apps-script/` e rodar `configurar()` uma vez, autorizando o acesso que o Google pedir.
+3. Publicar como app da web, executando como o dono, com acesso para qualquer pessoa, e passar o endereço gerado para o código do site.
+4. Na fase 0, criar o identificador de cliente do Google no Google Cloud, com os endereços da produção e do sandbox, e colar o identificador nas propriedades do script.
+5. Na fase 2, publicar a aba `Homologado` como CSV e trocar `vars.URL_CSV_REVIEWS` no repositório de produção.
+
+O `README` do diretório `tools/apps-script/` descreve esses passos com capturas de tela.
 
 ## 9. Publicação das reviews
 
