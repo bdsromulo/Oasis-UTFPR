@@ -202,16 +202,20 @@ O professor vem escolhido quando o histórico imprime o docente (`DisciplinaCurs
 
 **Comentário**, opcional, até `LIMITE_COMENTARIO` (1000).
 
-**Consentimento**, caixa obrigatória com texto novo. Ele diz que a review é pública e assinada com o nome mostrado, que o e-mail institucional serve só para conferir o vínculo e é guardado embaralhado, e que o aluno pode pedir a remoção.
+**Consentimento**, caixa obrigatória com texto novo. Ele diz que a review é pública e assinada com o nome do campo "Assinar como", que o e-mail institucional serve só para conferir o vínculo e é guardado embaralhado, e que o aluno pode pedir a remoção.
 
 ### 7.4 Nome que assina
 
-O aluno escolhe com qual nome assina, vendo como cada opção vai aparecer (decidido pelo dono).
+O formulário tem um campo de nome obrigatório que começa vazio, com o botão "Usar nome do histórico" ao lado (decidido pelo dono). O botão preenche o campo com o nome do campo "Aluno:" do histórico, que traz o nome social de quem tem um. O aluno pode editar o campo depois.
 
-- **Nome do histórico.** O mesmo do campo "Aluno:", que traz o nome social de quem tem um. Vem marcado por padrão, para que ninguém publique o nome civil sem perceber (decisão minha).
-- **Nome da conta Google.** Vem da credencial do Google, que ninguém consegue alterar, mas pode ser o nome civil. O formulário avisa isso ao lado da opção.
+```
+Assinar como
+[                              ]  [ Usar nome do histórico ]
+```
 
-Quando os dois nomes são iguais, o formulário mostra um só e não pergunta nada. O envio diz qual dos dois foi escolhido. O script grava essa origem numa coluna da aba `Reviews`, e, quando a origem é a conta Google, o script usa o nome da credencial e ignora o que o site mandou. O nome do histórico vem do navegador e quem mexer no código pode trocá-lo. O login garante o vínculo com a UTFPR, e a moderação confere o resto.
+O nome da conta Google nunca é usado nem oferecido como opção (decidido pelo dono). Ele pode ser o nome civil.
+
+O envio diz se o texto final é igual ao nome do histórico. O script grava essa marca numa coluna da aba `Reviews`, para a moderação olhar com mais cuidado os nomes digitados à mão (decisão minha). A marca vem do navegador e serve só de pista. O login garante o vínculo com a UTFPR, e a moderação confere o resto.
 
 ### 7.5 Celular
 
@@ -335,11 +339,11 @@ As fases 0 e 1 podem andar juntas.
 - Anexos no reporte e cópia do Oásis sem nota e sem dado pessoal, fora do limite de anexos.
 - Ficha da matéria como lugar do reporte e da review.
 - Trabalho em branch e pasta separadas.
-- O aluno escolhe se assina a review com o nome do histórico ou com o da conta Google (§7.4).
+- Campo de nome vazio, com o botão "Usar nome do histórico", e sem a opção do nome da conta Google (§7.4).
 
 **Minhas, para o dono conferir**
 
-- Nome do histórico marcado por padrão na escolha da assinatura (§7.4).
+- Marca na planilha quando o nome não é igual ao do histórico (§7.4).
 - Planilha nova na conta oasisutfpr@gmail.com (§8.1).
 - Limites de anexos, de texto e de volume (§6.3, §6.4, §8.4).
 - Uma review por conta, matéria e semestre, com substituição (§7.1).
