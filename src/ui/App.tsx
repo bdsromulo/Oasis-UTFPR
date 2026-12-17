@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useCamadaHistorico } from "./hooks/useCamadaHistorico";
 import type { OfertaSemestre, PerfilAluno } from "../domain/tipos";
 import { parseHistorico } from "../domain/historico/parser";
@@ -43,6 +43,14 @@ import { SidebarNavegacao, type AbaPrincipal } from "./SidebarNavegacao";
 const TelaSimuladorFormatura = lazy(() =>
   import("./telas/TelaSimuladorFormatura").then((m) => ({ default: m.TelaSimuladorFormatura })),
 );
+/**
+ * A ficha da matéria e o formulário de reporte também entram sob demanda, no
+ * primeiro toque numa matéria. Fora do componente para a referência não mudar
+ * a cada renderização.
+ */
+const carregarFicha = () => import("./feedback/FichaMateria");
+import { FichaSobDemanda, ProvedorFicha } from "./feedback/abrirFicha";
+import type { TelaOrigem } from "../domain/feedback/contexto";
 import { TelaAmigosMatch } from "./telas/TelaAmigosMatch";
 import { TelaGestaoInformacao } from "./telas/TelaGestaoInformacao";
 import { TelaFluxograma } from "./telas/TelaFluxograma";
@@ -584,6 +592,19 @@ function Aplicacao() {
   }
   const [modalGradeMagica, setModalGradeMagica] = useState(false);
 
+  // Ficha da matéria (TASK-65). As camadas do voltar do Android ficam dentro dela.
+  const [fichaAberta, setFichaAberta] = useState<{ codigo: string; origem: TelaOrigem } | null>(null);
+  const abrirFicha = useCallback(
+    (codigo: string, origem: TelaOrigem) => setFichaAberta({ codigo, origem }),
+    [],
+  );
+  const fecharFicha = useCallback(() => setFichaAberta(null), []);
+  // Identidade original, só para a guarda da cópia limpa no reporte.
+  const identidadeReporte = useMemo(
+    () => (perfil ? { nome: perfil.nome, matricula: perfil.matricula } : null),
+    [perfil],
+  );
+
   // Histórico para navegação com o botão voltar nativo do Android:
   useCamadaHistorico(modalConfigAberto, () => setModalConfigAberto(false), "modalConfigAberto");
   useCamadaHistorico(menuMobileAberto, () => setMenuMobileAberto(false), "menuMobileAberto");
@@ -701,8 +722,9 @@ function Aplicacao() {
     setAbaSituacao("painel");
   }
 
-  function exportarSavefile() {
-    const savefile = criarSavefile({
+  /** Savefile do estado atual. Serve à exportação e à cópia do Oásis no reporte. */
+  function montarSavefileAtual(): SavefileOasis {
+    return criarSavefile({
       perfil,
       preferencias: {
         campus: preferencias.campus,
@@ -719,6 +741,10 @@ function Aplicacao() {
       modelagemSimulador,
       materiasPresumidas: presumidasEfetivas,
     });
+  }
+
+  function exportarSavefile() {
+    const savefile = montarSavefileAtual();
     const blob = new Blob([JSON.stringify(savefile, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -1088,6 +1114,7 @@ function Aplicacao() {
     !comoUsarAberta;
 
   return (
+    <ProvedorFicha abrir={abrirFicha}>
     <div className={`mx-auto max-w-6xl px-4 pt-4 sm:pt-6 lg:pb-20 ${navMobileVisivel ? "pb-[calc(9rem+env(safe-area-inset-bottom))]" : "pb-[calc(5rem+env(safe-area-inset-bottom))]"}`}>
       <header className="mb-6 flex items-center justify-between gap-3 border-b border-zinc-200 pb-4 sm:mb-8 sm:pb-6 dark:border-zinc-800">
         <div className="flex min-w-0 items-center gap-3">
@@ -1854,10 +1881,24 @@ function Aplicacao() {
         }}
       />
 
+      {fichaAberta && (
+        <FichaSobDemanda
+          carregar={carregarFicha}
+          codigo={fichaAberta.codigo}
+          origem={fichaAberta.origem}
+          curso={dadosCurso}
+          semestre={semestreAtivo}
+          gerarSavefile={montarSavefileAtual}
+          identidade={identidadeReporte}
+          onFechar={fecharFicha}
+        />
+      )}
+
       {/* A pilha de avisos fecha a árvore: fica acima de tudo e sobe quando a
           barra de grade flutuante do mobile está na tela. */}
       <PilhaToasts acimaDaBarraMobile={barraGradeMobileVisivel} acimaDaNavMobile={navMobileVisivel} />
     </div>
+    </ProvedorFicha>
   );
 }
 
