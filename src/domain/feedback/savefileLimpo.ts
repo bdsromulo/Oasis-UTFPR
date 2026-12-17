@@ -13,10 +13,20 @@ function reduzirAoLimiar(valor: number | null, limiar: number): number | null {
   return valor >= limiar ? limiar : 0;
 }
 
-/** Troca todo decimal e todo percentual de um trecho cru do PDF por `#`. */
+/**
+ * Troca todo decimal e todo percentual de um trecho cru do PDF por `#`.
+ * O decimal e o percentual saem numa única troca, para o `%` não consumir só o
+ * último dígito. Também cobre o número cortado no fim do trecho (o parser corta
+ * em 80 caracteres), com ou sem vírgula, sem mexer em códigos como ICSE40.
+ */
 function ocultarNumeros(texto: string): string {
-  return texto.replace(/\d+\s*%/g, "#").replace(/\d+[.,]\d+/g, "#");
+  return texto
+    .replace(/\d+[.,]\d*(?:\s*%)?|\d+\s*%/g, "#")
+    .replace(/(?<![A-Za-zÀ-ÿ\d])\d+(?=\s*["'…]*$)/, "#");
 }
+
+/** Sobra de número real num aviso, depois da máscara. */
+const NUMERO_NO_AVISO = /\d[.,]\d|\d\s*%|\d[.,]$/;
 
 /**
  * Cópia do savefile que pode sair do navegador junto com um reporte (desenho §6.5).
@@ -69,7 +79,15 @@ export function conferirLimpeza(
     motivos.push("O RA do aluno apareceu na cópia.");
   }
 
-  const cursadas = limpo.dados.perfil?.cursadas ?? [];
+  const perfil = limpo.dados.perfil;
+  if (perfil && (perfil.coefAbsoluto !== null || perfil.coefNormalizado !== null)) {
+    motivos.push("Sobrou o coeficiente de rendimento na cópia.");
+  }
+  if (perfil?.avisos.some((a) => NUMERO_NO_AVISO.test(a))) {
+    motivos.push("Sobrou um número de nota ou frequência num aviso.");
+  }
+
+  const cursadas = perfil?.cursadas ?? [];
   if (cursadas.some((c) => ![null, 0, MEDIA_MINIMA_LIBERACAO].includes(c.media))) {
     motivos.push("Sobrou uma média real numa matéria cursada.");
   }

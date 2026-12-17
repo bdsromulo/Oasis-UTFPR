@@ -134,6 +134,14 @@ describe("cópia limpa do savefile", () => {
     expect(limpo.dados.perfil?.avisos).toEqual(["linha estranha: ICSE40 # #"]);
   });
 
+  it("mascara percentual com decimal e números cortados no fim do aviso", () => {
+    const base = perfilFicticio();
+    base.avisos = ["freq 81,3%", "100,0%", "linha ... 3 45 0 7,", "... 9,0 100", "disciplina ICSE40"];
+    const avisos = limparSavefile(savefile(base)).dados.perfil!.avisos;
+    expect(avisos).toEqual(["freq #", "#", "linha ... 3 45 0 #", "... # #", "disciplina ICSE40"]);
+    expect(conferirLimpeza({ nome: NOME, matricula: RA }, limparSavefile(savefile(base)))).toEqual([]);
+  });
+
   it("mantém o resultado de liberadoPorDesempenho para toda cursada", () => {
     const original = perfilFicticio();
     const limpo = desserializarPerfil(limparSavefile(savefile(original)).dados.perfil);
@@ -179,6 +187,20 @@ describe("conferirLimpeza", () => {
     const limpo = limparSavefile(savefile(perfilFicticio()));
     limpo.dados.perfil!.avisos.push(`RA ${RA}`);
     expect(conferirLimpeza(original, limpo).join(" ")).toContain("RA");
+  });
+
+  it("recusa aviso que ainda traz decimal, percentual ou número cortado", () => {
+    for (const aviso of ["freq 81,3%", "nota 7,", "taxa 90 %"]) {
+      const limpo = limparSavefile(savefile(perfilFicticio()));
+      limpo.dados.perfil!.avisos.push(aviso);
+      expect(conferirLimpeza(original, limpo).join(" ")).toContain("aviso");
+    }
+  });
+
+  it("recusa quando o coeficiente sobra", () => {
+    const limpo = limparSavefile(savefile(perfilFicticio()));
+    limpo.dados.perfil!.coefAbsoluto = 7.5;
+    expect(conferirLimpeza(original, limpo).join(" ")).toContain("coeficiente");
   });
 
   it("recusa quando sobra uma média real", () => {
