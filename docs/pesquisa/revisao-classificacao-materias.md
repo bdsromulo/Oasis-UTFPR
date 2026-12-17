@@ -793,6 +793,15 @@ curso.
    | Sem aula fixa | Presencial, disciplina de TCC ou estágio | item à parte, soma carga, sem aviso |
    | Horário não informado | qualquer outro caso sem horário | item à parte, soma carga, com aviso de que o horário pode aparecer depois e chocar com a grade |
 
+   **ME79B S01 no Mapa de Professores (17/12/2026).** A turma aparece sem horário no PDF
+   oficial da Mecatrônica e no backup do Grade na Hora, com o professor Bruno Bellini
+   Medeiros. O Mapa de Aulas e Permanências dele em 2026/2, no Portal do Aluno, não mostra a
+   ME79B, nem na lista de disciplinas nem na grade da semana. As outras turmas dele aparecem
+   com o horário igual ao das ofertas, como a MEC70G S01 (TCC 2 da Mecatrônica) no sábado de
+   manhã em EK-101. A ME79B é da matriz 823, no 9º período, com 60h, e só aparece em 2026/2.
+   O sistema não tem horário para ela, e as fontes não dizem se a turma vai acontecer em
+   horário combinado ou se o horário falta. Ela fica como "Horário não informado".
+
    **TCC de Controle e Automação, pela fonte oficial (16/12/2026).** O DAELT mantém um site
    de TCC para Engenharia Elétrica e Engenharia de Controle e Automação, com uma página por
    etapa. A página de TCC 1 aponta para a Instrução Normativa COEAU-CT nº 1, de 26/06/2026,
