@@ -6,6 +6,24 @@ const UM_MB = 1024 * 1024;
 const MB_POR_ANEXO = LIMITES.bytesPorAnexo / UM_MB;
 const TIPOS_REDUZIVEIS = ["image/png", "image/jpeg", "image/webp"];
 
+const TIPO_POR_EXTENSAO: Record<string, string> = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  pdf: "application/pdf",
+};
+
+/**
+ * Tipo do arquivo. Alguns navegadores e gerenciadores de arquivo entregam o
+ * tipo vazio, e aí vale a extensão do nome.
+ */
+export function tipoDoArquivo(arquivo: { type: string }, nome: string): string {
+  if (arquivo.type !== "") return arquivo.type;
+  const extensao = /\.([^.]+)$/.exec(nome)?.[1].toLowerCase() ?? "";
+  return TIPO_POR_EXTENSAO[extensao] ?? "";
+}
+
 function ehHeic(arquivo: File): boolean {
   return /heic|heif/i.test(arquivo.type) || /\.(heic|heif)$/i.test(arquivo.name);
 }
@@ -22,10 +40,11 @@ export function recusaDoArquivo(arquivo: File, jaAnexados: number): string | nul
   if (ehHeic(arquivo)) {
     return `O arquivo ${arquivo.name} está em HEIC, formato do iPhone que o site não aceita. Envie como JPEG ou PNG.`;
   }
-  if (!(LIMITES.tipos as readonly string[]).includes(arquivo.type)) {
+  const tipo = tipoDoArquivo(arquivo, arquivo.name);
+  if (!(LIMITES.tipos as readonly string[]).includes(tipo)) {
     return `O arquivo ${arquivo.name} não é aceito. Use PNG, JPEG, WebP ou PDF.`;
   }
-  if (arquivo.type === "application/pdf" && arquivo.size > LIMITES.bytesPorAnexo) {
+  if (tipo === "application/pdf" && arquivo.size > LIMITES.bytesPorAnexo) {
     return `O arquivo ${arquivo.name} passou de ${MB_POR_ANEXO} MB.`;
   }
   return null;
@@ -66,7 +85,8 @@ async function desenharEmJpeg(bitmap: ImageBitmap, largura: number, altura: numb
  * ganha nada.
  */
 export async function reduzirImagem(arquivo: File, ladoMaximo = 1920): Promise<Blob> {
-  if (!TIPOS_REDUZIVEIS.includes(arquivo.type) || arquivo.size <= UM_MB) return arquivo;
+  const tipo = tipoDoArquivo(arquivo, arquivo.name);
+  if (!TIPOS_REDUZIVEIS.includes(tipo) || arquivo.size <= UM_MB) return arquivo;
   if (typeof createImageBitmap !== "function") return arquivo;
   let bitmap: ImageBitmap | null = null;
   try {
@@ -90,18 +110,22 @@ export function nomeDoAnexo(original: string, tipoOriginal: string, tipoFinal: s
   return `${base}.jpg`;
 }
 
-/** Lê o arquivo como base64, sem o prefixo `data:...;base64,`. */
+/**
+ * Lê o arquivo como base64 puro, sem o prefixo `data:...;base64,`. Blob sem
+ * tipo recebe o tipo pela extensão do nome.
+ */
 export async function codificarArquivo(arquivo: Blob, nome: string): Promise<AnexoCodificado> {
-  const dataUrl = await new Promise<string>((resolver, rejeitar) => {
-    const leitor = new FileReader();
-    leitor.onload = () => resolver(String(leitor.result));
-    leitor.onerror = () => rejeitar(leitor.error ?? new Error("Falha ao ler o arquivo."));
-    leitor.readAsDataURL(arquivo);
-  });
+  const bytes = new Uint8Array(await arquivo.arrayBuffer());
+  // Em blocos, porque String.fromCharCode com milhões de argumentos estoura a pilha.
+  const PASSO = 0x8000;
+  let binario = "";
+  for (let i = 0; i < bytes.length; i += PASSO) {
+    binario += String.fromCharCode(...bytes.subarray(i, i + PASSO));
+  }
   return {
     nome,
-    tipo: arquivo.type,
+    tipo: tipoDoArquivo(arquivo, nome),
     bytes: arquivo.size,
-    base64: dataUrl.slice(dataUrl.indexOf(",") + 1),
+    base64: btoa(binario),
   };
 }

@@ -218,6 +218,7 @@ export default function FormularioReporte(props: {
   const proximaChave = useRef(0);
   const entradaArquivoRef = useRef<HTMLInputElement>(null);
   const botaoAnexarRef = useRef<HTMLDivElement>(null);
+  const focarAnexarRef = useRef(false);
   const sucessoRef = useRef<HTMLHeadingElement>(null);
 
   const configurado = receptorConfigurado();
@@ -260,6 +261,24 @@ export default function FormularioReporte(props: {
     if (estado.fase === "enviado") sucessoRef.current?.focus();
   }, [estado.fase]);
 
+  // Depois de remover um anexo, o foco volta ao "Anexar". Só dá para focar
+  // depois da nova renderização, quando o botão já saiu do estado desabilitado
+  // (com 3 anexos ou com outro anexo em preparo ele ainda está desabilitado).
+  useEffect(() => {
+    if (!focarAnexarRef.current) return;
+    const ativo = document.activeElement;
+    if (ativo && ativo !== document.body) {
+      // O aluno já levou o foco para outro lugar. Não puxa de volta.
+      focarAnexarRef.current = false;
+      return;
+    }
+    const botao = botaoAnexarRef.current?.querySelector("button");
+    if (botao && !botao.disabled) {
+      botao.focus();
+      focarAnexarRef.current = false;
+    }
+  }, [anexos, preparando]);
+
   async function aoEscolherArquivos(lista: FileList | null) {
     const escolhidos = Array.from(lista ?? []);
     // Limpa o seletor para o mesmo arquivo poder ser escolhido de novo depois de removido.
@@ -299,7 +318,7 @@ export default function FormularioReporte(props: {
     const item = anexos[indice];
     setAnexos((atuais) => atuais.filter((a) => a.chave !== chave));
     setAvisosAnexo([]);
-    botaoAnexarRef.current?.querySelector("button")?.focus();
+    focarAnexarRef.current = true;
     avisarRemocao(toasts, {
       chave: "anexo-reporte",
       titulo: "Anexo removido",

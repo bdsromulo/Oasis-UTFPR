@@ -30,9 +30,27 @@ describe("formulário de reporte", () => {
   });
 
   it("esconde o campo isca de quem usa leitor de tela e de quem navega por Tab", () => {
-    expect(form).toContain('aria-hidden="true"');
-    expect(form).toContain("tabIndex={-1}");
-    expect(form).toContain('autoComplete="off"');
+    // Recorta o bloco da isca, do <div> que a envolve até o fim dele. Os ícones
+    // e o título de sucesso também usam aria-hidden e tabIndex, então procurar
+    // no arquivo inteiro passaria mesmo sem a isca.
+    const posicao = form.indexOf('name="site"');
+    expect(posicao).toBeGreaterThan(-1);
+    const bloco = form.slice(form.lastIndexOf("<div", posicao), form.indexOf("</div>", posicao));
+    expect(bloco).toMatch(/^<div aria-hidden="true"/);
+    expect(bloco).toContain("-left-[9999px]");
+    const entrada = bloco.slice(bloco.indexOf("<input"), bloco.indexOf("/>", bloco.indexOf("<input")));
+    expect(entrada).toContain("tabIndex={-1}");
+    expect(entrada).toContain('autoComplete="off"');
+    expect(entrada).toContain("setIsca(");
+  });
+
+  it("devolve o foco ao Anexar só depois de a tela atualizar", () => {
+    // Chamar focus() na hora da remoção caía num botão ainda desabilitado
+    // (com 3 anexos), e o foco ia parar no body.
+    const remover = form.slice(form.indexOf("function removerAnexo("), form.indexOf("async function enviar("));
+    expect(remover).toContain("focarAnexarRef.current = true");
+    expect(remover).not.toContain(".focus()");
+    expect(form).toMatch(/!botao\.disabled\) \{\s*botao\.focus\(\)/);
   });
 
   it("ignora o segundo clique e mostra o carregador durante o envio", () => {
@@ -66,7 +84,7 @@ describe("formulário de reporte", () => {
   });
 });
 
-describe("arquivos do reporte", () => {
+describe("redução de imagem do reporte", () => {
   const arquivos = fonte("src/ui/feedback/arquivos.ts");
 
   it("reduz imagem grande para JPEG 0,85 com lado máximo de 1920", () => {
@@ -77,11 +95,5 @@ describe("arquivos do reporte", () => {
     expect(arquivos).toContain("createImageBitmap(");
   });
 
-  it("codifica o anexo em base64 sem o prefixo data:", () => {
-    expect(arquivos).toContain("export async function codificarArquivo(");
-  });
-
-  it("recusa HEIC antes de codificar", () => {
-    expect(arquivos).toMatch(/heic/i);
-  });
+  // Recusa, nome e codificação têm teste de comportamento em feedback-arquivos.test.ts.
 });
