@@ -45,7 +45,7 @@ Estes passos dependem das contas do dono. Cada tarefa bloqueada diz qual passo e
 
 ---
 
-### Tarefa 1. Contexto da matéria e da tela
+### Task 1: Contexto da matéria e da tela
 
 **Arquivos**
 - Criar `src/domain/feedback/contexto.ts`
@@ -108,7 +108,7 @@ Montar o `DadosCurso` da BSI 981 com o mesmo carregamento de `tests/ofertas-sob-
 - [ ] **Passo 4. Rodar o mesmo comando e ver passar.**
 - [ ] **Passo 5. Commit** `feat(feedback): contexto da matéria e da tela para o reporte (TASK-65)`.
 
-### Tarefa 2. Cópia limpa do savefile
+### Task 2: Cópia limpa do savefile
 
 **Arquivos**
 - Criar `src/domain/feedback/savefileLimpo.ts`
@@ -145,7 +145,7 @@ Regras de `limparSavefile`, copiadas do desenho §6.5.
 - [ ] **Passo 4. Rodar e ver passar.**
 - [ ] **Passo 5. Commit** `feat(feedback): cópia do savefile sem nome, RA, CR e notas (TASK-65)`.
 
-### Tarefa 3. Validação e envio do reporte no site
+### Task 3: Validação e envio do reporte no site
 
 **Arquivos**
 - Criar `src/domain/feedback/envio.ts`
@@ -189,7 +189,7 @@ O `id` é `crypto.randomUUID()` gerado quando o formulário abre, e é o mesmo e
 - [ ] **Passo 4. Rodar e ver passar.**
 - [ ] **Passo 5. Commit** `feat(feedback): validação e envio do reporte (TASK-65)`.
 
-### Tarefa 4. Apps Script do reporte
+### Task 4: Apps Script do reporte
 
 **Arquivos**
 - Criar `tools/apps-script/nucleo.js` (funções puras, testáveis)
@@ -233,7 +233,7 @@ Regras do `receptor.js`, que não tem teste automático e é conferido no passo 
 - [ ] **Passo 5. Commit** `feat(feedback): Apps Script que recebe os reportes e manda o resumo diário (TASK-65)`.
 - [ ] **Passo 6. Pedir ao dono o passo D2** e registrar o endereço recebido em `URL_RECEPTOR` num commit `chore(feedback): endereço do receptor (TASK-65)`.
 
-### Tarefa 5. Versão do site e política de segurança
+### Task 5: Versão do site e política de segurança
 
 **Arquivos**
 - Alterar `vite.config.ts` (função `csp()` e `define`)
@@ -249,7 +249,7 @@ Regras do `receptor.js`, que não tem teste automático e é conferido no passo 
 - [ ] **Passo 4. Rodar `npm test` e `npm run build` e conferir no `dist/index.html` a política com os hosts novos.**
 - [ ] **Passo 5. Commit** `chore(feedback): versão do site no build e Google liberado na CSP (TASK-65)`.
 
-### Tarefa 6. Formulário de reporte
+### Task 6: Formulário de reporte
 
 **Arquivos**
 - Criar `src/ui/feedback/FormularioReporte.tsx`
@@ -288,7 +288,7 @@ Comportamento, conforme o desenho §6.
 - [ ] **Passo 4. Rodar `npm test` e `npm run build`.** Conferir no `npm run dev` os dois temas, 390px e 1366px, teclado e um envio com `fetch` para um endereço inválido, que precisa mostrar o erro com "Tentar de novo".
 - [ ] **Passo 5. Commit** `feat(feedback): formulário de reporte (TASK-65)`.
 
-### Tarefa 7. Ficha da matéria e o contexto que a abre
+### Task 7: Ficha da matéria e o contexto que a abre
 
 **Arquivos**
 - Criar `src/ui/feedback/FichaMateria.tsx`
@@ -326,7 +326,7 @@ Comportamento, conforme o desenho §5.
 - [ ] **Passo 4. Rodar `npm test` e `npm run build`** e conferir o teto de bundle.
 - [ ] **Passo 5. Commit** `feat(feedback): ficha da matéria (TASK-65)`.
 
-### Tarefa 8. Ligar a ficha às telas
+### Task 8: Ligar a ficha às telas
 
 **Arquivos**
 - Alterar `src/ui/telas/Catalogo.tsx`, `src/ui/telas/Situacao.tsx`, `src/ui/telas/TelaSimuladorFormatura.tsx`, `src/ui/telas/TelaFluxograma.tsx`, `src/ui/telas/PossoCursar.tsx`, `src/ui/telas/LayoutGNH.tsx`, `src/ui/telas/Grade.tsx` e `src/ui/App.tsx` (comando de disciplina do Ctrl+K)
@@ -349,7 +349,7 @@ A regra é a do desenho §5.1.
 - [ ] **Passo 4. Rodar `npm test` e `npm run build`.**
 - [ ] **Passo 5. Commit** `feat(feedback): ficha da matéria aberta de todas as telas (TASK-65)`.
 
-### Tarefa 9. Reporte geral no botão flutuante
+### Task 9: Reporte geral no botão flutuante
 
 **Arquivos**
 - Alterar `src/ui/telas/Contato.tsx` (`PilulaFaleConosco`)
@@ -373,7 +373,7 @@ Comportamento.
 - [ ] **Passo 4. Rodar `npm test` e `npm run build`.**
 - [ ] **Passo 5. Commit** `feat(feedback): reporte geral pelo botão flutuante (TASK-65)`.
 
-### Tarefa 10. Documentos e textos
+### Task 10: Documentos e textos
 
 **Arquivos**
 - Alterar `docs/GUIA-INTERFACE.md` §12, `Estrategia.md` §5 e §6, `Tasks.md` (TASK-65 e TASK-25), `src/ui/telas/TelaComoUsar.tsx`, `src/ui/telas/TelaSobre.tsx` e `src/ui/novidades.ts`
@@ -391,7 +391,7 @@ Conteúdo, conforme o desenho §12.
 - [ ] **Passo 2. Rodar `npm test`.**
 - [ ] **Passo 3. Commit** `docs(feedback): guia, estratégia, tarefas e textos do reporte (TASK-65)`.
 
-### Tarefa 11. Teste de login Google (fase 0, descartável)
+### Task 11: Teste de login Google (fase 0, descartável)
 
 Espera o passo D1.
 
@@ -416,7 +416,7 @@ Comportamento.
 - [ ] **Passo 5. Commit** `feat(feedback): teste descartável de login Google no beta (TASK-65)`.
 - [ ] **Passo 6. Publicar no sandbox, pedir ao dono para entrar com a conta da UTFPR em `?teste-login` e registrar no `Tasks.md` o resultado do login e o tamanho máximo medido.** Se o limite medido for menor que `3 × 5 MB` mais a cópia, ajustar `LIMITES` no site e em `nucleo.js` com os testes das Tarefas 3 e 4.
 
-### Tarefa 12. Conferência final e integração no sandbox
+### Task 12: Conferência final e integração no sandbox
 
 - [ ] **Passo 1. Rodar `npm test` e `npm run build`** na pasta da branch e conferir o teto de bundle.
 - [ ] **Passo 2. Percorrer o checklist do guia §13** na ficha, no formulário e na pílula, em 390px e 1366px, nos dois temas, só com teclado e com "reduzir movimento".
