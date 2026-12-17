@@ -763,7 +763,7 @@ curso.
    | Grupo | Sinais | Turmas em 2026/2 | Exemplos |
    |---|---|---|---|
    | Assíncrona | sem horário, EaD, 0 aulas presenciais e aulas assíncronas acima de 0 | 12 | EST70A (10 turmas), EST70B (2) |
-   | Horário a combinar | sem horário, Presencial, disciplina de TCC | 10 | ICSX41 S73, CSX41 S73, ET79I S01 |
+   | Sem aula fixa | sem horário, Presencial, disciplina de TCC | 10 | ICSX41 S73, CSX41 S73, ET79I S01 |
    | Horário não informado | sem horário, Presencial, aulas presenciais acima de 0, sem ser TCC | 1 | ME79B S01 (4 aulas presenciais) |
    | Online síncrona | com horário, todos em sala D-PTO | 17 | ICSE20 S01, ICSI31 S71, DIN78A S01 |
    | Presencial com parte assíncrona | com horário em sala física, aulas assíncronas acima de 0 | 121 | ELT74E S21 |
@@ -790,7 +790,7 @@ curso.
    | Subtipo | Regra | Como entra no planejamento |
    |---|---|---|
    | Assíncrona | EaD e 0 aulas presenciais e aulas assíncronas acima de 0 | item à parte, soma carga, sem aviso |
-   | Horário a combinar | Presencial, disciplina de TCC ou estágio | item à parte, soma carga, sem aviso |
+   | Sem aula fixa | Presencial, disciplina de TCC ou estágio | item à parte, soma carga, sem aviso |
    | Horário não informado | qualquer outro caso sem horário | item à parte, soma carga, com aviso de que o horário pode aparecer depois e chocar com a grade |
 
    **TCC de Controle e Automação, pela fonte oficial (16/12/2026).** O DAELT mantém um site
@@ -820,9 +820,9 @@ curso.
      parcial. O orientador registra em ata que a equipe está apta.
 
    Com isso, nos TCCs de Controle e Automação a falta de horário é a regra do curso, e não uma
-   falha da fonte. O rótulo "Horário a combinar" da tabela acima foi inferência e fica em
-   revisão. A proposta é trocar por "Sem aula fixa", à espera da decisão do dono. Nos outros
-   cursos, a regra equivalente ainda não foi lida em fonte oficial.
+   falha da fonte. O rótulo do subtipo era "Horário a combinar", uma inferência sem apoio na
+   fonte. Em 17/12/2026 o dono decidiu trocar por "Sem aula fixa", que descreve o que a norma
+   e o PDF mostram. Nos outros cursos, a regra equivalente ainda não foi lida em fonte oficial.
 
    Fontes, acessadas em 16/12/2026.
 
@@ -839,7 +839,7 @@ curso.
    **O que muda no app.** `buscarOfertaParaPlanejamento` e `listarElegiveis` deixam de
    descartar turma sem horário. Ela aparece numa lista abaixo da grade, soma na carga do
    semestre e no limite de carga máxima, não entra na verificação de choque e leva o rótulo
-   de EaD sem horário fixo, ou de TCC e estágio com horário a combinar. A EST70A aparece como
+   de assíncrona, de sem aula fixa (TCC e estágio) ou de horário não informado. A EST70A aparece como
    alternativa à EST70C, ao lado das turmas presenciais.
 6. **Controle 978.** Vale pedir a alguém do curso que confirme se GEE7E2, GEE7F2, GEE7G2 e
    GEE7M2 estão de fato sem turma própria.
