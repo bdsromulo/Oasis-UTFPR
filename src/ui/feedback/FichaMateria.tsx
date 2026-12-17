@@ -19,7 +19,6 @@ import {
 import type { SavefileOasis } from "../../domain/savefile";
 import { descritorDoSemestre, formatarSemestre } from "../../domain/semestres";
 import { Botao, BotaoIconeComDica, CarregadorPontos } from "../componentes";
-import { pilhaDeCamadas } from "../hooks/pilhaCamadas";
 import { useCamadaHistorico } from "../hooks/useCamadaHistorico";
 import { IconWarning, IconX } from "../icons";
 import { nomeLegivel } from "../textos";
@@ -74,43 +73,18 @@ export default function FichaMateria(props: PropsFichaMateria) {
   const [contexto, setContexto] = useState<ContextoReporte | null>(null);
   const [reportando, setReportando] = useState(false);
 
-  // Pedido de fechar a ficha inteira assim que o formulário sair do histórico.
-  const fecharDepoisDeVoltar = useRef(false);
-  const voltando = useRef(false);
-
-  // A camada do formulário vem antes da camada da ficha, e a ordem importa.
-  // Se a ficha fechar com o formulário aberto (clique fora, no computador), as
-  // duas desmontam no mesmo instante e a limpeza do hook roda na ordem em que
-  // eles foram declarados. A pilha só volta o histórico de quem está no topo.
-  // Com o formulário limpando primeiro, as duas entradas saem do histórico.
-  useCamadaHistorico(
-    reportando,
-    () => {
-      const fecharTambem = fecharDepoisDeVoltar.current;
-      fecharDepoisDeVoltar.current = false;
-      voltando.current = false;
-      setReportando(false);
-      if (fecharTambem) onFechar();
-    },
-    "fichaMateriaReporte",
-  );
+  // O formulário é uma camada própria por cima da ficha. O voltar do Android
+  // sai do formulário e deixa a ficha aberta. Se as duas fecharem juntas
+  // (clique fora, no computador), a pilha desfaz as duas entradas numa volta só,
+  // em qualquer ordem de limpeza.
+  useCamadaHistorico(reportando, () => setReportando(false), "fichaMateriaReporte");
   useCamadaHistorico(true, onFechar, "fichaMateria");
 
   /**
-   * Sai do formulário pelo mesmo caminho do voltar do Android. Fechar a camada
-   * direto faria a pilha voltar o histórico, e o popstate dessa volta cairia na
-   * camada da ficha, agora no topo, fechando a ficha junto. Voltando pelo
-   * histórico, quem recebe o popstate é o formulário, que sai sem pedir outra
-   * volta. Para fechar tudo, a ficha fecha só depois, numa volta separada.
+   * Sai do formulário pela interface. A pilha volta o histórico do formulário e
+   * consome o popstate dessa volta, então a ficha continua aberta.
    */
   function sairDoFormulario(fecharTambem: boolean) {
-    if (pilhaDeCamadas.ehTopo("fichaMateriaReporte")) {
-      if (voltando.current) return;
-      voltando.current = true;
-      fecharDepoisDeVoltar.current = fecharTambem;
-      window.history.back();
-      return;
-    }
     setReportando(false);
     if (fecharTambem) onFechar();
   }
@@ -130,7 +104,6 @@ export default function FichaMateria(props: PropsFichaMateria) {
   // para o "Voltar" do formulário ou de volta para o "Reportar um problema".
   useEffect(() => {
     if (rolagemRef.current) rolagemRef.current.scrollTop = 0;
-    if (!reportando) voltando.current = false;
     if (reportando) {
       jaReportou.current = true;
       formularioRef.current?.querySelector("button")?.focus();

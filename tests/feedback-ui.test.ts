@@ -123,23 +123,20 @@ describe("ficha da matéria", () => {
     expect(estaticos).toEqual([]);
   });
 
-  it("fecha pelo voltar do Android em duas camadas, primeiro o formulário", () => {
-    // Fechar a ficha com o formulário aberto desmonta as duas camadas de uma vez.
-    // A limpeza do hook roda na ordem de declaração e a pilha só volta o
-    // histórico de quem está no topo. Com o formulário primeiro, as duas
-    // entradas saem do histórico.
-    const camadas = [...ficha.matchAll(/useCamadaHistorico\(/g)].map((m) => m.index ?? -1);
-    expect(camadas).toHaveLength(2);
-    expect(ficha.indexOf('"fichaMateriaReporte"')).toBeGreaterThan(camadas[0]);
-    expect(ficha.indexOf('"fichaMateriaReporte"')).toBeLessThan(camadas[1]);
-    expect(ficha.indexOf('"fichaMateria"')).toBeGreaterThan(camadas[1]);
+  it("fecha pelo voltar do Android em duas camadas, formulário e ficha", () => {
+    // O comportamento das duas camadas juntas (sair do formulário sem fechar a
+    // ficha, fechar as duas numa volta só) está testado em pilha-camadas.test.ts.
+    expect(ficha).toContain(
+      'useCamadaHistorico(reportando, () => setReportando(false), "fichaMateriaReporte")',
+    );
+    expect(ficha).toContain('useCamadaHistorico(true, onFechar, "fichaMateria")');
   });
 
-  it("sai do formulário pelo histórico, sem fechar a ficha junto", () => {
-    // Fechar a camada do formulário direto faria a pilha voltar o histórico, e o
-    // popstate dessa volta cairia na ficha, que passa a ser o topo.
-    expect(ficha).toContain('pilhaDeCamadas.ehTopo("fichaMateriaReporte")');
-    expect(ficha).toContain("window.history.back()");
+  it("sai do formulário pela pilha, sem mexer no histórico por conta própria", () => {
+    // A pilha consome o popstate da volta que ela mesma pede. Um history.back()
+    // direto aqui seria tratado como voltar do Android.
+    expect(ficha).not.toContain("history.back");
+    expect(ficha).not.toContain("pilhaDeCamadas");
     expect(ficha).toContain("onVoltar={() => sairDoFormulario(false)}");
     expect(ficha).toContain("onFechar={() => sairDoFormulario(true)}");
   });

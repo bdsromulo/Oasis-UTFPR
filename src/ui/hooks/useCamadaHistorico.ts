@@ -7,13 +7,18 @@ import { pilhaDeCamadas } from "./pilhaCamadas";
  * sair da aplicação.
  *
  * Quem está no topo é decidido por `pilhaDeCamadas`, e não por `history.state`.
- * O motivo está documentado lá: o WebKit reflete o `pushState` só na volta
+ * O motivo está documentado lá. O WebKit reflete o `pushState` só na volta
  * seguinte do event loop, e a leitura atrasada fazia o iPhone fechar a camada
  * recém aberta.
  *
+ * A pilha é a única ouvinte do `popstate`. Ela distingue a volta que ela mesma
+ * pediu do voltar do Android, e por isso fechar a camada de cima pela interface
+ * não fecha mais a de baixo.
+ *
  * @param aberto Se a camada está atualmente visível/aberta.
  * @param fechar Função para fechar a camada programaticamente.
- * @param id Identificador único da camada.
+ * @param id Identificador da camada. Pode repetir numa reabertura. A pilha
+ *   distingue cada abertura pela ficha que `abrir` devolve.
  */
 export function useCamadaHistorico(aberto: boolean, fechar: () => void, id: string) {
   const fecharRef = useRef(fechar);
@@ -22,27 +27,12 @@ export function useCamadaHistorico(aberto: boolean, fechar: () => void, id: stri
   useEffect(() => {
     if (!aberto) return;
 
-    pilhaDeCamadas.abrir(id);
+    const ficha = pilhaDeCamadas.abrir(id, () => fecharRef.current());
 
-    const handler = () => {
-      // Todas as camadas abertas escutam o mesmo evento; só a de cima responde,
-      // senão um único toque no voltar fecharia a pilha inteira.
-      if (!pilhaDeCamadas.ehTopo(id)) return;
-      pilhaDeCamadas.removerSemVoltar(id);
-      fecharRef.current();
-    };
-
-    window.addEventListener("popstate", handler);
-
-    return () => {
-      window.removeEventListener("popstate", handler);
-
-      // Adiado para depois do commit: quando esta camada fecha no mesmo evento
-      // em que OUTRA abre — o menu do celular fechando e "Sobre" abrindo —, o
-      // React roda esta limpeza ANTES do efeito da camada nova. Sem o adiamento,
-      // a pilha ainda não conhece a camada de cima, esta se veria no topo e
-      // desfaria uma entrada de histórico que passou a ser da outra.
-      queueMicrotask(() => pilhaDeCamadas.fechar(id));
-    };
+    // A pilha adia a decisão sobre o histórico para depois do commit. Quando
+    // esta camada fecha no mesmo evento em que OUTRA abre (o menu do celular
+    // fechando e "Sobre" abrindo), o React roda esta limpeza ANTES do efeito
+    // da camada nova, e a pilha precisa conhecer a de cima antes de decidir.
+    return () => pilhaDeCamadas.fechar(ficha);
   }, [aberto, id]);
 }
