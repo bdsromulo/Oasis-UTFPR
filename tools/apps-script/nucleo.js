@@ -6,6 +6,7 @@ var LIMITES_REPORTE = {
   comentario: 2000,
   anexos: 3,
   bytesPorAnexo: 5 * 1024 * 1024,
+  bytesSavefile: 2 * 1024 * 1024,
   tipos: ["image/png", "image/jpeg", "image/webp", "application/pdf"],
   tempoMinimoMs: 3000,
 };
@@ -71,6 +72,18 @@ function bytesDoBase64(base64) {
   return Math.floor((limpo.length * 3) / 4) - preenchimento;
 }
 
+function textoAte(x, max) {
+  return typeof x === "string" && x.length <= max;
+}
+
+function listaDeTextos(x) {
+  if (!Array.isArray(x) || x.length > 50) return false;
+  for (var i = 0; i < x.length; i++) {
+    if (!textoAte(x[i], 20)) return false;
+  }
+  return true;
+}
+
 function categoriasDoContexto(contexto) {
   return contexto && contexto.materia ? CATEGORIAS_MATERIA : CATEGORIAS_GERAL;
 }
@@ -95,6 +108,24 @@ function validarEnvioReporte(corpo, agoraMs) {
   if (materia !== null && materia !== undefined) {
     if (!ehObjeto(materia) || typeof materia.codigo !== "string" || !/^[A-Za-z0-9]{2,12}$/.test(materia.codigo)) {
       return invalido("código da matéria com formato inválido");
+    }
+    if (!textoAte(materia.nome, 300)) return invalido("nome da matéria inválido");
+    if (!listaDeTextos(materia.prerequisitos) || !listaDeTextos(materia.equivalentes)) {
+      return invalido("pré-requisitos ou equivalências inválidos");
+    }
+    if (materia.categoria !== null && materia.categoria !== undefined && !textoAte(materia.categoria, 200)) {
+      return invalido("categoria da matéria inválida");
+    }
+  }
+  var ctxc = corpo.contexto;
+  var curtos = [ctxc.origem, ctxc.versao];
+  if (ctxc.cursoId !== null && ctxc.cursoId !== undefined) curtos.push(ctxc.cursoId);
+  for (var c = 0; c < curtos.length; c++) {
+    if (!textoAte(curtos[c], 200)) return invalido("campo do contexto inválido");
+  }
+  if (ctxc.selecao !== undefined && ctxc.selecao !== null) {
+    if (!ehObjeto(ctxc.selecao) || JSON.stringify(ctxc.selecao).length > 2000) {
+      return invalido("seleção inválida");
     }
   }
 
@@ -128,11 +159,16 @@ function validarEnvioReporte(corpo, agoraMs) {
     if (typeof a.bytes !== "number" || a.bytes > LIMITES_REPORTE.bytesPorAnexo) {
       return invalido("anexo acima do limite");
     }
+    if (!/^[A-Za-z0-9+\/]*={0,2}$/.test(a.base64.replace(/\s/g, ""))) return invalido("anexo com base64 inválido");
     if (bytesDoBase64(a.base64) > LIMITES_REPORTE.bytesPorAnexo) return invalido("anexo acima do limite");
+    if (!textoAte(a.nome, 200)) return invalido("nome do anexo longo demais");
   }
 
   if (corpo.savefile !== null && corpo.savefile !== undefined && typeof corpo.savefile !== "string") {
     return invalido("savefile inválido");
+  }
+  if (typeof corpo.savefile === "string" && corpo.savefile.length > LIMITES_REPORTE.bytesSavefile) {
+    return invalido("savefile acima do limite");
   }
 
   if (corpo.isca !== undefined && corpo.isca !== null && String(corpo.isca) !== "") {
@@ -236,7 +272,8 @@ function dataHoraBr(valor) {
 }
 
 function ouVazio(valor) {
-  var t = valor === null || valor === undefined ? "" : String(valor).trim();
+  // Quebras de linha do texto do aluno não podem forjar blocos no e-mail.
+  var t = valor === null || valor === undefined ? "" : String(valor).replace(/\s*[\r\n]+\s*/g, " / ").trim();
   return t === "" ? "(vazio)" : t;
 }
 

@@ -128,6 +128,13 @@ describe("validarReporte", () => {
     expect(erros.join(" ")).toContain("5 MB");
   });
 
+  it("recusa cópia do Oásis acima de 2 MB e aceita no limite", () => {
+    expect(validarReporte(envio({ savefile: "a".repeat(LIMITES.bytesSavefile) }))).toEqual([]);
+    const erros = validarReporte(envio({ savefile: "a".repeat(LIMITES.bytesSavefile + 1) }));
+    expect(erros).toHaveLength(1);
+    expect(erros[0]).toMatch(/cópia do Oásis/);
+  });
+
   it("não usa ponto e vírgula, travessão nem dois pontos nas mensagens", () => {
     const erros = validarReporte(
       envio({

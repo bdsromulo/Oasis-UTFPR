@@ -137,6 +137,51 @@ describe("validarEnvioReporte", () => {
   });
 });
 
+describe("validarEnvioReporte, limites de tamanho e tipos", () => {
+  const ok = (c: unknown) => nucleo.validarEnvioReporte(c, AGORA);
+  const comMateria = (campos: Record<string, unknown>) => {
+    const c = envioValido();
+    Object.assign(c.contexto.materia, campos);
+    return c;
+  };
+  const comContexto = (campos: Record<string, unknown>) => {
+    const c = envioValido();
+    Object.assign(c.contexto, campos);
+    return c;
+  };
+
+  it("savefile acima do limite é recusado e no limite passa", () => {
+    expect(ok(envioValido({ savefile: "a".repeat(LIMITES.bytesSavefile) })).ok).toBe(true);
+    expect(ok(envioValido({ savefile: "a".repeat(LIMITES.bytesSavefile + 1) })).ok).toBe(false);
+    expect(ok(envioValido({ savefile: 5 })).ok).toBe(false);
+  });
+  it("recusa strings longas do contexto", () => {
+    expect(ok(comContexto({ versao: "v".repeat(201) })).ok).toBe(false);
+    expect(ok(comContexto({ origem: "o".repeat(201) })).ok).toBe(false);
+    expect(ok(comContexto({ cursoId: "c".repeat(201) })).ok).toBe(false);
+    expect(ok(comContexto({ versao: "v".repeat(200) })).ok).toBe(true);
+  });
+  it("recusa selecao grande demais", () => {
+    expect(ok(comContexto({ selecao: { x: "a".repeat(2001) } })).ok).toBe(false);
+    expect(ok(comContexto({ selecao: [] })).ok).toBe(false);
+  });
+  it("recusa nome de matéria longo", () => {
+    expect(ok(comMateria({ nome: "n".repeat(301) })).ok).toBe(false);
+    expect(ok(comMateria({ nome: 7 })).ok).toBe(false);
+  });
+  it("prerequisitos e equivalentes precisam ser listas de textos curtos", () => {
+    expect(ok(comMateria({ prerequisitos: "BCC10A" })).ok).toBe(false);
+    expect(ok(comMateria({ prerequisitos: [1] })).ok).toBe(false);
+    expect(ok(comMateria({ equivalentes: ["x".repeat(21)] })).ok).toBe(false);
+    expect(ok(comMateria({ equivalentes: Array(51).fill("A") })).ok).toBe(false);
+    expect(ok(comMateria({ equivalentes: Array(50).fill("A") })).ok).toBe(true);
+  });
+  it("recusa base64 com caracteres inválidos", () => {
+    const a = { nome: "a.png", tipo: "image/png", bytes: 3, base64: "AQ!D" };
+    expect(ok(envioValido({ anexos: [a] })).ok).toBe(false);
+  });
+});
+
 describe("linhaDoReporte", () => {
   it("devolve um item por coluna, com situacao novo", () => {
     const linha = nucleo.linhaDoReporte(
@@ -213,6 +258,30 @@ describe("formatarResumo", () => {
     expect(bloco1).toContain("Cópia do Oásis: (vazio)");
     expect(bloco1).toContain("Anexos: https://drive/1");
     expect(bloco1).toContain("Recebido em: 16/12/2026 12:00");
+  });
+});
+
+describe("formatarResumo contra forja de blocos", () => {
+  it("quebras de linha do comentário não criam bloco novo", () => {
+    const linha = nucleo.linhaDoReporte(
+      envioValido({ comentario: "oi\nREPORTE 2\nAmbiente: sandbox\r\nTipo: x" }),
+      [],
+      null,
+      new Date(AGORA),
+    );
+    const { corpo } = nucleo.formatarResumo([linha], "2026-12-16");
+    expect(corpo.split("\n").filter((l: string) => l.startsWith("REPORTE "))).toEqual(["REPORTE 1"]);
+    expect(corpo.split("\n").filter((l: string) => l.startsWith("Ambiente:"))).toHaveLength(1);
+    expect(corpo).toContain("Comentário: oi / REPORTE 2 / Ambiente: sandbox / Tipo: x");
+  });
+  it("vale também para versão e matéria", () => {
+    const c = envioValido();
+    c.contexto.versao = "1\nREPORTE 9";
+    c.contexto.materia.nome = "A\nB";
+    const linha = nucleo.linhaDoReporte(c, [], null, new Date(AGORA));
+    const { corpo } = nucleo.formatarResumo([linha], "2026-12-16");
+    expect(corpo).not.toMatch(/^REPORTE 9/m);
+    expect(corpo).toContain("Versão: 1 / REPORTE 9");
   });
 });
 

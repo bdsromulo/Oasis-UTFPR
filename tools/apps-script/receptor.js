@@ -69,6 +69,9 @@ function receberReporte(corpo) {
     var contagem = Number(cache.get(chave) || "0");
     if (contagem >= TETO_REPORTES_HORA) return { ok: false, motivo: "teto" };
 
+    // Conta a tentativa antes de gravar no Drive, para falhas no meio não escaparem do teto.
+    cache.put(chave, String(contagem + 1), 7200);
+
     var pasta = DriveApp.getFolderById(propriedades().getProperty("PASTA_ID"));
     var prefixo = corpo.id.replace(/[^A-Za-z0-9-]/g, "").slice(0, 8);
     var links = (corpo.anexos || []).map(function (a, i) {
@@ -83,12 +86,12 @@ function receberReporte(corpo) {
     }
 
     var linha = linhaDoReporte(corpo, links, linkSavefile, agora);
+    if (ultima + 1 > aba.getMaxRows()) aba.insertRowsAfter(aba.getMaxRows(), 500);
     var destino = aba.getRange(ultima + 1, 1, 1, COLUNAS_REPORTES.length);
     // Formato texto evita que um comentário começando com "=" vire fórmula na planilha.
     destino.setNumberFormat("@");
     destino.setValues([linha]);
 
-    cache.put(chave, String(contagem + 1), 7200);
     return { ok: true, id: corpo.id };
   } finally {
     trava.releaseLock();

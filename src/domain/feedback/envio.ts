@@ -10,6 +10,7 @@ export const LIMITES = {
   comentario: 2000,
   anexos: 3,
   bytesPorAnexo: 5 * 1024 * 1024,
+  bytesSavefile: 2 * 1024 * 1024,
   tipos: ["image/png", "image/jpeg", "image/webp", "application/pdf"],
   tempoMinimoMs: 3000,
 } as const;
@@ -107,6 +108,10 @@ export function validarReporte(e: EnvioReporte): string[] {
     if (a.bytes > LIMITES.bytesPorAnexo) {
       erros.push(`O arquivo ${a.nome} passou de ${MB} MB.`);
     }
+  }
+
+  if (e.savefile !== null && e.savefile.length > LIMITES.bytesSavefile) {
+    erros.push("A cópia do Oásis ficou grande demais para enviar. Desligue essa opção e envie só o comentário.");
   }
 
   return erros;

@@ -56,7 +56,9 @@ Quando mudar o código, use Implantar e Gerenciar implantações, clique no láp
 
 A cópia do Oásis é o arquivo que o aluno pode anexar ao reporte. Ela fica na pasta de anexos do Drive, e o link vai na planilha e no e-mail.
 
-Abra o link da cópia numa janela anônima ou privada do navegador, sem entrar em nenhuma conta Google, ou então numa conta que não seja a sua. Assim você confere o que o aluno envia, e o arquivo continua guardado só na sua pasta privada.
+1. Abra o link da cópia logado como dono e baixe o arquivo.
+2. Abra o Oásis numa janela anônima ou num perfil separado do navegador.
+3. Nessa janela, importe o arquivo em Configurações. A importação substitui o Oásis salvo no navegador, por isso nunca faça isso na janela onde você usa o seu Oásis de verdade.
 
 ## O que o script faz no dia a dia
 
