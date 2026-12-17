@@ -235,6 +235,8 @@ Numa planilha nova da conta oasisutfpr@gmail.com (decisão minha). Contas instit
 | `Reviews` | Uma review por linha, com o hash do e-mail, o nome que assina, os campos da review e a coluna `aprovado` | Nunca |
 | `Homologado` | Projeção por fórmula das reviews aprovadas, só com as colunas públicas | Sim, como CSV, para a ingestão |
 
+É uma planilha só para os dois formulários, com o nome sugerido "Oásis UTFPR · Reportes e reviews". O nome não afeta o script, que fica preso à planilha. Envios do sandbox e da produção caem na mesma planilha, com uma coluna `ambiente` em cada aba e a marca no resumo diário. A `Homologado` só projeta reviews da produção (decisão minha). O formulário de pedido de curso do tier 3, quando existir, ganha uma planilha própria, porque vai receber histórico.
+
 ### 8.3 Rotas
 
 O site envia `POST` com `Content-Type: text/plain` e corpo JSON. `application/json` dispara uma pré-verificação que o Apps Script não responde (registro do commit `68839f0`). O corpo traz `tipo`, que vale `reporte` ou `review`, e o script responde em JSON com sucesso ou com o motivo do erro.
