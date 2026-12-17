@@ -206,7 +206,12 @@ O professor vem escolhido quando o histórico imprime o docente (`DisciplinaCurs
 
 ### 7.4 Nome que assina
 
-A review assina com o nome lido do histórico, o mesmo do campo "Aluno:", que traz o nome social de quem tem um (decisão minha, aberta à troca pelo dono). O nome da conta Google pode ser o civil e não é usado. O site mostra o nome antes do envio. Como ele vem do navegador, quem mexer no código pode trocá-lo. O login garante o vínculo com a UTFPR, e a moderação confere o resto.
+O aluno escolhe com qual nome assina, vendo como cada opção vai aparecer (decidido pelo dono).
+
+- **Nome do histórico.** O mesmo do campo "Aluno:", que traz o nome social de quem tem um. Vem marcado por padrão, para que ninguém publique o nome civil sem perceber (decisão minha).
+- **Nome da conta Google.** Vem da credencial do Google, que ninguém consegue alterar, mas pode ser o nome civil. O formulário avisa isso ao lado da opção.
+
+Quando os dois nomes são iguais, o formulário mostra um só e não pergunta nada. O envio diz qual dos dois foi escolhido. O script grava essa origem numa coluna da aba `Reviews`, e, quando a origem é a conta Google, o script usa o nome da credencial e ignora o que o site mandou. O nome do histórico vem do navegador e quem mexer no código pode trocá-lo. O login garante o vínculo com a UTFPR, e a moderação confere o resto.
 
 ### 7.5 Celular
 
@@ -330,10 +335,11 @@ As fases 0 e 1 podem andar juntas.
 - Anexos no reporte e cópia do Oásis sem nota e sem dado pessoal, fora do limite de anexos.
 - Ficha da matéria como lugar do reporte e da review.
 - Trabalho em branch e pasta separadas.
+- O aluno escolhe se assina a review com o nome do histórico ou com o da conta Google (§7.4).
 
 **Minhas, para o dono conferir**
 
-- Nome do histórico como assinatura da review (§7.4).
+- Nome do histórico marcado por padrão na escolha da assinatura (§7.4).
 - Planilha nova na conta oasisutfpr@gmail.com (§8.1).
 - Limites de anexos, de texto e de volume (§6.3, §6.4, §8.4).
 - Uma review por conta, matéria e semestre, com substituição (§7.1).
