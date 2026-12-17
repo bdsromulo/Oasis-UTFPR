@@ -1,0 +1,243 @@
+import { createRequire } from "node:module";
+import { describe, expect, it } from "vitest";
+import { CATEGORIAS_GERAL, CATEGORIAS_MATERIA, LIMITES } from "../src/domain/feedback/envio";
+
+const nucleo = createRequire(import.meta.url)("../tools/apps-script/nucleo.js");
+
+const AGORA = Date.parse("2026-12-16T15:00:00Z");
+
+function envioValido(extra: Record<string, unknown> = {}) {
+  return {
+    tipo: "reporte",
+    id: "11111111-2222-3333-4444-555555555555",
+    ambiente: "producao",
+    contexto: {
+      origem: "catalogo",
+      cursoId: "si981",
+      matriz: 981,
+      materia: {
+        codigo: "BCC31A",
+        nome: "Algoritmos",
+        naMatriz: true,
+        categoria: "Obrigatória",
+        periodo: 1,
+        cargaHoraria: 60,
+        prerequisitos: ["BCC10A"],
+        equivalentes: ["BCC31B"],
+      },
+      selecao: { semestre: "2026-2" },
+      versao: "abc1234",
+      geradoEm: "2026-12-16T14:59:00.000Z",
+    },
+    categoria: "prerequisito",
+    comentario: "  O pré-requisito está errado.  ",
+    email: null,
+    anexos: [],
+    savefile: null,
+    isca: "",
+    abertoEm: AGORA - 20000,
+    enviadoEm: AGORA - 5000,
+    ...extra,
+  };
+}
+
+function base64DeBytes(n: number): string {
+  return Buffer.alloc(n, 1).toString("base64");
+}
+
+describe("sincronia com envio.ts", () => {
+  it("LIMITES_REPORTE bate com LIMITES", () => {
+    expect(JSON.parse(JSON.stringify(nucleo.LIMITES_REPORTE))).toEqual(
+      JSON.parse(JSON.stringify(LIMITES)),
+    );
+  });
+  it("categorias batem com as do site", () => {
+    expect(nucleo.CATEGORIAS_MATERIA).toEqual(CATEGORIAS_MATERIA);
+    expect(nucleo.CATEGORIAS_GERAL).toEqual(CATEGORIAS_GERAL);
+  });
+  it("tetos", () => {
+    expect(nucleo.TETO_REPORTES_HORA).toBe(30);
+    expect(nucleo.PRAZO_LIMPEZA_DIAS).toBe(30);
+  });
+});
+
+describe("validarEnvioReporte", () => {
+  const ok = (c: unknown) => nucleo.validarEnvioReporte(c, AGORA);
+
+  it("aceita um envio válido", () => {
+    expect(ok(envioValido())).toEqual({ ok: true });
+  });
+  it("aceita reporte geral com categoria geral e sem matéria", () => {
+    const c = envioValido({ categoria: "sugestao" });
+    c.contexto.materia = null as never;
+    expect(ok(c)).toEqual({ ok: true });
+  });
+  it("recusa corpo que não é objeto ou tipo errado", () => {
+    expect(ok(null).ok).toBe(false);
+    expect(ok("x").ok).toBe(false);
+    expect(ok(envioValido({ tipo: "review" })).ok).toBe(false);
+  });
+  it("devolve motivo invalido com detalhe", () => {
+    const r = ok(envioValido({ comentario: "   " }));
+    expect(r).toMatchObject({ ok: false, motivo: "invalido" });
+    expect(typeof r.detalhe).toBe("string");
+  });
+  it("recusa id vazio ou ambiente desconhecido", () => {
+    expect(ok(envioValido({ id: "" })).ok).toBe(false);
+    expect(ok(envioValido({ ambiente: "teste" })).ok).toBe(false);
+  });
+  it("mede o comentário depois do trim", () => {
+    expect(ok(envioValido({ comentario: "a".repeat(2000) + "   " })).ok).toBe(true);
+    expect(ok(envioValido({ comentario: "a".repeat(2001) })).ok).toBe(false);
+    expect(ok(envioValido({ comentario: "" })).ok).toBe(false);
+  });
+  it("categoria depende de haver matéria", () => {
+    expect(ok(envioValido({ categoria: "erro" })).ok).toBe(false);
+    expect(ok(envioValido({ categoria: "inexistente" })).ok).toBe(false);
+    const geral = envioValido({ categoria: "prerequisito" });
+    geral.contexto.materia = null as never;
+    expect(ok(geral).ok).toBe(false);
+  });
+  it("recusa código de matéria com formato inválido", () => {
+    const c = envioValido();
+    c.contexto.materia.codigo = "<script>";
+    expect(ok(c).ok).toBe(false);
+  });
+  it("valida o e-mail opcional", () => {
+    expect(ok(envioValido({ email: "aluno@alunos.utfpr.edu.br" })).ok).toBe(true);
+    expect(ok(envioValido({ email: "aluno@" })).ok).toBe(false);
+    expect(ok(envioValido({ email: "semarroba" })).ok).toBe(false);
+  });
+  it("recusa o quarto anexo", () => {
+    const a = { nome: "a.png", tipo: "image/png", bytes: 3, base64: "AQID" };
+    expect(ok(envioValido({ anexos: [a, a, a] })).ok).toBe(true);
+    expect(ok(envioValido({ anexos: [a, a, a, a] })).ok).toBe(false);
+  });
+  it("recusa tipo de anexo fora da lista, inclusive HEIC", () => {
+    const a = { nome: "foto.heic", tipo: "image/heic", bytes: 3, base64: "AQID" };
+    expect(ok(envioValido({ anexos: [a] })).ok).toBe(false);
+    expect(ok(envioValido({ anexos: [{ ...a, nome: "x.pdf", tipo: "application/pdf" }] })).ok).toBe(true);
+  });
+  it("confere o tamanho declarado e o decodificado do anexo", () => {
+    const limite = LIMITES.bytesPorAnexo;
+    const dentro = { nome: "a.png", tipo: "image/png", bytes: limite, base64: base64DeBytes(limite) };
+    expect(ok(envioValido({ anexos: [dentro] })).ok).toBe(true);
+    const declaradoGrande = { ...dentro, bytes: limite + 1 };
+    expect(ok(envioValido({ anexos: [declaradoGrande] })).ok).toBe(false);
+    const mentiroso = { nome: "a.png", tipo: "image/png", bytes: 10, base64: base64DeBytes(limite + 1) };
+    expect(ok(envioValido({ anexos: [mentiroso] })).ok).toBe(false);
+  });
+  it("recusa isca preenchida", () => {
+    expect(ok(envioValido({ isca: "http://spam" }))).toMatchObject({ ok: false, motivo: "invalido" });
+  });
+  it("recusa envio com menos de 3 segundos entre abrir e enviar", () => {
+    expect(ok(envioValido({ abertoEm: AGORA - 2999, enviadoEm: AGORA })).ok).toBe(false);
+    expect(ok(envioValido({ abertoEm: AGORA - 3000, enviadoEm: AGORA })).ok).toBe(true);
+    expect(ok(envioValido({ abertoEm: "x" })).ok).toBe(false);
+  });
+});
+
+describe("linhaDoReporte", () => {
+  it("devolve um item por coluna, com situacao novo", () => {
+    const linha = nucleo.linhaDoReporte(
+      envioValido({ email: "a@b.com" }),
+      ["https://drive/1", "https://drive/2"],
+      "https://drive/s",
+      new Date(AGORA),
+    );
+    expect(linha).toHaveLength(nucleo.COLUNAS_REPORTES.length);
+    const col = (n: string) => linha[nucleo.COLUNAS_REPORTES.indexOf(n)];
+    expect(col("situacao")).toBe("novo");
+    expect(col("id")).toBe("11111111-2222-3333-4444-555555555555");
+    expect(col("recebidoEm")).toBe("2026-12-16T15:00:00.000Z");
+    expect(col("codigo")).toBe("BCC31A");
+    expect(col("materia")).toBe("Algoritmos");
+    expect(col("categoria")).toBe("Pré-requisito");
+    expect(col("comentario")).toBe("O pré-requisito está errado.");
+    expect(col("anexos")).toBe("https://drive/1\nhttps://drive/2");
+    expect(col("savefile")).toBe("https://drive/s");
+    expect(col("selecao")).toBe('{"semestre":"2026-2"}');
+    expect(col("comoOasisMostrava")).toContain("60 h");
+    expect(col("comoOasisMostrava")).toContain("BCC10A");
+  });
+  it("aceita reporte geral sem matéria e campos vazios", () => {
+    const c = envioValido({ categoria: "erro" });
+    c.contexto.materia = null as never;
+    const linha = nucleo.linhaDoReporte(c, [], null, new Date(AGORA));
+    expect(linha).toHaveLength(nucleo.COLUNAS_REPORTES.length);
+    expect(linha[nucleo.COLUNAS_REPORTES.indexOf("codigo")]).toBe("");
+    expect(linha[nucleo.COLUNAS_REPORTES.indexOf("email")]).toBe("");
+  });
+});
+
+describe("formatarResumo", () => {
+  function linha(comentario: string, email: string | null = null) {
+    return nucleo.linhaDoReporte(
+      envioValido({ comentario, email }),
+      ["https://drive/1"],
+      null,
+      new Date(AGORA),
+    );
+  }
+  it("assunto com plural e singular", () => {
+    expect(nucleo.formatarResumo([linha("a"), linha("b")], "2026-12-16").assunto).toBe(
+      "[Oásis] Resumo de 16/12/2026 · 2 reportes",
+    );
+    expect(nucleo.formatarResumo([linha("a")], "2026-12-16").assunto).toBe(
+      "[Oásis] Resumo de 16/12/2026 · 1 reporte",
+    );
+  });
+  it("bloco com os rótulos na ordem, um por linha, e (vazio) nos campos sem valor", () => {
+    const { corpo } = nucleo.formatarResumo([linha("a"), linha("b")], "2026-12-16");
+    expect(corpo).toContain("REPORTE 1");
+    expect(corpo).toContain("REPORTE 2");
+    const rotulos = [
+      "Ambiente",
+      "Tipo",
+      "Matéria",
+      "Curso",
+      "Tela",
+      "O Oásis mostrava",
+      "Comentário",
+      "E-mail para resposta",
+      "Anexos",
+      "Cópia do Oásis",
+      "Recebido em",
+      "Versão",
+    ];
+    const bloco1 = corpo.split("REPORTE 2")[0];
+    const posicoes = rotulos.map((r) => bloco1.indexOf(`${r}: `));
+    expect(posicoes.every((p) => p >= 0)).toBe(true);
+    expect([...posicoes].sort((x, y) => x - y)).toEqual(posicoes);
+    expect(bloco1).toContain("E-mail para resposta: (vazio)");
+    expect(bloco1).toContain("Cópia do Oásis: (vazio)");
+    expect(bloco1).toContain("Anexos: https://drive/1");
+    expect(bloco1).toContain("Recebido em: 16/12/2026 12:00");
+  });
+});
+
+describe("jaRecebido", () => {
+  it("verdadeiro só quando o id já foi gravado", () => {
+    expect(nucleo.jaRecebido(["a", "b"], "b")).toBe(true);
+    expect(nucleo.jaRecebido(["a", "b"], "c")).toBe(false);
+    expect(nucleo.jaRecebido([], "c")).toBe(false);
+  });
+});
+
+describe("deveLimpar", () => {
+  const dias = (n: number) => new Date(AGORA - n * 86400000);
+  const agora = new Date(AGORA);
+  it("não limpa novo", () => {
+    expect(nucleo.deveLimpar("novo", dias(90), agora)).toBe(false);
+  });
+  it("não limpa corrigido há 29 dias", () => {
+    expect(nucleo.deveLimpar("corrigido", dias(29), agora)).toBe(false);
+  });
+  it("limpa descartado há 31 dias e corrigido há 31 dias", () => {
+    expect(nucleo.deveLimpar("descartado", dias(31), agora)).toBe(true);
+    expect(nucleo.deveLimpar("corrigido", dias(31).toISOString(), agora)).toBe(true);
+  });
+  it("sem data da situação não limpa", () => {
+    expect(nucleo.deveLimpar("corrigido", "", agora)).toBe(false);
+  });
+});
