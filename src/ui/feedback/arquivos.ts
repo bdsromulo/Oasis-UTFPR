@@ -1,0 +1,107 @@
+// Preparo dos anexos do reporte no navegador. Recusa o que o receptor não aceita,
+// reduz imagem grande e codifica em base64. Nenhum arquivo sai daqui sem o envio.
+import { LIMITES, type AnexoCodificado } from "../../domain/feedback/envio";
+
+const UM_MB = 1024 * 1024;
+const MB_POR_ANEXO = LIMITES.bytesPorAnexo / UM_MB;
+const TIPOS_REDUZIVEIS = ["image/png", "image/jpeg", "image/webp"];
+
+function ehHeic(arquivo: File): boolean {
+  return /heic|heif/i.test(arquivo.type) || /\.(heic|heif)$/i.test(arquivo.name);
+}
+
+/**
+ * Motivo para recusar o arquivo antes de qualquer leitura, ou nulo quando ele
+ * pode seguir para a redução. O tamanho final é conferido depois da redução,
+ * porque um print grande quase sempre cabe nos 5 MB em JPEG.
+ */
+export function recusaDoArquivo(arquivo: File, jaAnexados: number): string | null {
+  if (jaAnexados >= LIMITES.anexos) {
+    return `O arquivo ${arquivo.name} ficou de fora. Cabem até ${LIMITES.anexos} anexos por reporte.`;
+  }
+  if (ehHeic(arquivo)) {
+    return `O arquivo ${arquivo.name} está em HEIC, formato do iPhone que o site não aceita. Envie como JPEG ou PNG.`;
+  }
+  if (!(LIMITES.tipos as readonly string[]).includes(arquivo.type)) {
+    return `O arquivo ${arquivo.name} não é aceito. Use PNG, JPEG, WebP ou PDF.`;
+  }
+  if (arquivo.type === "application/pdf" && arquivo.size > LIMITES.bytesPorAnexo) {
+    return `O arquivo ${arquivo.name} passou de ${MB_POR_ANEXO} MB.`;
+  }
+  return null;
+}
+
+/** Mensagem para anexo que continua grande depois da redução. */
+export function recusaPorTamanho(nome: string, bytes: number): string | null {
+  return bytes > LIMITES.bytesPorAnexo ? `O arquivo ${nome} passou de ${MB_POR_ANEXO} MB.` : null;
+}
+
+async function desenharEmJpeg(bitmap: ImageBitmap, largura: number, altura: number): Promise<Blob | null> {
+  const qualidade = 0.85;
+  if (typeof OffscreenCanvas !== "undefined") {
+    const tela = new OffscreenCanvas(largura, altura);
+    const ctx = tela.getContext("2d");
+    if (!ctx) return null;
+    // JPEG não tem transparência. Fundo branco evita print com fundo preto.
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, largura, altura);
+    ctx.drawImage(bitmap, 0, 0, largura, altura);
+    return tela.convertToBlob({ type: "image/jpeg", quality: qualidade });
+  }
+  const tela = document.createElement("canvas");
+  tela.width = largura;
+  tela.height = altura;
+  const ctx = tela.getContext("2d");
+  if (!ctx) return null;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, largura, altura);
+  ctx.drawImage(bitmap, 0, 0, largura, altura);
+  return new Promise((resolver) => tela.toBlob(resolver, "image/jpeg", qualidade));
+}
+
+/**
+ * Reduz imagem PNG, JPEG ou WebP acima de 1 MB para no máximo `ladoMaximo` no
+ * maior lado, em JPEG 0,85. PDF, imagem pequena e qualquer falha do navegador
+ * devolvem o arquivo como veio. Também devolve o original quando a redução não
+ * ganha nada.
+ */
+export async function reduzirImagem(arquivo: File, ladoMaximo = 1920): Promise<Blob> {
+  if (!TIPOS_REDUZIVEIS.includes(arquivo.type) || arquivo.size <= UM_MB) return arquivo;
+  if (typeof createImageBitmap !== "function") return arquivo;
+  let bitmap: ImageBitmap | null = null;
+  try {
+    bitmap = await createImageBitmap(arquivo);
+    const escala = Math.min(1, ladoMaximo / Math.max(bitmap.width, bitmap.height));
+    const largura = Math.max(1, Math.round(bitmap.width * escala));
+    const altura = Math.max(1, Math.round(bitmap.height * escala));
+    const reduzida = await desenharEmJpeg(bitmap, largura, altura);
+    return reduzida && reduzida.size < arquivo.size ? reduzida : arquivo;
+  } catch {
+    return arquivo;
+  } finally {
+    bitmap?.close();
+  }
+}
+
+/** Nome do anexo depois da redução: imagem que virou JPEG ganha a extensão .jpg. */
+export function nomeDoAnexo(original: string, tipoOriginal: string, tipoFinal: string): string {
+  if (tipoOriginal === tipoFinal) return original;
+  const base = original.replace(/\.[^.]+$/, "");
+  return `${base}.jpg`;
+}
+
+/** Lê o arquivo como base64, sem o prefixo `data:...;base64,`. */
+export async function codificarArquivo(arquivo: Blob, nome: string): Promise<AnexoCodificado> {
+  const dataUrl = await new Promise<string>((resolver, rejeitar) => {
+    const leitor = new FileReader();
+    leitor.onload = () => resolver(String(leitor.result));
+    leitor.onerror = () => rejeitar(leitor.error ?? new Error("Falha ao ler o arquivo."));
+    leitor.readAsDataURL(arquivo);
+  });
+  return {
+    nome,
+    tipo: arquivo.type,
+    bytes: arquivo.size,
+    base64: dataUrl.slice(dataUrl.indexOf(",") + 1),
+  };
+}
