@@ -880,8 +880,59 @@ curso.
      contam como eletiva. Como nome e carga total batem, levam o ícone de ajuda da seção 8.1.
      Hoje o site as casa pelo nome e mostra a categoria da trilha, comportamento que fica
      como está por ora (pergunta 4).
-   - **Em aberto.** Só a coordenação da 978 confirma se convalida GEE7E1, GEE7F1, GEE7G1 e
-     GEE7M1 para a trilha 1137.
+   - **Em aberto até 18/12/2026.** Só a coordenação da 978 confirmava se convalida GEE7E1,
+     GEE7F1, GEE7G1 e GEE7M1 para a trilha 1137.
+
+   **Resposta da coordenação de Controle e Automação (18/12/2026).** O Prof. Marcelo de
+   Oliveira Rosa respondeu por e-mail, pela conta da coordenação.
+
+   - **Vocabulário.** "Equivale" quer dizer que o processo é automático. "Convalida" quer
+     dizer que o aluno pede por e-mail à coordenação. Com isso, os três níveis da seção 8.1
+     ganham nome oficial nos cursos do DAELT. Equivalência é o nível confirmado. Convalidação
+     é o nível que depende de pedido.
+   - **GEE7E2, GEE7F2, GEE7G2 e GEE7M2.** São convalidadas pelas versões de final 1 (GEE7E1,
+     GEE7F1, GEE7G1 e GEE7M1). O DAGEE planejou as duas versões como a mesma disciplina, com
+     formato diferente (com ou sem horas EaD). O aluno pede a convalidação manual, e isso já
+     acontece. As duas trilhas que têm essas disciplinas são a 1137, de Controle e Automação,
+     e a 1142, de Elétrica.
+   - **Por que não é automático.** A 962 declara GEE7F1 equivalente a GEE7F2. Se a 978
+     declarasse o caminho inverso, o grafo de equivalências entre matrizes teria um ciclo, e
+     a coordenação não sabe o efeito disso no sistema.
+   - **Quando pedir.** As convalidações manuais são normais nas engenharias do DAELT. O aluno
+     manda um e-mail simples à coordenação assim que a disciplina cursada aparece no
+     histórico escolar. O boletim não serve, porque o documento oficial é o histórico.
+   - **Pares de eletrônica.**
+
+     | Relação informada | Tipo |
+     |---|---|
+     | ET7GN equivale a ELT7AK (Sensores Inteligentes) | automático |
+     | ET7GN é convalidada por ELT7AM (Sensores Inteligentes) | por pedido, equivalência ainda a lançar no sistema |
+     | ET7GN é convalidada por ELT8AB | por pedido |
+     | ET7EB equivale a ELT7BN (Controle de Carga) | automático |
+     | ELT7FE é convalidada por ELEW33 e ELTE3 | por pedido, a coordenação soube desses códigos do DAELN pelo e-mail |
+
+   - **Fora da resposta.** ELT7FA (Inversores e Retificadores PWM Trifásicos), ofertada como
+     ET7BM, não foi citada.
+   - **Muitos outros casos.** O coordenador avisou que provavelmente há muitas outras
+     disciplinas no mesmo padrão e se ofereceu para tirar dúvidas.
+
+   **O que isso muda no Oásis.**
+
+   - **Equivalência que a Consulta não mostra.** A coordenação diz que ET7GN equivale a
+     ELT7AK e que ET7EB equivale a ELT7BN de forma automática. Na Consulta de Matriz da 978
+     que temos em `data/`, ELT7AK e ELT7BN não têm equivalente nenhum. Só 15 das 173
+     disciplinas da 978 trazem equivalentes. A equivalência pode estar lançada no sistema por
+     outro caminho, por exemplo do lado da matriz antiga. A regra de matrícula ("código
+     listado na matriz", seção 1) depende da Consulta, e nesses casos ela erra para menos.
+     Falta conferir no PDF da Consulta da 978 se a lista está mesmo vazia ou se o parser
+     perdeu alguma coisa. O Drive não estava acessível em 18/12/2026.
+   - **GEE7x1 e ELEW33/ELTE3 para a 978.** Saem do nível "possível" e vão para
+     "convalidação confirmada pela coordenação, por pedido". Pela regra do dono da seção 8.1,
+     a categoria continua eletiva até o pedido, com o ícone de ajuda. O texto do ícone pode
+     ficar mais firme nesses casos, porque a coordenação confirmou que convalida.
+   - **Camada de dados.** Guardar essas confirmações pede a marca de origem nas equivalências
+     (TASK-77), com três valores. Matriz oficial, convalidação confirmada pela coordenação e
+     possível por nome e carga. Nada foi gravado em `data/` ainda.
 
 ## 10. Reprodução
 
