@@ -10,6 +10,31 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-18-turmas-curitiba-design.md`
 
+## Para quem retomar
+
+Estado em 18/12/2026. Desenho e plano aprovados e enviados ao sandbox na branch
+`task-80-turmas-curitiba`. Nenhuma tarefa foi executada. Comece pela Task 1.
+
+- **Leia antes.** `REPOSITORIO.md`, o §6 de `docs/superpowers/plans/2026-12-10-roadmap-expansao.md`,
+  o bloco da TASK-80 em `Tasks.md` e o desenho citado acima.
+- **Mapa de endpoints do Portal.** Fica na branch `pesquisa/portal-do-aluno`, que já está no
+  sandbox e ainda não entrou na `main`. Leia com
+  `git show sandbox/pesquisa/portal-do-aluno:docs/pesquisa/portal-do-aluno-endpoints.md`. A lista
+  pública de cursos por câmpus está no mesmo commit, em `docs/pesquisa/portal-cursos-por-campus.json`.
+- **HTML de exemplo.** Os cinco HTML de 2026/2 que servem de base para a fixture ficam fora do
+  repositório, no acervo do dono, em `J:/Meu Drive/Oásis UTFPR/Turmas Abertas HTML/2026-2/`
+  (`bsi.html`, `eng-comp.html`, `eng-controle.html`, `eng-eletronica.html`,
+  `eng-mecatronica.html`). Sem acesso a essa pasta, peça os arquivos ao dono. Nunca faça commit
+  deles.
+- **Acervo.** Os scripts acham o acervo pela variável `OASIS_MATERIAL` (`tools/material.py`).
+- **Correção das aulas negativas.** O desenho cita `src/domain/motor/aulasOferta.ts`. Ele existe
+  só na branch local `task-91-regras-oferta`, que ainda não foi enviada. Esta tarefa não depende
+  dele, porque o leitor preserva o valor publicado.
+- **Ambiente conferido.** Python 3.14, pytest 9 e BeautifulSoup 4.14 já instalados na máquina do
+  dono. Playwright não está instalado e só entra com aval dele (Task 6).
+- **O que só o dono faz.** Aprovar a instalação do Playwright, fazer o login no Portal, baixar os
+  PDFs da conferência e autorizar envio ao sandbox ou merge na `main`.
+
 ## Global Constraints
 
 - Commits autorados só pelo dono, sem `Co-Authored-By` nem crédito de IA. Mensagens em português no padrão `tipo(escopo): descrição (TASK-80)`.

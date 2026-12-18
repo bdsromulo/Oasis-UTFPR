@@ -1,6 +1,7 @@
 # Base de turmas ofertadas do Câmpus Curitiba (TASK-80)
 
-Desenho de 18/12/2026, feito com o dono a partir da TASK-91. Status: aguarda aprovação.
+Desenho de 18/12/2026, feito com o dono a partir da TASK-91. Aprovado pelo dono em 18/12/2026.
+Plano de implementação em `docs/superpowers/plans/2026-12-18-turmas-curitiba.md`.
 
 ## 1. Intenção
 

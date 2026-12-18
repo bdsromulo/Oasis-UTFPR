@@ -533,7 +533,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 - **TASK-80 — Todas as Turmas Abertas do Câmpus Curitiba:**
   - **Registrado em 10/12/2026.** Onda 3. Depende de G2 (caminho de captação) e G3 (pastas de `data/`). Faz parte do marco G4.
-  - **Em Andamento desde 18/12/2026**, na branch `task-80-turmas-curitiba`. O dono decidiu adiantar a tarefa antes dos marcos G2 e G3. Só Curitiba, coleta pelo navegador com o login do dono. Desenho em `docs/superpowers/specs/2026-12-18-turmas-curitiba-design.md`, aguardando aprovação.
+  - **Em Andamento desde 18/12/2026**, na branch `task-80-turmas-curitiba`. O dono decidiu adiantar a tarefa antes dos marcos G2 e G3. Só Curitiba, coleta pelo navegador com o login do dono. Desenho em `docs/superpowers/specs/2026-12-18-turmas-curitiba-design.md`, aprovado pelo dono em 18/12/2026. Plano em `docs/superpowers/plans/2026-12-18-turmas-curitiba.md`, com seis tarefas. Nenhuma foi executada. Quem retomar começa pela seção "Para quem retomar" do plano.
   - **O que fazer.** Captar a relação de Turmas Abertas de todos os cursos de Curitiba pelo caminho escolhido na TASK-74, com o parser de turmas generalizado e `validate_turmas_estrutura.py` com 0 erros. Ofertas de cursos sem matriz no Oásis entram só como oferta. Absorve a TASK-55 se o crawler for o caminho escolhido.
   - **Zona de arquivos.** `tools/parse_turmas_pdf.py`, `tools/validate_turmas*.py`, `data/ofertas/curitiba/**`.
 
