@@ -444,6 +444,20 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Pendente
 
+- **TASK-91 — Validar o reporte de verdade antes de integrar o formulário nativo:**
+  - **Registrado em 18/12/2026.** O receptor do Apps Script foi publicado no passo D2 e o endereço entrou em `src/domain/feedback/receptor.ts` na branch `task-65-formulario-nativo`. A branch está no sandbox só como branch, fora da `main` do sandbox e da produção. Falta o dono testar.
+  - **Como testar.** Na pasta da branch, rodar `npm run build` e `npm run preview` e abrir `http://localhost:4173/`.
+    - Abrir a ficha de uma matéria e enviar um reporte com uma imagem anexa, a cópia do Oásis ligada e o comentário `=1+1 teste de reporte`.
+    - Enviar um segundo reporte pelo botão flutuante "Reportar ou sugerir".
+  - **O que conferir.**
+    - A aba `Reportes` da planilha tem as duas linhas com a situação "novo".
+    - O comentário aparece como texto, e não como o número 2.
+    - A pasta "Oásis UTFPR · Anexos de reportes" tem a imagem e a cópia.
+    - A cópia não tem nome, RA, CR nem notas.
+    - O resumo chega por e-mail às 7h do dia seguinte.
+    - No celular, o voltar do Android fecha a ficha e o formulário um de cada vez, inclusive durante "Abrindo a ficha". O visual fica certo em 390px e 1366px, nos dois temas.
+  - **Depois.** Com tudo certo, o dono autoriza a integração na `main` do sandbox (TASK-65, Tarefa 12). O teste de login (D1, Tarefa 11) segue à parte.
+
 #### Épico TASK-69 — Inclusão entre cursos, todos os câmpus, curso de Design e promoção do redesign
 
 > Mapa, linha do tempo, marcos de aprovação e protocolo de sessões paralelas em
