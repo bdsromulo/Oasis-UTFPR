@@ -68,6 +68,24 @@ describe("formulário de reporte", () => {
     expect(form).toContain("limparSavefile(");
   });
 
+  it("trava todos os campos durante o envio, para nenhuma correção ficar de fora", () => {
+    // O estado dos campos não muda, então o rascunho continua intacto se o envio falhar.
+    const inicio = form.indexOf("<fieldset disabled={enviando}");
+    expect(inicio).toBeGreaterThan(-1);
+    const fim = form.lastIndexOf("</fieldset>", form.indexOf("<footer"));
+    const travado = form.slice(inicio, fim);
+    for (const campo of ['type="radio"', "<textarea", 'type="file"', 'type="checkbox"', 'type="email"']) {
+      expect(travado, campo).toContain(campo);
+    }
+  });
+
+  it("explica a falha do envio sem jargão", () => {
+    const mensagens = form.slice(form.indexOf("const MENSAGEM_FALHA"), form.indexOf("};", form.indexOf("const MENSAGEM_FALHA")));
+    expect(mensagens).not.toMatch(/receptor/i);
+    expect(mensagens).toContain("O envio não funcionou agora.");
+    expect(mensagens).toContain("Não deu para aceitar o reporte.");
+  });
+
   it("guarda o que foi digitado quando o envio falha e oferece o e-mail", () => {
     expect(form).toContain("Tentar de novo");
     expect(form).toContain("EMAIL_CONTATO");

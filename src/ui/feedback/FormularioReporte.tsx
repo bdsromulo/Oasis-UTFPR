@@ -57,8 +57,8 @@ const ROTULO_ORIGEM: Record<TelaOrigem, string> = {
 
 const MENSAGEM_FALHA: Record<Exclude<MotivoFalha, "teto">, string> = {
   rede: "Não conseguimos enviar. Confira a conexão e tente de novo.",
-  servidor: "O receptor dos reportes não respondeu como esperado. Tente de novo em alguns minutos.",
-  invalido: "O receptor recusou o reporte. Confira os campos e tente de novo.",
+  servidor: "O envio não funcionou agora. Tente de novo em alguns minutos.",
+  invalido: "Não deu para aceitar o reporte. Confira os campos e tente de novo.",
 };
 
 /** Id do reporte. O fallback cobre o site aberto por http, como no teste pelo IP da rede. */
@@ -419,159 +419,163 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
 
         <ContextoTravado contexto={contexto} />
 
-        <fieldset>
-          <legend className="mb-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-            {contexto.materia ? "Tipo do problema" : "Do que se trata"}
-          </legend>
-          <div className="space-y-1.5">
-            {categorias.map((c) => (
-              <label
-                key={c.id}
-                className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-zinc-200 px-3 py-2 text-sm transition-colors hover:bg-zinc-50 has-[:checked]:border-zinc-900 has-[:checked]:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800/60 dark:has-[:checked]:border-zinc-200 dark:has-[:checked]:bg-zinc-800/60"
+        {/* Durante o envio nada fica editável. Uma correção feita agora não iria
+            no reporte. O que foi digitado continua aqui se o envio falhar. */}
+        <fieldset disabled={enviando} className="min-w-0 space-y-5 disabled:opacity-60">
+          <fieldset>
+            <legend className="mb-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              {contexto.materia ? "Tipo do problema" : "Do que se trata"}
+            </legend>
+            <div className="space-y-1.5">
+              {categorias.map((c) => (
+                <label
+                  key={c.id}
+                  className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-zinc-200 px-3 py-2 text-sm transition-colors hover:bg-zinc-50 has-[:checked]:border-zinc-900 has-[:checked]:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800/60 dark:has-[:checked]:border-zinc-200 dark:has-[:checked]:bg-zinc-800/60"
+                >
+                  <input
+                    type="radio"
+                    name={`${ids}-categoria`}
+                    value={c.id}
+                    checked={categoria === c.id}
+                    onChange={() => setCategoria(c.id)}
+                    className="h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-100"
+                  />
+                  <span>{c.rotulo}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div>
+            <label htmlFor={idComentario} className="mb-2 block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              Comentário
+            </label>
+            <textarea
+              id={idComentario}
+              value={comentario}
+              onChange={(e) => setComentario(e.target.value)}
+              maxLength={LIMITES.comentario}
+              rows={5}
+              aria-required="true"
+              aria-describedby={idContador}
+              placeholder={
+                contexto.materia
+                  ? "O que está diferente do que você sabe da matéria?"
+                  : "Conte o que aconteceu ou o que você sugere."
+              }
+              className={`${CLASSE_CAMPO} resize-y`}
+            />
+            <p id={idContador} className={`mt-1 text-right ${CLASSE_DICA}`}>
+              {comentario.length} de {LIMITES.comentario}
+            </p>
+          </div>
+
+          <div>
+            <p className="mb-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">Anexos (opcional)</p>
+            <div ref={botaoAnexarRef} className="flex flex-wrap items-center gap-3">
+              <Botao
+                variante="sutil"
+                onClick={() => entradaArquivoRef.current?.click()}
+                desabilitado={preparando || anexos.length >= LIMITES.anexos}
+                classe="min-h-11"
               >
+                <IconImage className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Anexar print ou PDF</span>
+              </Botao>
+              {preparando && <CarregadorPontos rotulo="Preparando o anexo" classe="text-zinc-500" />}
+            </div>
+            <input
+              ref={entradaArquivoRef}
+              type="file"
+              multiple
+              accept={LIMITES.tipos.join(",")}
+              aria-describedby={idDicaAnexo}
+              onChange={(e) => void aoEscolherArquivos(e.target.files)}
+              className="hidden"
+            />
+            <div id={idDicaAnexo} className={`mt-2 space-y-0.5 ${CLASSE_DICA}`}>
+              <p>Até {LIMITES.anexos} arquivos em PNG, JPEG, WebP ou PDF, com até 5 MB cada.</p>
+              <p>Antes de anexar, apague ou cubra seu nome e RA no print ou no documento.</p>
+            </div>
+            {avisosAnexo.length > 0 && (
+              <ul role="alert" className="mt-2 space-y-1 text-sm text-red-700 dark:text-red-300">
+                {avisosAnexo.map((a, i) => (
+                  <li key={i} className="break-words">{a}</li>
+                ))}
+              </ul>
+            )}
+            {anexos.length > 0 && (
+              <ul className="mt-2 divide-y divide-zinc-200 rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+                {anexos.map((a) => (
+                  <li key={a.chave} className="flex items-center gap-2 pl-3">
+                    <span className="min-w-0 flex-1 truncate text-sm">{a.anexo.nome}</span>
+                    <span className={`shrink-0 ${CLASSE_DICA}`}>{tamanhoLegivel(a.anexo.bytes)}</span>
+                    <button
+                      type="button"
+                      onClick={() => removerAnexo(a.chave)}
+                      aria-label={`Remover ${a.anexo.nome}`}
+                      className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+                    >
+                      <IconX className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          {props.gerarSavefile && (
+            <div>
+              <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-sm">
                 <input
-                  type="radio"
-                  name={`${ids}-categoria`}
-                  value={c.id}
-                  checked={categoria === c.id}
-                  onChange={() => setCategoria(c.id)}
-                  className="h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-100"
+                  type="checkbox"
+                  checked={incluirCopia}
+                  onChange={(e) => setIncluirCopia(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-100"
                 />
-                <span>{c.rotulo}</span>
+                <span>Incluir uma cópia do meu Oásis para reproduzir o erro (sem nome, RA e notas)</span>
               </label>
-            ))}
+              {copia && copia.motivos.length === 0 && (
+                <p className={`ml-7 ${CLASSE_DICA}`}>
+                  A cópia leva suas matérias e semestres. Fica numa pasta privada e é apagada junto com os
+                  anexos.
+                </p>
+              )}
+              {copia && copia.motivos.length > 0 && (
+                <div role="alert" className="ml-7 mt-1 text-sm text-zinc-700 dark:text-zinc-300">
+                  <p className="flex gap-2 font-medium">
+                    <IconWarning className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                    <span>A cópia do Oásis não vai neste reporte. O resto pode ser enviado.</span>
+                  </p>
+                  <ul className="ml-6 mt-1 list-disc space-y-0.5 text-xs text-zinc-600 dark:text-zinc-400">
+                    {copia.motivos.map((m) => (
+                      <li key={m}>{m}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+
+          <div>
+            <label htmlFor={idEmail} className="mb-2 block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              E-mail para resposta (opcional)
+            </label>
+            <input
+              id={idEmail}
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              aria-describedby={idDicaEmail}
+              className={CLASSE_CAMPO}
+            />
+            <p id={idDicaEmail} className={`mt-1 ${CLASSE_DICA}`}>
+              Serve só para responder você. Nunca é publicado.
+            </p>
           </div>
         </fieldset>
-
-        <div>
-          <label htmlFor={idComentario} className="mb-2 block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-            Comentário
-          </label>
-          <textarea
-            id={idComentario}
-            value={comentario}
-            onChange={(e) => setComentario(e.target.value)}
-            maxLength={LIMITES.comentario}
-            rows={5}
-            aria-required="true"
-            aria-describedby={idContador}
-            placeholder={
-              contexto.materia
-                ? "O que está diferente do que você sabe da matéria?"
-                : "Conte o que aconteceu ou o que você sugere."
-            }
-            className={`${CLASSE_CAMPO} resize-y`}
-          />
-          <p id={idContador} className={`mt-1 text-right ${CLASSE_DICA}`}>
-            {comentario.length} de {LIMITES.comentario}
-          </p>
-        </div>
-
-        <div>
-          <p className="mb-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">Anexos (opcional)</p>
-          <div ref={botaoAnexarRef} className="flex flex-wrap items-center gap-3">
-            <Botao
-              variante="sutil"
-              onClick={() => entradaArquivoRef.current?.click()}
-              desabilitado={preparando || anexos.length >= LIMITES.anexos}
-              classe="min-h-11"
-            >
-              <IconImage className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Anexar print ou PDF</span>
-            </Botao>
-            {preparando && <CarregadorPontos rotulo="Preparando o anexo" classe="text-zinc-500" />}
-          </div>
-          <input
-            ref={entradaArquivoRef}
-            type="file"
-            multiple
-            accept={LIMITES.tipos.join(",")}
-            aria-describedby={idDicaAnexo}
-            onChange={(e) => void aoEscolherArquivos(e.target.files)}
-            className="hidden"
-          />
-          <div id={idDicaAnexo} className={`mt-2 space-y-0.5 ${CLASSE_DICA}`}>
-            <p>Até {LIMITES.anexos} arquivos em PNG, JPEG, WebP ou PDF, com até 5 MB cada.</p>
-            <p>Antes de anexar, apague ou cubra seu nome e RA no print ou no documento.</p>
-          </div>
-          {avisosAnexo.length > 0 && (
-            <ul role="alert" className="mt-2 space-y-1 text-sm text-red-700 dark:text-red-300">
-              {avisosAnexo.map((a, i) => (
-                <li key={i} className="break-words">{a}</li>
-              ))}
-            </ul>
-          )}
-          {anexos.length > 0 && (
-            <ul className="mt-2 divide-y divide-zinc-200 rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
-              {anexos.map((a) => (
-                <li key={a.chave} className="flex items-center gap-2 pl-3">
-                  <span className="min-w-0 flex-1 truncate text-sm">{a.anexo.nome}</span>
-                  <span className={`shrink-0 ${CLASSE_DICA}`}>{tamanhoLegivel(a.anexo.bytes)}</span>
-                  <button
-                    type="button"
-                    onClick={() => removerAnexo(a.chave)}
-                    aria-label={`Remover ${a.anexo.nome}`}
-                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
-                  >
-                    <IconX className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        {props.gerarSavefile && (
-          <div>
-            <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-sm">
-              <input
-                type="checkbox"
-                checked={incluirCopia}
-                onChange={(e) => setIncluirCopia(e.target.checked)}
-                className="mt-0.5 h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-100"
-              />
-              <span>Incluir uma cópia do meu Oásis para reproduzir o erro (sem nome, RA e notas)</span>
-            </label>
-            {copia && copia.motivos.length === 0 && (
-              <p className={`ml-7 ${CLASSE_DICA}`}>
-                A cópia leva suas matérias e semestres. Fica numa pasta privada e é apagada junto com os
-                anexos.
-              </p>
-            )}
-            {copia && copia.motivos.length > 0 && (
-              <div role="alert" className="ml-7 mt-1 text-sm text-zinc-700 dark:text-zinc-300">
-                <p className="flex gap-2 font-medium">
-                  <IconWarning className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-                  <span>A cópia do Oásis não vai neste reporte. O resto pode ser enviado.</span>
-                </p>
-                <ul className="ml-6 mt-1 list-disc space-y-0.5 text-xs text-zinc-600 dark:text-zinc-400">
-                  {copia.motivos.map((m) => (
-                    <li key={m}>{m}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        )}
-
-        <div>
-          <label htmlFor={idEmail} className="mb-2 block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-            E-mail para resposta (opcional)
-          </label>
-          <input
-            id={idEmail}
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            aria-describedby={idDicaEmail}
-            className={CLASSE_CAMPO}
-          />
-          <p id={idDicaEmail} className={`mt-1 ${CLASSE_DICA}`}>
-            Serve só para responder você. Nunca é publicado.
-          </p>
-        </div>
 
         {/* Isca contra robôs. Fica fora da tela, longe do leitor de tela e do Tab. */}
         <div aria-hidden="true" className="absolute -left-[9999px] top-0 h-px w-px overflow-hidden">
