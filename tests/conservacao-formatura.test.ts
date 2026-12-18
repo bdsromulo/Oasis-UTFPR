@@ -208,17 +208,16 @@ describe.skipIf(HISTORICOS.length === 0)("fidelidade ao Quadro Resumo (acervo lo
 
     // --- a projeção fecha sem deixar requisito em aberto ---
     //
-    // Quem já integralizou tudo é exceção conhecida: o motor devolve zero
-    // semestres e `semestreFormatura: null`, e a tela imprime "—" no lugar da
-    // data. É o BUG-06 — comportamento errado, mas de exibição, e assertar
-    // "fecha" aqui reprovaria o teste por um defeito já rastreado noutro lugar.
-    // Quando o BUG-06 for corrigido, esta condição pode cair.
-    const jaIntegralizou = sim.horasRestantes === 0 && sim.semestres.length === 0;
-    if (!jaIntegralizou) {
-      expect(
-        sim.semestreFormatura,
-        `matriz ${perfil.matriz}: projeção fecha dentro do horizonte`,
-      ).toBeTruthy();
+    // Quem já integralizou tudo não tem semestre a projetar. Desde o BUG-06 o
+    // motor diz isso com `cursoIntegralizado`, e a tela mostra "Integralizado"
+    // em vez de um traço. Os dois jeitos de fechar valem, e não fechar falha.
+    expect(
+      sim.semestreFormatura !== null || sim.cursoIntegralizado,
+      `matriz ${perfil.matriz}: projeção fecha dentro do horizonte ou o curso já está integralizado`,
+    ).toBe(true);
+    if (sim.cursoIntegralizado) {
+      expect(sim.semestres, `matriz ${perfil.matriz}: integralizado sem semestre`).toEqual([]);
+      expect(sim.horasRestantes, `matriz ${perfil.matriz}: integralizado sem hora a cumprir`).toBe(0);
     }
     expect(
       sim.requisitos.filter((r) => !r.atendido).map((r) => `${r.id} ${r.cumprido}/${r.exigido}`),

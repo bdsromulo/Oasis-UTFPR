@@ -853,8 +853,17 @@ export function TelaSimuladorFormatura(props: {
             Formatura estimada
           </span>
           <div className="mt-1 font-display text-2xl font-bold text-utfpr-600 dark:text-utfpr-400">
-            {resultado.semestreFormatura ? formatarSemestre(resultado.semestreFormatura) : "—"}
+            {resultado.semestreFormatura
+              ? formatarSemestre(resultado.semestreFormatura)
+              : resultado.cursoIntegralizado
+                ? "Integralizado"
+                : "—"}
           </div>
+          {resultado.cursoIntegralizado && (
+            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+              Todas as exigências cumpridas
+            </span>
+          )}
           {resultado.semestreFormatura && (
             <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
               {formatarSemestreExtenso(resultado.semestreFormatura)} ·{" "}
@@ -986,6 +995,14 @@ export function TelaSimuladorFormatura(props: {
         </div>
 
         <div className="space-y-3">
+          {/* BUG-06: sem esta linha, quem já cumpriu tudo via a seção vazia. */}
+          {resultado.cursoIntegralizado && (
+            <Card>
+              <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
+                Nenhum semestre a projetar. O histórico já cumpre todas as exigências da matriz.
+              </p>
+            </Card>
+          )}
           {resultado.semestres.map((s, i) => {
             const ultimo = i === resultado.semestres.length - 1;
             const ofertaDoSemestre = ofertas.find((o) => o.semestre === s.semestre);
