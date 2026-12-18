@@ -1010,6 +1010,11 @@ dono confirmar.
 | A7 | Controle 978 | GEE7A2 ← GEE7A1 e GEE7E6 ← GEE7E5, da trilha 1137, ficaram fora da resposta de 18/12/2026 |
 | A8 | Todos os cursos novos | Pares de mesmo nome e carga entre matrizes novas, sem declaração. Sem contar códigos antigos e casos já respondidos, são 9 na 981, 3 na 962, 8 na 968, 1 na 973 e 8 na 978. A regra 3 já os trata. A confirmação da coordenação deixaria o ícone de ajuda mais firme |
 
+Prioridade do dono, 18/12/2026. O foco são as matrizes novas e os cursos de matriz única.
+Os achados de matriz antiga (A3, A4, A5) saem da lista. A convalidação entre matérias novas
+(A7, A8) fica em aberto, tratada pela regra 3. A6 se resolveu pelos dados (seção 10.5). Nenhum
+e-mail sai agora. A1 e A2 ficam anotados em `perguntas-coordenacoes.md`.
+
 ### 10.5 Achados internos, sem pergunta
 
 - **Nomes embaralhados.** Cerca de 50 códigos têm o nome com palavras fora de ordem em uma das
@@ -1020,6 +1025,9 @@ dono confirmar.
 - **Carga que conta na trilha.** Quando a equivalente declarada tem carga diferente, como
   ICSD41 (45h) cumprida por ELTE2 (60h), não sabemos qual carga soma nas horas da trilha. Dá
   para conferir em histórico, sem perguntar à coordenação.
+- **Versões EaD na 973.** MEC7AP e MEC7AQ têm a carga toda a distância e são as versões EaD de
+  MEC7AF e MEC7AJ, no conjunto 1121. Só as presenciais abrem hoje. Convém o app tratar cada
+  par como alternativa, para não somar as duas na trilha.
 - **Design 976.** Não teve achado.
 
 ## 11. Reprodução
