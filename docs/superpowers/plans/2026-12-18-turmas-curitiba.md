@@ -13,7 +13,17 @@
 ## Para quem retomar
 
 Estado em 18/12/2026. Desenho e plano aprovados e enviados ao sandbox na branch
-`task-80-turmas-curitiba`. A Task 1 foi implementada em 18/12/2026. Comece pela Task 2.
+`task-80-turmas-curitiba`. As Tasks 1 a 5 foram implementadas em 18/12/2026, com 49 testes
+em `tools/tests/`. Falta a Task 6, que precisa do dono para instalar o Playwright, fazer o
+login e baixar os PDFs. Desvios do texto abaixo, já aplicados no código.
+  - O leitor recebeu página sem disciplina como válida (curso sem turma vira lista vazia,
+    como pede o §6.1 do desenho). Página sem o título de Turmas Abertas segue recusada.
+  - `comparar_com_pdf` aceita diferença de até 0,005 nas aulas do cabeçalho, porque
+    `parse_turmas_pdf.py` arredonda para duas casas. Com 1e-6, o CSX41 apareceria em toda rodada.
+  - `validar_estrutura` trata duas salas no mesmo horário como aviso quando a turma traz a
+    lista `professores` e há um professor por sala. Os JSON do PDF não mudam de resultado.
+  - O coletor ganhou `parametros_semestre` e `gravar_atomico`, com testes. Arquivo pela
+    metade nunca fica na rodada, e rodar de novo no mesmo dia retoma.
 
 - **Leia antes.** `REPOSITORIO.md`, o §6 de `docs/superpowers/plans/2026-12-10-roadmap-expansao.md`,
   o bloco da TASK-80 em `Tasks.md` e o desenho citado acima.
