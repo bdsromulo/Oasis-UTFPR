@@ -351,6 +351,45 @@ describe("simulação de formatura", () => {
     }
   });
 
+  /**
+   * BUG-06: quem já cumpriu tudo não tem semestre a projetar, e o motor
+   * devolvia o mesmo `semestreFormatura: null` de quem não fecha no horizonte.
+   * A tela não tinha como separar os dois casos e mostrava um traço.
+   */
+  it("reconhece o curso integralizado sem semestre a projetar", () => {
+    const aprovadas = new Set<string>(
+      matriz.disciplinas.filter((d) => d.conjunto === null).map((d) => d.codigo),
+    );
+    const perfil = perfilFake({
+      aprovadas,
+      resumoConjuntos: [
+        conjunto("1159", "Segundo Estrato", 360, 360),
+        conjunto("1161", "Optativas Do Ciclo De Humanidades", 135, 135),
+        conjunto("1164", "Desenvolvimento Baseado Em Plataformas", 90, 120),
+        conjunto("1165", "Banco De Dados", 90, 120),
+        conjunto("1171", "Sistemas Embarcados E Robótica", 90, 105),
+      ],
+      resumoGeral: {
+        obrigatorias: { total: 2005, aprovada: 2005, faltante: 0 },
+        optativas: { total: 840, aprovada: 840, faltante: 0 },
+        eletivas: { total: 105, aprovada: 105, faltante: 0 },
+      },
+    });
+    const r = simularFormatura(perfil, matriz, ofertas, { ritmo: 5, semestreInicial: "2026-2" });
+    expect(r.semestres).toEqual([]);
+    expect(r.horasRestantes).toBe(0);
+    expect(r.cursoIntegralizado).toBe(true);
+  });
+
+  it("não chama de integralizado quem ainda tem semestre pela frente", () => {
+    const r = simularFormatura(perfilFimDeCurso(), matriz, ofertas, {
+      ritmo: 5,
+      semestreInicial: "2026-2",
+    });
+    expect(r.semestres.length).toBeGreaterThan(0);
+    expect(r.cursoIntegralizado).toBe(false);
+  });
+
   it("sem histórico, projeta o curso inteiro a partir do zero", () => {
     const r = simularFormatura(null, matriz, ofertas, { ritmo: 6, semestreInicial: "2026-2" });
     expect(r.semestres.length).toBeGreaterThan(4);

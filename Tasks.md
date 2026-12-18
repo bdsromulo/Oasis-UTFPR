@@ -814,7 +814,16 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - Publicado em `main` (merge de `fix/mobile-gating-pre-checkin`).
 
 ### Em Revisão
-*(nenhum no momento)*
+- **BUG-06 — Quem já integralizou o curso não recebe data de formatura, recebe um traço:**
+  - **Medido (2026-08-16)** com histórico real da matriz 844, 10º período, 68 disciplinas cursadas. O Quadro Resumo do Portal confirma que **nada falta**: obrigatórias 3460/3460 `faltante: 0`, optativas 270/270, eletivas 90/90.
+  - **O que o motor devolve:** `semestreFormatura: null`, `semestres: []`, `horasRestantes: 0`, e **todos os requisitos com `atendido: true`**. Ou seja, o motor sabe que está tudo cumprido — ele só não tem um semestre projetado para chamar de formatura, porque não há nada a projetar.
+  - **O que a aluna vê:** em `TelaSimuladorFormatura.tsx`, `Formatura estimada` cai no ramo `: "—"` e o subtítulo com o semestre por extenso não renderiza. A pessoa mais perto de colar grau recebe a tela **menos** informativa da plataforma — um traço, sem nenhuma explicação.
+  - **Testado em ritmos 4, 6 e 8 e horizontes 24 e 40:** o resultado é idêntico em todos. Não é questão de horizonte curto; é o caso "conjunto vazio" não tratado.
+  - **Correção sugerida:** tratar `horasRestantes === 0 && semestres.length === 0` como estado próprio — "curso integralizado" — em vez de deixá-lo cair no mesmo ramo de "não fecha". São situações opostas exibidas igual.
+  - **Cobertura:** `tests/conservacao-formatura.test.ts` reconhece o caso e o isenta da asserção de fechamento, com a exceção comentada e apontando para este bug. Ao corrigir, remover a exceção.
+  - **Corrigido em 18/12/2026**, na branch `bug-06-curso-integralizado`. O motor ganhou `cursoIntegralizado` em `ResultadoSimulacao`, verdadeiro quando a projeção fecha sem nenhum semestre a projetar. A tela do Simulador mostra "Integralizado" com "Todas as exigências cumpridas" no lugar do traço, e a linha do tempo diz que não há semestre a projetar. `semestreFormatura` continua null nesse caso, porque não existe semestre para nomear.
+  - **Testes.** Dois casos novos em `tests/simulador-formatura.test.ts`, um perfil sintético da 981 com tudo cumprido e um de fim de curso que não pode ser chamado de integralizado. A exceção de `tests/conservacao-formatura.test.ts` caiu. O teste agora exige que a projeção feche ou que o curso esteja integralizado. Com o acervo do Drive, a concluinte da 844 cai no caso novo e passa. As duas falhas que sobram com o acervo completo já existiam na main do sandbox (o BUG-02 na 962 e a soma de optativas de um histórico da 973).
+  - **Pendência.** Conferir a tela no navegador com o histórico da concluinte da 844, nos dois temas e em 390px.
 
 ### Em Andamento
 - **TASK-68 — Simulador de Formatura: matéria pedida entra além do mínimo, aviso de excedente e três ações por matéria:**
@@ -831,14 +840,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Promoção à produção (10/12/2026).** Coordenada pela TASK-70, no épico TASK-69. É lá que o dono separa o que falta e entra antes da promoção do que vira tarefa própria.
 
 ### Pendente
-- **BUG-06 — Quem já integralizou o curso não recebe data de formatura, recebe um traço:**
-  - **Medido (2026-08-16)** com histórico real da matriz 844, 10º período, 68 disciplinas cursadas. O Quadro Resumo do Portal confirma que **nada falta**: obrigatórias 3460/3460 `faltante: 0`, optativas 270/270, eletivas 90/90.
-  - **O que o motor devolve:** `semestreFormatura: null`, `semestres: []`, `horasRestantes: 0`, e **todos os requisitos com `atendido: true`**. Ou seja, o motor sabe que está tudo cumprido — ele só não tem um semestre projetado para chamar de formatura, porque não há nada a projetar.
-  - **O que a aluna vê:** em `TelaSimuladorFormatura.tsx`, `Formatura estimada` cai no ramo `: "—"` e o subtítulo com o semestre por extenso não renderiza. A pessoa mais perto de colar grau recebe a tela **menos** informativa da plataforma — um traço, sem nenhuma explicação.
-  - **Testado em ritmos 4, 6 e 8 e horizontes 24 e 40:** o resultado é idêntico em todos. Não é questão de horizonte curto; é o caso "conjunto vazio" não tratado.
-  - **Correção sugerida:** tratar `horasRestantes === 0 && semestres.length === 0` como estado próprio — "curso integralizado" — em vez de deixá-lo cair no mesmo ramo de "não fecha". São situações opostas exibidas igual.
-  - **Cobertura:** `tests/conservacao-formatura.test.ts` reconhece o caso e o isenta da asserção de fechamento, com a exceção comentada e apontando para este bug. Ao corrigir, remover a exceção.
-
 - **BUG-05 — Situação e Simulador exibem números diferentes para o mesmo bloco de trilhas (BSI 806):**
   - **Medido (2026-08-16)** com histórico real da 806, na `main` e no sandbox — não é regressão, já está em produção.
   - **O aluno vê três números para a mesma pergunta.** Na tela **Situação**, somando trilha a trilha: **315h** (cada trilha capada no próprio piso de 90h por `prog()`, em `motor/situacao.ts`). No `blocoOptativo` do mesmo painel e no **Simulador**: **450h**, o agregado bruto do conjunto 934. O Portal, por sua vez, valida **345h** das 450h cursadas (`conj 934 exig=345 cursAprov=450 valid=345`).
