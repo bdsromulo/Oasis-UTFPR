@@ -10,6 +10,15 @@ outras fontes públicas. Ausência de horário é aviso, pois é legítima em TC
 componentes EaD; domínio inválido ou dois locais distintos no mesmo slot são
 erros. Repetições idênticas de um horário são preservadas: o PDF oficial as
 repete quando a turma tem mais de um professor.
+
+Exceção dos locais distintos (TASK-80). O HTML de Turmas Abertas traz a lista de
+professores da turma (campo ``professores``) e, quando a turma é dividida, uma sala
+por docente no mesmo horário. Em 2026/2 são ICSX10 S73 e S74 e ELT76F S21. Com a
+lista presente e no máximo um local por professor no slot, o caso vira aviso. Sem
+a lista (JSON do PDF ou do Grade na Hora), a regra antiga continua valendo.
+
+A lógica fica em ``validar_estrutura``, usada também pela publicação de rodada
+(``parse_turmas_html.py``). A CLI imprime o mesmo de antes.
 """
 
 import json
@@ -20,30 +29,26 @@ from pathlib import Path
 
 SEDES_VALIDAS = {"Centro", "Ecoville", "Neoville"}
 TURNOS_VALIDOS = {"M", "T", "N"}
+MSG_DISCIPLINAS_INVALIDAS = "campo disciplinas ausente ou inválido"
 
 
 def erro(erros: list[str], mensagem: str) -> None:
     erros.append(mensagem)
 
 
-def main() -> int:
-    if len(sys.argv) != 2:
-        print("Uso: py -3 tools/validate_turmas_estrutura.py <turmas.json>")
-        return 2
+def validar_estrutura(dados: dict) -> tuple[list[str], list[str]]:
+    """Devolve (erros, avisos) das invariantes estruturais de uma oferta."""
+    erros, avisos, _ = _validar(dados)
+    return erros, avisos
 
-    caminho = Path(sys.argv[1])
-    try:
-        dados = json.loads(caminho.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        print(f"ERRO: não foi possível ler {caminho}: {exc}")
-        return 2
 
+def _validar(dados: dict) -> tuple[list[str], list[str], tuple[int, int, int]]:
+    """Como ``validar_estrutura``, devolvendo também (disciplinas, turmas, horários)."""
     erros: list[str] = []
     avisos: list[str] = []
-    disciplinas = dados.get("disciplinas")
+    disciplinas = dados.get("disciplinas") if isinstance(dados, dict) else None
     if not isinstance(disciplinas, list):
-        print("ERROS: 1\n  !! campo disciplinas ausente ou inválido")
-        return 1
+        return [MSG_DISCIPLINAS_INVALIDAS], [], (0, 0, 0)
 
     codigos_disciplina: set[str] = set()
     total_turmas = 0
@@ -111,7 +116,14 @@ def main() -> int:
                     f"{tag}: {len(horarios)} horários para {esperadas:g} aulas semanais presenciais"
                 )
 
-            slots: dict[tuple[int, str, int], tuple[object, object]] = {}
+            professores = turma.get("professores")
+            n_professores = len(professores) if isinstance(professores, list) else 0
+            # Locais distintos por slot, na ordem em que aparecem.
+            locais_por_slot: dict[tuple[int, str, int], list[tuple[object, object]]] = {}
+            # Contagem da regra antiga: cada horário cujo local difere do anterior
+            # no mesmo slot conta um erro.
+            trocas_por_slot: dict[tuple[int, str, int], int] = {}
+            ultimo_local: dict[tuple[int, str, int], tuple[object, object]] = {}
             for horario in horarios:
                 total_horarios += 1
                 dia = horario.get("dia")
@@ -130,12 +142,49 @@ def main() -> int:
                 if isinstance(dia, int) and turno in TURNOS_VALIDOS and isinstance(aula, int):
                     slot = (dia, turno, aula)
                     local = (horario.get("sede"), horario.get("sala"))
-                    if slot in slots and slots[slot] != local:
+                    if slot in ultimo_local and ultimo_local[slot] != local:
+                        trocas_por_slot[slot] = trocas_por_slot.get(slot, 0) + 1
+                    ultimo_local[slot] = local
+                    vistos = locais_por_slot.setdefault(slot, [])
+                    if local not in vistos:
+                        vistos.append(local)
+
+            for slot, trocas in trocas_por_slot.items():
+                dia, turno, aula = slot
+                locais = locais_por_slot[slot]
+                if n_professores >= len(locais):
+                    salas = ", ".join(str(sala) for _, sala in locais)
+                    avisos.append(
+                        f"{tag}: {len(locais)} salas no slot {dia}{turno}{aula} ({salas}),"
+                        f" uma por professor"
+                    )
+                else:
+                    for _ in range(trocas):
                         erro(erros, f"{tag}: locais diferentes no slot {dia}{turno}{aula}")
-                    slots[slot] = local
+
+    return erros, avisos, (len(disciplinas), total_turmas, total_horarios)
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print("Uso: py -3 tools/validate_turmas_estrutura.py <turmas.json>")
+        return 2
+
+    caminho = Path(sys.argv[1])
+    try:
+        dados = json.loads(caminho.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"ERRO: não foi possível ler {caminho}: {exc}")
+        return 2
+
+    if not isinstance(dados.get("disciplinas") if isinstance(dados, dict) else None, list):
+        print(f"ERROS: 1\n  !! {MSG_DISCIPLINAS_INVALIDAS}")
+        return 1
+
+    erros, avisos, (n_disciplinas, total_turmas, total_horarios) = _validar(dados)
 
     print(f"arquivo: {caminho}")
-    print(f"disciplinas: {len(disciplinas)} | turmas: {total_turmas} | horários: {total_horarios}")
+    print(f"disciplinas: {n_disciplinas} | turmas: {total_turmas} | horários: {total_horarios}")
     print(f"ERROS: {len(erros)}")
     for mensagem in erros:
         print("  !!", mensagem)
