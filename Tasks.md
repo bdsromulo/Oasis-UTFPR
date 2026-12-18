@@ -129,6 +129,33 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Semestres anteriores:** documentar que as ofertas passadas são alimentadas a partir dos dados do **Grade na Hora**, e não do Portal.
   - Reaproveitar a estrutura visual de `TelaSobre.tsx` (seções numeradas, `Card`, `Badge`) para manter coerência entre as páginas institucionais.
 
+- **TASK-70 — Promover o redesign de sobriedade e a TASK-68 à produção:**
+  - **Registrado em 10/12/2026.** Onda 1. Depende de G0. Termina no marco G1.
+  - **Situação.** A `main` do sandbox tem 16 commits que a produção não tem. São as fases 1 e 2 e parte das fases 3 e 4 da TASK-67, o guia de interface e a TASK-68.
+  - **O que fazer.** (1) Repassar com o dono o que falta da TASK-67 (arrastar para fechar, service worker, privacidade, termos, capturas em Como usar, momento de conclusão e troca da fonte) e separar o que entra antes da promoção do que vira tarefa própria. (2) Rodar o checklist do §13 de `docs/GUIA-INTERFACE.md`, `npm test -- --run`, `npm run build` e o teto de bundle. (3) Conferir o beta nas três situações do §8 do plano do redesign, que são celular real, PC de laboratório e CPU limitada a 6x. (4) Com o aval do dono, promover pelo `REPOSITORIO.md` §7, com `git merge sandbox/main` no clone da produção. (5) Mover TASK-67 e TASK-68 para Concluída e reescrever Novidades.
+  - **Zona de arquivos.** `src/ui/**` exceto `src/ui/telas/Checkin.tsx`, e `src/ui/novidades.ts`.
+  - **Preparação em 12/12/2026 (branch `task-70-preparar-promocao`).** O dono definiu o corte. Sobe tudo o que está na `main` do sandbox, com a TASK-71 e a TASK-86. Ficam de fora a fase de inclusão e a prévia de grade com professores. Feito: Design citado em Como usar, Gestão da Informação e README, roadmap do Sobre sem os itens de inclusão e Novidades reescrita. Falta o dono validar no beta e autorizar o merge na produção.
+  - **Ajuste antes da promoção (12/12/2026).** O dono achou um caso no Simulador. Trocar a Humanidades de 2027.1 por Metropolização, que só abre em semestre par, levava a escolhida para 2027.2 e punha outra de Humanidades em 2027.1, com 45h de excedente. O preenchimento automático passou a descontar as horas das matérias pedidas que ainda vão entrar. O aviso de Novidades ficou só com o botão Fechar.
+  - **Prévia de grade incluída (12/12/2026).** O dono mudou o corte e a TASK-87 entra no pacote. O roadmap do Sobre a dá como entregue, e a escolha de professor segue planejada.
+  - **Pronto quando.** A produção serve o redesign e o dono aprovou no beta.
+  - **Promovida à produção em 13/12/2026**, por fast-forward da `main` do sandbox. Status corrigido no Tasks.md em 18/12/2026.
+
+- **TASK-68 — Simulador de Formatura: matéria pedida entra além do mínimo, aviso de excedente e três ações por matéria:**
+  - Spec em `docs/superpowers/specs/2026-11-19-simulador-fixadas-excedente-design.md`. Branch `simulador-fixadas-excedente`.
+  - Caso real (matriz 981): Humanidades 90/135 com Presença Africana fixada; Planejamento de Carreira (60h) era recusado com "a categoria dela fecha sem ela". Matéria pedida (quero cursar ou presa a semestre) agora entra com a categoria fechada, e o excedente aparece como aviso e no cartão da categoria.
+  - Ações por matéria: excluir (X, entra na lista de exclusão), tirar deste semestre (veto, não exclui) e trocar (a trocada só é vetada naquele semestre). Todas com "Desfazer".
+  - Fora do escopo: o plano automático continua cursando só o mínimo.
+  - **Promovida à produção em 13/12/2026**, por fast-forward da `main` do sandbox. Status corrigido no Tasks.md em 18/12/2026.
+
+- **TASK-67 — Redesign de sobriedade (visual, acessibilidade e desempenho em PC fraco):**
+  - Plano completo, diagnóstico e status por item em `docs/superpowers/plans/2026-11-18-redesign-sobriedade.md`.
+  - Fase 1 feita na branch `redesign-sobriedade`. Fundação visual, varredura de efeitos caros e de vícios visuais, cabeçalho em uma linha, barra de abas no rodapé do celular, controle segmentado único, faixa de semestre recolhível, "Desfazer" em remoções e esqueleto de carregamento no `index.html`.
+  - Fase 2 feita (duas levas): Resumo do Impacto em lista, paleta baixa, avisos neutros, cartões `rounded-xl`, ícones 1,5, menu de comandos Ctrl+K.
+  - Fase 3 feita em parte: ofertas por curso sob demanda (JS inicial 414 para 247 KiB gzip), `content-visibility` nas listas longas, avaliação sem envio duplo. Faltam arrastar para fechar e service worker.
+  - Fase 4 em parte: transição curta entre abas. Faltam privacidade, termos, capturas em "Como usar", momento de conclusão e a decisão da fonte, que dependem do dono.
+  - **Promoção à produção (10/12/2026).** Coordenada pela TASK-70, no épico TASK-69. É lá que o dono separa o que falta e entra antes da promoção do que vira tarefa própria.
+  - **Promovida à produção em 13/12/2026**, por fast-forward da `main` do sandbox. Status corrigido no Tasks.md em 18/12/2026.
+
 #### Segurança e Privacidade (Hardening)
 - **Auto-hospedagem de Fontes (Zero CDN Externo):** Substituição do `<link>` do Google Fonts por pacotes `@fontsource` empacotados no bundle (`Outfit` + `Plus Jakarta Sans`), eliminando a única requisição de rede externa e o vazamento de IP/referer ao Google — coerência real com o discurso de privacidade absoluta.
 - **Content-Security-Policy no Build de Produção:** Plugin do Vite injeta uma CSP restritiva (`default-src 'self'`, sem `unsafe-eval`) apenas no build, calculando automaticamente o hash SHA-256 do script inline de tema para nunca dessincronizar. Verificada em runtime (fontes, worker do pdf.js e script anti-flicker sem violações).
@@ -174,7 +201,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 - **TASK-86 — Matéria cancelada no semestre em curso:**
   - **Registrado em 12/12/2026.** O Portal mantém a matéria cancelada em "Disciplinas Matriculadas", com a situação "Cancelado" no lugar de "Cursando". O Oásis ignorava a situação, presumia a aprovação e tirava a matéria da grade do semestre seguinte. O formato foi confirmado em um histórico real, que fica fora do repositório.
   - **Entregue.** A regra fica em `src/domain/motor/matriculas.ts` e vale para a aprovação presumida, a elegibilidade, o Catálogo e o progresso da grade. Como é aplicada na hora de usar o dado, vale para históricos já importados. O quadro Matérias em curso mostra a cancelada em vermelho, desmarcada, com o texto "Matéria Cancelada", e pede para desmarcar o que foi cancelado depois da emissão do PDF. A leitura das cursadas passou a aceitar "Cancelada". Testes em `tests/materia-cancelada.test.ts`.
-  - **Pendência.** Promover à produção.
+  - **Promovida à produção em 13/12/2026**, junto da TASK-70.
 
 - **TASK-85 — Roadmap da página Sobre atualizado:**
   - **Registrado em 11/12/2026.** O roadmap parava em 5 de agosto, com a matriz 708 como único item futuro.
@@ -463,16 +490,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Entregue nesta task.** O roadmap, os blocos TASK-70 a TASK-84 e o apontamento em `CLAUDE.md`, `AGENTS.md` e `REPOSITORIO.md` §5.
   - **Pronto quando.** O dono aprova o roadmap e as decisões D1 a D6 do §3 dele, e a data entra na tabela do §4.
   - **Absorve.** TASK-52 (inclusão e eletivas), e liga TASK-55 e TASK-63 (captação) à TASK-74.
-
-- **TASK-70 — Promover o redesign de sobriedade e a TASK-68 à produção:**
-  - **Registrado em 10/12/2026.** Onda 1. Depende de G0. Termina no marco G1.
-  - **Situação.** A `main` do sandbox tem 16 commits que a produção não tem. São as fases 1 e 2 e parte das fases 3 e 4 da TASK-67, o guia de interface e a TASK-68.
-  - **O que fazer.** (1) Repassar com o dono o que falta da TASK-67 (arrastar para fechar, service worker, privacidade, termos, capturas em Como usar, momento de conclusão e troca da fonte) e separar o que entra antes da promoção do que vira tarefa própria. (2) Rodar o checklist do §13 de `docs/GUIA-INTERFACE.md`, `npm test -- --run`, `npm run build` e o teto de bundle. (3) Conferir o beta nas três situações do §8 do plano do redesign, que são celular real, PC de laboratório e CPU limitada a 6x. (4) Com o aval do dono, promover pelo `REPOSITORIO.md` §7, com `git merge sandbox/main` no clone da produção. (5) Mover TASK-67 e TASK-68 para Concluída e reescrever Novidades.
-  - **Zona de arquivos.** `src/ui/**` exceto `src/ui/telas/Checkin.tsx`, e `src/ui/novidades.ts`.
-  - **Preparação em 12/12/2026 (branch `task-70-preparar-promocao`).** O dono definiu o corte. Sobe tudo o que está na `main` do sandbox, com a TASK-71 e a TASK-86. Ficam de fora a fase de inclusão e a prévia de grade com professores. Feito: Design citado em Como usar, Gestão da Informação e README, roadmap do Sobre sem os itens de inclusão e Novidades reescrita. Falta o dono validar no beta e autorizar o merge na produção.
-  - **Ajuste antes da promoção (12/12/2026).** O dono achou um caso no Simulador. Trocar a Humanidades de 2027.1 por Metropolização, que só abre em semestre par, levava a escolhida para 2027.2 e punha outra de Humanidades em 2027.1, com 45h de excedente. O preenchimento automático passou a descontar as horas das matérias pedidas que ainda vão entrar. O aviso de Novidades ficou só com o botão Fechar.
-  - **Prévia de grade incluída (12/12/2026).** O dono mudou o corte e a TASK-87 entra no pacote. O roadmap do Sobre a dá como entregue, e a escolha de professor segue planejada.
-  - **Pronto quando.** A produção serve o redesign e o dono aprovou no beta.
 
 - **TASK-71 — Curso de Design, matriz 976 (Câmpus Curitiba):**
   - **Registrado em 10/12/2026.** Onda 1. Depende de G0. Termina no marco GD. Roda em paralelo com a TASK-70, porque as zonas não se cruzam.
@@ -833,18 +850,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Pendência.** Promover à produção.
 
 ### Em Andamento
-- **TASK-68 — Simulador de Formatura: matéria pedida entra além do mínimo, aviso de excedente e três ações por matéria:**
-  - Spec em `docs/superpowers/specs/2026-11-19-simulador-fixadas-excedente-design.md`. Branch `simulador-fixadas-excedente`.
-  - Caso real (matriz 981): Humanidades 90/135 com Presença Africana fixada; Planejamento de Carreira (60h) era recusado com "a categoria dela fecha sem ela". Matéria pedida (quero cursar ou presa a semestre) agora entra com a categoria fechada, e o excedente aparece como aviso e no cartão da categoria.
-  - Ações por matéria: excluir (X, entra na lista de exclusão), tirar deste semestre (veto, não exclui) e trocar (a trocada só é vetada naquele semestre). Todas com "Desfazer".
-  - Fora do escopo: o plano automático continua cursando só o mínimo.
-- **TASK-67 — Redesign de sobriedade (visual, acessibilidade e desempenho em PC fraco):**
-  - Plano completo, diagnóstico e status por item em `docs/superpowers/plans/2026-11-18-redesign-sobriedade.md`.
-  - Fase 1 feita na branch `redesign-sobriedade`. Fundação visual, varredura de efeitos caros e de vícios visuais, cabeçalho em uma linha, barra de abas no rodapé do celular, controle segmentado único, faixa de semestre recolhível, "Desfazer" em remoções e esqueleto de carregamento no `index.html`.
-  - Fase 2 feita (duas levas): Resumo do Impacto em lista, paleta baixa, avisos neutros, cartões `rounded-xl`, ícones 1,5, menu de comandos Ctrl+K.
-  - Fase 3 feita em parte: ofertas por curso sob demanda (JS inicial 414 para 247 KiB gzip), `content-visibility` nas listas longas, avaliação sem envio duplo. Faltam arrastar para fechar e service worker.
-  - Fase 4 em parte: transição curta entre abas. Faltam privacidade, termos, capturas em "Como usar", momento de conclusão e a decisão da fonte, que dependem do dono.
-  - **Promoção à produção (10/12/2026).** Coordenada pela TASK-70, no épico TASK-69. É lá que o dono separa o que falta e entra antes da promoção do que vira tarefa própria.
+*(nenhuma no momento)*
 
 ### Pendente
 - **BUG-05 — Situação e Simulador exibem números diferentes para o mesmo bloco de trilhas (BSI 806):**
