@@ -20,6 +20,7 @@ import {
 } from "../../domain/motor/fluxograma";
 import { descricaoDoCurso } from "../../domain/cursos";
 import { nomeLegivel } from "../textos";
+import { useAbrirFicha } from "../feedback/abrirFicha";
 import {
   limitarZoom,
   passouDoLimiar,
@@ -106,6 +107,10 @@ function caminhoAresta(a: NoFluxo, b: NoFluxo): string {
   return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
 }
 
+/** Botões que flutuam sobre o canvas com um bloco selecionado. Mesmo estilo e alvo de 44px. */
+const CLASSE_BOTAO_DO_CANVAS =
+  "min-h-11 rounded-xl border border-zinc-200 bg-white px-4 font-display text-xs font-bold text-zinc-800 shadow-sm transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 cursor-pointer";
+
 export function TelaFluxograma(props: {
   matriz: Matriz;
   ofertas?: OfertaSemestre[];
@@ -116,6 +121,7 @@ export function TelaFluxograma(props: {
   const [abaBoard, setAbaBoard] = useState<AbaBoard>("obrigatorias");
   const [busca, setBusca] = useState("");
   const [selecionado, setSelecionado] = useState<string | null>(null);
+  const abrirFicha = useAbrirFicha();
   const [zoom, setZoom] = useState(0.72);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -157,6 +163,7 @@ export function TelaFluxograma(props: {
     abaBoard === "obrigatorias" ? boardObr : abaBoard === "opcoes" ? boardOpc : boardTri;
 
   const nosPorId = useMemo(() => new Map(board.nos.map((n) => [n.id, n])), [board]);
+  const noSelecionado = selecionado ? nosPorId.get(selecionado) ?? null : null;
 
   // ao trocar de board, o pan/seleção do anterior não faz mais sentido
   useEffect(() => {
@@ -624,16 +631,28 @@ export function TelaFluxograma(props: {
           })}
         </div>
 
-        {/* Flutua no canvas em vez de entrar na barra de cima. Lá ele quebrava linha
-            no celular, empurrava o canvas e o toque seguinte caía em outro bloco. */}
+        {/* Flutuam no canvas em vez de entrar na barra de cima. Lá eles quebravam linha
+            no celular, empurravam o canvas e o toque seguinte caía em outro bloco.
+            O toque no bloco seleciona a cadeia, então a ficha (TASK-65) abre por aqui. */}
         {selecionado && (
-          <button
-            type="button"
-            onClick={() => setSelecionado(null)}
-            className="absolute right-3 top-3 z-10 min-h-11 rounded-xl border border-zinc-200 bg-white px-4 font-display text-xs font-bold text-zinc-800 shadow-sm transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-          >
-            Limpar cadeia
-          </button>
+          <div className="absolute right-3 top-3 z-10 flex gap-2">
+            {noSelecionado && (
+              <button
+                type="button"
+                onClick={() => abrirFicha(noSelecionado.codigo, "fluxograma")}
+                className={CLASSE_BOTAO_DO_CANVAS}
+              >
+                Ver ficha
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setSelecionado(null)}
+              className={CLASSE_BOTAO_DO_CANVAS}
+            >
+              Limpar cadeia
+            </button>
+          </div>
         )}
 
         {/* dica de navegação */}

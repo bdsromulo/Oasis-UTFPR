@@ -1091,14 +1091,15 @@ function Aplicacao() {
           grupo: GRUPO_DISCIPLINAS,
           rotulo: nomeLegivel(d.nome),
           codigo: d.codigo,
-          executar: abrirCatalogo(d.codigo),
+          // A ficha (TASK-65) abre por cima da aba atual, sem trocar de tela.
+          executar: irPara(() => abrirFicha(d.codigo, "outra")),
         });
       }
     }
     return lista;
     // Os setters do React são estáveis e abrirNovidades só chama um deles.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dentroDaPlataforma, perfil, matriz, temaEscuroAtivo, preferencias]);
+  }, [dentroDaPlataforma, perfil, matriz, temaEscuroAtivo, preferencias, abrirFicha]);
 
   // A barra de abas do celular existe sempre que a pessoa está dentro da
   // plataforma. As telas de material do projeto têm o próprio "Voltar".

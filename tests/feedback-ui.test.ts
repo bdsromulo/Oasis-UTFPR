@@ -175,3 +175,45 @@ describe("ficha da matéria", () => {
     expect(app).not.toContain("limparSavefile");
   });
 });
+
+describe("ficha aberta das telas", () => {
+  // Desenho §5.1. Onde o toque no nome está livre, o nome abre a ficha. Onde o
+  // toque já faz outra coisa, "Ver ficha" entra no que esse toque já mostra.
+  const TELAS = [
+    "src/ui/telas/Catalogo.tsx",
+    "src/ui/telas/Situacao.tsx",
+    "src/ui/telas/TelaSimuladorFormatura.tsx",
+    "src/ui/telas/TelaFluxograma.tsx",
+    "src/ui/telas/PossoCursar.tsx",
+    "src/ui/telas/LayoutGNH.tsx",
+    "src/ui/telas/Grade.tsx",
+  ];
+
+  it.each(TELAS)("%s pede a ficha pelo provedor", (caminho) => {
+    expect(fonte(caminho)).toContain("useAbrirFicha(");
+  });
+
+  it("põe Ver ficha ao lado de Limpar cadeia no fluxograma", () => {
+    const tela = fonte("src/ui/telas/TelaFluxograma.tsx");
+    expect(tela).toContain("Ver ficha");
+    expect(tela).toContain('abrirFicha(noSelecionado.codigo, "fluxograma")');
+  });
+
+  it("põe Ver ficha dentro do cartão expandido de Matérias abertas, fora do elemento que expande", () => {
+    const tela = fonte("src/ui/telas/PossoCursar.tsx");
+    expect(tela).toContain("Ver ficha");
+    // O cabeçalho que expande vai do role="button" até o fim dele. "Ver ficha"
+    // só aparece depois do {expandido && (.
+    const expansor = tela.indexOf('role="button"');
+    const painel = tela.indexOf("{expandido && (");
+    expect(expansor).toBeGreaterThan(-1);
+    expect(painel).toBeGreaterThan(expansor);
+    expect(tela.indexOf("Ver ficha")).toBeGreaterThan(painel);
+  });
+
+  it("abre a ficha pelo comando de disciplina do Ctrl+K", () => {
+    const app = fonte("src/ui/App.tsx");
+    expect(app).not.toContain("abrirCatalogo(d.codigo)");
+    expect(app).toContain('abrirFicha(d.codigo, "outra")');
+  });
+});
