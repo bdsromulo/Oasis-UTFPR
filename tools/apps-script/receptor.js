@@ -58,7 +58,7 @@ function receberReporte(corpo) {
     var aba = abaReportes();
     if (!aba) return { ok: false, motivo: "servidor", detalhe: "rode configurar() antes" };
 
-    // Reenvio do mesmo id: confirma sem gravar de novo. Fica antes do teto para o reenvio
+    // Reenvio do mesmo id. Confirma sem gravar de novo. Fica antes do teto para o reenvio
     // de um reporte já aceito nunca ser tratado como excesso.
     var ultima = aba.getLastRow();
     var ids = ultima > 1 ? aba.getRange(2, 1, ultima - 1, 1).getValues().map(function (l) { return String(l[0]); }) : [];
@@ -101,12 +101,19 @@ function receberReporte(corpo) {
 /** Marca a data da situação sozinha quando o dono muda a coluna situacao. */
 function onEdit(e) {
   var aba = e && e.range ? e.range.getSheet() : null;
-  if (!aba || aba.getName() !== ABA_REPORTES || e.range.getRow() < 2) return;
-  var colSituacao = COLUNAS_REPORTES.indexOf("situacao") + 1;
-  if (e.range.getColumn() !== colSituacao) return;
-  var colData = COLUNAS_REPORTES.indexOf("situacaoEm") + 1;
-  var valor = e.range.getValue();
-  aba.getRange(e.range.getRow(), colData).setValue(valor === "novo" || valor === "" ? "" : new Date().toISOString());
+  if (!aba || aba.getName() !== ABA_REPORTES) return;
+  // Colar ou arrastar a situação em várias linhas chega como um intervalo só.
+  // Cada linha editada ganha a própria data, e não só a de cima.
+  var intervalo = {
+    linha: e.range.getRow(),
+    coluna: e.range.getColumn(),
+    linhas: e.range.getNumRows(),
+    colunas: e.range.getNumColumns(),
+  };
+  var marcas = marcasDeSituacao(intervalo, e.range.getValues(), new Date());
+  marcas.forEach(function (m) {
+    aba.getRange(m.linha, m.coluna).setValue(m.valor);
+  });
 }
 
 function pastaDaPlanilha() {

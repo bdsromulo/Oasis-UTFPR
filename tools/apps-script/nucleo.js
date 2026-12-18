@@ -324,6 +324,31 @@ function jaRecebido(idsGravados, id) {
   return idsGravados.indexOf(id) >= 0;
 }
 
+/**
+ * Datas da situação depois de uma edição na aba Reportes. Vale para uma célula
+ * e para um intervalo colado ou arrastado, com uma ou várias colunas.
+ * `intervalo` traz linha, coluna, linhas e colunas, contadas a partir de 1 como
+ * no Apps Script. `valores` são os valores do intervalo depois da edição.
+ * Devolve uma marca por linha editada abaixo do cabeçalho, com a célula de
+ * situacaoEm e a data. "novo" ou situação vazia apagam a data.
+ */
+function marcasDeSituacao(intervalo, valores, agora) {
+  var colSituacao = COLUNAS_REPORTES.indexOf("situacao") + 1;
+  var colData = COLUNAS_REPORTES.indexOf("situacaoEm") + 1;
+  var deslocamento = colSituacao - intervalo.coluna;
+  if (deslocamento < 0 || deslocamento >= intervalo.colunas) return [];
+  var iso = new Date(paraMs(agora)).toISOString();
+  var marcas = [];
+  for (var i = 0; i < intervalo.linhas; i++) {
+    var linha = intervalo.linha + i;
+    if (linha < 2) continue;
+    var valor = valores[i] ? valores[i][deslocamento] : "";
+    var situacao = valor === null || valor === undefined ? "" : String(valor).trim();
+    marcas.push({ linha: linha, coluna: colData, valor: situacao === "novo" || situacao === "" ? "" : iso });
+  }
+  return marcas;
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     LIMITES_REPORTE: LIMITES_REPORTE,
@@ -337,6 +362,7 @@ if (typeof module !== "undefined") {
     formatarResumo: formatarResumo,
     deveLimpar: deveLimpar,
     jaRecebido: jaRecebido,
+    marcasDeSituacao: marcasDeSituacao,
     paraMs: paraMs,
   };
 }

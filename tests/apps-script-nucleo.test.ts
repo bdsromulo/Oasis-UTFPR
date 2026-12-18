@@ -310,3 +310,61 @@ describe("deveLimpar", () => {
     expect(nucleo.deveLimpar("corrigido", "", agora)).toBe(false);
   });
 });
+
+describe("marcasDeSituacao", () => {
+  // Colunas da aba Reportes contadas a partir de 1, como no Apps Script.
+  const COL_SITUACAO = nucleo.COLUNAS_REPORTES.indexOf("situacao") + 1;
+  const COL_DATA = nucleo.COLUNAS_REPORTES.indexOf("situacaoEm") + 1;
+  const ISO = new Date(AGORA).toISOString();
+  const intervalo = (linha: number, coluna: number, linhas: number, colunas: number) => ({
+    linha,
+    coluna,
+    linhas,
+    colunas,
+  });
+
+  it("marca a data de uma célula da situação", () => {
+    expect(nucleo.marcasDeSituacao(intervalo(5, COL_SITUACAO, 1, 1), [["corrigido"]], AGORA)).toEqual([
+      { linha: 5, coluna: COL_DATA, valor: ISO },
+    ]);
+  });
+
+  it("marca cada linha de um intervalo colado ou arrastado na coluna da situação", () => {
+    const valores = [["corrigido"], ["descartado"], ["novo"], [""]];
+    expect(nucleo.marcasDeSituacao(intervalo(3, COL_SITUACAO, 4, 1), valores, AGORA)).toEqual([
+      { linha: 3, coluna: COL_DATA, valor: ISO },
+      { linha: 4, coluna: COL_DATA, valor: ISO },
+      { linha: 5, coluna: COL_DATA, valor: "" },
+      { linha: 6, coluna: COL_DATA, valor: "" },
+    ]);
+  });
+
+  it("acha a situação dentro de um intervalo de várias colunas", () => {
+    const larguraAntes = 2;
+    const linha = (situacao: string) => ["x", "y", situacao, "z"];
+    const valores = [linha("corrigido"), linha("novo")];
+    const r = nucleo.marcasDeSituacao(
+      intervalo(10, COL_SITUACAO - larguraAntes, 2, 4),
+      valores,
+      AGORA,
+    );
+    expect(r).toEqual([
+      { linha: 10, coluna: COL_DATA, valor: ISO },
+      { linha: 11, coluna: COL_DATA, valor: "" },
+    ]);
+  });
+
+  it("pula o cabeçalho quando o intervalo começa na linha 1", () => {
+    const valores = [["situacao"], ["corrigido"]];
+    expect(nucleo.marcasDeSituacao(intervalo(1, COL_SITUACAO, 2, 1), valores, AGORA)).toEqual([
+      { linha: 2, coluna: COL_DATA, valor: ISO },
+    ]);
+  });
+
+  it("não marca nada quando o intervalo não passa pela situação", () => {
+    expect(nucleo.marcasDeSituacao(intervalo(2, 1, 3, 2), [["a", "b"], ["c", "d"], ["e", "f"]], AGORA)).toEqual(
+      [],
+    );
+    expect(nucleo.marcasDeSituacao(intervalo(2, COL_SITUACAO + 1, 1, 1), [["x"]], AGORA)).toEqual([]);
+  });
+});

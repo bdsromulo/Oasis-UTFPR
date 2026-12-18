@@ -64,7 +64,7 @@ A cópia do Oásis é o arquivo que o aluno pode anexar ao reporte. Ela fica na 
 
 - Cada reporte entra como uma linha na aba `Reportes` com a situação "novo".
 - Todo dia às 7h, se chegou reporte novo, vai um e-mail para oasisutfpr@gmail.com com o assunto `[Oásis] Resumo de DD/MM/AAAA · N reportes`. Sem novidade, não vai e-mail.
-- Quando você muda a coluna `situacao` para "corrigido" ou "descartado", o script anota a data em `situacaoEm` sozinho.
+- Quando você muda a coluna `situacao` para "corrigido" ou "descartado", o script anota a data em `situacaoEm` sozinho. Vale também para várias linhas de uma vez, coladas ou arrastadas.
 - Todo dia às 3h, o script manda para a lixeira os anexos e a cópia dos reportes "corrigido" ou "descartado" há mais de 30 dias e apaga esses links da planilha.
 - O teto é de 30 reportes por hora. Passou disso, o site mostra que o envio está fechado e oferece o e-mail.
 - O mesmo reporte enviado duas vezes grava uma linha só.
