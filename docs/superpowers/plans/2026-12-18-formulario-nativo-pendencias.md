@@ -1,6 +1,6 @@
 # Formulário nativo, pendências menores da fase 1
 
-Lista dos achados menores das revisões da fase 1 (TASK-65) que ficaram para depois. Nenhum impede a integração na `main` do sandbox. A validação do reporte real é a TASK-91 e vem antes de tudo aqui.
+Lista dos achados menores das revisões da fase 1 (TASK-65) que ficaram para depois. Nenhum impede a integração na `main` do sandbox. A validação do reporte real é a TASK-94 e vem antes de tudo aqui.
 
 Branch `task-65-formulario-nativo`. Plano em `docs/superpowers/plans/2026-12-17-formulario-nativo-fase-1.md`. Desenho em `docs/superpowers/specs/2026-12-17-formulario-nativo-design.md`. Leia `docs/GUIA-INTERFACE.md` antes de mexer em tela.
 

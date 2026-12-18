@@ -444,7 +444,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Pendente
 
-- **TASK-91 — Validar o reporte de verdade antes de integrar o formulário nativo:**
+- **TASK-94 — Validar o reporte de verdade antes de integrar o formulário nativo:**
   - **Registrado em 18/12/2026.** O receptor do Apps Script foi publicado no passo D2 e o endereço entrou em `src/domain/feedback/receptor.ts` na branch `task-65-formulario-nativo`. A branch está no sandbox só como branch, fora da `main` do sandbox e da produção. Falta o dono testar.
   - **Como testar.** Na pasta da branch, rodar `npm run build` e `npm run preview` e abrir `http://localhost:4173/`.
     - Abrir a ficha de uma matéria e enviar um reporte com uma imagem anexa, a cópia do Oásis ligada e o comentário `=1+1 teste de reporte`.
