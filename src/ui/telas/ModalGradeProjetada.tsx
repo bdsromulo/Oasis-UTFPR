@@ -3,6 +3,7 @@
 // legenda. Os horários vêm da oferta-espelho (semestre
 // passado de mesma paridade), então a tela diz que são prováveis.
 import { useEffect, useMemo, useRef } from "react";
+import { useContarJanela } from "../hooks/useContarJanela";
 import type { Horario } from "../../domain/tipos";
 import { chaveSlot, horariosUnicos, type ItemGrade } from "../../domain/motor/grade";
 import { faixaDoSlot } from "../../domain/horarios";
@@ -63,6 +64,7 @@ export function ModalGradeProjetada(props: {
 }) {
   const { aberto, onFechar } = props;
   useCamadaHistorico(aberto, onFechar, "gradeProjetada");
+  useContarJanela(aberto, "grade-projetada");
 
   // Foco do teclado: entra no modal ao abrir, fica preso nele enquanto está
   // aberto e volta para quem o abriu ao fechar. Sem isso o Tab continuava

@@ -142,6 +142,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-92 — Medição de telas e cursos no GoatCounter:**
+  - **Registrado em 18/12/2026.** O painel do GoatCounter só mostrava o carregamento do site em "/". A troca de tela muda apenas o estado do React e o endereço nunca muda, então não dava para saber quais telas eram abertas nem de quais cursos eram os alunos.
+  - **Entregue.** Cada tela vai como caminho virtual (`/checkin`, `/situacao/painel`, `/situacao/catalogo`, `/situacao/trilhas`, `/planejamento/cursar`, `/planejamento/grade`, `/simulador`, `/match`, `/sobre`, `/como-usar`, `/gestao-informacao`). O curso vai como evento `curso/<id>` e a forma de entrada como `entrada/historico` ou `entrada/modo-livre`, uma vez por visita e de novo se mudar. Antes do check-in nada disso é enviado. Configurações, Novidades, Grade mágica e Grade projetada contam como `janela/<nome>` ao abrir. O endereço do navegador continua igual. O texto do Sobre passou a dizer o que é contado. O módulo fica em `src/ui/telemetria.ts`, com testes em `tests/telemetria.test.ts`. Desenho em `docs/superpowers/specs/2026-12-18-medicao-telas-design.md`.
+  - **Limites.** O GoatCounter não reconhece a mesma pessoa em dias diferentes, então o número por curso conta visitas e não alunos distintos. O beta tira o GoatCounter do HTML, então nada aparece no painel antes da promoção.
+  - **Pendência.** Conferir o painel do GoatCounter depois da promoção à produção.
+
 - **TASK-90 — Matéria já aprovada no quadro de matérias em curso e fim do aviso de horas a mais:**
   - **Registrado em 13/12/2026.** Um aluno matriculado em 8 matérias via 7 no quadro, porque a matéria de meio semestre já tinha saído como aprovada em "Disciplinas Matriculadas". Ele também recebia avisos de 15h e 30h a mais em 2º Estrato e Humanidades sem ter cursado nada nesses ciclos, só pelo tamanho das matérias que a projeção escolhe.
   - **Entregue.** A matéria já aprovada aparece no quadro marcada, travada e com o texto "Já aprovada", e entra na contagem. O Simulador não gera mais aviso de horas a mais em nenhuma categoria. O número continua no cartão do requisito, e os avisos de horas que faltam e de pedidos não atendidos seguem iguais. Testes em `tests/materia-aprovada-na-matricula.test.ts` e `tests/simulador-fixadas-excedente.test.ts`.
