@@ -103,11 +103,19 @@ export async function reduzirImagem(arquivo: File, ladoMaximo = 1920): Promise<B
   }
 }
 
-/** Nome do anexo depois da redução: imagem que virou JPEG ganha a extensão .jpg. */
+/**
+ * Nome do anexo depois da redução. Imagem que virou JPEG ganha a extensão .jpg.
+ * Nome acima do limite do script é cortado no fim da base, com a extensão
+ * guardada, porque o script recusa o reporte inteiro por um nome longo.
+ */
 export function nomeDoAnexo(original: string, tipoOriginal: string, tipoFinal: string): string {
-  if (tipoOriginal === tipoFinal) return original;
-  const base = original.replace(/\.[^.]+$/, "");
-  return `${base}.jpg`;
+  const nome = tipoOriginal === tipoFinal ? original : `${original.replace(/\.[^.]+$/, "")}.jpg`;
+  if (nome.length <= LIMITES.nomeAnexo) return nome;
+  const extensao = /\.[^.]{1,10}$/.exec(nome)?.[0] ?? "";
+  let base = nome.slice(0, LIMITES.nomeAnexo - extensao.length);
+  // Não deixa metade de um emoji ou de outro caractere de dois códigos no fim.
+  if (/[\uD800-\uDBFF]$/.test(base)) base = base.slice(0, -1);
+  return base + extensao;
 }
 
 /**

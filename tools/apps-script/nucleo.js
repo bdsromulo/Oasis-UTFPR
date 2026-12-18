@@ -9,6 +9,7 @@ var LIMITES_REPORTE = {
   bytesSavefile: 2 * 1024 * 1024,
   tipos: ["image/png", "image/jpeg", "image/webp", "application/pdf"],
   tempoMinimoMs: 3000,
+  nomeAnexo: 200,
 };
 
 var CATEGORIAS_MATERIA = [
@@ -161,7 +162,7 @@ function validarEnvioReporte(corpo, agoraMs) {
     }
     if (!/^[A-Za-z0-9+\/]*={0,2}$/.test(a.base64.replace(/\s/g, ""))) return invalido("anexo com base64 inválido");
     if (bytesDoBase64(a.base64) > LIMITES_REPORTE.bytesPorAnexo) return invalido("anexo acima do limite");
-    if (!textoAte(a.nome, 200)) return invalido("nome do anexo longo demais");
+    if (!textoAte(a.nome, LIMITES_REPORTE.nomeAnexo)) return invalido("nome do anexo longo demais");
   }
 
   if (corpo.savefile !== null && corpo.savefile !== undefined && typeof corpo.savefile !== "string") {

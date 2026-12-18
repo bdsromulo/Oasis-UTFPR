@@ -16,7 +16,7 @@ import {
 import { conferirLimpeza, limparSavefile } from "../src/domain/feedback/savefileLimpo";
 import { criarSavefile } from "../src/domain/savefile";
 import type { DisciplinaCursada, PerfilAluno } from "../src/domain/tipos";
-import { codificarArquivo } from "../src/ui/feedback/arquivos";
+import { codificarArquivo, nomeDoAnexo } from "../src/ui/feedback/arquivos";
 
 // Integração do envio. O site monta o contexto, o anexo e a cópia limpa com o
 // código de verdade, e o corpo que sai do fetch passa pela validação do Apps
@@ -176,6 +176,14 @@ describe("envio do site aceito pelo Apps Script", () => {
 
   it("aceita a cópia do Modo Livre, com perfil nulo", async () => {
     const e = envio(contextoDaFicha(BSI, "ICSE40"), { savefile: copiaLimpa(null) });
+    expect(validarReporte(e)).toEqual([]);
+    const { corpo } = await corpoEnviado(e);
+    expect(nucleo.validarEnvioReporte(corpo, AGORA.getTime())).toEqual({ ok: true });
+  });
+
+  it("aceita anexo de nome longo depois do corte do site", async () => {
+    const nome = nomeDoAnexo(`${"n".repeat(300)}.png`, "image/png", "image/png");
+    const e = envio(contextoDaFicha(BSI, "ICSE40"), { anexos: [await anexoPng(nome)] });
     expect(validarReporte(e)).toEqual([]);
     const { corpo } = await corpoEnviado(e);
     expect(nucleo.validarEnvioReporte(corpo, AGORA.getTime())).toEqual({ ok: true });

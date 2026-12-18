@@ -14,6 +14,8 @@ export const LIMITES = {
   bytesSavefile: 2 * 1024 * 1024,
   tipos: ["image/png", "image/jpeg", "image/webp", "application/pdf"],
   tempoMinimoMs: 3000,
+  /** caracteres no nome de cada anexo */
+  nomeAnexo: 200,
 } as const;
 
 export const CATEGORIAS_MATERIA: { id: string; rotulo: string }[] = [

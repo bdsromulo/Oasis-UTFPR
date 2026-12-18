@@ -5,6 +5,7 @@ import {
   recusaDoArquivo,
   recusaPorTamanho,
 } from "../src/ui/feedback/arquivos";
+import { LIMITES } from "../src/domain/feedback/envio";
 
 const MB = 1024 * 1024;
 
@@ -59,6 +60,39 @@ describe("nomeDoAnexo", () => {
   it("troca a extensão para .jpg quando a imagem virou JPEG", () => {
     expect(nomeDoAnexo("tela.grande.png", "image/png", "image/jpeg")).toBe("tela.grande.jpg");
     expect(nomeDoAnexo("sem-extensao", "image/webp", "image/jpeg")).toBe("sem-extensao.jpg");
+  });
+
+  it("corta nome longo no limite do script e guarda a extensão", () => {
+    // O Apps Script recusa o reporte inteiro com nome de anexo acima de 200 caracteres.
+    expect(LIMITES.nomeAnexo).toBe(200);
+    const longo = `${"a".repeat(300)}.pdf`;
+    const nome = nomeDoAnexo(longo, "application/pdf", "application/pdf");
+    expect(nome).toHaveLength(LIMITES.nomeAnexo);
+    expect(nome.endsWith(".pdf")).toBe(true);
+    expect(nome.startsWith("aaaa")).toBe(true);
+  });
+
+  it("corta também depois de trocar a extensão para .jpg", () => {
+    const nome = nomeDoAnexo(`${"b".repeat(250)}.png`, "image/png", "image/jpeg");
+    expect(nome).toHaveLength(LIMITES.nomeAnexo);
+    expect(nome.endsWith(".jpg")).toBe(true);
+  });
+
+  it("corta nome longo sem extensão", () => {
+    expect(nomeDoAnexo("c".repeat(260), "image/png", "image/png")).toBe("c".repeat(200));
+  });
+
+  it("não parte um emoji ao meio no corte", () => {
+    // Cada emoji ocupa dois caracteres no JavaScript. O corte cai no meio de um deles.
+    const nome = nomeDoAnexo(`${"x".repeat(195)}${"\u{1F600}".repeat(10)}.png`, "image/png", "image/png");
+    expect(nome.length).toBeLessThanOrEqual(LIMITES.nomeAnexo);
+    expect(nome.endsWith(".png")).toBe(true);
+    expect(nome).not.toMatch(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/);
+  });
+
+  it("deixa como está o nome no limite", () => {
+    const exato = `${"d".repeat(196)}.png`;
+    expect(nomeDoAnexo(exato, "image/png", "image/png")).toBe(exato);
   });
 });
 
