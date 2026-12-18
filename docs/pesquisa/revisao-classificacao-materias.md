@@ -924,13 +924,21 @@ curso.
      tem ELT7AK como equivalente, e ET7EB e ET7EE têm ELT7BN. A 708 tem 149 disciplinas com
      equivalente declarado.
    - **Direção da equivalência.** Na Consulta, a linha "disciplina D, equivalente E" quer
-     dizer que o aluno daquela matriz cumpre D quando cursa E. A declaração da 708 serve ao
-     aluno da 708 que cursa ELT7AK. O "automático" do coordenador combina com essa direção.
-     A própria explicação dele sobre o ciclo mostra que o sistema trata cada declaração num
-     sentido só. Para o aluno da 978 que cursa ET7GN, nada está declarado. Pela regra da
-     seção 1, ET7GN continua sendo inclusão para a 978, e a regra de matrícula não erra
-     aqui. Só a coordenação confirma se o sistema aplica a equivalência também no sentido
-     inverso.
+     dizer que o aluno daquela matriz cumpre D quando cursa E. O caso segue a regra que o
+     dono já usava. Código novo vale para matriz antiga, e código antigo não vale para
+     matriz nova. A matriz antiga declara o código novo como equivalente, e a matriz nova
+     não declara o código antigo. Para o aluno da 978, a ET7GN é inclusão, e a regra de
+     matrícula está certa. Não é preciso perguntar à coordenação.
+
+     | Antiga para nova | Antiga declara código novo | Nova declara código antigo |
+     |---|---|---|
+     | 806 para 981 | 117 | 3 (ICSX41←CSX41, FCH7FB←ES70H, ICSM46←CSM43) |
+     | 844 para 962 | 160 | 1 (ELF81←EEC46) |
+     | 823 para 973 | 76 | 0 |
+     | 708 para 978 (PDF) | 149 linhas com equivalente | ELT7AK e ELT7BN sem equivalente |
+
+     As quatro exceções são declarações explícitas da matriz nova e valem pela regra da
+     seção 1.
    - **Códigos fora dos nossos dados.** ELT7AM e ELT8AB não aparecem em nenhuma matriz de
      `data/`. Devem ser de Elétrica, curso que o Oásis não cobre.
    - **GEE7x1 e ELEW33/ELTE3 para a 978.** Saem do nível "possível" e vão para
