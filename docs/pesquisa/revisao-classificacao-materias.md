@@ -949,7 +949,80 @@ curso.
      (TASK-77), com três valores. Matriz oficial, convalidação confirmada pela coordenação e
      possível por nome e carga. Nada foi gravado em `data/` ainda.
 
-## 10. Reprodução
+## 10. Equivalências em todos os cursos
+
+Auditoria de 18/12/2026, feita a pedido do dono sobre as nove matrizes de `data/` e as ofertas
+de 2025/2, 2026/1 e 2026/2. O objetivo foi achar o que as regras já firmadas não resolvem, para
+levar às coordenações. As perguntas e os rascunhos de e-mail estão em
+`docs/pesquisa/perguntas-coordenacoes.md`.
+
+### 10.1 Regras usadas como base
+
+1. **Matrícula.** Só vale código listado na matriz do aluno, como disciplina própria ou
+   equivalente declarada.
+2. **Sentido.** Código novo vale para matriz antiga. Código antigo não vale para matriz nova.
+   Novo vale entre novas e antigo vale entre antigas, quando declarado.
+3. **Sem declaração.** A matéria é eletiva. Com nome e carga iguais, continua eletiva e ganha
+   o ícone de convalidação por pedido.
+4. **Carga diferente.** Impede a convalidação por pedido (resposta da BSI, 16/12/2026).
+5. **Vocabulário do DAELT.** "Equivale" é automático e "convalida" é por pedido (resposta da
+   978, 18/12/2026).
+
+### 10.2 O que as regras já resolvem
+
+- **Matriz antiga que declara código novo.** São 353 declarações nas três antigas, e todas
+  valem pela regra 2. Muitas têm carga diferente da disciplina da matriz, como CSD41 (45h)
+  cumprida por ELTE2 (60h). Como estão declaradas, valem.
+- **Código de 708 oferecido para a 978.** ET7GN, ET7EB e ET7BM são da matriz antiga. Para o
+  aluno da 978 são inclusão, pela regra 2.
+- **Trilha 1171 da 981.** As turmas de outros cursos com nome e carga iguais (ELEW31, ELF52,
+  ELN76B, ELEW32, ELF74, ELEW33, ELTE3, ELEB20) seguem a regra 3. O caso ICSW4B ← ELEB20 já
+  foi visto num histórico.
+- **Pares com carga diferente.** Exemplos são ELEW41 (75h) contra MEC79B (60h) e MA72A (60h)
+  contra MAT7C2 (90h). Pela regra 4 não convalidam por pedido.
+
+### 10.3 Onde a fonte contraria a regra do sentido
+
+Matrizes novas declaram códigos antigos 38 vezes. A 968 concentra 30 delas (EEX11, EEE31,
+EL71E, CSW40 e outras), a 973 tem 3, a 962 tem 2 e a 981 tem 3. Só uma tem turma aberta hoje.
+
+| Matriz | Disciplina | Código antigo declarado | Aberto em 2026/2 |
+|---|---|---|---|
+| 981 | ICSX41 Trabalho de Conclusão 2 | CSX41 | sim, em todos os semestres que temos |
+| 981 | ICSM46 Programação para Dispositivos Móveis | CSM43 | não |
+| 981 | FCH7FB Fundamentos da Ética | ES70H | não |
+
+Leitura proposta. A declaração explícita da matriz nova vence a regra geral do sentido, porque
+a regra 1 diz que código listado vale. Essas declarações parecem servir à migração de quem
+cursou a versão antiga. Para o aluno da 981, a turma de CSX41 vale na matrícula. Fica para o
+dono confirmar.
+
+### 10.4 Achados que viram pergunta
+
+| # | Curso | Achado |
+|---|---|---|
+| A1 | BSI 981 | EST70B Noções de Estatística abre com 2 aulas assíncronas (30h). A 981 a declara equivalente de EST70C (60h) e grava 60h na declaração |
+| A2 | BSI 981 e 962 | ICSL40 e ICSL41, as duas disciplinas da trilha de Linguagens de Programação, não abriram em nenhum dos três semestres |
+| A3 | BSI 806 | MA70E Tópicos Matemáticos e GE72A Teorias Organizacionais são obrigatórias. Nem elas nem as equivalentes declaradas abriram em 2026/1 e 2026/2 (MAT7T1 e GEE73F só em 2025/2) |
+| A4 | Eng Comp 844 e Mecatrônica 823 | MA72A Cálculo 2 (60h) não abriu. Das equivalentes, só MA72H abriu, e só em 2025/2. MAT7C2 e MECP72B (90h) abrem todo semestre sem declaração. MA73A e MA73B (Cálculo 3) estão iguais |
+| A5 | Eng Comp 844 | A trilha de Sistemas Embarcados (CSW43 a CSW55, EES41) não abriu em nenhum dos três semestres |
+| A6 | Mecatrônica 973 | O conjunto 1121 tem MEC7AF e MEC7AP (Programação de Robôs, 30h) e MEC7AJ e MEC7AQ (Manufatura Avançada, 60h). Só os códigos AF e AJ abrem. Parecem versões duplicadas, como GEE7x1 e GEE7x2 |
+| A7 | Controle 978 | GEE7A2 ← GEE7A1 e GEE7E6 ← GEE7E5, da trilha 1137, ficaram fora da resposta de 18/12/2026 |
+| A8 | Todos os cursos novos | Pares de mesmo nome e carga entre matrizes novas, sem declaração. Sem contar códigos antigos e casos já respondidos, são 9 na 981, 3 na 962, 8 na 968, 1 na 973 e 8 na 978. A regra 3 já os trata. A confirmação da coordenação deixaria o ícone de ajuda mais firme |
+
+### 10.5 Achados internos, sem pergunta
+
+- **Nomes embaralhados.** Cerca de 50 códigos têm o nome com palavras fora de ordem em uma das
+  matrizes, como "programacao e para dispositivos moveis sem fio" para ICSM46. É efeito da
+  leitura de nome em duas linhas no parser. Prejudica o casamento por nome e a regra 3.
+- **Matriz 708 fora de `data/`.** Sem ela, o app não sabe que os códigos ET7xx são antigos.
+  Para aplicar a regra 2 na 978, vale gerar a 708 ou ao menos a lista dos seus códigos.
+- **Carga que conta na trilha.** Quando a equivalente declarada tem carga diferente, como
+  ICSD41 (45h) cumprida por ELTE2 (60h), não sabemos qual carga soma nas horas da trilha. Dá
+  para conferir em histórico, sem perguntar à coordenação.
+- **Design 976.** Não teve achado.
+
+## 11. Reprodução
 
 Os números deste relatório saíram de três scripts de auditoria rodados fora do repositório,
 em pasta temporária, sobre os JSON de `data/`. Os critérios são os da seção 3. Se a
