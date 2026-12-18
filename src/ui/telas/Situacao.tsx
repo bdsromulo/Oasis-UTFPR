@@ -543,6 +543,7 @@ export function TelaSituacao(props: {
                 key={d.codigo}
                 type="button"
                 onClick={() => abrirFicha(d.codigo, "situacao")}
+                aria-label={`Ver ficha de ${d.codigo} ${nomeLegivel(d.nome)}`}
                 title={`${d.codigo} · ${nomeLegivel(d.nome)}`}
                 className="group inline-flex cursor-pointer items-center rounded-md text-left max-sm:min-h-11"
               >

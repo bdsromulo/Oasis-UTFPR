@@ -225,6 +225,18 @@ describe("ficha aberta das telas", () => {
     expect(fonte(caminho)).toContain("useAbrirFicha(");
   });
 
+  it.each([
+    ["src/ui/telas/Catalogo.tsx", '"catalogo"'],
+    ["src/ui/telas/TelaSimuladorFormatura.tsx", '"simulador"'],
+    ["src/ui/telas/Situacao.tsx", '"situacao"'],
+  ])("%s diz ao leitor de tela que o nome abre a ficha", (caminho, origem) => {
+    const tela = fonte(caminho);
+    const chamada = tela.indexOf(`abrirFicha(d.codigo, ${origem})`);
+    expect(chamada).toBeGreaterThan(-1);
+    const botao = tela.slice(tela.lastIndexOf("<button", chamada), tela.indexOf(">", chamada));
+    expect(botao).toContain("aria-label={`Ver ficha de ");
+  });
+
   it("põe Ver ficha ao lado de Limpar cadeia no fluxograma", () => {
     const tela = fonte("src/ui/telas/TelaFluxograma.tsx");
     expect(tela).toContain("Ver ficha");

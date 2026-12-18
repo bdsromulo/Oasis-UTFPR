@@ -1210,6 +1210,7 @@ export function TelaSimuladorFormatura(props: {
                         <button
                           type="button"
                           onClick={() => abrirFicha(d.codigo, "simulador")}
+                          aria-label={`Ver ficha de ${nomeLegivel(d.nome)}`}
                           className="inline-flex cursor-pointer items-center rounded text-left font-medium text-zinc-800 decoration-zinc-400 underline-offset-4 hover:underline max-sm:min-h-11 dark:text-zinc-200"
                         >
                           {nomeLegivel(d.nome)}

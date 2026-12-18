@@ -812,6 +812,7 @@ export function TelaCatalogo(props: {
                     <button
                       type="button"
                       onClick={() => abrirFicha(d.codigo, "catalogo")}
+                      aria-label={`Ver ficha de ${nomeLegivel(d.nome)}`}
                       className="-my-3 block w-full cursor-pointer rounded py-3 text-left decoration-zinc-400 underline-offset-4 hover:underline"
                     >
                       {nomeLegivel(d.nome)}
