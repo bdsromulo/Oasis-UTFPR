@@ -574,6 +574,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Ética e dados:** pesquisa com participantes humanos pode exigir submissão a Comitê de Ética (CEP, via Plataforma Brasil) e Termo de Consentimento. Decidir isso **antes** de coletar qualquer dado de uso ou de aluno, e respeitar a LGPD. Liga-se à TASK-63: dados de terceiros obtidos pelo crawler só viram corpus de pesquisa com consentimento e aprovação cabíveis.
   - **Entregáveis sugeridos, em ordem:** (1) pergunta de pesquisa e contribuição em uma página; (2) mapa da literatura; (3) método e plano de avaliação; (4) consulta ao orientador e ao regulamento; (5) só então o cronograma, que dita quais das TASK-52 e TASK-63 entram no escopo.
   - **Relações:** TASK-52 e TASK-63 podem virar contribuição ou ameaça à validade; o `Estrategia.md` é o primeiro rascunho de fundamentação.
+  - **Levantamento feito em 11/12/2026.** TCCs correlatos da UTFPR e da UFPR, formatos aceitos pelo BSI Curitiba e três enquadramentos possíveis estão em `docs/pesquisa/tcc-oasis-levantamento.md`.
 
 - **TASK-63 — Crawler autenticado do Portal do Aluno, para coleta automatizada e em massa:**
   - **Registrado em 2026-10-13.** Amplia a TASK-55 (oferta pública de Turmas Abertas, sem login): o objetivo agora é rodar, com credenciais do mantenedor ou de terceiros, uma coleta automatizada e em escala dos dados que o Portal da UTFPR expõe depois do login, no lugar do ciclo manual "baixar PDF do Portal e passar no parser".
@@ -871,6 +872,13 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 - **Três tiers de usuário (brainstorm de 13/12/2026).** Como abrir o Oásis a cursos sem matriz mapeada e levar cada aluno até a visão completa. Registrado para consulta, sem tarefa aberta. Especificação em [`docs/superpowers/specs/2026-12-13-tiers-de-usuario-design.md`](docs/superpowers/specs/2026-12-13-tiers-de-usuario-design.md).
 
 - **TASK-52 — Eletivas e matérias de inclusão** foi promovida a **Pendente** em 2026-10-13 (seção 1, Features), com escopo ampliado: ver lá.
+
+- **TASK-93 — Vídeos de tutorial do Oásis para YouTube e Reels:**
+  - **Registrado em 12/12/2026.** Status Pendente.
+  - **O que é.** Produzir vídeos que ensinem o aluno a usar o Oásis, em dois formatos. No YouTube, tutoriais em formato horizontal (16:9) com o passo a passo completo. No Instagram, Reels verticais (9:16) curtos, um assunto por vídeo.
+  - **Temas sugeridos.** Check-in com o histórico ou no Modo Livre, leitura da tela Situação, montagem da grade no Planejamento e Simulador de Formatura. As avaliações de professores saíram da interface na TASK-88 e ficam fora dos vídeos.
+  - **Dados pessoais.** As gravações não podem mostrar o histórico, o nome ou o RA de um aluno real. Usar o Modo Livre ou um perfil fictício. Os arquivos de vídeo ficam fora do repositório.
+  - **Quando gravar.** De preferência depois da TASK-70, para que as telas dos vídeos sejam as mesmas da produção.
 
 ---
 
