@@ -217,3 +217,11 @@ describe("ficha aberta das telas", () => {
     expect(app).toContain('abrirFicha(d.codigo, "outra")');
   });
 });
+
+describe("ficha da matéria com código equivalente", () => {
+  it("mostra o código sob o qual a turma foi aberta", () => {
+    const ficha = fonte("src/ui/feedback/FichaMateria.tsx");
+    expect(ficha).toContain("codigoOferta");
+    expect(ficha).toContain("aberta como");
+  });
+});

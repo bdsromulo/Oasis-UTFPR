@@ -278,12 +278,17 @@ export default function FichaMateria(props: PropsFichaMateria) {
                   {turmas.map((t) => {
                     const horarios = [...new Set(t.horarios)];
                     return (
-                      <li key={t.turma} className="py-2.5">
+                      <li key={`${t.codigoOferta ?? ""}/${t.turma}`} className="py-2.5">
                         <p className="text-zinc-900 dark:text-zinc-100">
                           <span className="font-mono text-xs font-semibold uppercase">{t.turma}</span>
                           <span className="mx-1.5 text-zinc-400 dark:text-zinc-500" aria-hidden="true">·</span>
                           <span>{t.docentes.length > 0 ? t.docentes.join(", ") : "Professor a definir"}</span>
                         </p>
+                        {t.codigoOferta && (
+                          <p className={`mt-0.5 text-xs ${CLASSE_ROTULO}`}>
+                            aberta como <span className="font-mono">{t.codigoOferta}</span>
+                          </p>
+                        )}
                         <p className={`mt-0.5 text-xs ${CLASSE_ROTULO}`}>
                           {horarios.length > 0 ? horarios.join(", ") : "Sem horário na grade"}
                         </p>

@@ -1,6 +1,8 @@
 import { rotuloDoConjunto } from "../cursos";
 import { ofertaDoSemestre, type DadosCurso } from "../dadosCurso";
 import { rotuloSlotComSede } from "../motor/grade";
+import { criarMapaIdentidade, type MapaIdentidade } from "../motor/identidade";
+import type { Matriz } from "../tipos";
 import { docentesDaTurma } from "../reviews/professores";
 
 export type TelaOrigem =
@@ -31,6 +33,8 @@ export interface TurmaDaFicha {
   turma: string;
   docentes: string[];
   horarios: string[];
+  /** código sob o qual a turma foi aberta, só quando difere do canônico da matriz */
+  codigoOferta?: string;
 }
 
 export interface ContextoReporte {
@@ -44,8 +48,16 @@ export interface ContextoReporte {
   geradoEm: string;
 }
 
-function disciplinaDaOferta(curso: DadosCurso, codigo: string, semestre: string) {
-  return ofertaDoSemestre(curso, semestre).disciplinas.find((d) => d.codigo === codigo);
+// Memo por referência da matriz: o mapa é caro de montar e a matriz é um objeto estável.
+const MAPAS = new WeakMap<Matriz, MapaIdentidade>();
+
+function mapaDa(matriz: Matriz): MapaIdentidade {
+  let mapa = MAPAS.get(matriz);
+  if (!mapa) {
+    mapa = criarMapaIdentidade(matriz);
+    MAPAS.set(matriz, mapa);
+  }
+  return mapa;
 }
 
 export function resumoDaMateria(
@@ -53,10 +65,11 @@ export function resumoDaMateria(
   codigo: string,
   semestre: string,
 ): ResumoMateria | null {
-  const daMatriz = curso.matriz.disciplinas.find((d) => d.codigo === codigo);
+  const canonico = mapaDa(curso.matriz).resolver(codigo);
+  const daMatriz = curso.matriz.disciplinas.find((d) => d.codigo === canonico);
   if (daMatriz) {
     return {
-      codigo,
+      codigo: canonico,
       nome: daMatriz.nome,
       naMatriz: true,
       categoria: rotuloDoConjunto(curso.matriz, daMatriz.conjunto),
@@ -66,7 +79,7 @@ export function resumoDaMateria(
       equivalentes: daMatriz.equivalentes.map((e) => e.codigo),
     };
   }
-  const daOferta = disciplinaDaOferta(curso, codigo, semestre);
+  const daOferta = ofertaDoSemestre(curso, semestre).disciplinas.find((d) => d.codigo === codigo);
   if (!daOferta) return null;
   return {
     codigo,
@@ -85,13 +98,25 @@ export function turmasDaMateria(
   codigo: string,
   semestre: string,
 ): TurmaDaFicha[] {
-  const disciplina = disciplinaDaOferta(curso, codigo, semestre);
-  if (!disciplina) return [];
-  return disciplina.turmas.map((t) => ({
-    turma: t.codigo,
-    docentes: docentesDaTurma(t),
-    horarios: t.horarios.map(rotuloSlotComSede),
-  }));
+  const mapa = mapaDa(curso.matriz);
+  const canonico = mapa.resolver(codigo);
+  const turmas: TurmaDaFicha[] = [];
+  const vistas = new Set<string>();
+  for (const d of ofertaDoSemestre(curso, semestre).disciplinas) {
+    if (d.codigo !== codigo && d.codigo !== canonico && !mapa.mesmaExigencia(d.codigo, canonico)) continue;
+    for (const t of d.turmas) {
+      const chave = `${d.codigo}/${t.codigo}`;
+      if (vistas.has(chave)) continue;
+      vistas.add(chave);
+      turmas.push({
+        turma: t.codigo,
+        docentes: docentesDaTurma(t),
+        horarios: t.horarios.map(rotuloSlotComSede),
+        ...(d.codigo !== canonico ? { codigoOferta: d.codigo } : {}),
+      });
+    }
+  }
+  return turmas;
 }
 
 /**
