@@ -225,3 +225,137 @@ describe("ficha da matéria com código equivalente", () => {
     expect(ficha).toContain("aberta como");
   });
 });
+
+describe("reporte geral pelo botão flutuante", () => {
+  // Desenho §6.1. Com o endereço do Apps Script vazio, a pílula continua só com
+  // o e-mail. Com ele preenchido, vira "Reportar ou sugerir" e abre o formulário.
+  let contato = "";
+  let reporte = "";
+  let app = "";
+  beforeEach(() => {
+    contato = fonte("src/ui/telas/Contato.tsx");
+    reporte = fonte("src/ui/feedback/abrirReporte.tsx");
+    app = fonte("src/ui/App.tsx");
+  });
+
+  async function pilula(receptorAtivo?: boolean) {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { createElement } = await import("react");
+    const { PilulaFaleConosco } = await import("../src/ui/telas/Contato");
+    return renderToStaticMarkup(
+      createElement(PilulaFaleConosco, {
+        contextoDaTela: () => {
+          throw new Error("o contexto só é montado quando o formulário abre");
+        },
+        gerarSavefile: null,
+        identidade: null,
+        ...(receptorAtivo === undefined ? {} : { receptorAtivo }),
+      }),
+    );
+  }
+
+  it("decide o rótulo pelo receptor configurado", () => {
+    expect(contato).toContain("Reportar ou sugerir");
+    expect(contato).toContain("receptorConfigurado(");
+  });
+
+  it("continua só com o e-mail enquanto o endereço do Apps Script está vazio", async () => {
+    const padrao = await pilula();
+    expect(padrao).toContain('aria-label="Fale conosco"');
+    expect(padrao).not.toContain("Reportar ou sugerir");
+    expect(padrao).toBe(await pilula(false));
+  });
+
+  it("vira Reportar ou sugerir com o receptor configurado, sem montar o contexto antes do toque", async () => {
+    const ativa = await pilula(true);
+    expect(ativa).toContain('aria-label="Reportar ou sugerir"');
+    expect(ativa).toContain(">Reportar ou sugerir</span>");
+    expect(ativa).not.toContain("Fale conosco");
+    expect(ativa).toContain("env(safe-area-inset-bottom)");
+    expect(ativa).toContain("min-h-11");
+  });
+
+  it("abre o formulário sob demanda no mesmo contêiner da ficha", () => {
+    expect(reporte).toContain('import("./FormularioReporte")');
+    expect(reporte).not.toMatch(/^\s*import(?!\s+type\b)[^(;]*from\s+["']\.\/FormularioReporte["']/m);
+    expect(reporte).toContain("<PainelFicha");
+    // A espera com "Tentar de novo" é a mesma da ficha.
+    expect(reporte).toContain("<EsperaNoPainel");
+    const abrir = fonte("src/ui/feedback/abrirFicha.tsx");
+    const espera = abrir.slice(abrir.indexOf("export function EsperaNoPainel("));
+    expect(espera).toContain("Tentar de novo");
+  });
+
+  it("fecha pelo voltar do Android pela pilha de camadas", () => {
+    expect(reporte).toContain('useCamadaHistorico(true, onFechar, "reporteGeral")');
+    expect(reporte).not.toContain("history.back");
+    expect(reporte).toContain('"Escape"');
+  });
+
+  it("põe o e-mail e o botão de copiar no fim do formulário", () => {
+    expect(contato).toContain("contato={<ContatoDireto />}");
+    expect(fonte("src/ui/feedback/FormularioReporte.tsx")).toContain("props.contato");
+  });
+
+  it("recebe do App o contexto da tela, o savefile e a identidade original", () => {
+    const inicio = app.indexOf("<PilulaFaleConosco");
+    const pilulaNoApp = app.slice(inicio, app.indexOf("/>", inicio));
+    expect(pilulaNoApp).toContain("contextoDaTela={contextoDaTela}");
+    expect(pilulaNoApp).toContain("identidade={identidadeReporte}");
+    expect(pilulaNoApp).toContain("montarSavefileAtual");
+  });
+
+  it("monta o contexto da tela sem nada do perfil do aluno", () => {
+    const inicio = app.indexOf("montarContextoReporte({");
+    expect(inicio).toBeGreaterThan(-1);
+    const chamada = app.slice(inicio, app.indexOf("})", inicio));
+    expect(chamada).not.toMatch(/perfil|identidade|matricula/);
+  });
+});
+
+describe("tela de origem do reporte geral", () => {
+  const base = {
+    dentroDaPlataforma: true,
+    comoUsar: false,
+    sobre: false,
+    gestaoInformacao: false,
+    aba: "planejamento",
+    secaoSituacao: "painel",
+    secaoPlanejamento: "cursar",
+    semestre: "2027.1",
+  } as const;
+
+  async function tela(parcial: Partial<Record<keyof typeof base, unknown>>) {
+    const { telaDoReporte } = await import("../src/ui/feedback/abrirReporte");
+    return telaDoReporte({ ...base, ...parcial } as Parameters<typeof telaDoReporte>[0]);
+  }
+
+  it("leva a aba e a seção visíveis e o semestre ativo, com rótulos em português", async () => {
+    expect(await tela({})).toEqual({
+      origem: "planejamento",
+      selecao: { Tela: "Planejamento", Seção: "Matérias abertas", Semestre: "2027.1" },
+    });
+    expect((await tela({ secaoPlanejamento: "grade" })).selecao.Seção).toBe("Minha grade");
+  });
+
+  it("separa catálogo, fluxograma e o painel de Minha Situação", async () => {
+    expect((await tela({ aba: "situacao" })).origem).toBe("situacao");
+    expect((await tela({ aba: "situacao", secaoSituacao: "catalogo" })).origem).toBe("catalogo");
+    expect((await tela({ aba: "situacao", secaoSituacao: "trilhas" })).origem).toBe("fluxograma");
+    expect((await tela({ aba: "simulador" })).origem).toBe("simulador");
+    expect((await tela({ aba: "match" })).origem).toBe("outra");
+  });
+
+  it("usa outra tela para o material do projeto e para quem ainda não entrou", async () => {
+    expect(await tela({ sobre: true })).toEqual({ origem: "outra", selecao: { Tela: "Sobre" } });
+    expect(await tela({ comoUsar: true, sobre: true })).toEqual({
+      origem: "outra",
+      selecao: { Tela: "Como usar" },
+    });
+    expect((await tela({ gestaoInformacao: true })).selecao.Tela).toBe("Gestão da Informação");
+    expect(await tela({ dentroDaPlataforma: false })).toEqual({
+      origem: "outra",
+      selecao: { Tela: "Início" },
+    });
+  });
+});

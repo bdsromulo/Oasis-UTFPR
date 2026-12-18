@@ -50,7 +50,8 @@ const TelaSimuladorFormatura = lazy(() =>
  */
 const carregarFicha = () => import("./feedback/FichaMateria");
 import { FichaSobDemanda, ProvedorFicha } from "./feedback/abrirFicha";
-import type { TelaOrigem } from "../domain/feedback/contexto";
+import { montarContextoReporte, type ContextoReporte, type TelaOrigem } from "../domain/feedback/contexto";
+import { telaDoReporte } from "./feedback/abrirReporte";
 import { TelaAmigosMatch } from "./telas/TelaAmigosMatch";
 import { TelaGestaoInformacao } from "./telas/TelaGestaoInformacao";
 import { TelaFluxograma } from "./telas/TelaFluxograma";
@@ -1114,6 +1115,28 @@ function Aplicacao() {
     !giAberta &&
     !comoUsarAberta;
 
+  /** Contexto do reporte geral, montado quando o formulário abre. Só dado público da tela. */
+  function contextoDaTela(): ContextoReporte {
+    const { origem, selecao } = telaDoReporte({
+      dentroDaPlataforma,
+      comoUsar: comoUsarAberta,
+      sobre: sobreAberta,
+      gestaoInformacao: giAberta,
+      aba,
+      secaoSituacao: abaSituacao,
+      secaoPlanejamento: abaPlanejamento,
+      semestre: formatarSemestre(semestreAtivo),
+    });
+    return montarContextoReporte({
+      origem,
+      curso: dentroDaPlataforma ? dadosCurso : null,
+      semestre: semestreAtivo,
+      selecao,
+      versao: __OASIS_VERSAO__,
+      agora: new Date(),
+    });
+  }
+
   return (
     <ProvedorFicha abrir={abrirFicha}>
     <div className={`mx-auto max-w-6xl px-4 pt-4 sm:pt-6 lg:pb-20 ${navMobileVisivel ? "pb-[calc(9rem+env(safe-area-inset-bottom))]" : "pb-[calc(5rem+env(safe-area-inset-bottom))]"}`}>
@@ -1861,7 +1884,13 @@ function Aplicacao() {
       </footer>
 
       {/* contato sempre à mão, em qualquer tela da plataforma */}
-      <PilulaFaleConosco barraGradeMobileAtiva={barraGradeMobileVisivel} navMobileAtiva={navMobileVisivel} />
+      <PilulaFaleConosco
+        barraGradeMobileAtiva={barraGradeMobileVisivel}
+        navMobileAtiva={navMobileVisivel}
+        contextoDaTela={contextoDaTela}
+        gerarSavefile={dentroDaPlataforma ? montarSavefileAtual : null}
+        identidade={identidadeReporte}
+      />
 
       <PainelMenuMobile
         aberto={menuMobileAberto}

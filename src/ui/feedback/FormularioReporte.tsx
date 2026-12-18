@@ -1,7 +1,7 @@
 // Formulário de reporte (TASK-65, desenho §6). Carrega com import() a partir da
 // ficha da matéria e do botão flutuante. Nenhum módulo do JS inicial importa
 // este arquivo de forma estática. O contêiner (gaveta ou folha) é de quem abre.
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import type { SavefileOasis } from "../../domain/savefile";
 import type { ContextoReporte, TelaOrigem } from "../../domain/feedback/contexto";
 import { conferirLimpeza, limparSavefile } from "../../domain/feedback/savefileLimpo";
@@ -187,14 +187,18 @@ function ContextoTravado(props: { contexto: ContextoReporte }) {
   );
 }
 
-export default function FormularioReporte(props: {
+export interface PropsFormularioReporte {
   contexto: ContextoReporte;
   /** Gera o savefile atual. Nulo esconde a opção da cópia do Oásis. */
   gerarSavefile: (() => SavefileOasis) | null;
   identidade: { nome: string; matricula: string | null } | null;
+  /** Troca a linha do e-mail no fim do formulário. O reporte geral põe ali o e-mail com o botão de copiar. */
+  contato?: ReactNode;
   onVoltar?: () => void;
   onFechar: () => void;
-}) {
+}
+
+export default function FormularioReporte(props: PropsFormularioReporte) {
   const { contexto } = props;
   const toasts = useToasts();
   const ids = useId();
@@ -584,11 +588,12 @@ export default function FormularioReporte(props: {
           </label>
         </div>
 
-        {!falha && configurado && (
-          <p className={CLASSE_DICA}>
-            Prefere escrever direto? Mande para <LinkEmail />.
-          </p>
-        )}
+        {props.contato ??
+          (!falha && configurado && (
+            <p className={CLASSE_DICA}>
+              Prefere escrever direto? Mande para <LinkEmail />.
+            </p>
+          ))}
       </div>
 
       <footer className="sticky bottom-0 space-y-2 border-t border-zinc-200 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] dark:border-zinc-800 dark:bg-zinc-900">

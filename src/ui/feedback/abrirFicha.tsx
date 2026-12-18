@@ -3,7 +3,8 @@
 // Este arquivo fica no JS inicial porque é pequeno. Ele guarda o contexto que
 // as telas usam para pedir a ficha, o contêiner (gaveta no computador, folha no
 // celular) e a espera enquanto a ficha chega. A ficha e o formulário de reporte
-// chegam com import(), pelo `carregar` que o App passa.
+// chegam com import(), pelo `carregar` que o App passa. O reporte geral
+// (abrirReporte.tsx) usa o mesmo contêiner e a mesma espera.
 import {
   createContext,
   useContext,
@@ -37,16 +38,16 @@ const SELETOR_FOCAVEL =
   'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** Controles que o Tab alcança dentro do painel, sem os escondidos. */
-function focaveis(painel: HTMLElement): HTMLElement[] {
+export function focaveis(painel: HTMLElement): HTMLElement[] {
   return Array.from(painel.querySelectorAll<HTMLElement>(SELETOR_FOCAVEL)).filter(
     (el) => el.tabIndex >= 0 && el.getClientRects().length > 0,
   );
 }
 
 /**
- * Contêiner da ficha. No computador é uma gaveta à direita com a altura da
- * janela. Abaixo de `lg` é uma folha que sobe do rodapé, ocupa quase a tela
- * toda e cobre a barra de abas (z-40) e a pílula de contato (z-30). Os avisos
+ * Contêiner da ficha e do reporte geral. No computador é uma gaveta à direita
+ * com a altura da janela. Abaixo de `lg` é uma folha que sobe do rodapé, ocupa
+ * quase a tela toda e cobre a barra de abas (z-40) e a pílula de contato (z-30). Os avisos
  * (z-90) continuam por cima, para o "Desfazer" do anexo aparecer.
  *
  * O painel não rola. Quem rola é o conteúdo, para o rodapé dele ficar preso no
@@ -107,32 +108,29 @@ export function PainelFicha(props: { rotulo: string; onFechar: () => void; child
   );
 }
 
-type ModuloFicha = { default: ComponentType<PropsFichaMateria> };
+type Modulo<P> = { default: ComponentType<P> };
 
-// Depois da primeira carga a ficha abre direto, sem passar pela espera.
-let fichaCarregada: ComponentType<PropsFichaMateria> | null = null;
+/** Guarda o componente depois da primeira carga, para ele abrir direto da segunda vez. */
+export type CacheDeModulo<P> = { componente: ComponentType<P> | null };
 
 /**
- * Mostra a espera enquanto a ficha chega e "Tentar de novo" se a rede falhar.
+ * Pede o módulo com import() e guarda o resultado no cache. Devolve o
+ * componente quando ele chega, ou a falha e o jeito de tentar de novo.
  * `carregar` precisa ser estável (definido fora do componente que renderiza).
  */
-export function FichaSobDemanda(
-  props: PropsFichaMateria & { carregar: () => Promise<ModuloFicha> },
-) {
-  const { carregar, ...ficha } = props;
-  const { onFechar } = ficha;
-  const [Ficha, setFicha] = useState<ComponentType<PropsFichaMateria> | null>(() => fichaCarregada);
+export function useModuloSobDemanda<P>(carregar: () => Promise<Modulo<P>>, cache: CacheDeModulo<P>) {
+  const [Componente, setComponente] = useState<ComponentType<P> | null>(() => cache.componente);
   const [falhou, setFalhou] = useState(false);
   const [tentativa, setTentativa] = useState(0);
 
   useEffect(() => {
-    if (Ficha) return;
+    if (Componente) return;
     let ativo = true;
     setFalhou(false);
     carregar()
       .then((m) => {
-        fichaCarregada = m.default;
-        if (ativo) setFicha(() => m.default);
+        cache.componente = m.default;
+        if (ativo) setComponente(() => m.default);
       })
       .catch(() => {
         if (ativo) setFalhou(true);
@@ -140,7 +138,61 @@ export function FichaSobDemanda(
     return () => {
       ativo = false;
     };
-  }, [Ficha, carregar, tentativa]);
+  }, [Componente, carregar, cache, tentativa]);
+
+  return { Componente, falhou, tentarDeNovo: () => setTentativa((t) => t + 1) };
+}
+
+/** Espera dentro do painel enquanto o módulo chega, com "Tentar de novo" se a rede falhar. */
+export function EsperaNoPainel(props: {
+  falhou: boolean;
+  textoEspera: string;
+  textoFalha: string;
+  onTentarDeNovo: () => void;
+  onFechar: () => void;
+}) {
+  return (
+    <>
+      <div className="flex justify-end px-2 py-1.5">
+        <BotaoIconeComDica dica="Fechar" onClick={props.onFechar}>
+          <IconX className="h-5 w-5" aria-hidden="true" />
+        </BotaoIconeComDica>
+      </div>
+      <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 pb-12 text-center text-sm text-zinc-600 dark:text-zinc-300">
+        {props.falhou ? (
+          <>
+            <p role="alert" className="flex items-start gap-2">
+              <IconWarning className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <span>{props.textoFalha}</span>
+            </p>
+            <Botao variante="sutil" onClick={props.onTentarDeNovo} classe="min-h-11">
+              Tentar de novo
+            </Botao>
+          </>
+        ) : (
+          <p className="flex items-center gap-3">
+            <CarregadorPontos rotulo={props.textoEspera} classe="text-zinc-500 dark:text-zinc-400" />
+            <span>{props.textoEspera}</span>
+          </p>
+        )}
+      </div>
+    </>
+  );
+}
+
+// Depois da primeira carga a ficha abre direto, sem passar pela espera.
+const cacheFicha: CacheDeModulo<PropsFichaMateria> = { componente: null };
+
+/**
+ * Mostra a espera enquanto a ficha chega e "Tentar de novo" se a rede falhar.
+ * `carregar` precisa ser estável (definido fora do componente que renderiza).
+ */
+export function FichaSobDemanda(
+  props: PropsFichaMateria & { carregar: () => Promise<Modulo<PropsFichaMateria>> },
+) {
+  const { carregar, ...ficha } = props;
+  const { onFechar } = ficha;
+  const { Componente: Ficha, falhou, tentarDeNovo } = useModuloSobDemanda(carregar, cacheFicha);
 
   // Depois de carregada, o Esc é da própria ficha, que sabe se o formulário está aberto.
   useEffect(() => {
@@ -157,31 +209,13 @@ export function FichaSobDemanda(
       {Ficha ? (
         <Ficha key={ficha.codigo} {...ficha} />
       ) : (
-        <>
-          <div className="flex justify-end px-2 py-1.5">
-            <BotaoIconeComDica dica="Fechar" onClick={onFechar}>
-              <IconX className="h-5 w-5" aria-hidden="true" />
-            </BotaoIconeComDica>
-          </div>
-          <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 pb-12 text-center text-sm text-zinc-600 dark:text-zinc-300">
-            {falhou ? (
-              <>
-                <p role="alert" className="flex items-start gap-2">
-                  <IconWarning className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-                  <span>Não deu para abrir a ficha. Confira a conexão.</span>
-                </p>
-                <Botao variante="sutil" onClick={() => setTentativa((t) => t + 1)} classe="min-h-11">
-                  Tentar de novo
-                </Botao>
-              </>
-            ) : (
-              <p className="flex items-center gap-3">
-                <CarregadorPontos rotulo="Abrindo a ficha" classe="text-zinc-500 dark:text-zinc-400" />
-                <span>Abrindo a ficha</span>
-              </p>
-            )}
-          </div>
-        </>
+        <EsperaNoPainel
+          falhou={falhou}
+          textoEspera="Abrindo a ficha"
+          textoFalha="Não deu para abrir a ficha. Confira a conexão."
+          onTentarDeNovo={tentarDeNovo}
+          onFechar={onFechar}
+        />
       )}
     </PainelFicha>
   );

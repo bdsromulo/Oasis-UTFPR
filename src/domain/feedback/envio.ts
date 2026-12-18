@@ -1,10 +1,11 @@
 // Validação e envio do reporte para o receptor (Apps Script). Sem dependência de tela.
 import type { ContextoReporte } from "./contexto";
+import { URL_RECEPTOR, receptorConfigurado } from "./receptor";
+
+// O endereço mora em receptor.ts, para o botão flutuante não puxar este arquivo para o JS inicial.
+export { URL_RECEPTOR, receptorConfigurado };
 
 declare const __OASIS_BETA__: boolean;
-
-/** Endereço do app da web do Apps Script. Fica vazio até o passo D2 do dono. */
-export const URL_RECEPTOR = "";
 
 export const LIMITES = {
   comentario: 2000,
@@ -60,10 +61,6 @@ export type RespostaReceptor =
 
 export function ambienteAtual(): "sandbox" | "producao" {
   return __OASIS_BETA__ ? "sandbox" : "producao";
-}
-
-export function receptorConfigurado(url: string = URL_RECEPTOR): boolean {
-  return (url ?? "").trim() !== "";
 }
 
 const MB = LIMITES.bytesPorAnexo / (1024 * 1024);
