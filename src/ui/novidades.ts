@@ -33,9 +33,9 @@ export const NOVIDADES: ItemNovidade[] = [
     icone: "arquivo",
     destaque: true,
     resumo:
-      "Toque no nome de uma matéria para ver classificação, carga, pré-requisitos, equivalências e as turmas do semestre com professor e horário.",
+      "Abra a ficha de uma matéria para ver classificação, carga, pré-requisitos, equivalências e as turmas do semestre com professor e horário. Toque no nome da matéria ou use o botão Ver ficha.",
     detalhes: [
-      "Está no Catálogo, em Minha Situação, no Simulador, no Fluxograma, em Matérias abertas, na Grade e na busca Ctrl+K.",
+      "O nome da matéria abre a ficha no Catálogo, em Minha Situação e no Simulador. No Fluxograma, em Matérias abertas e na Grade, use Ver ficha. A busca Ctrl+K também encontra a matéria.",
       "Achou algo errado? Use Reportar um problema na própria ficha. Não precisa de login.",
     ],
   },
