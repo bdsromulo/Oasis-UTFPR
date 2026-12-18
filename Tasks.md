@@ -825,6 +825,13 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Testes.** Dois casos novos em `tests/simulador-formatura.test.ts`, um perfil sintético da 981 com tudo cumprido e um de fim de curso que não pode ser chamado de integralizado. A exceção de `tests/conservacao-formatura.test.ts` caiu. O teste agora exige que a projeção feche ou que o curso esteja integralizado. Com o acervo do Drive, a concluinte da 844 cai no caso novo e passa. As duas falhas que sobram com o acervo completo já existiam na main do sandbox (o BUG-02 na 962 e a soma de optativas de um histórico da 973).
   - **Pendência.** Conferir a tela no navegador com o histórico da concluinte da 844, nos dois temas e em 390px.
 
+- **BUG-07 — Disciplina aprovada aparecia como consignada por causa da observação da vizinha:**
+  - **Sintoma.** No histórico do Portal, a linha ">> Consignação Manual - Programa de Convalidação" fica abaixo da disciplina consignada. Na camada de texto ela cai no bloco da disciplina seguinte, logo acima da situação dela. Como `acharSituacao` (`src/domain/historico/parser.ts`) testava a consignação antes da aprovação, a disciplina seguinte saía como consignada.
+  - **Correção (16/12/2026, branch `fix-situacao-consignacao`).** A linha que começa com `>>` só decide a situação quando o bloco não traz outra. A consignada cuja única marca é a observação continua consignada. Teste sintético em `tests/historico-sintetico.test.ts`, com a situação sozinha na linha, colada a um pedaço do nome e no formato "Aprovado Por Nota/Frequência".
+  - **Efeito no acervo.** Cinco cursadas mudam, todas de consignada para aprovada e todas conferidas no texto cru (981, 806 e Design 976). O progresso não muda.
+  - **Integrada à `main` do sandbox em 18/12/2026.** Suíte com 841 testes aprovados. Com o acervo do Drive, as quatro falhas restantes já existiam antes (BUG-01 na 978, BUG-02 na 962 e a soma de optativas de um histórico da 973).
+  - **Pendência.** Promover à produção.
+
 ### Em Andamento
 - **TASK-68 — Simulador de Formatura: matéria pedida entra além do mínimo, aviso de excedente e três ações por matéria:**
   - Spec em `docs/superpowers/specs/2026-11-19-simulador-fixadas-excedente-design.md`. Branch `simulador-fixadas-excedente`.
