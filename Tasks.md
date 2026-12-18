@@ -840,6 +840,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Cobertura:** `tests/conservacao-formatura.test.ts` reconhece o caso e o isenta da asserção de fechamento, com a exceção comentada e apontando para este bug. Ao corrigir, remover a exceção.
   - **Corrigido em 18/12/2026**, na branch `bug-06-curso-integralizado`. O motor ganhou `cursoIntegralizado` em `ResultadoSimulacao`, verdadeiro quando a projeção fecha sem nenhum semestre a projetar. A tela do Simulador mostra "Integralizado" com "Todas as exigências cumpridas" no lugar do traço, e a linha do tempo diz que não há semestre a projetar. `semestreFormatura` continua null nesse caso, porque não existe semestre para nomear.
   - **Testes.** Dois casos novos em `tests/simulador-formatura.test.ts`, um perfil sintético da 981 com tudo cumprido e um de fim de curso que não pode ser chamado de integralizado. A exceção de `tests/conservacao-formatura.test.ts` caiu. O teste agora exige que a projeção feche ou que o curso esteja integralizado. Com o acervo do Drive, a concluinte da 844 cai no caso novo e passa. As duas falhas que sobram com o acervo completo já existiam na main do sandbox (o BUG-02 na 962 e a soma de optativas de um histórico da 973).
+  - **Promovida à produção em 18/12/2026.**
   - **Pendência.** Conferir a tela no navegador com o histórico da concluinte da 844, nos dois temas e em 390px.
 
 - **BUG-07 — Disciplina aprovada aparecia como consignada por causa da observação da vizinha:**
@@ -847,7 +848,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Correção (16/12/2026, branch `fix-situacao-consignacao`).** A linha que começa com `>>` só decide a situação quando o bloco não traz outra. A consignada cuja única marca é a observação continua consignada. Teste sintético em `tests/historico-sintetico.test.ts`, com a situação sozinha na linha, colada a um pedaço do nome e no formato "Aprovado Por Nota/Frequência".
   - **Efeito no acervo.** Cinco cursadas mudam, todas de consignada para aprovada e todas conferidas no texto cru (981, 806 e Design 976). O progresso não muda.
   - **Integrada à `main` do sandbox em 18/12/2026.** Suíte com 841 testes aprovados. Com o acervo do Drive, as quatro falhas restantes já existiam antes (BUG-01 na 978, BUG-02 na 962 e a soma de optativas de um histórico da 973).
-  - **Pendência.** Promover à produção.
+  - **Promovida à produção em 18/12/2026.**
 
 ### Em Andamento
 *(nenhuma no momento)*
