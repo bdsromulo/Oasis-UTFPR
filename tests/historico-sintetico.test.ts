@@ -216,3 +216,57 @@ describe("histórico com nome social", () => {
     expect(relevantes, relevantes.join("; ")).toEqual([]);
   });
 });
+
+// Na camada de texto do Portal, a observação ">> Consignação Manual" de uma
+// disciplina consignada cai logo acima da situação da disciplina seguinte. As duas
+// linhas entram no bloco da seguinte, que não pode herdar a consignação da vizinha.
+const LINHAS_OBSERVACAO_VIZINHA = [
+  "Aluno: 9999999 - ALUNO FICTICIO DA SILVA Identidade-UF: 000000000-PR",
+  "Curso: 236 - Sist De Informação Período: 4",
+  "Turno: Integral (T/N) Matriz: 981 - Matriz 3 De Sistemas De Informação Situação: Regular",
+  "Disciplinas Obrigatórias",
+  "Disciplinas Obrigatórias Cursadas",
+  "Per.Disc/Matriz Tipo CHS CHT CHEXT Freq.",
+  "Crédito Consignado",
+  "2 ICSF20 Estruturas De Dados 1 3 45 0 6,7 100,0 2 2024",
+  ">> Consignação Manual - Programa de Convalidação",
+  // situação sozinha na linha
+  "Aprovado",
+  "2 ICSX50 Atividades Complementares S73 E 0 90 0 * * 1 2026",
+  "Docente Exemplo - Doutorado",
+  "Crédito Consignado",
+  "3 ICSF30 Estruturas De Dados 2 3 45 0 8,4 100,0 2 2024",
+  ">> Consignação Manual - Programa de Convalidação",
+  // situação colada a um pedaço do nome da disciplina
+  "Arquitetura Em Organização De Aprovado Por Nota",
+  "3 ICSW20 S73 R 4 60 0 8,0 66,7 1 2025",
+  "Computadores Docente Exemplo - Mestrado",
+  "Crédito Consignado",
+  "4 ICSG20 Análise E Projeto De Sistemas 3 45 0 9,6 100,0 2 2024",
+  ">> Consignação Manual - Programa de Convalidação",
+  "Aprovado Por Nota/Frequência",
+  "4 ICSO30 Sistemas Operacionais S73 R 4 60 0 7,4 88,9 2 2025",
+  "Docente Exemplo - Doutorado",
+  // consignada cuja única marca no bloco é a observação continua consignada
+  ">> Consignação Manual - Programa de Convalidação",
+  "4 ICSB30 Introdução A Banco De Dados 4 60 0 6,2 81,4 2 2024",
+  "(0) Período da disciplina na matriz (1) Tipo Turma: R - Regular",
+];
+
+describe("observação de consignação da disciplina vizinha", () => {
+  const perfil = parseHistorico(LINHAS_OBSERVACAO_VIZINHA);
+  const situacao = (codigo: string) => perfil.cursadas.find((c) => c.codigo === codigo)?.situacao;
+
+  it("a disciplina seguinte fica com a própria situação", () => {
+    expect(situacao("ICSX50")).toBe("aprovado");
+    expect(situacao("ICSW20")).toBe("aprovado");
+    expect(situacao("ICSO30")).toBe("aprovado");
+  });
+
+  it("as consignadas continuam consignadas", () => {
+    expect(situacao("ICSF20")).toBe("consignado");
+    expect(situacao("ICSF30")).toBe("consignado");
+    expect(situacao("ICSG20")).toBe("consignado");
+    expect(situacao("ICSB30")).toBe("consignado");
+  });
+});
