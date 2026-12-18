@@ -259,11 +259,16 @@ describe("reporte geral pelo botão flutuante", () => {
     expect(contato).toContain("receptorConfigurado(");
   });
 
-  it("continua só com o e-mail enquanto o endereço do Apps Script está vazio", async () => {
-    const padrao = await pilula();
-    expect(padrao).toContain('aria-label="Fale conosco"');
-    expect(padrao).not.toContain("Reportar ou sugerir");
-    expect(padrao).toBe(await pilula(false));
+  it("continua só com o e-mail sem receptor configurado", async () => {
+    const semReceptor = await pilula(false);
+    expect(semReceptor).toContain('aria-label="Fale conosco"');
+    expect(semReceptor).not.toContain("Reportar ou sugerir");
+  });
+
+  it("segue o endereço do Apps Script quando ninguém passa receptorAtivo", async () => {
+    // Vale com o endereço vazio de hoje e com o endereço do passo D2.
+    const { receptorConfigurado } = await import("../src/domain/feedback/receptor");
+    expect(await pilula()).toBe(await pilula(receptorConfigurado()));
   });
 
   it("vira Reportar ou sugerir com o receptor configurado, sem montar o contexto antes do toque", async () => {
