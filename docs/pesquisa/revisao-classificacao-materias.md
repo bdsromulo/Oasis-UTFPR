@@ -918,14 +918,21 @@ curso.
 
    **O que isso muda no Oásis.**
 
-   - **Equivalência que a Consulta não mostra.** A coordenação diz que ET7GN equivale a
-     ELT7AK e que ET7EB equivale a ELT7BN de forma automática. Na Consulta de Matriz da 978
-     que temos em `data/`, ELT7AK e ELT7BN não têm equivalente nenhum. Só 15 das 173
-     disciplinas da 978 trazem equivalentes. A equivalência pode estar lançada no sistema por
-     outro caminho, por exemplo do lado da matriz antiga. A regra de matrícula ("código
-     listado na matriz", seção 1) depende da Consulta, e nesses casos ela erra para menos.
-     Falta conferir no PDF da Consulta da 978 se a lista está mesmo vazia ou se o parser
-     perdeu alguma coisa. O Drive não estava acessível em 18/12/2026.
+   - **Equivalência declarada na matriz antiga.** Conferido no PDF da Consulta da 978 em
+     18/12/2026. ELT7AK e ELT7BN estão com a coluna Equivalentes vazia, e o parser leu certo.
+     A declaração fica na Consulta da 708, a matriz antiga de Controle e Automação. Lá ET7GN
+     tem ELT7AK como equivalente, e ET7EB e ET7EE têm ELT7BN. A 708 tem 149 disciplinas com
+     equivalente declarado.
+   - **Direção da equivalência.** Na Consulta, a linha "disciplina D, equivalente E" quer
+     dizer que o aluno daquela matriz cumpre D quando cursa E. A declaração da 708 serve ao
+     aluno da 708 que cursa ELT7AK. O "automático" do coordenador combina com essa direção.
+     A própria explicação dele sobre o ciclo mostra que o sistema trata cada declaração num
+     sentido só. Para o aluno da 978 que cursa ET7GN, nada está declarado. Pela regra da
+     seção 1, ET7GN continua sendo inclusão para a 978, e a regra de matrícula não erra
+     aqui. Só a coordenação confirma se o sistema aplica a equivalência também no sentido
+     inverso.
+   - **Códigos fora dos nossos dados.** ELT7AM e ELT8AB não aparecem em nenhuma matriz de
+     `data/`. Devem ser de Elétrica, curso que o Oásis não cobre.
    - **GEE7x1 e ELEW33/ELTE3 para a 978.** Saem do nível "possível" e vão para
      "convalidação confirmada pela coordenação, por pedido". Pela regra do dono da seção 8.1,
      a categoria continua eletiva até o pedido, com o ícone de ajuda. O texto do ícone pode
