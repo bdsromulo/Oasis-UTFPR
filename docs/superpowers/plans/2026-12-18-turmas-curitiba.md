@@ -6,14 +6,14 @@
 
 **Architecture:** quatro peças em `tools/`, cada uma testável sozinha. O leitor converte um HTML salvo em JSON. O validador confere estrutura, cobertura contra o HTML e, uma vez, a igualdade com o leitor de PDF. O índice junta os cursos numa linha por disciplina. O coletor só baixa HTML para uma pasta de rodada no acervo. A publicação lê uma rodada inteira, valida tudo e só então substitui a pasta de `data/`.
 
-**Tech Stack:** Python 3.14, BeautifulSoup 4 (já instalado), pytest 9 (já instalado), Playwright para Python (instalação nova, só com aval do dono).
+**Tech Stack:** Python 3.14 com a biblioteca padrão (`html.parser`) no leitor, pytest e pdfplumber declarados em `requirements.txt`, Playwright para Python (só com aval do dono).
 
 **Spec:** `docs/superpowers/specs/2026-12-18-turmas-curitiba-design.md`
 
 ## Para quem retomar
 
 Estado em 18/12/2026. Desenho e plano aprovados e enviados ao sandbox na branch
-`task-80-turmas-curitiba`. Nenhuma tarefa foi executada. Comece pela Task 1.
+`task-80-turmas-curitiba`. A Task 1 foi implementada em 18/12/2026. Comece pela Task 2.
 
 - **Leia antes.** `REPOSITORIO.md`, o §6 de `docs/superpowers/plans/2026-12-10-roadmap-expansao.md`,
   o bloco da TASK-80 em `Tasks.md` e o desenho citado acima.
@@ -22,16 +22,20 @@ Estado em 18/12/2026. Desenho e plano aprovados e enviados ao sandbox na branch
   `git show sandbox/pesquisa/portal-do-aluno:docs/pesquisa/portal-do-aluno-endpoints.md`. A lista
   pública de cursos por câmpus está no mesmo commit, em `docs/pesquisa/portal-cursos-por-campus.json`.
 - **HTML de exemplo.** Os cinco HTML de 2026/2 que servem de base para a fixture ficam fora do
-  repositório, no acervo do dono, em `J:/Meu Drive/Oásis UTFPR/Turmas Abertas HTML/2026-2/`
+  repositório, no acervo do dono, em `<OASIS_MATERIAL>/Turmas Abertas HTML/2026-2/`
   (`bsi.html`, `eng-comp.html`, `eng-controle.html`, `eng-eletronica.html`,
-  `eng-mecatronica.html`). Sem acesso a essa pasta, peça os arquivos ao dono. Nunca faça commit
-  deles.
+  `eng-mecatronica.html`). A letra do Google Drive muda de uma máquina para outra (G: numa,
+  J: na outra), então nunca fixe a letra em código ou comando. Sem acesso a essa pasta, peça os
+  arquivos ao dono. Nunca faça commit deles.
 - **Acervo.** Os scripts acham o acervo pela variável `OASIS_MATERIAL` (`tools/material.py`).
 - **Correção das aulas negativas.** O desenho cita `src/domain/motor/aulasOferta.ts`. Ele está
   na branch `task-91-regras-oferta`, enviada ao sandbox e ainda fora da `main`. Esta tarefa não
   depende dele, porque o leitor preserva o valor publicado.
-- **Ambiente conferido.** Python 3.14, pytest 9 e BeautifulSoup 4.14 já instalados na máquina do
-  dono. Playwright não está instalado e só entra com aval dele (Task 6).
+- **Ambiente.** O projeto roda em duas máquinas, e nenhuma biblioteca é suposta instalada.
+  Antes de começar, `python -m pip install -r requirements.txt` (ver `REPOSITORIO.md` §4). Em
+  18/12/2026 a máquina usada na Task 1 não tinha BeautifulSoup nem pdfplumber, e por isso o
+  leitor usa só `html.parser`. A Task 2 precisa do pdfplumber para a conferência com o PDF.
+  Playwright só entra com aval do dono (Task 6).
 - **O que só o dono faz.** Aprovar a instalação do Playwright, fazer o login no Portal, baixar os
   PDFs da conferência e autorizar envio ao sandbox ou merge na `main`.
 
@@ -83,7 +87,7 @@ Estrutura da página, conferida nos cinco HTML de 2026/2:
 
 - [ ] **Step 1: Montar a fixture**
 
-Recortar dos HTML salvos em `J:/Meu Drive/Oásis UTFPR/Turmas Abertas HTML/2026-2/` um arquivo pequeno, gravado em ISO-8859-1, com o cabeçalho completo e estes blocos: ICSHX0 com a turma S73 (BSI), CSX41 com o cabeçalho de vírgula decimal (BSI), ELT7DG com `-1` presenciais (978), ELT74E com a turma S21 de dois professores (978) e EST70A com a turma N21 EaD sem horário (978), um horário de sábado sem sala (`7N1`). Acrescentar à mão um token com sede, `2M1(*EL-208)`, numa turma, e o rodapé `fim`.
+Recortar dos HTML salvos em `<OASIS_MATERIAL>/Turmas Abertas HTML/2026-2/` um arquivo pequeno, gravado em ISO-8859-1, com o cabeçalho completo e estes blocos: ICSHX0 com a turma S73 (BSI), CSX41 com o cabeçalho de vírgula decimal (BSI), ELT7DG com `-1` presenciais (978), ELT74E com a turma S21 de dois professores (978) e EST70A com a turma N21 EaD sem horário (978), um horário de sábado sem sala (`7N1`). Acrescentar à mão um token com sede, `2M1(*EL-208)`, numa turma, e o rodapé `fim`.
 
 - [ ] **Step 2: Escrever os testes que falham**
 
@@ -158,7 +162,7 @@ Expected: FAIL com `ModuleNotFoundError: No module named 'parse_turmas_html'`.
 
 - [ ] **Step 4: Implementar `ler_html` e `decodificar` em `tools/parse_turmas_html.py`**
 
-BeautifulSoup com `html.parser`. Semestre do título por `(\d)º Semestre de (\d{4})`, comparado com o argumento. Regex de horário `^([2-7])([MTN])(\d)(?:\((\*{0,2})([^)]*)\))?$`, sede por `{"": "Centro", "*": "Ecoville", "**": "Neoville"}`. Número do cabeçalho: trocar vírgula por ponto, prefixar `0` quando começar por ponto, e devolver `int` quando não houver parte decimal. Sem CLI nesta task.
+`html.parser` da biblioteca padrão. Semestre do título por `(\d)º Semestre de (\d{4})`, comparado com o argumento. Regex de horário `^([2-7])([MTN])(\d)(?:\((\*{0,2})([^)]*)\))?$`, sede por `{"": "Centro", "*": "Ecoville", "**": "Neoville"}`. Número do cabeçalho: trocar vírgula por ponto, prefixar `0` quando começar por ponto, e devolver `int` quando não houver parte decimal. Sem CLI nesta task.
 
 - [ ] **Step 5: Rodar e ver passar**
 
@@ -167,7 +171,7 @@ Expected: 9 passed.
 
 - [ ] **Step 6: Conferir nos cinco HTML reais**
 
-Run: `python -I -c "import sys; sys.path.insert(0,'tools'); from parse_turmas_html import ler_html; from pathlib import Path; [print(p.name, len(ler_html(p.read_bytes(),'2026-2','x','2026-11-13')['disciplinas'])) for p in Path('J:/Meu Drive/Oásis UTFPR/Turmas Abertas HTML/2026-2').glob('*.html')]"`
+Run: `python -I -c "import sys; sys.path.insert(0,'tools'); from parse_turmas_html import ler_html; from pathlib import Path; [print(p.name, len(ler_html(p.read_bytes(),'2026-2','x','2026-11-13')['disciplinas'])) for p in Path(r'<OASIS_MATERIAL>/Turmas Abertas HTML/2026-2').glob('*.html')]"`
 Expected: bsi 84, eng-comp 155, eng-controle 147, eng-eletronica 151, eng-mecatronica 175, sem exceção.
 
 - [ ] **Step 7: Commit**

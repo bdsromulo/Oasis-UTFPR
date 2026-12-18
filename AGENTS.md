@@ -81,3 +81,9 @@ degradê, blur, `transition-all`, escala no hover ou peso 800/900 voltarem.
   e escuro. Não derivar cores do nome "Oásis".
 - Dados oficiais podem divergir da prática (ex.: pré-requisito de TC1); correções da
   vivência entram em camada de anotações separada, nunca sobrescrevendo a fonte.
+- **Dependências declaradas, nunca supostas.** O projeto é trabalhado em duas máquinas.
+  Não conte que uma biblioteca está ou não está instalada. Python fica em
+  `requirements.txt` (`python -m pip install -r requirements.txt`) e Node em
+  `package.json`. Script ou teste que importa biblioteca nova entra no mesmo commit que a
+  declara. Plano ou tarefa não registra "já instalado na máquina" como fato. Detalhes em
+  `REPOSITORIO.md` §4.

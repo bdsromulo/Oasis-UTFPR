@@ -1,0 +1,18 @@
+# Dependências Python do pipeline de dados (tools/) e dos testes Python (tools/tests/).
+#
+# O projeto é trabalhado em mais de uma máquina. Nenhuma biblioteca é suposta instalada.
+# Antes de rodar qualquer script de tools/, instale a partir deste arquivo:
+#     python -m pip install -r requirements.txt
+# Script novo que importe biblioteca de fora da biblioteca padrão entra aqui no mesmo
+# commit. As dependências Node ficam no package.json.
+
+# Leitura dos PDFs de matriz e de Turmas Abertas (parse_matriz.py, parse_turmas_pdf.py,
+# validate_*.py). Os parsers leem por coordenada de palavra, então uma versão diferente
+# pode mudar a extração. Quando a versão usada para gerar os dados de data/ for
+# conferida nas duas máquinas, fixe com == no lugar do mínimo.
+pdfplumber>=0.11
+
+# Testes Python: python -m pytest tools/tests -q
+pytest>=9
+
+# Playwright (coletor da TASK-80, Task 5) só entra aqui com aval do dono.
