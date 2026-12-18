@@ -6,7 +6,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import type { ContextoReporte, TelaOrigem } from "../../domain/feedback/contexto";
 import type { SavefileOasis } from "../../domain/savefile";
-import { useCamadaHistorico } from "../hooks/useCamadaHistorico";
+import { escDaCamada, useCamadaHistorico } from "../hooks/useCamadaHistorico";
 import type { AbaPrincipal } from "../SidebarNavegacao";
 import {
   EsperaNoPainel,
@@ -94,16 +94,15 @@ export function ReporteGeralSobDemanda(props: {
   );
   const rolagemRef = useRef<HTMLDivElement>(null);
 
-  useCamadaHistorico(true, onFechar, "reporteGeral");
+  const ehTopo = useCamadaHistorico(true, onFechar, "reporteGeral");
 
-  // Esc fecha, na espera e no formulário. Quem já tratou o Esc (o menu de comandos por cima) marca o evento.
+  // Esc fecha, na espera e no formulário, só quando o reporte é o topo. Com a
+  // ficha aberta por cima pelo Ctrl+K, o Esc fecha só a ficha.
   useEffect(() => {
-    const aoTeclar = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !e.defaultPrevented) onFechar();
-    };
+    const aoTeclar = (e: KeyboardEvent) => escDaCamada(e, ehTopo, onFechar);
     window.addEventListener("keydown", aoTeclar);
     return () => window.removeEventListener("keydown", aoTeclar);
-  }, [onFechar]);
+  }, [ehTopo, onFechar]);
 
   // O "Fechar" da espera sai da tela junto com o foco quando o formulário chega.
   // O foco passa para o primeiro controle do formulário.

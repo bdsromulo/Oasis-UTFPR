@@ -129,7 +129,22 @@ describe("ficha da matéria", () => {
     expect(ficha).toContain(
       'useCamadaHistorico(reportando, () => setReportando(false), "fichaMateriaReporte")',
     );
-    expect(ficha).toContain('useCamadaHistorico(true, onFechar, "fichaMateria")');
+  });
+
+  it("registra a camada da ficha no JS inicial, antes de o pedaço da ficha chegar", () => {
+    // Na espera ("Abrindo a ficha") ou depois da falha, o voltar do Android
+    // precisa fechar a ficha, e não sair do site nem fechar a camada de baixo.
+    const sobDemanda = abrir.slice(abrir.indexOf("export function FichaSobDemanda("));
+    expect(sobDemanda).toContain('useCamadaHistorico(true, onFechar, "fichaMateria")');
+    expect(ficha).not.toContain('"fichaMateria")');
+  });
+
+  it("o Esc age só na camada do topo, na espera, na ficha e no formulário", () => {
+    // A decisão (topo e evento já tratado) está testada em pilha-camadas.test.ts.
+    const sobDemanda = abrir.slice(abrir.indexOf("export function FichaSobDemanda("));
+    expect(sobDemanda).toMatch(/escDaCamada\(e, ehTopoFicha, onFechar\)/);
+    expect(ficha).toMatch(/escDaCamada\(e, ehTopoFormulario, \(\) => sairDoFormulario\(false\)\)/);
+    for (const arquivo of [abrir, ficha]) expect(arquivo).not.toContain('"Escape"');
   });
 
   it("sai do formulário pela pilha, sem mexer no histórico por conta própria", () => {
@@ -152,7 +167,6 @@ describe("ficha da matéria", () => {
     expect(abrir).toContain("z-50");
     expect(abrir).toContain("lg:justify-end");
     expect(abrir).toContain('aria-modal="true"');
-    expect(abrir).toContain('"Escape"');
   });
 
   it("mostra a matéria pelo nome legível e avisa quando ela não é da matriz", () => {
@@ -294,7 +308,9 @@ describe("reporte geral pelo botão flutuante", () => {
   it("fecha pelo voltar do Android pela pilha de camadas", () => {
     expect(reporte).toContain('useCamadaHistorico(true, onFechar, "reporteGeral")');
     expect(reporte).not.toContain("history.back");
-    expect(reporte).toContain('"Escape"');
+    // Esc só quando o reporte é o topo. Com a ficha aberta por cima, fecha só a ficha.
+    expect(reporte).toMatch(/escDaCamada\(e, ehTopo, onFechar\)/);
+    expect(reporte).not.toContain('"Escape"');
   });
 
   it("põe o e-mail e o botão de copiar no fim do formulário", () => {

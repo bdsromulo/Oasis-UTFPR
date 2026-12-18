@@ -17,6 +17,7 @@ import {
 } from "react";
 import type { TelaOrigem } from "../../domain/feedback/contexto";
 import { Botao, BotaoIconeComDica, CarregadorPontos } from "../componentes";
+import { escDaCamada, useCamadaHistorico } from "../hooks/useCamadaHistorico";
 import { IconWarning, IconX } from "../icons";
 import type { PropsFichaMateria } from "./FichaMateria";
 
@@ -186,6 +187,10 @@ const cacheFicha: CacheDeModulo<PropsFichaMateria> = { componente: null };
 /**
  * Mostra a espera enquanto a ficha chega e "Tentar de novo" se a rede falhar.
  * `carregar` precisa ser estável (definido fora do componente que renderiza).
+ *
+ * A camada da ficha no histórico fica aqui, no JS inicial, e existe desde o
+ * primeiro quadro. Na espera ou depois da falha, o voltar do Android fecha a
+ * ficha. Trocar a matéria pelo Ctrl+K com a ficha aberta mantém a mesma camada.
  */
 export function FichaSobDemanda(
   props: PropsFichaMateria & { carregar: () => Promise<Modulo<PropsFichaMateria>> },
@@ -194,15 +199,15 @@ export function FichaSobDemanda(
   const { onFechar } = ficha;
   const { Componente: Ficha, falhou, tentarDeNovo } = useModuloSobDemanda(carregar, cacheFicha);
 
-  // Depois de carregada, o Esc é da própria ficha, que sabe se o formulário está aberto.
+  const ehTopoFicha = useCamadaHistorico(true, onFechar, "fichaMateria");
+
+  // Esc fecha a ficha só quando ela é o topo. Com o formulário aberto, o topo
+  // é ele, e quem trata o Esc é a FichaMateria, que volta para a ficha.
   useEffect(() => {
-    if (Ficha) return;
-    const aoTeclar = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !e.defaultPrevented) onFechar();
-    };
+    const aoTeclar = (e: KeyboardEvent) => escDaCamada(e, ehTopoFicha, onFechar);
     window.addEventListener("keydown", aoTeclar);
     return () => window.removeEventListener("keydown", aoTeclar);
-  }, [Ficha, onFechar]);
+  }, [ehTopoFicha, onFechar]);
 
   return (
     <PainelFicha rotulo={`Ficha da matéria ${ficha.codigo}`} onFechar={onFechar}>

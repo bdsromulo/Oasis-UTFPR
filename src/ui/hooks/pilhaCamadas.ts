@@ -52,7 +52,11 @@ export interface PilhaCamadas {
    * abertura antiga nunca remove uma abertura nova com o mesmo id.
    */
   fechar(ficha: number): void;
-  ehTopo(id: string): boolean;
+  /**
+   * Se a abertura desta ficha é a camada de cima. Uma camada que já pediu para
+   * fechar não conta. Serve para o Esc agir só na camada do topo.
+   */
+  ehTopo(ficha: number): boolean;
   /** Só para teste e diagnóstico. */
   camadas(): string[];
 }
@@ -117,9 +121,9 @@ export function criarPilhaCamadas(historico: AcoesHistorico): PilhaCamadas {
         queueMicrotask(decidir);
       }
     },
-    ehTopo(id) {
+    ehTopo(ficha) {
       const abertas = pilha.filter((c) => !c.fechando);
-      return abertas[abertas.length - 1]?.id === id;
+      return abertas[abertas.length - 1]?.ficha === ficha;
     },
     camadas() {
       return pilha.filter((c) => !c.fechando).map((c) => c.id);

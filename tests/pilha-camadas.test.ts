@@ -3,6 +3,7 @@ import { join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { criarPilhaCamadas } from "../src/ui/hooks/pilhaCamadas";
+import { escDaCamada } from "../src/ui/hooks/useCamadaHistorico";
 
 /**
  * Regressão do bug de iOS.
@@ -99,12 +100,33 @@ describe("pilha de camadas", () => {
     expect(voltas()).toEqual(["voltar:1"]);
   });
 
-  it("o popstate pertence só à camada do topo", () => {
+  it("diz qual abertura está no topo, pela ficha", () => {
     const { pilha } = historicoFalso();
-    pilha.abrir("menuMobile", () => {});
-    pilha.abrir("sobre", () => {});
-    expect(pilha.ehTopo("sobre")).toBe(true);
-    expect(pilha.ehTopo("menuMobile")).toBe(false);
+    const menu = pilha.abrir("menuMobile", () => {});
+    const sobre = pilha.abrir("sobre", () => {});
+    expect(pilha.ehTopo(sobre)).toBe(true);
+    expect(pilha.ehTopo(menu)).toBe(false);
+  });
+
+  it("a camada de baixo volta ao topo quando a de cima fecha", async () => {
+    const { pilha } = historicoFalso();
+    const reporte = pilha.abrir("reporteGeral", () => {});
+    const ficha = pilha.abrir("fichaMateria", () => {});
+    pilha.fechar(ficha);
+    expect(pilha.ehTopo(ficha), "a camada que fecha já não é topo").toBe(false);
+    await depoisDoCommit();
+    expect(pilha.ehTopo(reporte)).toBe(true);
+  });
+
+  it("abertura antiga com o mesmo id não é topo", async () => {
+    // Remontagem com o mesmo id. Só a abertura nova responde ao Esc.
+    const { pilha } = historicoFalso();
+    const antiga = pilha.abrir("ficha", () => {});
+    pilha.fechar(antiga);
+    const nova = pilha.abrir("ficha", () => {});
+    await depoisDoCommit();
+    expect(pilha.ehTopo(antiga)).toBe(false);
+    expect(pilha.ehTopo(nova)).toBe(true);
   });
 
   it("saída por popstate não pede voltar de novo", async () => {
@@ -227,6 +249,66 @@ describe("pilha de camadas", () => {
       expect(fechadas, `ordem ${ordem.join(", ")}`).toEqual([]);
       expect(pilha.camadas()).toEqual(["gaveta"]);
     }
+  });
+});
+
+describe("Esc com camadas empilhadas", () => {
+  /** Evento de teclado mínimo, com o preventDefault que os tratadores usam. */
+  function teclaEsc() {
+    return {
+      key: "Escape",
+      defaultPrevented: false,
+      preventDefault() {
+        this.defaultPrevented = true;
+      },
+    };
+  }
+
+  // O reporte geral aberto e a ficha aberta por cima pelo Ctrl+K. Os dois
+  // escutam o Esc na janela. O React pode aplicar o fechamento da ficha entre
+  // um ouvinte e outro (atualização discreta numa microtarefa), e então a
+  // pilha já mostra o reporte no topo quando o segundo ouvinte roda.
+  for (const ordem of [
+    ["reporte", "ficha"],
+    ["ficha", "reporte"],
+  ] as const) {
+    it(`fecha só a camada do topo, com os ouvintes na ordem ${ordem.join(", ")}`, async () => {
+      const { pilha } = historicoFalso();
+      const fichas = {
+        reporte: pilha.abrir("reporteGeral", () => {}),
+        ficha: pilha.abrir("fichaMateria", () => {}),
+      };
+      const fechadas: string[] = [];
+      const ouvintes = {
+        reporte: (e: ReturnType<typeof teclaEsc>) =>
+          escDaCamada(e, () => pilha.ehTopo(fichas.reporte), () => {
+            fechadas.push("reporte");
+            pilha.fechar(fichas.reporte);
+          }),
+        ficha: (e: ReturnType<typeof teclaEsc>) =>
+          escDaCamada(e, () => pilha.ehTopo(fichas.ficha), () => {
+            fechadas.push("ficha");
+            pilha.fechar(fichas.ficha);
+          }),
+      };
+
+      const e = teclaEsc();
+      ouvintes[ordem[0]](e);
+      await depoisDoCommit();
+      ouvintes[ordem[1]](e);
+      await depoisDoCommit();
+
+      expect(fechadas).toEqual(["ficha"]);
+      expect(pilha.camadas()).toEqual(["reporteGeral"]);
+    });
+  }
+
+  it("ignora outra tecla e o Esc que alguém já tratou", () => {
+    const fechadas: string[] = [];
+    const fechar = () => fechadas.push("x");
+    escDaCamada({ key: "Enter", defaultPrevented: false, preventDefault() {} }, () => true, fechar);
+    escDaCamada({ key: "Escape", defaultPrevented: true, preventDefault() {} }, () => true, fechar);
+    expect(fechadas).toEqual([]);
   });
 });
 

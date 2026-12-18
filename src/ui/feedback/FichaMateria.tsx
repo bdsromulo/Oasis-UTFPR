@@ -19,7 +19,7 @@ import {
 import type { SavefileOasis } from "../../domain/savefile";
 import { descritorDoSemestre, formatarSemestre } from "../../domain/semestres";
 import { Botao, BotaoIconeComDica, CarregadorPontos } from "../componentes";
-import { useCamadaHistorico } from "../hooks/useCamadaHistorico";
+import { escDaCamada, useCamadaHistorico } from "../hooks/useCamadaHistorico";
 import { IconWarning, IconX } from "../icons";
 import { nomeLegivel } from "../textos";
 import FormularioReporte from "./FormularioReporte";
@@ -73,12 +73,12 @@ export default function FichaMateria(props: PropsFichaMateria) {
   const [contexto, setContexto] = useState<ContextoReporte | null>(null);
   const [reportando, setReportando] = useState(false);
 
-  // O formulário é uma camada própria por cima da ficha. O voltar do Android
-  // sai do formulário e deixa a ficha aberta. Se as duas fecharem juntas
-  // (clique fora, no computador), a pilha desfaz as duas entradas numa volta só,
-  // em qualquer ordem de limpeza.
-  useCamadaHistorico(reportando, () => setReportando(false), "fichaMateriaReporte");
-  useCamadaHistorico(true, onFechar, "fichaMateria");
+  // O formulário é uma camada própria por cima da ficha. A camada da ficha fica
+  // em FichaSobDemanda (abrirFicha.tsx), para existir antes deste pedaço chegar.
+  // O voltar do Android sai do formulário e deixa a ficha aberta. Se as duas
+  // fecharem juntas (clique fora, no computador), a pilha desfaz as duas
+  // entradas numa volta só, em qualquer ordem de limpeza.
+  const ehTopoFormulario = useCamadaHistorico(reportando, () => setReportando(false), "fichaMateriaReporte");
 
   /**
    * Sai do formulário pela interface. A pilha volta o histórico do formulário e
@@ -112,14 +112,10 @@ export default function FichaMateria(props: PropsFichaMateria) {
     }
   }, [reportando]);
 
-  // Esc faz o mesmo caminho do voltar do Android. Do formulário volta para a
-  // ficha, e da ficha fecha. Quem já tratou o Esc (o menu de comandos por cima) marca o evento.
+  // Esc faz o mesmo caminho do voltar do Android. Com o formulário no topo,
+  // volta para a ficha. O Esc da ficha fechada fica em FichaSobDemanda.
   useEffect(() => {
-    const aoTeclar = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
-      if (reportando) sairDoFormulario(false);
-      else onFechar();
-    };
+    const aoTeclar = (e: KeyboardEvent) => escDaCamada(e, ehTopoFormulario, () => sairDoFormulario(false));
     window.addEventListener("keydown", aoTeclar);
     return () => window.removeEventListener("keydown", aoTeclar);
   });
