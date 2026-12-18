@@ -63,13 +63,14 @@ oasis-utfpr/
 │   └── eng-mecatronica/      # Matrizes 823 e 973 e ofertas próprias de Mecatrônica
 ├── tools/                    # Pipeline de extração e validação de dados em Python 3
 │   ├── parse_matriz.py       # Extrai Lista de Matérias PDF -> matriz-<n>.json
-│   ├── aplicar_anotacoes.py  # Soma a curadoria (anotacoes-981.json) ao parse do PDF
+│   ├── aplicar_anotacoes.py  # Soma a curadoria (anotacoes-981.json) ao parse do PDF, com "origem": "curadoria"
 │   ├── validate_matriz.py    # Valida invariantes M1 a M7 da matriz 981
 │   ├── validate_matriz_806.py / _823.py / _968.py / _973.py / _978.py # Invariantes por matriz
 │   ├── validate_matriz_equivalencias.py # Invariantes E1 a E3 das equivalências (qualquer matriz)
 │   ├── parse_turmas_pdf.py   # Extrai PDF de Turmas Abertas -> turmas/<sem>.json
 │   ├── validate_turmas.py    # Valida invariantes R1 a R7 das turmas
 │   ├── validate_turmas_estrutura.py # Invariantes independentes da fonte
+│   ├── validate_optativa.py  # Cruza a coluna Optativa das ofertas com as matrizes (O1 a O8)
 │   ├── parse_gnh.py          # Leitor secundário de JSON do Grade na Hora
 │   ├── parse_gnh_html.py     # Leitor terciário: página salva do GNH (ofertas passadas)
 │   └── publicar_reviews.py   # Roda o fluxo inteiro de reviews (CSV -> validação -> testes -> push)
@@ -151,6 +152,7 @@ npm run build
 # Validação do pipeline de dados (quando atualizar PDFs de turmas ou matriz)
 python tools/validate_turmas.py "Turmas Abertas - Portal do Aluno UTFPR.pdf" data/turmas/2026-1.json
 python tools/validate_turmas_estrutura.py data/eng-comp/turmas/2025-2.json
+python tools/validate_optativa.py   # sem PDF: todas as ofertas × todas as matrizes de data/
 python tools/validate_matriz.py
 python tools/validate_matriz_equivalencias.py data/eng-comp/matriz-844.json "matrizengcomp.pdf"
 
