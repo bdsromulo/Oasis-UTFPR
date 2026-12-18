@@ -22,7 +22,8 @@ import { turmaViolaJanela, turmaViolaTurnos } from "../../domain/motor/grade-mag
 import type { SelecaoTurma } from "../App";
 import { itensDaSelecao, type PreviewTurma } from "../MiniGrade";
 import { EXIGE_HISTORICO } from "../SidebarNavegacao";
-import { Badge, Botao, Card, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
+import { Badge, Botao, Card, EtiquetaSemHorario, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
+import { tipoSemHorario } from "../../domain/motor/semHorario";
 import { obterCargaHoraria } from "../../domain/motor/progressoGrade";
 import {
   IconBarChart,
@@ -296,6 +297,10 @@ function CardDisciplinaPossoCursar({
                                 ))}
                             </div>
                             <div className="mt-1 flex flex-wrap gap-1.5 font-mono text-xs text-zinc-600 dark:text-zinc-300">
+                              {(() => {
+                                const tipo = tipoSemHorario(e.oferta!, t, e.disciplina.modelo);
+                                return tipo ? <EtiquetaSemHorario tipo={tipo} /> : null;
+                              })()}
                               {horariosUnicos(t).map((h, idx) => {
                                 const f = faixaDoSlot(h.turno, h.aula);
                                 return (

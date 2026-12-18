@@ -17,7 +17,8 @@ import { faixaDoSlot } from "../../domain/horarios";
 import { categoriaDe } from "../../domain/motor/elegiveis";
 import { disciplinaCanonicaDaOferta } from "../../domain/motor/identidade";
 import { calcularResumoProgressoGrade, obterCargaHoraria, type ResumoCategoriaGrade } from "../../domain/motor/progressoGrade";
-import { Badge, BalaoProgressoHover, BarraProgressoComPreview, Botao, Card, IconeStatusProgresso } from "../componentes";
+import { Badge, BalaoProgressoHover, BarraProgressoComPreview, Botao, Card, EtiquetaSemHorario, IconeStatusProgresso } from "../componentes";
+import { EXPLICACAO_SEM_HORARIO, tipoSemHorario } from "../../domain/motor/semHorario";
 import { IconCalendar, IconCheck, IconCopy, IconDownload, IconGraduationCap, IconHourglass, IconImage, IconInfo, IconLock, IconStar, IconTrash, IconUser, IconWarning, IconGrade, IconBan } from "../icons";
 import { ModalGradeMagica } from "./ModalGradeMagica";
 import { useToasts } from "../toasts/contexto";
@@ -1130,6 +1131,8 @@ export function TelaGrade(props: {
                 ? item.turma.professores_raw.split(/\s*,\s*/).filter(Boolean)
                 : (item.turma.professores ?? []).filter(Boolean);
             const nomesProfessores = listaProfessores.join(", ") || "Professor a definir";
+            // Turma sem horário fica fora da grade, mas é matéria do semestre (TASK-91)
+            const semHorario = tipoSemHorario(item.disciplina, item.turma, discMatriz?.modelo);
 
             const codIdentificador = item.selecaoOriginal?.codDisciplina ?? item.disciplina.codigo;
             const chaveElemento = `card-${codIdentificador}-${item.turma.codigo}-${i}`;
@@ -1194,7 +1197,15 @@ export function TelaGrade(props: {
                         <span className="rounded-full bg-utfpr-500/10 px-2 py-0.5 font-sans text-[10px] font-bold text-utfpr-600 dark:bg-utfpr-500/20 dark:text-utfpr-400">
                           {catNome}
                         </span>
+                        {semHorario && <EtiquetaSemHorario tipo={semHorario} />}
                       </div>
+                      {semHorario && (
+                        <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-300">
+                          {semHorario === "nao-informado"
+                            ? EXPLICACAO_SEM_HORARIO[semHorario]
+                            : "Fora da grade semanal, soma na carga do semestre."}
+                        </p>
+                      )}
                       <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-300 font-medium">
                         <IconUser className="h-4 w-4 shrink-0" />
                         <span className="truncate">{nomesProfessores}</span>

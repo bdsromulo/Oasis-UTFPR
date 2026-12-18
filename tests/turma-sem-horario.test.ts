@@ -1,0 +1,127 @@
+import { describe, expect, it } from "vitest";
+import type { DisciplinaOfertada, Turma } from "../src/domain/tipos";
+import { ehTccOuEstagio, tipoSemHorario } from "../src/domain/motor/semHorario";
+import { buscarOfertaParaPlanejamento, listarElegiveis } from "../src/domain/motor/elegiveis";
+import { criarMapaIdentidade } from "../src/domain/motor/identidade";
+import {
+  BSI,
+  ENG_CONTROLE,
+  ENG_MECATRONICA_823,
+  ofertaDoSemestre,
+} from "../src/domain/dadosCurso";
+
+/**
+ * Turma sem horário (TASK-91). Decisão do dono em 16/12/2026: ela vale no
+ * histórico, não ocupa a grade e entra no planejamento como item à parte. Os
+ * subtipos foram nomeados em 17/12/2026 a partir do cenário completo de
+ * 2026/2, conferido no texto cru dos PDFs.
+ */
+function turma(enquadramento: string, horarios: Turma["horarios"] = []): Turma {
+  return {
+    codigo: "S01",
+    enquadramento,
+    vagas_total: 40,
+    vagas_calouros: 0,
+    reserva: "Sem Reserva",
+    prioridade_cursos: [],
+    horarios,
+    professores_raw: "",
+    optativa_matrizes: [],
+    optativa: false,
+  };
+}
+
+function disciplina(nome: string, presenciais: number | null, assincronas: number | null): DisciplinaOfertada {
+  return {
+    codigo: "X",
+    nome,
+    aulas_semanais_presenciais: presenciais,
+    aulas_semanais_assincronas: assincronas,
+    horas_semestrais_extensionistas: 0,
+    turmas: [],
+  };
+}
+
+describe("subtipo da turma sem horário", () => {
+  it("turma com horário não tem subtipo", () => {
+    const t = turma("Presencial", [{ dia: 2, turno: "M", aula: 1, sala: "CB-101", sede: "Centro" }]);
+    expect(tipoSemHorario(disciplina("Cálculo 1", 4, 0), t)).toBeNull();
+  });
+
+  it("EaD com 0 aulas presenciais e aulas assíncronas é assíncrona", () => {
+    expect(tipoSemHorario(disciplina("Introdução À Estatística", 0, 4), turma("EaD"))).toBe("assincrona");
+  });
+
+  it("EaD sem o cabeçalho de aulas assíncronas não é assíncrona confirmada", () => {
+    // backup do Grade na Hora não traz o cabeçalho: só o enquadramento não basta
+    expect(tipoSemHorario(disciplina("Introdução À Estatística", null, null), turma("EaD"))).toBe("nao-informado");
+  });
+
+  it("TCC e estágio sem horário são sem aula fixa, mesmo declarando aulas presenciais", () => {
+    expect(tipoSemHorario(disciplina("Trabalho De Conclusão De Curso 1", 4, 0), turma("Presencial"))).toBe("sem-aula-fixa");
+    expect(tipoSemHorario(disciplina("Tcc 2", 1, 0), turma("Presencial"))).toBe("sem-aula-fixa");
+    expect(tipoSemHorario(disciplina("Estágio Curricular Obrigatório", 0, 0), turma("Presencial"))).toBe("sem-aula-fixa");
+  });
+
+  it("o modelo da matriz também marca TCC", () => {
+    expect(tipoSemHorario(disciplina("Projeto Final", 2, 0), turma("Presencial"), "Trabalho De Conclusão")).toBe("sem-aula-fixa");
+  });
+
+  it("Metodologia Aplicada ao TCC não conta como TCC", () => {
+    expect(ehTccOuEstagio("Metodologia Aplicada Ao Tcc")).toBe(false);
+  });
+
+  it("disciplina comum presencial sem horário fica com horário não informado", () => {
+    expect(tipoSemHorario(disciplina("Qualidade E Meio Ambiente", 4, 0), turma("Presencial"))).toBe("nao-informado");
+  });
+});
+
+describe("cenário real de 2026/2", () => {
+  it("EST70A e EST70B da BSI são assíncronas", () => {
+    const oferta = ofertaDoSemestre(BSI, "2026-2");
+    for (const codigo of ["EST70A", "EST70B"]) {
+      const d = oferta.disciplinas.find((x) => x.codigo === codigo);
+      expect(d, codigo).toBeDefined();
+      for (const t of d!.turmas) expect(tipoSemHorario(d!, t), `${codigo} ${t.codigo}`).toBe("assincrona");
+    }
+  });
+
+  it("os TCCs de Controle e Automação sem horário são sem aula fixa", () => {
+    const oferta = ofertaDoSemestre(ENG_CONTROLE, "2026-2");
+    for (const codigo of ["ET79I", "ET79L", "ET70I", "ELT79A"]) {
+      const d = oferta.disciplinas.find((x) => x.codigo === codigo);
+      expect(d, codigo).toBeDefined();
+      for (const t of d!.turmas) expect(tipoSemHorario(d!, t), `${codigo} ${t.codigo}`).toBe("sem-aula-fixa");
+    }
+  });
+
+  it("ME79B S01 da Mecatrônica é o único horário não informado", () => {
+    const oferta = ofertaDoSemestre(ENG_MECATRONICA_823, "2026-2");
+    const d = oferta.disciplinas.find((x) => x.codigo === "ME79B");
+    expect(d).toBeDefined();
+    expect(tipoSemHorario(d!, d!.turmas[0])).toBe("nao-informado");
+  });
+});
+
+describe("turma sem horário no planejamento", () => {
+  it("a busca de oferta acha o TCC da 978, que só abre turma sem horário", () => {
+    const oferta = ofertaDoSemestre(ENG_CONTROLE, "2026-2");
+    const ofertadas = new Map(oferta.disciplinas.map((d) => [d.codigo, d]));
+    const mapa = criarMapaIdentidade(ENG_CONTROLE.matriz);
+    const tcc = ENG_CONTROLE.matriz.disciplinas.find((d) => d.codigo === "ELT79A");
+    expect(tcc).toBeDefined();
+    const achada = buscarOfertaParaPlanejamento(tcc!, ofertadas, mapa);
+    expect(achada?.codigo).toBe("ELT79A");
+    expect(achada!.turmas.map((t) => t.codigo)).toEqual(["E01"]);
+    expect(tipoSemHorario(achada!, achada!.turmas[0], tcc!.modelo)).toBe("sem-aula-fixa");
+  });
+
+  it("a EST70A entra como alternativa à EST70C, com a categoria herdada", () => {
+    const el = listarElegiveis(null, BSI.matriz, ofertaDoSemestre(BSI, "2026-2"));
+    const est70a = el.find((x) => x.disciplina.codigo === "EST70A");
+    const est70c = el.find((x) => x.disciplina.codigo === "EST70C");
+    expect(est70a).toBeDefined();
+    expect(est70a!.oferta!.turmas.length).toBe(10);
+    expect(est70a!.categoria).toBe(est70c!.categoria);
+  });
+});

@@ -29,7 +29,8 @@ import { avisarChoque } from "../toasts/avisos";
 import { faixaDoSlot } from "../../domain/horarios";
 import type { SelecaoTurma } from "../App";
 import { itensDaSelecao, type PreviewTurma } from "../MiniGrade";
-import { Badge, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
+import { Badge, EtiquetaSemHorario, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
+import { tipoSemHorario } from "../../domain/motor/semHorario";
 import { obterCargaHoraria } from "../../domain/motor/progressoGrade";
 import { nomeLegivel } from "../textos";
 
@@ -151,6 +152,11 @@ function DisciplinaGNHItem({
         ) : (
           turmasExibidas.map((t) => {
             const sel = marcada(d.codigo, t.codigo);
+            const semHorario = tipoSemHorario(
+              d,
+              t,
+              matriz?.disciplinas.find((x) => x.codigo === d.codigo)?.modelo,
+            );
             return (
               <label
                 key={t.codigo}
@@ -242,6 +248,9 @@ function DisciplinaGNHItem({
                         {s === ROTULO_ONLINE ? <IconMonitor className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> : <IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} {s}
                       </span>
                     ))}
+                  {semHorario ? (
+                    <EtiquetaSemHorario tipo={semHorario} />
+                  ) : (
                   <span
                     className="font-mono text-xs text-zinc-500 dark:text-zinc-400"
                     title={horariosUnicos(t)
@@ -254,9 +263,10 @@ function DisciplinaGNHItem({
                     [{" "}
                     {horariosUnicos(t)
                       .map((h) => `${h.dia}${h.turno}${h.aula} ${salaVisivel(h) ?? ""}`)
-                      .join(" - ") || "sem horário"}{" "}
+                      .join(" - ")}{" "}
                     ]
                   </span>
+                  )}
                 </div>
               </label>
             );

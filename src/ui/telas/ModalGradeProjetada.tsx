@@ -6,6 +6,7 @@ import { ROTULO_ONLINE, salaVisivel } from "../../domain/motor/modalidade";
 import { useEffect, useMemo, useRef } from "react";
 import type { Horario } from "../../domain/tipos";
 import { chaveSlot, horariosUnicos, type ItemGrade } from "../../domain/motor/grade";
+import { ROTULO_SEM_HORARIO, tipoSemHorario } from "../../domain/motor/semHorario";
 import { faixaDoSlot } from "../../domain/horarios";
 import { formatarSemestre } from "../../domain/semestres";
 import { docentesDaTurma } from "../../domain/reviews/professores";
@@ -246,7 +247,14 @@ export function ModalGradeProjetada(props: {
                   <p className="mt-0.5 text-zinc-600 dark:text-zinc-300">
                     Turma {item.turma.codigo} · {professoresDaTurma(item, props.vocabulario)}
                   </p>
-                  <p className="text-zinc-500 dark:text-zinc-400">{resumoHorarios(horariosUnicos(item.turma))}</p>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    {(() => {
+                      const tipo = tipoSemHorario(item.disciplina, item.turma);
+                      return tipo
+                        ? `${ROTULO_SEM_HORARIO[tipo]}, fora da grade`
+                        : resumoHorarios(horariosUnicos(item.turma));
+                    })()}
+                  </p>
                 </div>
               </li>
             ))}

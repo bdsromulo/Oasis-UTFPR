@@ -62,8 +62,10 @@ export function categoriaDe(d: DisciplinaMatriz, matriz: Matriz): string {
 }
 
 /**
- * Busca a oferta de turmas para o Planejamento de Grade, aplicando as regras essenciais:
- * 1. Apenas turmas COM HORÁRIOS DEFINIDOS (horarios.length > 0) são adicionadas no planejamento.
+ * Busca a oferta de turmas para o Planejamento de Grade:
+ * 1. Turma sem horário entra (TASK-91). Decisão do dono em 16/12/2026: EaD
+ *    assíncrona, TCC e estágio valem no histórico e aparecem como item à parte,
+ *    fora da grade. O subtipo vem de `tipoSemHorario` (`semHorario.ts`).
  * 2. Anexa automaticamente turmas de disciplinas equivalentes (declaradas na matriz ou por nome exatamente igual).
  */
 export function buscarOfertaParaPlanejamento(
@@ -101,9 +103,11 @@ export function buscarOfertaParaPlanejamento(
   for (const codigo of candidatosUnicos) {
     const encontrada = ofertadas.get(codigo);
     if (!encontrada) continue;
-    const turmas = encontrada.turmas
-      .filter((t) => t.horarios && t.horarios.length > 0)
-      .map((t) => ({ ...t, codDisciplinaOriginal: codigo, codTurmaOriginal: t.codigo }));
+    const turmas = encontrada.turmas.map((t) => ({
+      ...t,
+      codDisciplinaOriginal: codigo,
+      codTurmaOriginal: t.codigo,
+    }));
     if (turmas.length === 0) continue;
     return { ...encontrada, turmas };
   }
@@ -144,10 +148,12 @@ export function listarElegiveis(
     if (codigosAdicionados.has(codOf) || codOf.startsWith("ENADE")) continue;
     if (cumpre(codOf, perfil, mapa)) continue;
 
-    const turmasComHorario = of.turmas
-      .filter((t) => t.horarios && t.horarios.length > 0)
-      .map((t) => ({ ...t, codDisciplinaOriginal: codOf, codTurmaOriginal: t.codigo }));
-    if (turmasComHorario.length === 0) continue;
+    const turmasDaOferta = of.turmas.map((t) => ({
+      ...t,
+      codDisciplinaOriginal: codOf,
+      codTurmaOriginal: t.codigo,
+    }));
+    if (turmasDaOferta.length === 0) continue;
 
     // Verificar se esta disciplina ofertada é equivalente a alguma disciplina da matriz para herdar categoria, período e bloqueios
     let discRef: DisciplinaMatriz | undefined;
@@ -193,7 +199,7 @@ export function listarElegiveis(
       disciplina: discSimulada,
       oferta: {
         ...of,
-        turmas: turmasComHorario,
+        turmas: turmasDaOferta,
       },
       categoria: discRef ? categoriaDe(discRef, matriz) : "eletiva",
       motivoBloqueio: discRef ? bloqueio(discRef, perfil, matriz, mapa) : null,
