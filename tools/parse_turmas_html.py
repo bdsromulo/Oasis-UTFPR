@@ -5,6 +5,11 @@ Converte a página "Turmas Abertas" de um curso, salva do Portal, no mesmo JSON 
 `parse_turmas_pdf.py` produz, com três campos a mais (`codigo_curso`, `gerado_em`,
 `coletado_em`) no arquivo e um (`professores`) em cada turma.
 
+Uso, para publicar uma rodada inteira de coleta (Task 4):
+    python tools/parse_turmas_html.py --rodada "<OASIS_MATERIAL>/Turmas Abertas HTML/2026-2/<AAAA-MM-DD>" --semestre 2026-2
+A rodada só é publicada se todos os cursos de `cursos.json` tiverem HTML, se o leitor
+aceitar cada página e se estrutura e cobertura derem 0 erros. Ver `publicar_rodada`.
+
 Estrutura da página, conferida nos cinco HTML de 2026/2 dos cursos do Oásis:
   - título em `td.titulo`: "Turmas Abertas / 2º Semestre de 2026 / Disciplinas da
     Matriz do Curso / SIST DE INFORMAÇÃO", com `<br/>` entre as partes;
@@ -36,10 +41,16 @@ pelo `charset` declarado na página, nunca supondo UTF-8.
 """
 from __future__ import annotations
 
+import argparse
+import json
 import re
+import shutil
+import tempfile
 from html.parser import HTMLParser
+from pathlib import Path
 
-FONTE = "Turmas Abertas - Portal do Aluno (HTML)"
+RAIZ_REPO = Path(__file__).resolve().parent.parent
+FONTE ="Turmas Abertas - Portal do Aluno (HTML)"
 
 SEDES = {"": "Centro", "*": "Ecoville", "**": "Neoville"}
 
@@ -321,9 +332,10 @@ def ler_html(conteudo: bytes, semestre: str, codigo_curso: str, coletado_em: str
                 )
             atual["turmas"].append(_turma(ln, atual["codigo"]))
 
-    if not disciplinas:
-        raise ErroLeitura("nenhuma disciplina encontrada na página")
-    vazias = [d["codigo"] for d in disciplinas if not d["turmas"]]
+    # Página sem disciplina é legítima. Curso sem turma no semestre vira lista vazia
+    # (desenho da TASK-80, §6.1). O título já foi conferido acima, então uma página de
+    # login ou de erro não chega aqui, e o marcador `fim` é cobrado pela cobertura.
+    vazias =[d["codigo"] for d in disciplinas if not d["turmas"]]
     if vazias:
         raise ErroLeitura(f"disciplina sem turma: {', '.join(vazias)}")
 
@@ -336,3 +348,133 @@ def ler_html(conteudo: bytes, semestre: str, codigo_curso: str, coletado_em: str
         "coletado_em": coletado_em,
         "disciplinas": disciplinas,
     }
+
+
+# ---------------------------------------------------------------------------
+# Publicação de uma rodada inteira (Task 4)
+# ---------------------------------------------------------------------------
+
+RE_DATA_RODADA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _cursos_da_rodada(rodada: Path) -> tuple[list[dict], list[str]]:
+    caminho = rodada / "cursos.json"
+    try:
+        cursos = json.loads(caminho.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        return [], [f"cursos.json ilegível em {rodada}: {e}"]
+    if not isinstance(cursos, list) or not cursos:
+        return [], [f"cursos.json vazio ou fora do formato em {rodada}"]
+    erros, vistos = [], set()
+    for item in cursos:
+        codigo = str(item.get("codigo", "")).strip() if isinstance(item, dict) else ""
+        if not codigo:
+            erros.append(f"cursos.json com item sem código: {item!r}")
+        elif codigo in vistos:
+            erros.append(f"cursos.json repete o curso {codigo}")
+        vistos.add(codigo)
+    return cursos, erros
+
+
+def publicar_rodada(rodada: Path, semestre: str, destino: Path) -> list[str]:
+    """Converte, valida e publica uma rodada de coleta inteira, ou nada.
+
+    `rodada` é a pasta `<AAAA-MM-DD>` com `cursos.json` e um `<código>.html` por curso.
+    Com a lista de erros vazia, `destino` passa a ter exatamente os `<código>.json`, o
+    `cursos.json` copiado e o `indice.json`. Com qualquer erro, `destino` fica intacto.
+    Tudo é gerado numa pasta temporária ao lado de `destino` e só troca no fim.
+    """
+    # Importados aqui porque validate_turmas_html importa este módulo.
+    from gerar_indice_campus import gerar_indice, gravar_json
+    from validate_turmas_estrutura import validar_estrutura
+    from validate_turmas_html import conferir_cobertura
+
+    rodada, destino = Path(rodada), Path(destino)
+    coletado_em = rodada.name
+    if not RE_DATA_RODADA.match(coletado_em):
+        return [f"a pasta da rodada precisa ter a data da coleta no nome (AAAA-MM-DD): {rodada}"]
+
+    cursos, erros = _cursos_da_rodada(rodada)
+    if erros or not cursos:
+        return erros
+
+    ofertas: dict[str, dict] = {}
+    for item in cursos:
+        codigo = str(item["codigo"]).strip()
+        html = rodada / f"{codigo}.html"
+        if not html.exists():
+            erros.append(f"curso {codigo}: falta {html.name} na rodada")
+            continue
+        bruto = html.read_bytes()
+        try:
+            dados = ler_html(bruto, semestre, codigo, coletado_em)
+        except ErroLeitura as e:
+            erros.append(f"curso {codigo}: {e}")
+            continue
+        erros += [f"curso {codigo}: estrutura: {e}" for e in validar_estrutura(dados)[0]]
+        erros += [
+            f"curso {codigo}: cobertura: {e}"
+            for e in conferir_cobertura(decodificar(bruto), dados)
+        ]
+        ofertas[codigo] = dados
+
+    if erros:
+        return erros
+
+    indice, _ = gerar_indice(ofertas, semestre, coletado_em)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    temporaria = Path(tempfile.mkdtemp(prefix=f".{destino.name}-novo-", dir=destino.parent))
+    antiga = destino.parent / f".{destino.name}-antigo"
+    try:
+        for codigo, dados in ofertas.items():
+            gravar_json(temporaria / f"{codigo}.json", dados)
+        shutil.copyfile(rodada / "cursos.json", temporaria / "cursos.json")
+        gravar_json(temporaria / "indice.json", indice)
+
+        if antiga.exists():
+            shutil.rmtree(antiga)
+        if destino.exists():
+            destino.rename(antiga)
+        temporaria.rename(destino)
+    except Exception:
+        if not destino.exists() and antiga.exists():
+            antiga.rename(destino)
+        raise
+    finally:
+        if temporaria.exists():
+            shutil.rmtree(temporaria)
+    if antiga.exists():
+        shutil.rmtree(antiga)
+    return []
+
+
+def main(argv: list[str] | None = None) -> int:
+    """CLI da publicação: converte e publica uma rodada inteira."""
+    ap = argparse.ArgumentParser(
+        description="Publica uma rodada de Turmas Abertas (HTML) em data/ofertas/curitiba."
+    )
+    ap.add_argument("--rodada", type=Path, required=True, help="pasta <AAAA-MM-DD> da coleta")
+    ap.add_argument("--semestre", required=True, help="ex.: 2026-2")
+    ap.add_argument("--destino", type=Path, help="padrão: data/ofertas/curitiba/<semestre>")
+    args = ap.parse_args(argv)
+
+    destino = args.destino or RAIZ_REPO / "data" / "ofertas" / "curitiba" / args.semestre
+    erros = publicar_rodada(args.rodada, args.semestre, destino)
+    if not erros:
+        for arq in sorted(destino.glob("*.json")):
+            if arq.name in ("cursos.json", "indice.json"):
+                continue
+            dados = json.loads(arq.read_text(encoding="utf-8"))
+            disc = dados["disciplinas"]
+            turmas = sum(len(d["turmas"]) for d in disc)
+            horarios = sum(len(t["horarios"]) for d in disc for t in d["turmas"])
+            print(f"{arq.stem}: {len(disc)} disciplinas, {turmas} turmas, {horarios} horários")
+        print(f"publicado em: {destino}")
+    print(f"ERROS: {len(erros)}")
+    for e in erros:
+        print("  !!", e)
+    return 1 if erros else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

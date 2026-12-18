@@ -104,6 +104,15 @@ def test_pagina_sem_titulo_recusa():
         ler_html(b"<html><body><form>login</form></body></html>", "2026-2", "236", "2026-12-18")
 
 
+def test_curso_sem_turma_vira_lista_vazia():
+    # Só o cabeçalho e o rodapé, sem nenhum bloco de disciplina.
+    bruto = FIX.read_bytes()
+    inicio = bruto.index(b'<table border="1"')
+    fim = bruto.index(b"</table>", inicio) + len(b"</table>")
+    d = ler_html(bruto[:inicio] + bruto[fim:], "2026-2", "236", "2026-12-18")
+    assert d["disciplinas"] == [] and d["curso"] == "SIST DE INFORMAÇÃO"
+
+
 def test_decodificar_usa_charset_e_cai_em_iso():
     assert decodificar('<meta charset="utf-8">ção'.encode("utf-8")).endswith("ção")
     assert decodificar("<p>ção</p>".encode("iso-8859-1")) == "<p>ção</p>"
