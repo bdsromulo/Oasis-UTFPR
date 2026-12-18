@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import type { DisciplinaOfertada, Turma } from "../src/domain/tipos";
+import type { DisciplinaOfertada, PerfilAluno, Turma } from "../src/domain/tipos";
 import { ehTccOuEstagio, tipoSemHorario } from "../src/domain/motor/semHorario";
-import { buscarOfertaParaPlanejamento, listarElegiveis } from "../src/domain/motor/elegiveis";
+import {
+  buscarOfertaParaPlanejamento,
+  estadoDaOfertaNaMatriz,
+  listarElegiveis,
+} from "../src/domain/motor/elegiveis";
 import { criarMapaIdentidade } from "../src/domain/motor/identidade";
 import {
   BSI,
@@ -123,5 +127,36 @@ describe("turma sem horário no planejamento", () => {
     expect(est70a).toBeDefined();
     expect(est70a!.oferta!.turmas.length).toBe(10);
     expect(est70a!.categoria).toBe(est70c!.categoria);
+  });
+});
+
+describe("estado da oferta na matriz, no layout Grade na Hora", () => {
+  // Até a TASK-91 o layout Grade na Hora procurava só o código exato na matriz.
+  // A EST70A, equivalente declarada da EST70C na 981, aparecia como "Eletiva /
+  // Outro Curso" lá e como obrigatória no layout Oásis.
+  const oferta = ofertaDoSemestre(BSI, "2026-2");
+  const mapa = criarMapaIdentidade(BSI.matriz);
+  const est70a = oferta.disciplinas.find((d) => d.codigo === "EST70A")!;
+
+  it("a equivalente declarada é reconhecida como da matriz", () => {
+    expect(estadoDaOfertaNaMatriz(est70a, BSI.matriz, null, mapa)).toEqual({
+      naMatriz: true,
+      pendente: true,
+      codigoMatriz: "EST70C",
+    });
+  });
+
+  it("quem já cumpriu a EST70C vê a EST70A como concluída", () => {
+    const perfil = { aprovadas: new Set(["EST70C"]), cursadas: [] } as unknown as PerfilAluno;
+    expect(estadoDaOfertaNaMatriz(est70a, BSI.matriz, perfil, mapa).pendente).toBe(false);
+  });
+
+  it("disciplina de fora da matriz continua de fora", () => {
+    const fora = { ...est70a, codigo: "ZZZ99", nome: "Disciplina Inexistente" };
+    expect(estadoDaOfertaNaMatriz(fora, BSI.matriz, null, mapa)).toEqual({
+      naMatriz: false,
+      pendente: false,
+      codigoMatriz: null,
+    });
   });
 });

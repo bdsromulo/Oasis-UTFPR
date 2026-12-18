@@ -15,7 +15,7 @@ import {
   IconCheck,
 } from "../icons";
 import type { DisciplinaOfertada, Matriz, OfertaSemestre, PerfilAluno } from "../../domain/tipos";
-import { cumpre, listarElegiveis } from "../../domain/motor/elegiveis";
+import { estadoDaOfertaNaMatriz, listarElegiveis } from "../../domain/motor/elegiveis";
 import { criarMapaIdentidade } from "../../domain/motor/identidade";
 import { EXIGE_HISTORICO } from "../SidebarNavegacao";
 import {
@@ -56,7 +56,7 @@ function DisciplinaGNHItem({
   matriz,
 }: {
   d: DisciplinaOfertada;
-  est: { pendente: boolean; bloqueio: string | null; naMatriz: boolean };
+  est: { pendente: boolean; bloqueio: string | null; naMatriz: boolean; codigoMatriz: string | null };
   selecao: SelecaoTurma[];
   alternar: (codDisciplina: string, codTurma: string) => void;
   onPreview: (p: PreviewTurma | null) => void;
@@ -307,14 +307,19 @@ export function TelaLayoutGNH(props: {
         e.motivoBloqueio,
       ]),
     );
-    const m = new Map<string, { pendente: boolean; bloqueio: string | null; naMatriz: boolean }>();
+    const m = new Map<
+      string,
+      { pendente: boolean; bloqueio: string | null; naMatriz: boolean; codigoMatriz: string | null }
+    >();
     for (const d of oferta.disciplinas) {
-      const naMatriz = matriz.disciplinas.some((x) => x.codigo === d.codigo);
-      const cumprida = naMatriz && cumpre(d.codigo, perfil, mapa);
+      // Equivalente declarada conta como da matriz, como no layout Oásis
+      const estado = estadoDaOfertaNaMatriz(d, matriz, perfil, mapa);
       m.set(d.codigo, {
-        naMatriz,
-        pendente: naMatriz && !cumprida,
-        bloqueio: bloqueios.get(d.codigo) ?? null,
+        ...estado,
+        bloqueio:
+          bloqueios.get(d.codigo) ??
+          (estado.codigoMatriz ? bloqueios.get(estado.codigoMatriz) : null) ??
+          null,
       });
     }
     return m;
@@ -351,8 +356,10 @@ export function TelaLayoutGNH(props: {
         return true;
       })
       .sort((a, b) => {
-        const dmA = matriz.disciplinas.find((x) => x.codigo === a.codigo);
-        const dmB = matriz.disciplinas.find((x) => x.codigo === b.codigo);
+        const cmA = estadoPorCodigo.get(a.codigo)?.codigoMatriz ?? a.codigo;
+        const cmB = estadoPorCodigo.get(b.codigo)?.codigoMatriz ?? b.codigo;
+        const dmA = matriz.disciplinas.find((x) => x.codigo === cmA);
+        const dmB = matriz.disciplinas.find((x) => x.codigo === cmB);
         const nomeA = a.nome;
         const nomeB = b.nome;
         const chA = dmA ? dmA.horas.total : (a.turmas[0]?.horarios.length || 2) * 15;

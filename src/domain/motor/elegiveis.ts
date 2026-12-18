@@ -57,6 +57,29 @@ function bloqueio(d: DisciplinaMatriz, perfil: PerfilAluno | null, matriz: Matri
   return pendentes.length ? `falta: ${pendentes.join(", ")}` : null;
 }
 
+/**
+ * Disciplina ofertada vista pela matriz do aluno: se conta para a matriz, por
+ * qual código curricular e se ainda está pendente. Segue a mesma regra de
+ * `listarElegiveis`: código próprio, equivalente declarada e, por último, nome
+ * igual. Antes da TASK-91 o layout Grade na Hora comparava só o código exato, e
+ * a EST70A (equivalente da EST70C na 981) aparecia como de outro curso.
+ */
+export function estadoDaOfertaNaMatriz(
+  of: Pick<DisciplinaOfertada, "codigo" | "nome">,
+  matriz: Matriz,
+  perfil: PerfilAluno | null,
+  mapa: MapaIdentidade,
+): { naMatriz: boolean; pendente: boolean; codigoMatriz: string | null } {
+  const porCodigo = mapa.resolver(of.codigo);
+  const codigoMatriz = matriz.disciplinas.some((x) => x.codigo === porCodigo)
+    ? porCodigo
+    : (mapa.resolverPorNome(of.nome) ?? null);
+  if (!codigoMatriz || !matriz.disciplinas.some((x) => x.codigo === codigoMatriz)) {
+    return { naMatriz: false, pendente: false, codigoMatriz: null };
+  }
+  return { naMatriz: true, pendente: !cumpre(codigoMatriz, perfil, mapa), codigoMatriz };
+}
+
 export function categoriaDe(d: DisciplinaMatriz, matriz: Matriz): string {
   return rotuloDoConjunto(matriz, d.conjunto);
 }
