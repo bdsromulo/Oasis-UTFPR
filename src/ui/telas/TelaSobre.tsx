@@ -393,8 +393,10 @@ export function TelaSobre(props: { onAbrirGestaoInformacao: () => void }) {
               <p className="text-[11px] leading-relaxed text-zinc-400 dark:text-zinc-500">
                 Os registros de uso do site são contabilizados pelo GoatCounter, provedor
                 open source de estatísticas e única integração do Oásis que envia telemetria
-                a um serviço externo. O histórico, o perfil e as grades não fazem parte dessa
-                contagem.
+                a um serviço externo. Ele conta quais telas são abertas, o curso em uso e se a
+                entrada foi com histórico ou no Modo Livre, sem cookies e
+                sem identificar quem acessou. O histórico, as notas e as grades não fazem parte
+                dessa contagem.
               </p>
             </div>
           </div>
