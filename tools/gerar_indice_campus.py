@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+"""Índice das disciplinas ofertadas no câmpus num semestre (TASK-80).
+
+Uso:
+    python tools/gerar_indice_campus.py data/ofertas/curitiba/2026-2
+
+Lê os ``<código do curso>.json`` da pasta (saída de ``parse_turmas_html.py``) e grava
+``indice.json`` nela, com uma linha por disciplina:
+
+    {"semestre", "coletado_em", "disciplinas": [{"codigo", "nome",
+      "aulas_semanais_presenciais", "aulas_semanais_assincronas",
+      "horas_semestrais_extensionistas", "cursos": [...], "turmas": [...]}]}
+
+A mesma disciplina aparece na relação de vários cursos. O índice junta tudo numa
+linha, com os cursos em que ela aparece e as turmas sem repetição. É o que a tela de
+inclusão e a carga da eletiva presumida vão consultar, sem precisar abrir a oferta de
+cada curso.
+
+Quando a mesma disciplina vem com nome ou aulas diferentes em cursos diferentes, o
+índice fica com o valor do menor código de curso (comparado como número) e a
+divergência vira aviso com os dois valores.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+CAMPOS = (
+    "nome",
+    "aulas_semanais_presenciais",
+    "aulas_semanais_assincronas",
+    "horas_semestrais_extensionistas",
+)
+ARQUIVOS_DA_PASTA = {"cursos.json", "indice.json"}
+
+
+def _ordem_curso(codigo: str):
+    return (0, int(codigo), codigo) if codigo.isdigit() else (1, 0, codigo)
+
+
+def gerar_indice(
+    ofertas: dict[str, dict], semestre: str, coletado_em: str
+) -> tuple[dict, list[str]]:
+    """Junta as ofertas dos cursos (chave é o código do curso no Portal)."""
+    avisos: list[str] = []
+    linhas: dict[str, dict] = {}
+    origem: dict[str, dict[str, str]] = {}  # disciplina -> campo -> curso do valor atual
+
+    for curso in sorted(ofertas, key=_ordem_curso):
+        for disc in ofertas[curso].get("disciplinas", []):
+            codigo = disc["codigo"]
+            linha = linhas.get(codigo)
+            if linha is None:
+                linhas[codigo] = {
+                    "codigo": codigo,
+                    **{campo: disc.get(campo) for campo in CAMPOS},
+                    "cursos": {curso},
+                    "turmas": {t["codigo"] for t in disc.get("turmas", [])},
+                }
+                origem[codigo] = {campo: curso for campo in CAMPOS}
+                continue
+            linha["cursos"].add(curso)
+            linha["turmas"].update(t["codigo"] for t in disc.get("turmas", []))
+            for campo in CAMPOS:
+                if disc.get(campo) != linha[campo]:
+                    avisos.append(
+                        f"{codigo} {campo}: {linha[campo]!r} no curso {origem[codigo][campo]}"
+                        f" e {disc.get(campo)!r} no curso {curso}, fica o primeiro"
+                    )
+
+    disciplinas = []
+    for codigo in sorted(linhas):
+        linha = linhas[codigo]
+        linha["cursos"] = sorted(linha["cursos"], key=_ordem_curso)
+        linha["turmas"] = sorted(linha["turmas"])
+        disciplinas.append(linha)
+    return {"semestre": semestre, "coletado_em": coletado_em, "disciplinas": disciplinas}, avisos
+
+
+def ler_pasta(pasta: Path) -> dict[str, dict]:
+    """Ofertas por código de curso, a partir dos ``<código>.json`` da pasta."""
+    return {
+        p.stem: json.loads(p.read_text(encoding="utf-8"))
+        for p in sorted(pasta.glob("*.json"))
+        if p.name not in ARQUIVOS_DA_PASTA
+    }
+
+
+def gravar_json(caminho: Path, dados) -> None:
+    caminho.write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if len(argv) != 1:
+        print("Uso: python tools/gerar_indice_campus.py <pasta do semestre>")
+        return 2
+    pasta = Path(argv[0])
+    ofertas = ler_pasta(pasta)
+    if not ofertas:
+        print(f"ERRO: nenhuma oferta de curso em {pasta}")
+        return 1
+    qualquer = next(iter(ofertas.values()))
+    indice, avisos = gerar_indice(
+        ofertas, qualquer.get("semestre", pasta.name), qualquer.get("coletado_em", "")
+    )
+    gravar_json(pasta / "indice.json", indice)
+    print(f"cursos: {len(ofertas)} | disciplinas: {len(indice['disciplinas'])}")
+    print(f"avisos: {len(avisos)}")
+    for a in avisos:
+        print("  ~", a)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
