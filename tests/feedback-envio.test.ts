@@ -153,7 +153,7 @@ describe("receptorConfigurado", () => {
   it("é falso para endereço vazio", () => {
     expect(receptorConfigurado("")).toBe(false);
     expect(receptorConfigurado("   ")).toBe(false);
-    expect(receptorConfigurado(undefined)).toBe(false);
+    expect(receptorConfigurado(null as unknown as string)).toBe(false);
     expect(receptorConfigurado("https://script.google.com/macros/s/x/exec")).toBe(true);
   });
 });

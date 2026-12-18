@@ -2,8 +2,9 @@
 // botão flutuante precisa saber se o endereço existe já no JS inicial. A
 // validação e o envio ficam em envio.ts, que chega junto com o formulário.
 
-/** Endereço do app da web do Apps Script. Fica vazio até o passo D2 do dono. */
-export const URL_RECEPTOR = "";
+/** Endereço do app da web do Apps Script, publicado pelo dono no passo D2. */
+export const URL_RECEPTOR =
+  "https://script.google.com/macros/s/AKfycbzFN9dCP6pxliHrdHuuBgyONeq9AAK0AXVUuBKhd6DZSEMHsHNm4TzyD43m4ZCsz1ksgA/exec";
 
 export function receptorConfigurado(url: string = URL_RECEPTOR): boolean {
   return (url ?? "").trim() !== "";
