@@ -27,9 +27,9 @@ Estado em 18/12/2026. Desenho e plano aprovados e enviados ao sandbox na branch
   `eng-mecatronica.html`). Sem acesso a essa pasta, peça os arquivos ao dono. Nunca faça commit
   deles.
 - **Acervo.** Os scripts acham o acervo pela variável `OASIS_MATERIAL` (`tools/material.py`).
-- **Correção das aulas negativas.** O desenho cita `src/domain/motor/aulasOferta.ts`. Ele existe
-  só na branch local `task-91-regras-oferta`, que ainda não foi enviada. Esta tarefa não depende
-  dele, porque o leitor preserva o valor publicado.
+- **Correção das aulas negativas.** O desenho cita `src/domain/motor/aulasOferta.ts`. Ele está
+  na branch `task-91-regras-oferta`, enviada ao sandbox e ainda fora da `main`. Esta tarefa não
+  depende dele, porque o leitor preserva o valor publicado.
 - **Ambiente conferido.** Python 3.14, pytest 9 e BeautifulSoup 4.14 já instalados na máquina do
   dono. Playwright não está instalado e só entra com aval dele (Task 6).
 - **O que só o dono faz.** Aprovar a instalação do Playwright, fazer o login no Portal, baixar os
