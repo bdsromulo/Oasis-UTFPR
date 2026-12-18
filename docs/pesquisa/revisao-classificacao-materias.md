@@ -1022,9 +1022,14 @@ e-mail sai agora. A1 e A2 ficam anotados em `perguntas-coordenacoes.md`.
   leitura de nome em duas linhas no parser. Prejudica o casamento por nome e a regra 3.
 - **Matriz 708 fora de `data/`.** Sem ela, o app não sabe que os códigos ET7xx são antigos.
   Para aplicar a regra 2 na 978, vale gerar a 708 ou ao menos a lista dos seus códigos.
-- **Carga que conta na trilha.** Quando a equivalente declarada tem carga diferente, como
-  ICSD41 (45h) cumprida por ELTE2 (60h), não sabemos qual carga soma nas horas da trilha. Dá
-  para conferir em histórico, sem perguntar à coordenação.
+- **Carga que conta é a do destino.** Conferido em 18/12/2026 num histórico da 981 de aluno
+  que veio da 844, cruzando nota e frequência com o histórico da 844. As 13 consignações
+  de 2024/2 que vieram da 844 entram com o código e a carga da 981. O caso decisivo é
+  MA71B (Geometria Analítica e Álgebra Linear, 90h), que virou MAT7GA (60h) e MAT7AL (60h),
+  com a mesma nota e frequência, somando 120h. Nas outras 11 a carga era igual nos dois
+  lados. Duas consignações (ICSG10 e GEE7A1) não vieram da 844. Já a matéria que entra como eletiva, sem disciplina de destino, fica com a carga de
+  origem (EEX11 45h, FI71S 60h, FI72N 30h). Regra para o app. Matéria convalidada ou
+  equivalente soma a carga da disciplina da matriz do aluno. Eletiva soma a carga cursada.
 - **Versões EaD na 973.** MEC7AP e MEC7AQ têm a carga toda a distância e são as versões EaD de
   MEC7AF e MEC7AJ, no conjunto 1121. Só as presenciais abrem hoje. Convém o app tratar cada
   par como alternativa, para não somar as duas na trilha.
