@@ -48,7 +48,7 @@ export interface ContextoReporte {
   geradoEm: string;
 }
 
-// Memo por referência da matriz: o mapa é caro de montar e a matriz é um objeto estável.
+// Memo por referência da matriz. O mapa é caro de montar e a matriz é um objeto estável.
 const MAPAS = new WeakMap<Matriz, MapaIdentidade>();
 
 function mapaDa(matriz: Matriz): MapaIdentidade {
@@ -120,7 +120,7 @@ export function turmasDaMateria(
 }
 
 /**
- * Não recebe perfil de propósito: nada do histórico do aluno entra no contexto.
+ * Não recebe perfil de propósito. Nada do histórico do aluno entra no contexto.
  */
 export function montarContextoReporte(args: {
   origem: TelaOrigem;
