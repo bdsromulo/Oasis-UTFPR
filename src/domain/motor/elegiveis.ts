@@ -80,6 +80,22 @@ export function estadoDaOfertaNaMatriz(
   return { naMatriz: true, pendente: !cumpre(codigoMatriz, perfil, mapa), codigoMatriz };
 }
 
+/**
+ * Carga que a turma aberta sob o código `codOferta` soma para o aluno.
+ *
+ * A convalidação entra no histórico com a carga da disciplina da matriz do
+ * aluno, e não com a carga cursada (conferido em histórico na TASK-91). Quando
+ * a equivalência pede um grupo de disciplinas juntas, a carga de cada uma não
+ * está definida, e a função devolve 0 para o chamador usar a carga da oferta.
+ * Também devolve 0 quando não há disciplina de destino, caso da eletiva.
+ */
+export function cargaNaMatriz(discRef: DisciplinaMatriz | undefined, codOferta: string): number {
+  if (!discRef) return 0;
+  const eq = discRef.equivalentes.find((e) => e.codigo === codOferta);
+  if (eq?.grupo && discRef.equivalentes.filter((e) => e.grupo === eq.grupo).length > 1) return 0;
+  return discRef.horas.total;
+}
+
 export function categoriaDe(d: DisciplinaMatriz, matriz: Matriz): string {
   return rotuloDoConjunto(matriz, d.conjunto);
 }
@@ -204,7 +220,7 @@ export function listarElegiveis(
         ad: discRef?.horas.ad ?? (aulasPresenciais * 15),
         chext: chext,
         chead: discRef?.horas.chead ?? (aulasAssincronas * 15),
-        total: (aulasPresenciais + aulasAssincronas) * 15,
+        total: cargaNaMatriz(discRef, codOf) || (aulasPresenciais + aulasAssincronas) * 15,
       },
       aulas_semanais: {
         teoricas: aulasPresenciais,

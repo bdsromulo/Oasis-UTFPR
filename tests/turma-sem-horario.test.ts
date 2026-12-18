@@ -160,3 +160,46 @@ describe("estado da oferta na matriz, no layout Grade na Hora", () => {
     });
   });
 });
+
+describe("carga da turma aberta sob equivalente", () => {
+  // Regra conferida em histórico (18/12/2026). A convalidação entra com a carga
+  // da disciplina da matriz do aluno. A EST70B abre com 2 aulas (30h) e cumpre
+  // a EST70C (60h) da 981, então soma 60h no planejamento, como no simulador.
+  const elegiveis = listarElegiveis(null, BSI.matriz, ofertaDoSemestre(BSI, "2026-2"));
+
+  it("usa a carga da disciplina da matriz", () => {
+    const est70b = elegiveis.find((e) => e.disciplina.codigo === "EST70B");
+    expect(est70b).toBeDefined();
+    expect(est70b!.disciplina.horas.total).toBe(60);
+  });
+
+  it("eletiva sem disciplina na matriz fica com a carga da oferta", () => {
+    const eletiva = elegiveis.find((e) => e.categoria === "eletiva");
+    if (!eletiva) return;
+    const of = ofertaDoSemestre(BSI, "2026-2").disciplinas.find((d) => d.codigo === eletiva.disciplina.codigo)!;
+    expect(eletiva.disciplina.horas.total).toBe(
+      ((of.aulas_semanais_presenciais ?? 4) + (of.aulas_semanais_assincronas ?? 0)) * 15,
+    );
+  });
+});
+
+describe("carga de equivalência em grupo", () => {
+  // Na 823, EL72F (75h) é cumprida por ELN72A e ELN73A juntas (grupo 77). A
+  // carga de cada uma não está definida, então fica a da oferta.
+  const elegiveis = listarElegiveis(
+    null,
+    ENG_MECATRONICA_823.matriz,
+    ofertaDoSemestre(ENG_MECATRONICA_823, "2026-2"),
+  );
+
+  it("parte de grupo fica com a carga da oferta", () => {
+    // A ELN72A já aparece na linha da própria EL72F. A ELN73A vira linha à parte.
+    const eln73a = elegiveis.find((e) => e.oferta?.codigo === "ELN73A" && e.disciplina.codigo === "ELN73A");
+    expect(eln73a?.disciplina.horas.total).toBe(60);
+  });
+
+  it("equivalente sozinha fica com a carga da matriz", () => {
+    const est70a = elegiveis.find((e) => e.disciplina.codigo === "EST70A");
+    expect(est70a?.disciplina.horas.total).toBe(30);
+  });
+});
