@@ -7,7 +7,15 @@ import {
   IconStar,
   IconTrophy,
   IconTrendUp,
+  IconMonitor,
+  IconCalendar,
+  IconWarning,
 } from "./icons";
+import {
+  EXPLICACAO_SEM_HORARIO,
+  ROTULO_SEM_HORARIO,
+  type TipoSemHorario,
+} from "../domain/motor/semHorario";
 import { calcularProgressoMateria, type StatusIcone } from "../domain/motor/progressoGrade";
 import type { Matriz, PerfilAluno } from "../domain/tipos";
 import { nomeLegivel } from "./textos";
@@ -161,6 +169,30 @@ export function Badge(props: {
     >
       {props.icon}
       {props.children}
+    </span>
+  );
+}
+
+/**
+ * Etiqueta da turma sem horário na grade (TASK-91): assíncrona, sem aula fixa
+ * ou horário não informado. A explicação fica na dica e no leitor de tela. Só
+ * o horário não informado leva cor, porque pode virar choque depois.
+ */
+export function EtiquetaSemHorario({ tipo }: { tipo: TipoSemHorario }) {
+  const icone =
+    tipo === "assincrona" ? (
+      <IconMonitor className="h-3.5 w-3.5 shrink-0" />
+    ) : tipo === "sem-aula-fixa" ? (
+      <IconCalendar className="h-3.5 w-3.5 shrink-0" />
+    ) : (
+      <IconWarning className="h-3.5 w-3.5 shrink-0" />
+    );
+  return (
+    <span title={EXPLICACAO_SEM_HORARIO[tipo]} className="inline-flex cursor-help font-sans">
+      <Badge tom={tipo === "nao-informado" ? "aviso" : "neutro"} icon={icone}>
+        {ROTULO_SEM_HORARIO[tipo]}
+        <span className="sr-only">. {EXPLICACAO_SEM_HORARIO[tipo]}</span>
+      </Badge>
     </span>
   );
 }

@@ -1,3 +1,4 @@
+import { salaVisivel } from "../../domain/motor/modalidade";
 import { useMemo, useState } from "react";
 import {
   IconCheckCircle,
@@ -64,7 +65,7 @@ export function resumirHorariosPorDia(horarios: Horario[]): { diaNome: string; i
       minInicio !== "23:59" && maxFim !== "00:00"
         ? `${minInicio} - ${maxFim}`
         : slots.map((s) => `${s.turno}${s.aula}`).join(", ");
-    const salas = Array.from(new Set(slots.map((s) => s.sala || "A defin."))).join(", ");
+    const salas = Array.from(new Set(slots.map((s) => salaVisivel(s) || "A defin."))).join(", ");
     return {
       diaNome: DIAS_EXTENSOS[dia] || `Dia ${dia}`,
       intervalo,

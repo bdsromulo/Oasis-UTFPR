@@ -128,6 +128,7 @@ Este brainstorm toca o [roadmap de 10/12/2026](../plans/2026-12-10-roadmap-expan
 ## 11. Perguntas em aberto
 
 1. **De onde vem a oferta dos cursos do tier 3?** O JSON público do Grade na Hora cobre rápido e o `tools/parse_gnh.py` já o lê como fonte secundária. Usá-lo num site concorrente depende da relação entre os projetos e dos termos de uso. O PDF oficial exige alguém com login em cada câmpus. Essa resposta define quantos cursos chegam ao tier 3.
+   **Atualização de 18/12/2026.** Para Curitiba, a base de turmas da TASK-80 responde a pergunta, com todos os cursos do câmpus. O dono pediu que essa base sirva ao tier 3, registrado como TASK-96. O JSON do Grade na Hora continua como fonte dos semestres passados, para o tier 3 ver o histórico de abertura de turmas e guardá-lo por mais tempo que o próprio Grade na Hora. A numeração desta tabela foi confirmada pelo dono na mesma data.
 2. O que daria confiança de que um curso está certo o bastante para ser tier 1?
 3. A página inicial com duas portas atende o dono?
 4. O formulário pede mais alguma coisa além da matriz e do histórico? O histórico é obrigatório?
