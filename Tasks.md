@@ -928,6 +928,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Correção (19/12/2026, branch `bug-09-textos-grade-expandida`).** O título usa o semestre planejado, e o rodapé mostra as duas contagens, como "5 matérias · 18 aulas semanais". Testes em `tests/textos-grade-expandida.test.ts`.
   - **Pendência.** Promover à produção.
 
+- **BUG-10 — Nome do curso com prioridade saía cortado na oferta de 2026/2:**
+  - **Sintoma.** "Lic Fisica 9" virava "Lic Fisica", "Lic Letras Inglês" virava "Lic Letras" e "Educação Física" virava "Educação". Eram 10 turmas na BSI, 10 em Engenharia de Computação, 10 em Eletrônica e 15 em Mecatrônica. Em MAT7GA S81 da BSI o "9" entrou na sala, e CE-208 virou CE-9208. Achado na TASK-80.
+  - **Causa.** O perfil `COLS_ENG_COMP` de `tools/parse_turmas_pdf.py` encerrava a Prioridade em x=360. A última palavra da coluna começa até x≈366, e o horário só começa em x≈389.
+  - **Correção (19/12/2026).** A fronteira passou para 378 e as quatro ofertas saíram de novo dos mesmos PDFs de agosto. Só mudaram os nomes, a sala e o campo `_hor_lixo`. Controle e Automação e Design usam outro perfil, que está certo em 360. A regra R11 de `validate_turmas.py` e `tests/prioridade-oferta.test.ts` impedem a volta.
+  - **Pendência.** Integrar ao sandbox e promover à produção.
+
 ### Em Andamento
 *(nenhuma no momento)*
 

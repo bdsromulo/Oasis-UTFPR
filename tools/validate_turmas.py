@@ -35,6 +35,15 @@ Regras aprendidas na auditoria de 2026/1 (cada uma verificada no texto cru do PD
       imprime asterisco nesses horários e o parser grava sede Centro, que ali não
       significa nada. Preservar a leitura como está. Quem compara sedes ou mostra o
       local usa src/domain/motor/modalidade.ts.
+  R11. Sobra na coluna de horário é ERRO, e sala fora do padrão também. No layout
+      largo de 2026/2 a última palavra do curso com prioridade começa até x≈366 e o
+      horário só começa em x≈389. A fronteira antiga do parser, em 360, mandava essa
+      palavra para o horário. "Lic Fisica 9" virava "Lic Fisica", "Lic Letras Inglês"
+      virava "Lic Letras" e "Educação Física" virava "Educação". Quando a sala quebrava
+      de linha, o "9" entrava nela sem deixar sobra, e em MAT7GA S81 (BSI) CE-208 virou
+      CE-9208. Salas vistas até hoje: letras, hífen e três dígitos, com letra final
+      opcional (CQ-009B), mais D-PTO e D-PTE. Se um PDF novo acusar esta regra, meça de
+      novo as posições no texto cru antes de mexer na fronteira.
 
 Uso: python tools/validate_turmas.py <turmas.pdf> <turmas.json>
 """
@@ -50,6 +59,7 @@ JSN = sys.argv[2] if len(sys.argv) > 2 else os.path.join(DEV, "..", "data", "tur
 J = json.load(open(JSN, encoding="utf-8"))
 ds = J["disciplinas"]
 erros, avisos = [], []
+RE_SALA = re.compile(r"^[A-Z]{1,2}-(?:\d{3}[A-Z]?|PT[OE])$")  # R11
 
 # ---- R1: cobertura de tokens ----
 with pdfplumber.open(PDF) as pdf:
@@ -90,6 +100,10 @@ for d in ds:
         for h in t["horarios"]:
             if not (2 <= h["dia"] <= 7 and h["turno"] in "MTN" and 1 <= h["aula"] <= 6):
                 erros.append(f"{tag}: horário fora do domínio {h}")
+            if h["sala"] and not RE_SALA.match(h["sala"]):
+                erros.append(f"{tag}: sala '{h['sala']}' fora do padrão (R11)")
+        if t.get("_hor_lixo"):
+            erros.append(f"{tag}: sobra na coluna de horário {t['_hor_lixo']} (R11)")
         # R2/R3: repetição uniforme e total esperado
         c = Counter((h["dia"], h["turno"], h["aula"], h["sala"]) for h in t["horarios"])
         reps = set(c.values())
