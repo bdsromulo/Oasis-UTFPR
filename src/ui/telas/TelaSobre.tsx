@@ -390,6 +390,12 @@ export function TelaSobre(props: { onAbrirGestaoInformacao: () => void }) {
                 Nada é sincronizado automaticamente. Antes de limpar os dados ou trocar de
                 aparelho, baixe o savefile nas Configurações e importe-o no outro navegador.
               </p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                Existe uma única exceção, sempre pedida por você. No reporte de erro, o site
+                só envia a cópia limpa do seu perfil se você marcar essa opção. Ela não leva
+                nome, RA, CR nem notas. O comentário e os anexos do reporte também só saem
+                quando você aperta Enviar.
+              </p>
               <p className="text-[11px] leading-relaxed text-zinc-400 dark:text-zinc-500">
                 Os registros de uso do site são contabilizados pelo GoatCounter, provedor
                 open source de estatísticas e única integração do Oásis que envia telemetria

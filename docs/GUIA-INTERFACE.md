@@ -137,7 +137,7 @@ Regras de composição:
 
 ## 12. Privacidade e confiança
 
-- O histórico escolar é lido **só no navegador**. Nenhuma feature nova envia dado de aluno a lugar nenhum, nem para log.
+- O histórico escolar é lido **só no navegador**. Nenhuma feature nova envia dado de aluno a lugar nenhum, nem para log. Há duas exceções, ambas pedidas pelo aluno. A primeira é a cópia limpa do Oásis no reporte, sem nome, RA, CR nem notas. A segunda, na fase 2, é a review de professor.
 - Métrica é o GoatCounter, sem cookies. Rastreador novo não entra sem decisão do dono.
 - Nunca commitar PDF de histórico, nem nome de aluno em teste. Use o histórico sintético dos testes.
 

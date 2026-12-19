@@ -28,6 +28,18 @@ export const VERSAO_NOVIDADES = "reviews_pausa_2026_12_v1";
 
 export const NOVIDADES: ItemNovidade[] = [
   {
+    id: "ficha-da-materia",
+    titulo: "Ficha da matéria e reporte de erro",
+    icone: "arquivo",
+    destaque: true,
+    resumo:
+      "Abra a ficha de uma matéria para ver classificação, carga, pré-requisitos, equivalências e as turmas do semestre com professor e horário. Toque no nome da matéria ou use o botão Ver ficha.",
+    detalhes: [
+      "O nome da matéria abre a ficha no Catálogo, em Minha Situação e no Simulador. No Fluxograma, em Matérias abertas e na Grade, use Ver ficha. A busca Ctrl+K também encontra a matéria.",
+      "Achou algo errado? Use Reportar um problema na própria ficha. Não precisa de login.",
+    ],
+  },
+  {
     id: "avaliacoes-em-ajuste",
     titulo: "Avaliações de professores fora do ar por enquanto",
     icone: "aviso",

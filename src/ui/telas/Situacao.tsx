@@ -14,6 +14,7 @@ import {
   grupoOpcaoDe,
 } from "../../domain/cursos";
 import { nomeLegivel } from "../textos";
+import { useAbrirFicha } from "../feedback/abrirFicha";
 
 export function renderizarTextoComCodigos(texto: string, matriz: Matriz) {
   const partes = texto.split(/([A-Z]{2,5}\d{1,4}[A-Z]?)/g);
@@ -104,6 +105,7 @@ export function TelaSituacao(props: {
   onAbrirCatalogo?: (cat: CategoriaCatalogo) => void;
 }) {
   const { perfil, matriz, onAbrirCatalogo } = props;
+  const abrirFicha = useAbrirFicha();
   const concluidasMapa = useMemo(() => {
     const mapa: Record<string, { codigo: string; nome: string; cht?: number | null }[]> = {
       obrigatorias: [],
@@ -535,13 +537,21 @@ export function TelaSituacao(props: {
             Disciplinas em Dependência
           </h2>
           <div className="flex flex-wrap gap-2">
+            {/* Cada matéria abre a ficha (TASK-65). No celular o alvo chega a 44px. */}
             {perfil.dependencias.map((d) => (
-              <Badge key={d.codigo} tom="alerta" icon={<IconWarning className="h-3.5 w-3.5" />}>
-                <span className="font-mono font-bold cursor-help" title={`${d.codigo} · ${nomeLegivel(d.nome)}`}>
-                  {d.codigo}
-                </span>{" "}
-                {nomeLegivel(d.nome)}
-              </Badge>
+              <button
+                key={d.codigo}
+                type="button"
+                onClick={() => abrirFicha(d.codigo, "situacao")}
+                aria-label={`Ver ficha de ${d.codigo} ${nomeLegivel(d.nome)}`}
+                title={`${d.codigo} · ${nomeLegivel(d.nome)}`}
+                className="group inline-flex cursor-pointer items-center rounded-md text-left max-sm:min-h-11"
+              >
+                <Badge tom="alerta" icon={<IconWarning className="h-3.5 w-3.5" />}>
+                  <span className="font-mono font-bold">{d.codigo}</span>{" "}
+                  <span className="underline-offset-2 group-hover:underline">{nomeLegivel(d.nome)}</span>
+                </Badge>
+              </button>
             ))}
           </div>
         </section>

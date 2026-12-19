@@ -504,6 +504,24 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Pendente
 
+- **TASK-94 — Validar o reporte de verdade antes de integrar o formulário nativo:**
+  - **Registrado em 18/12/2026.** O receptor do Apps Script foi publicado no passo D2 e o endereço entrou em `src/domain/feedback/receptor.ts` na branch `task-65-formulario-nativo`. A branch está no sandbox só como branch, fora da `main` do sandbox e da produção. Falta o dono testar.
+  - **Como testar.** Na pasta da branch, rodar `npm run build` e `npm run preview` e abrir `http://localhost:4173/`.
+    - Abrir a ficha de uma matéria e enviar um reporte com uma imagem anexa, a cópia do Oásis ligada e o comentário `=1+1 teste de reporte`.
+    - Enviar um segundo reporte pelo botão flutuante "Reportar ou sugerir".
+  - **O que conferir.**
+    - A aba `Reportes` da planilha tem as duas linhas com a situação "novo".
+    - O comentário aparece como texto, e não como o número 2.
+    - A pasta "Oásis UTFPR · Anexos de reportes" tem a imagem e a cópia.
+    - A cópia não tem nome, RA, CR nem notas.
+    - O resumo chega por e-mail às 7h do dia seguinte.
+    - No celular, o voltar do Android fecha a ficha e o formulário um de cada vez, inclusive durante "Abrindo a ficha". O visual fica certo em 390px e 1366px, nos dois temas.
+  - **Primeiro envio real (19/12/2026).** O dono enviou uma sugestão pelo botão flutuante. A linha chegou à planilha com a situação "novo" e o link da cópia. O ambiente saiu "producao" porque o build local não usa a marca do beta.
+  - **Ajustes pedidos no teste.** A explicação do que a cópia leva aparece antes de a pessoa marcar a caixa. A confirmação deixou de ser uma tela quase vazia no painel. Agora o painel fecha, ou volta para a ficha, e um toast diz "Reporte recebido". Testes em `tests/reporte-confirmacao.test.ts`, com conferência em 1366px e 390px usando resposta simulada.
+  - **Nomes no Drive (19/12/2026).** Os arquivos continuam numa pasta só, e o nome passou a dizer dia, curso, matéria, tipo e começo do `id`. Subpasta por reporte ficou de fora, porque quase todo reporte tem um arquivo ou nenhum. Vale só depois que o dono colar `receptor.js` e `nucleo.js` no Apps Script e publicar uma nova versão.
+  - **Falta conferir.** Reporte pela ficha com imagem anexa, o comentário `=1+1` como texto, o conteúdo da cópia, o resumo das 7h e o voltar do Android.
+  - **Depois.** Com tudo certo, o dono autoriza a integração na `main` do sandbox (TASK-65, Tarefa 12). O teste de login (D1, Tarefa 11) segue à parte.
+
 #### Épico TASK-69 — Inclusão entre cursos, todos os câmpus, curso de Design e promoção do redesign
 
 > Mapa, linha do tempo, marcos de aprovação e protocolo de sessões paralelas em
@@ -669,12 +687,16 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Fluxo:** nasce em branch no sandbox e só chega à produção depois de validada (`REPOSITORIO.md` §7).
 
 - **TASK-65 — Sistema de avaliações nativo no Oásis, com autenticação:**
-  - **Registrado em 2026-11-09.** Fase de **decisão de arquitetura**, não de implementação: esta task reabre uma decisão já homologada e precisa da escolha do dono antes de qualquer código.
+  - **Registrado em 2026-11-09.** Esta task reabriu uma decisão já homologada. **Atualização (2026-12-17):** o dono escolheu o caminho do Apps Script para o reporte e para a review. A fase 1 (reporte) está implementada no branch `task-65-formulario-nativo` e aguarda o passo D2. A fase 0 (teste do login Google) aguarda o D1. A fase 2 (review de professor) ganha plano próprio depois da fase 0.
   - **O que roda hoje:** o botão *Avaliar* monta um link pré-preenchido do Google Forms (`src/domain/reviews/forms.ts`); o Forms exige login em conta `@*.utfpr.edu.br`; as respostas caem numa planilha privada; a moderação marca `aprovado` toda semana; o Action `ingerir-reviews.yml` regenera `data/reviews.json`. Funciona e custa zero, mas o aluno sai do Oásis para avaliar, o prefill não trava campo (`Estrategia.md` §6.11, item 5), a publicação leva até uma semana e não existe teto automático por pessoa (§6.9).
-  - **Desatualização a corrigir junto:** a TASK-25 descreve um formulário nativo com envio a um Apps Script (`tools/apps-script/recebe-review.gs`), mas esse caminho não existe no repositório; o que foi implementado é o Forms. Atualizar a descrição da TASK-25 quando esta task for decidida.
+  - **Fase 0:** teste do login Google no site, restrito ao domínio da UTFPR, antes de qualquer review.
+  - **Fase 1 (2026-12-17):** reporte e sugestão pelo site, sem login. Ficha da matéria aberta pelo nome da matéria, com o botão "Reportar um problema" e cinco tipos: "Obrigatória, optativa ou eletiva", "Equivalência ou convalidação", "Pré-requisito", "Turma, horário ou professor" e "Outra coisa". Botão flutuante "Reportar ou sugerir" para o reporte geral. Até 3 anexos de até 5 MB, cópia limpa do Oásis opcional e e-mail opcional que nunca é publicado. Receptor em Apps Script (`tools/apps-script/`) e planilha privada. Desenho em `docs/superpowers/specs/2026-12-17-formulario-nativo-design.md` e plano em `docs/superpowers/plans/2026-12-17-formulario-nativo-fase-1.md`.
+  - **Fase 2:** review de professor com login Google. Ganha plano próprio depois do teste da fase 0.
+  - **Passos do dono pendentes.** D1, criar no Google Cloud (conta oasisutfpr@gmail.com) o identificador de cliente OAuth do tipo "Aplicativo da Web", com as origens `https://oasisutfpr.com.br` e `https://bdsromulo.github.io`, para o teste da fase 0. D2, criar a planilha "Oásis UTFPR · Reportes e reviews" na pasta "Oásis UTFPR", colar os arquivos de `tools/apps-script/`, rodar `configurar()`, publicar como app da web (executar como o dono, acesso para qualquer pessoa) e informar o endereço em `src/domain/feedback/receptor.ts`. Enquanto o endereço estiver vazio, o botão flutuante só mostra o e-mail e o reporte não abre.
+  - **Desatualização corrigida:** a TASK-25 citava `tools/apps-script/recebe-review.gs`, que nunca existiu. Ela agora aponta para `tools/apps-script/`.
   - **Objetivo:** avaliar sem sair do Oásis, com identidade verificada por algum mecanismo, e com o formulário dentro do site (o seletor de professor da TASK-28, por exemplo, deixa de depender do prefill).
   - **O que esta decisão reabre:** a RNF02 ("100% estático, zero backend") e a `Estrategia.md` §5, hoje com status "não é o caminho adotado". A própria §5 indica o gatilho para retomá-la: autenticação mais forte ou controle de volume que a §6 não oferece. Registrar a decisão nova lá, com data, e revisar o texto da RNF02 se ela mudar.
-  - **Caminhos a comparar (nenhum adotado):**
+  - **Caminhos considerados na decisão de 2026-11-09 (o dono escolheu o 1 em 2026-12-17, para o reporte e para a review):**
     1. **Login Google no próprio site, restrito ao domínio da UTFPR** (Google Identity Services), com um endpoint que verifica o token antes de gravar. É o mais próximo do que existe: mesma identidade do Forms, mesma planilha e mesmo pipeline semanal. O site continua estático; o endpoint (Apps Script ou função serverless) é a única peça nova em runtime.
     2. **BaaS só para a camada de comunidade** (`Estrategia.md` §5.5: Supabase, com login por link mágico e Row-Level Security, ou Cloudflare Workers + D1). Dá envio imediato, uma avaliação por pessoa e disciplina garantida pelo banco, e teto de vazão real. Custa uma dependência em runtime e um serviço para manter.
     3. **Identidade GitHub** (avaliação via GitHub App ou PR a um repositório curado). Mantém o Git como banco, mas exclui quem não tem conta GitHub e não prova vínculo com a UTFPR. Registrado para descartar com motivo, não como candidato forte.
@@ -810,7 +832,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 - **TASK-25 — Pipeline de Ingestão Semanal de Avaliações (Git como Banco):**
   - Formulário **nativo** no site → Apps Script Web App → planilha **privada** de respostas → coluna `aprovado` revisada semanalmente pelo moderador → GitHub Action agendado que baixa o CSV, valida e **regenera** `data/reviews.json` por inteiro.
-  - **Endpoint de escrita:** `tools/apps-script/recebe-review.gs`, colado no editor de Apps Script da planilha e publicado como App da Web (executar como o dono, acesso para qualquer pessoa). Valida notas, vocabulário de tags, limite de comentário, consentimento, exclusividade entre as duas rotas de professor, guarda de PII e freio de vazão. O site envia `Content-Type: text/plain` com corpo JSON — `application/json` dispara preflight que o Apps Script não responde.
+  - **Endpoint de escrita:** os arquivos de `tools/apps-script/` (`nucleo.js`, `receptor.js`, `appsscript.json` e `README.md`), colados no editor de Apps Script da planilha e publicados como App da Web (executar como o dono, acesso para qualquer pessoa). Hoje o receptor atende só a rota do reporte da TASK-65. Ele recusa comentário vazio ou acima de 2000 caracteres, categoria fora da lista, mais de 3 anexos, anexo acima de 5 MB ou de tipo não aceito, savefile acima de 2 MB, campos de contexto acima do tamanho, o campo isca preenchido e envio com menos de 3 segundos entre abrir e enviar. Aplica o teto de 30 reportes por hora, confirma sem gravar de novo quando o `id` se repete, manda um resumo por e-mail todo dia às 7h e apaga os anexos 30 dias depois de "corrigido" ou "descartado". A rota da review fica para a fase 2 e vai precisar de validação de notas, vocabulário de tags, consentimento, exclusividade entre as duas rotas de professor, guarda de PII e verificação do token do login Google. O site envia `Content-Type: text/plain` com corpo JSON. O tipo `application/json` dispara um preflight que o Apps Script não responde.
   - **Regeneração total, nunca append:** com `id` estável por linha, o JSON é função pura das linhas aprovadas — rodar duas vezes dá o mesmo resultado, e desaprovar uma linha a remove da publicação seguinte.
   - **Validador no padrão `validate_turmas.py` (`0 erros`):** código existe na matriz/oferta; `(código, turma, semestre)` coerente com a oferta oficial; notas em 1–5; enum de sistema avaliativo; tags no vocabulário fechado; limite de caracteres; e **guarda de PII por regex** (RA, e-mail, telefone) reprovando a linha.
   - **Duas abas, fronteira física:** a aba `Respostas` (com RA) **não** é publicada; uma aba `Homologado`, gerada por `FILTER`/`QUERY`, projeta **só as linhas aprovadas e só as colunas públicas** e é essa que recebe a URL de CSV. O RA não está entre as colunas projetadas — o CSV público é incapaz de contê-lo por construção, sem depender do validador.

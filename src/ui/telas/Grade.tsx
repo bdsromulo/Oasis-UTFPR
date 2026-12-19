@@ -26,6 +26,7 @@ import { useToasts } from "../toasts/contexto";
 import { avisarRemocao } from "../toasts/avisos";
 import { descricaoDoCurso, ehTrilha } from "../../domain/cursos";
 import { nomeLegivel } from "../textos";
+import { useAbrirFicha } from "../feedback/abrirFicha";
 
 const DIAS: [number, string][] = [
   [2, "Segunda"],
@@ -278,6 +279,7 @@ export function TelaGrade(props: {
     setProgressoCarregadoKey(null);
   };
   const toasts = useToasts();
+  const abrirFicha = useAbrirFicha();
 
   /**
    * Limpa a grade na hora e oferece a volta. Antes havia um modal de "tem
@@ -1222,17 +1224,31 @@ export function TelaGrade(props: {
                       </div>
                     </div>
                   </div>
-                  <Botao
-                    variante="perigo"
-                    onClick={(e?: any) => {
-                      // o card inteiro alterna o balão; remover não pode abrí-lo
-                      e?.stopPropagation?.();
-                      removerDisciplina(codIdentificador);
-                    }}
-                  >
-                    <IconTrash className="h-3.5 w-3.5" />
-                    <span>remover</span>
-                  </Botao>
+                  <div className="flex shrink-0 flex-col items-stretch gap-1.5">
+                    <Botao
+                      variante="perigo"
+                      onClick={(e?: any) => {
+                        // o card inteiro alterna o balão; remover não pode abrí-lo
+                        e?.stopPropagation?.();
+                        removerDisciplina(codIdentificador);
+                      }}
+                    >
+                      <IconTrash className="h-3.5 w-3.5" />
+                      <span>remover</span>
+                    </Botao>
+                    {/* A ficha (TASK-65) entra no cartão que o toque na célula realça.
+                        Como o remover, segura o toque para o cartão não alternar o balão. */}
+                    <Botao
+                      variante="sutil"
+                      onClick={(e?: any) => {
+                        e?.stopPropagation?.();
+                        abrirFicha(codigoCurricular, "grade");
+                      }}
+                      classe="min-h-11"
+                    >
+                      Ver ficha
+                    </Botao>
+                  </div>
                 </div>
               </div>
             );

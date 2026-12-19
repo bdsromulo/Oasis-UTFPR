@@ -1,4 +1,9 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import type { ContextoReporte } from "../../domain/feedback/contexto";
+import { receptorConfigurado } from "../../domain/feedback/receptor";
+import type { SavefileOasis } from "../../domain/savefile";
+import { Botao } from "../componentes";
+import { ReporteGeralSobDemanda } from "../feedback/abrirReporte";
 import { IconCheck, IconCopy, IconMail } from "../icons";
 
 /**
@@ -29,29 +34,128 @@ function useCopiarEmail() {
   return { copiado, copiar };
 }
 
+type PosicaoPilula = { barraGradeMobileAtiva?: boolean; navMobileAtiva?: boolean };
+
 /**
- * Pílula flutuante no canto inferior direito, presente em toda a plataforma.
- *
  * Fica acima da barra de grade do mobile (que ocupa o rodapé abaixo de `lg`),
  * senão as duas se sobrepõem na aba de Planejamento.
  */
-export function PilulaFaleConosco(props: {
+function classePosicao(props: PosicaoPilula) {
+  return `fixed right-4 z-30 flex flex-col items-end gap-2 lg:bottom-4 ${
+    props.barraGradeMobileAtiva
+      ? "bottom-[calc(9rem+env(safe-area-inset-bottom))]"
+      : props.navMobileAtiva
+        ? "bottom-[calc(4.5rem+env(safe-area-inset-bottom))]"
+        : "bottom-[calc(1rem+env(safe-area-inset-bottom))]"
+  }`;
+}
+
+const CLASSE_BOTAO_PILULA =
+  "flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-zinc-300/80 bg-white px-4 py-2 max-sm:px-0 font-display text-xs font-bold text-zinc-800 transition-colors hover:border-utfpr-500 hover:text-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-utfpr-500";
+
+/**
+ * Pílula flutuante no canto inferior direito, presente em toda a plataforma.
+ *
+ * Enquanto o endereço do Apps Script está vazio, mostra só o e-mail de contato.
+ * Com ele preenchido, vira "Reportar ou sugerir" e abre o formulário do reporte
+ * geral (desenho §6.1).
+ */
+export function PilulaFaleConosco(
+  props: PosicaoPilula & {
+    /** Monta o contexto da tela visível. Só é chamado quando o formulário abre. */
+    contextoDaTela: () => ContextoReporte;
+    /** Gera o savefile atual. Nulo esconde a opção da cópia do Oásis. */
+    gerarSavefile: (() => SavefileOasis) | null;
+    /** Nome e RA originais, só para a guarda da cópia limpa. Nunca vão no contexto. */
+    identidade: { nome: string; matricula: string | null } | null;
+    /** Por padrão segue o endereço do Apps Script. Os testes passam o valor direto. */
+    receptorAtivo?: boolean;
+  },
+) {
+  const receptorAtivo = props.receptorAtivo ?? receptorConfigurado();
+  return receptorAtivo ? <PilulaReporte {...props} /> : <PilulaContato {...props} />;
+}
+
+function PilulaReporte(props: {
   barraGradeMobileAtiva?: boolean;
   navMobileAtiva?: boolean;
+  contextoDaTela: () => ContextoReporte;
+  gerarSavefile: (() => SavefileOasis) | null;
+  identidade: { nome: string; matricula: string | null } | null;
 }) {
+  // O contexto é montado no toque, com a tela daquele momento.
+  const [contexto, setContexto] = useState<ContextoReporte | null>(null);
+  const fechar = useCallback(() => setContexto(null), []);
+
+  return (
+    <>
+      <div className={classePosicao(props)}>
+        <button
+          type="button"
+          onClick={() => setContexto(props.contextoDaTela())}
+          aria-haspopup="dialog"
+          aria-expanded={contexto !== null}
+          aria-label="Reportar ou sugerir"
+          className={CLASSE_BOTAO_PILULA}
+        >
+          <IconMail className="h-4 w-4 shrink-0 text-utfpr-600 dark:text-utfpr-500" />
+          {/* No celular fica só o envelope, porque o rótulo cobria o fim de cada lista. */}
+          <span className="max-sm:hidden">Reportar ou sugerir</span>
+        </button>
+      </div>
+      {/* Fora da div da pílula. Ela é fixed com z-30 e prenderia o painel abaixo da barra de abas. */}
+      {contexto && (
+        <ReporteGeralSobDemanda
+          contexto={contexto}
+          gerarSavefile={props.gerarSavefile}
+          identidade={props.identidade}
+          contato={<ContatoDireto />}
+          onFechar={fechar}
+        />
+      )}
+    </>
+  );
+}
+
+/** E-mail com o botão de copiar, no fim do reporte geral, para quem prefere escrever direto. */
+function ContatoDireto() {
+  const { copiado, copiar } = useCopiarEmail();
+  return (
+    <div className="space-y-2 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+      <p className="text-xs text-zinc-500 dark:text-zinc-400">
+        Prefere escrever direto? Mande para{" "}
+        <a
+          href={LINK_MAILTO}
+          className="break-all font-medium text-zinc-900 underline underline-offset-2 dark:text-zinc-100"
+        >
+          {EMAIL_CONTATO}
+        </a>
+        .
+      </p>
+      <Botao variante="sutil" onClick={copiar} classe="min-h-11">
+        {copiado ? (
+          <>
+            <IconCheck className="h-3.5 w-3.5" />
+            <span>E-mail copiado</span>
+          </>
+        ) : (
+          <>
+            <IconCopy className="h-3.5 w-3.5" />
+            <span>Copiar endereço</span>
+          </>
+        )}
+      </Botao>
+    </div>
+  );
+}
+
+/** A pílula de antes do formulário, que abre o e-mail de contato. */
+function PilulaContato(props: PosicaoPilula) {
   const [aberta, setAberta] = useState(false);
   const { copiado, copiar } = useCopiarEmail();
 
   return (
-    <div
-      className={`fixed right-4 z-30 flex flex-col items-end gap-2 lg:bottom-4 ${
-        props.barraGradeMobileAtiva
-          ? "bottom-[calc(9rem+env(safe-area-inset-bottom))]"
-          : props.navMobileAtiva
-            ? "bottom-[calc(4.5rem+env(safe-area-inset-bottom))]"
-            : "bottom-[calc(1rem+env(safe-area-inset-bottom))]"
-      }`}
-    >
+    <div className={classePosicao(props)}>
       {aberta && (
         <div className="animate-in fade-in zoom-in-95 w-60 rounded-2xl border border-zinc-200/90 bg-white p-3.5 shadow-2xl duration-150 dark:border-zinc-800 dark:bg-zinc-900">
           <p className="font-display text-xs font-bold text-zinc-900 dark:text-zinc-100">
@@ -92,7 +196,7 @@ export function PilulaFaleConosco(props: {
         aria-expanded={aberta}
         title={`Fale conosco pelo ${EMAIL_CONTATO}`}
         aria-label="Fale conosco"
-        className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-zinc-300/80 bg-white px-4 py-2 max-sm:px-0 font-display text-xs font-bold text-zinc-800 transition-colors hover:border-utfpr-500 hover:text-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-utfpr-500"
+        className={CLASSE_BOTAO_PILULA}
       >
         <IconMail className="h-4 w-4 shrink-0 text-utfpr-600 dark:text-utfpr-500" />
         {/* No celular só o envelope: o rótulo cobria o fim de cada lista. */}

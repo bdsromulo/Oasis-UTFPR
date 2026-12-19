@@ -46,6 +46,7 @@ import {
   categoriaSimples,
 } from "../../domain/cursos";
 import { nomeLegivel } from "../textos";
+import { useAbrirFicha } from "../feedback/abrirFicha";
 
 type Grupo = "todas" | "obrigatorias" | "estrato2" | "opcoes" | "trilhas" | "humanidades";
 
@@ -119,6 +120,7 @@ function CardDisciplinaPossoCursar({
   turmaNoHorario?: (t: Turma) => boolean;
 }) {
   const isMobile = useIsMobile();
+  const abrirFicha = useAbrirFicha();
   const temHistorico = Boolean(perfil && perfil.cursadas && perfil.cursadas.length > 0);
   const [statusHoverTurma, setStatusHoverTurma] = useState<string | null>(null);
   const [progressoCarregadoTurma, setProgressoCarregadoTurma] = useState<string | null>(null);
@@ -412,6 +414,16 @@ function CardDisciplinaPossoCursar({
               Sem turma ofertada no semestre ativo
             </p>
           )}
+          {/* Fora do cabeçalho que expande, para não pôr um botão dentro do outro (TASK-65). */}
+          <div className="flex justify-end pt-1">
+            <Botao
+              variante="sutil"
+              onClick={() => abrirFicha(e.disciplina.codigo, "materias-abertas")}
+              classe="min-h-11 text-xs"
+            >
+              Ver ficha
+            </Botao>
+          </div>
         </div>
       )}
 

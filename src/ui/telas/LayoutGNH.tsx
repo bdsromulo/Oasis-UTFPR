@@ -29,10 +29,11 @@ import { avisarChoque } from "../toasts/avisos";
 import { faixaDoSlot } from "../../domain/horarios";
 import type { SelecaoTurma } from "../App";
 import { itensDaSelecao, type PreviewTurma } from "../MiniGrade";
-import { Badge, EtiquetaSemHorario, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
+import { Badge, Botao, EtiquetaSemHorario, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
 import { tipoSemHorario } from "../../domain/motor/semHorario";
 import { obterCargaHoraria } from "../../domain/motor/progressoGrade";
 import { nomeLegivel } from "../textos";
+import { useAbrirFicha } from "../feedback/abrirFicha";
 
 export function normalizarTextoBusca(str: string): string {
   return str
@@ -67,6 +68,7 @@ function DisciplinaGNHItem({
   matriz?: Matriz | null;
 }) {
   const isMobile = useIsMobile();
+  const abrirFicha = useAbrirFicha();
   const temHistorico = Boolean(perfil && perfil.cursadas && perfil.cursadas.length > 0);
   const [statusHoverTurma, setStatusHoverTurma] = useState<string | null>(null);
   const [progressoCarregadoTurma, setProgressoCarregadoTurma] = useState<string | null>(null);
@@ -141,6 +143,15 @@ function DisciplinaGNHItem({
           ) : est.pendente && est.naMatriz ? (
             <Badge tom="ok"><IconCheck className="inline h-3.5 w-3.5 shrink-0" /> Liberada</Badge>
           ) : null}
+          {/* No cabeçalho do cartão, fora das linhas de turma, que são rótulos
+              de caixa de seleção (TASK-65). */}
+          <Botao
+            variante="sutil"
+            onClick={() => abrirFicha(d.codigo, "materias-abertas")}
+            classe="min-h-11 !py-1 text-xs"
+          >
+            Ver ficha
+          </Botao>
         </div>
       </div>
 

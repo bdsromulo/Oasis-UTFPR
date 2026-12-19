@@ -298,6 +298,27 @@ export function TelaComoUsar() {
             </p>
           </Card>
         </div>
+        <Card>
+          <div className="flex items-center gap-2">
+            <IconFileText className="h-4.5 w-4.5 text-utfpr-600 dark:text-utfpr-500" />
+            <h4 className="font-display text-sm font-bold tracking-tight text-zinc-900 dark:text-white">
+              Ficha da matéria e reporte de erro
+            </h4>
+          </div>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            Toque no nome de uma matéria no Catálogo, em Minha Situação ou no Simulador para
+            abrir a ficha dela. Ela reúne classificação, período, carga, pré-requisitos,
+            equivalências e as turmas do semestre com professor e horário. No Fluxograma, em
+            Matérias abertas e na Grade, o botão Ver ficha faz o mesmo, e a busca por Ctrl+K
+            também encontra a matéria.
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            Se algo na ficha estiver errado, use Reportar um problema. Não precisa de login.
+            Você escolhe o tipo do problema, descreve o que viu e pode anexar até 3 arquivos
+            (imagem ou PDF, de até 5 MB cada). Se quiser, anexa também uma cópia limpa do
+            seu perfil, sem nome, RA, CR nem notas. O e-mail é opcional e nunca é publicado.
+          </p>
+        </Card>
       </Secao>
 
       {/* 02 — O parser */}
