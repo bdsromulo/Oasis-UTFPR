@@ -37,6 +37,17 @@ export function avisarRemocao(
   });
 }
 
+/** Confirmação do reporte. O painel fecha sozinho, e a resposta fica neste aviso. */
+export function avisarReporteRecebido(toasts: ApiToasts): void {
+  toasts.publicar({
+    chave: "reporte:recebido",
+    tom: "ok",
+    titulo: "Reporte recebido",
+    descricao: "Obrigado por avisar.",
+    duracaoMs: 8_000,
+  });
+}
+
 /**
  * Choque de horário ao tentar adicionar turma.
  *

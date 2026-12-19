@@ -89,6 +89,12 @@ export default function FichaMateria(props: PropsFichaMateria) {
     if (fecharTambem) onFechar();
   }
 
+  /** Volta para a ficha e descarta o formulário, para o próximo reporte começar limpo e com id novo. */
+  function aoEnviarReporte() {
+    setContexto(null);
+    setReportando(false);
+  }
+
   const rolagemRef = useRef<HTMLDivElement>(null);
   const tituloRef = useRef<HTMLHeadingElement>(null);
   const reportarRef = useRef<HTMLDivElement>(null);
@@ -183,6 +189,7 @@ export default function FichaMateria(props: PropsFichaMateria) {
             gerarSavefile={props.gerarSavefile}
             identidade={props.identidade}
             onVoltar={() => sairDoFormulario(false)}
+            onEnviado={aoEnviarReporte}
             onFechar={() => sairDoFormulario(true)}
           />
         </div>

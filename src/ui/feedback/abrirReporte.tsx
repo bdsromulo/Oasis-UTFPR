@@ -121,6 +121,7 @@ export function ReporteGeralSobDemanda(props: {
             gerarSavefile={props.gerarSavefile}
             identidade={props.identidade}
             contato={props.contato}
+            onEnviado={onFechar}
             onFechar={onFechar}
           />
         </div>

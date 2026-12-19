@@ -20,7 +20,7 @@ import {
 import { Badge, Botao, BotaoIconeComDica, CarregadorPontos, Chevron } from "../componentes";
 import { IconImage, IconWarning, IconX } from "../icons";
 import { nomeLegivel } from "../textos";
-import { avisarRemocao } from "../toasts/avisos";
+import { avisarRemocao, avisarReporteRecebido } from "../toasts/avisos";
 import { useToasts } from "../toasts/contexto";
 import { EMAIL_CONTATO, LINK_MAILTO } from "../telas/Contato";
 import {
@@ -36,8 +36,7 @@ type MotivoFalha = Extract<RespostaReceptor, { ok: false }>["motivo"];
 type Estado =
   | { fase: "editando" }
   | { fase: "enviando" }
-  | { fase: "erro"; motivo: MotivoFalha }
-  | { fase: "enviado" };
+  | { fase: "erro"; motivo: MotivoFalha };
 
 interface AnexoNaLista {
   chave: number;
@@ -195,6 +194,8 @@ export interface PropsFormularioReporte {
   /** Troca a linha do e-mail no fim do formulário. O reporte geral põe ali o e-mail com o botão de copiar. */
   contato?: ReactNode;
   onVoltar?: () => void;
+  /** O reporte chegou. Quem abriu tira o formulário da tela, e a confirmação vem num aviso. */
+  onEnviado: () => void;
   onFechar: () => void;
 }
 
@@ -223,7 +224,7 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
   const entradaArquivoRef = useRef<HTMLInputElement>(null);
   const botaoAnexarRef = useRef<HTMLDivElement>(null);
   const focarAnexarRef = useRef(false);
-  const sucessoRef = useRef<HTMLHeadingElement>(null);
+  const montadoRef = useRef(false);
 
   const configurado = receptorConfigurado();
   const categorias = contexto.materia ? CATEGORIAS_MATERIA : CATEGORIAS_GERAL;
@@ -262,8 +263,11 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
   const erros = tentou ? validarReporte(montarEnvio(abertoEm)) : [];
 
   useEffect(() => {
-    if (estado.fase === "enviado") sucessoRef.current?.focus();
-  }, [estado.fase]);
+    montadoRef.current = true;
+    return () => {
+      montadoRef.current = false;
+    };
+  }, []);
 
   // Depois de remover um anexo, o foco volta ao "Anexar". Só dá para focar
   // depois da nova renderização, quando o botão já saiu do estado desabilitado
@@ -350,7 +354,13 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
     if (falta > 0) await esperar(falta);
     const resposta = await enviarReporte({ ...rascunho, enviadoEm: Date.now() });
     enviandoRef.current = false;
-    setEstado(resposta.ok ? { fase: "enviado" } : { fase: "erro", motivo: resposta.motivo });
+    if (!resposta.ok) {
+      setEstado({ fase: "erro", motivo: resposta.motivo });
+      return;
+    }
+    avisarReporteRecebido(toasts);
+    // Quem fechou o painel durante o envio pode já ter aberto outro formulário.
+    if (montadoRef.current) props.onEnviado();
   }
 
   const cabecalho = (
@@ -374,26 +384,6 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
     </header>
   );
 
-  if (estado.fase === "enviado") {
-    return (
-      <div className="flex min-h-full flex-col bg-white dark:bg-zinc-900">
-        {cabecalho}
-        <div className="flex flex-1 flex-col items-start gap-4 px-4 py-6">
-          <h3
-            ref={sucessoRef}
-            tabIndex={-1}
-            className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100"
-          >
-            Recebido. Obrigado por avisar.
-          </h3>
-          <Botao variante="sutil" onClick={props.onFechar} classe="min-h-11">
-            Fechar
-          </Botao>
-        </div>
-      </div>
-    );
-  }
-
   const enviando = estado.fase === "enviando";
   const falha = estado.fase === "erro" ? estado.motivo : null;
   const rotuloEnviar = falha && falha !== "teto" ? "Tentar de novo" : "Enviar";
@@ -402,6 +392,8 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
   const idEmail = `${ids}-email`;
   const idDicaEmail = `${ids}-dica-email`;
   const idDicaAnexo = `${ids}-dica-anexo`;
+  const idDicaCopia = `${ids}-dica-copia`;
+  const copiaBarrada = copia !== null && copia.motivos.length > 0;
 
   return (
     <div className="relative flex min-h-full flex-col bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
@@ -530,19 +522,20 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
                 <input
                   type="checkbox"
                   checked={incluirCopia}
+                  aria-describedby={idDicaCopia}
                   onChange={(e) => setIncluirCopia(e.target.checked)}
                   className="mt-0.5 h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-100"
                 />
                 <span>Incluir uma cópia do meu Oásis para reproduzir o erro (sem nome, RA e notas)</span>
               </label>
-              {copia && copia.motivos.length === 0 && (
-                <p className={`ml-7 ${CLASSE_DICA}`}>
+              {!copiaBarrada && (
+                <p id={idDicaCopia} className={`ml-7 ${CLASSE_DICA}`}>
                   A cópia leva suas matérias e semestres. Fica numa pasta privada e é apagada junto com os
                   anexos.
                 </p>
               )}
-              {copia && copia.motivos.length > 0 && (
-                <div role="alert" className="ml-7 mt-1 text-sm text-zinc-700 dark:text-zinc-300">
+              {copiaBarrada && (
+                <div id={idDicaCopia} role="alert" className="ml-7 mt-1 text-sm text-zinc-700 dark:text-zinc-300">
                   <p className="flex gap-2 font-medium">
                     <IconWarning className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
                     <span>A cópia do Oásis não vai neste reporte. O resto pode ser enviado.</span>

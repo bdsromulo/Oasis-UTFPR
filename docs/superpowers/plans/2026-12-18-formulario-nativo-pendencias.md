@@ -47,4 +47,4 @@ Branch `task-65-formulario-nativo`. Plano em `docs/superpowers/plans/2026-12-17-
 ## Decisões do dono, sem mudança
 
 - Fechar o reporte geral descarta o texto.
-- "Recebido" continua na tela ao reabrir o formulário.
+- Resolvido em 19/12/2026. "Recebido" continuava na tela ao reabrir o formulário. Agora o painel fecha e a confirmação vem num toast.

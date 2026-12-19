@@ -89,7 +89,6 @@ describe("formulário de reporte", () => {
   it("guarda o que foi digitado quando o envio falha e oferece o e-mail", () => {
     expect(form).toContain("Tentar de novo");
     expect(form).toContain("EMAIL_CONTATO");
-    expect(form).toContain("Recebido. Obrigado por avisar.");
   });
 
   it("fica fora do JS inicial, sem import estático em nenhum módulo", () => {
