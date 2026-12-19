@@ -1,3 +1,4 @@
+import type { CargasDoCampus } from "../../domain/cargasDoCampus";
 import { useEffect, useMemo, useState } from "react";
 import type { Matriz, OfertaSemestre, PerfilAluno, SelecaoTurma, Turma } from "../../domain/tipos";
 import {
@@ -281,6 +282,8 @@ export function TelaSimuladorFormatura(props: {
   perfilReal?: PerfilAluno | null;
   presumidas?: string[];
   onMudarPresumidas?: (presumidas: string[]) => void;
+  /** carga das matérias em curso de fora da matriz, para o painel da premissa */
+  cargasDoCampus?: CargasDoCampus | null;
 }) {
   const { perfil, matriz, ofertas, ritmo, exclusoes, modelagem } = props;
   const abrirFicha = useAbrirFicha();
@@ -636,6 +639,7 @@ export function TelaSimuladorFormatura(props: {
           matriz={matriz}
           presumidas={props.presumidas}
           onMudar={props.onMudarPresumidas ?? (() => undefined)}
+          cargasDoCampus={props.cargasDoCampus}
           compacto
         />
       )}

@@ -1,4 +1,5 @@
 import type { Matriz, PerfilAluno } from "../../domain/tipos";
+import type { CargasDoCampus } from "../../domain/cargasDoCampus";
 import { matriculadasPresumiveis } from "../../domain/motor/presuncao";
 import { matriculasAtivas, matriculasCanceladas } from "../../domain/motor/matriculas";
 import { disciplinaCanonicaDaOferta } from "../../domain/motor/identidade";
@@ -31,6 +32,7 @@ function ListaDeMaterias(props: {
   ativas: PerfilAluno["matriculadas"];
   canceladas: PerfilAluno["matriculadas"];
   presumidas: string[];
+  cargasDoCampus?: CargasDoCampus | null;
   onAlternar: (codigo: string) => void;
 }) {
   return (
@@ -39,7 +41,7 @@ function ListaDeMaterias(props: {
         const aprovada = props.perfil.aprovadas.has(m.codigo);
         const marcada = aprovada || props.presumidas.includes(m.codigo);
         const dm = disciplinaCanonicaDaOferta(props.matriz, m.codigo, m.nome);
-        const horas = dm?.horas?.total ?? null;
+        const horas = dm?.horas?.total ?? props.cargasDoCampus?.get(m.codigo) ?? null;
         return (
           <li key={m.codigo}>
             <label
@@ -76,6 +78,11 @@ function ListaDeMaterias(props: {
                     Já aprovada
                   </span>
                 )}
+                {!aprovada && !dm && props.cargasDoCampus?.get(m.codigo) === null && (
+                  <span className="block text-zinc-500 dark:text-zinc-400">
+                    Carga não encontrada. Soma 0h no planejamento.
+                  </span>
+                )}
               </span>
               {horas !== null && (
                 <span className="shrink-0 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
@@ -91,7 +98,7 @@ function ListaDeMaterias(props: {
       })}
       {props.canceladas.map((m) => {
         const dm = disciplinaCanonicaDaOferta(props.matriz, m.codigo, m.nome);
-        const horas = dm?.horas?.total ?? null;
+        const horas = dm?.horas?.total ?? props.cargasDoCampus?.get(m.codigo) ?? null;
         return (
           <li key={`${m.codigo}-${m.turma}`}>
             <div className="flex min-h-11 items-center gap-3 rounded-xl border border-red-300 bg-red-50/70 p-2.5 text-xs dark:border-red-800/70 dark:bg-red-950/40">
@@ -135,6 +142,8 @@ export function PainelAprovacaoPresumida(props: {
   matriz: Matriz;
   presumidas: string[];
   onMudar: (presumidas: string[]) => void;
+  /** carga das matérias de fora da matriz; ausente enquanto não chega */
+  cargasDoCampus?: CargasDoCampus | null;
   /** versão enxuta, para o topo do Simulador; abre no clique */
   compacto?: boolean;
 }) {
@@ -219,6 +228,7 @@ export function PainelAprovacaoPresumida(props: {
             ativas={ativas}
             canceladas={canceladas}
             presumidas={props.presumidas}
+            cargasDoCampus={props.cargasDoCampus}
             onAlternar={alternar}
           />
           {rodape}
@@ -260,6 +270,7 @@ export function PainelAprovacaoPresumida(props: {
           ativas={ativas}
           canceladas={canceladas}
           presumidas={props.presumidas}
+          cargasDoCampus={props.cargasDoCampus}
           onAlternar={alternar}
         />
       </div>

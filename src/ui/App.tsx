@@ -4,6 +4,7 @@ import { useContarJanela } from "./hooks/useContarJanela";
 import { caminhoDaTela, medidasDeEntrada, telemetria } from "./telemetria";
 import type { OfertaSemestre, PerfilAluno } from "../domain/tipos";
 import { parseHistorico } from "../domain/historico/parser";
+import { carregarCargasDoCampus, codigosForaDaMatriz, type CargasDoCampus } from "../domain/cargasDoCampus";
 import { matriculadasPresumiveis, perfilComPresuncao } from "../domain/motor/presuncao";
 import { PainelAprovacaoPresumida } from "./telas/PainelAprovacaoPresumida";
 import { VERSAO_NOVIDADES } from "./novidades";
@@ -382,9 +383,27 @@ function Aplicacao() {
     [presumidas, perfil],
   );
 
+  // Carga das matérias em curso de fora da matriz, que o histórico não traz.
+  // O índice do câmpus só é baixado quando há alguma. Se ele não vier, a
+  // matéria soma 0h e o painel diz isso.
+  const [cargasDoCampus, setCargasDoCampus] = useState<CargasDoCampus | null>(null);
+  useEffect(() => {
+    let ativo = true;
+    setCargasDoCampus(null);
+    const codigos = codigosForaDaMatriz(perfil, matriz);
+    if (codigos.length === 0) return;
+    const semestre = perfil?.matriculadas.find((m) => m.semestre)?.semestre;
+    carregarCargasDoCampus(codigos, semestre)
+      .catch(() => new Map(codigos.map((c) => [c, null])))
+      .then((cargas) => ativo && setCargasDoCampus(cargas));
+    return () => {
+      ativo = false;
+    };
+  }, [perfil, matriz]);
+
   const perfilEfetivo = useMemo(
-    () => perfilComPresuncao(perfil, presumidasEfetivas, matriz),
-    [perfil, presumidasEfetivas, matriz],
+    () => perfilComPresuncao(perfil, presumidasEfetivas, matriz, cargasDoCampus),
+    [perfil, presumidasEfetivas, matriz, cargasDoCampus],
   );
 
   const [preview, setPreview] = useState<PreviewTurma | null>(null);
@@ -1491,6 +1510,7 @@ function Aplicacao() {
                     matriz={matriz}
                     presumidas={presumidasEfetivas}
                     onMudar={setPresumidas}
+                    cargasDoCampus={cargasDoCampus}
                   />
                 )}
 
@@ -1681,6 +1701,7 @@ function Aplicacao() {
                 perfilReal={perfil}
                 presumidas={presumidasEfetivas}
                 onMudarPresumidas={setPresumidas}
+                cargasDoCampus={cargasDoCampus}
                 matriz={matriz}
                 ofertas={semestresDisponiveis.map((sem) => todasOfertas[sem]).filter(Boolean)}
                 semestreAtivo={semestreAtivo}
