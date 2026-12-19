@@ -30,14 +30,18 @@ COLS_BSI = [
 # A fronteira vagas_cal|reserva fica em 263: o "0" de vagas_calouros cai em
 # x≈254 (Eng. Comp.) / x≈256 (BSI) e a reserva ("Fechada"/"Aberta") em x≈268+ —
 # a antiga fronteira em 255 deixava o "0" do BSI vazar para a coluna reserva.
+# A fronteira prioridade|horario fica em 378. Nos PDFs de 2026/2 a última palavra do
+# curso com prioridade ("9", "Física", "Inglês") começa entre x≈360 e x≈366, e o
+# horário começa entre x≈389 (Eng. Comp. e Mecatrônica) e x≈393 (BSI). A fronteira
+# antiga, em 360, cortava o nome do curso (regra R11 de validate_turmas.py).
 COLS_ENG_COMP = [
     ("turma",       35,  70),
     ("enquadr",     70, 160),
     ("vagas_total",160, 210),
     ("vagas_cal",  210, 263),
     ("reserva",    263, 300),
-    ("prioridade", 300, 360),
-    ("horario",    360, 600),
+    ("prioridade", 300, 378),
+    ("horario",    378, 600),
     ("professor",  600, 680),
     ("optativa",   680, 800),
 ]
@@ -47,6 +51,8 @@ COLS_ENG_COMP = [
 # e Eng. Comp. só a inicia em 263. O texto "Fechada" caía então em Vagas
 # Calouros e 284 das 410 turmas saíam sem tipo de reserva. A separação medida é
 # inequívoca: o zero de calouros fica em x≈248 e a reserva em x≈261.
+# Aqui a fronteira prioridade|horario em 360 está certa: em Controle e em Design a
+# última palavra da prioridade começa até x≈356 e o horário começa em x≈381.
 COLS_CONTROLE = [
     ("turma",       35,  70),
     ("enquadr",     70, 160),
