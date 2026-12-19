@@ -1,3 +1,4 @@
+import { cargaPelasAulas } from "./aulasOferta";
 import type { DisciplinaMatriz, Matriz, PerfilAluno } from "../tipos";
 import { criarMapaIdentidade, disciplinaCanonicaDaOferta, normNome } from "./identidade";
 import { matriculasAtivas } from "./matriculas";
@@ -58,9 +59,7 @@ export function obterCargaHoraria(
     const dm = disciplinaCanonicaDaOferta(matriz, d.codigo, d.nome);
     if (dm?.horas?.total) return dm.horas.total;
   }
-  const pres = "aulas_semanais_presenciais" in d && d.aulas_semanais_presenciais ? d.aulas_semanais_presenciais : 4;
-  const assinc = "aulas_semanais_assincronas" in d && d.aulas_semanais_assincronas ? d.aulas_semanais_assincronas : 0;
-  return (pres + assinc) * 15;
+  return cargaPelasAulas(d) ?? 60;
 }
 
 export function calcularProgressoMateria(

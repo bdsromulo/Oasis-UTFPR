@@ -9,7 +9,7 @@ Três conferências:
 1. **Estrutura**, por ``validar_estrutura`` de ``validate_turmas_estrutura.py``.
 2. **Cobertura**, por ``conferir_cobertura``. Conta no texto cru da página, sem o
    leitor, os blocos de disciplina (``class="t" colspan="11"``), as linhas de turma
-   (``<tr><td class="sl">``) e os tokens de horário de cada turma, e compara com o
+   (toda ``<tr>`` do bloco, menos a de títulos, seja qual for a classe) e os tokens de horário de cada turma, e compara com o
    JSON. Também exige o marcador final ``fim``, que falta quando a sessão cai ou a
    página chega cortada. Qualquer divergência é erro.
 3. **Conferência com o PDF**, por ``comparar_com_pdf``, só com ``--pdf``. Compara
@@ -41,7 +41,7 @@ from validate_turmas_estrutura import validar_estrutura
 
 RE_BLOCO_DISCIPLINA = re.compile(r'<td class="t" colspan="11"')
 RE_CODIGO_BLOCO = re.compile(r"<b>\s*([A-Z0-9]+)\s+-")
-RE_LINHA_TURMA = re.compile(r'<tr>\s*<td class="sl">(.*?)</tr>', re.S)
+RE_LINHA = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
 RE_CELULA = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
 RE_TOKEN_HORARIO = re.compile(r"[2-7][MTN]\d")
 RE_FIM = re.compile(r'<p[^>]*>\s*fim\s*</p>', re.I)
@@ -69,9 +69,11 @@ def _contagem_crua(html: str) -> list[tuple[str, list[tuple[str, int]]]]:
         m = RE_CODIGO_BLOCO.search(trecho)
         codigo = m.group(1) if m else f"bloco #{i + 1}"
         turmas = []
-        for linha in RE_LINHA_TURMA.finditer(trecho):
-            celulas = RE_CELULA.findall('<td class="sl">' + linha.group(1))
+        for linha in RE_LINHA.finditer(trecho):
+            celulas = RE_CELULA.findall(linha.group(1))
             turma = re.sub(r"<[^>]+>", "", celulas[0]).strip() if celulas else "?"
+            if turma == "Turma":
+                continue  # linha de títulos da tabela
             horario = celulas[7] if len(celulas) > 7 else ""
             turmas.append((turma, len(RE_TOKEN_HORARIO.findall(horario))))
         blocos.append((codigo, turmas))

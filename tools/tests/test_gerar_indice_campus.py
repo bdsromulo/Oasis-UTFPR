@@ -1,7 +1,9 @@
 """Testes do índice das disciplinas ofertadas no câmpus (TASK-80, Task 3)."""
 import json
 
-from gerar_indice_campus import gerar_indice, main
+import pytest
+
+from gerar_indice_campus import carga_horaria, gerar_indice, main
 
 
 def oferta(cod_disc, nome, turmas, pres=3):
@@ -20,7 +22,7 @@ def test_mesma_disciplina_em_dois_cursos_vira_uma_linha():
     assert idx["disciplinas"] == [{
         "codigo": "ICSHX0", "nome": "Acessibilidade", "aulas_semanais_presenciais": 3,
         "aulas_semanais_assincronas": 0, "horas_semestrais_extensionistas": 0,
-        "cursos": ["235", "236"], "turmas": ["S73", "S74"],
+        "carga_horaria": 45, "cursos": ["235", "236"], "turmas": ["S73", "S74"],
     }]
     assert avisos == []
 
@@ -64,3 +66,32 @@ def test_cli_grava_indice_na_pasta(tmp_path):
     idx = json.loads((tmp_path / "indice.json").read_text(encoding="utf-8"))
     assert idx["disciplinas"][0]["cursos"] == ["235", "236"]
     assert idx["semestre"] == "2026-2"
+
+
+def _turma(n, sala="CB-101"):
+    return {"codigo": f"S{n}", "horarios": [
+        {"dia": 2, "turno": "N", "aula": i + 1, "sala": sala, "sede": "Centro"} for i in range(n)
+    ]}
+
+
+@pytest.mark.parametrize("pres, assinc, turmas, horas", [
+    (4, 0, [_turma(4)], 60),                       # sem assíncrona
+    (2, 1, [_turma(3)], 60),                       # ELN8CB: desconto em dobro
+    (2, 2, [_turma(2)], 60),                       # horários batem com as presenciais
+    (-4, 6, [_turma(2)], 120),                     # ELT74F: negativo na fonte
+    (2, 1, [_turma(2, "D-PTO"), _turma(3)], 60),   # aula online não entra na contagem
+    (0, 4, [{"codigo": "N1", "horarios": []}], 60),  # EaD sem horário
+    (1.7333333333, 0.2666666667, [{"codigo": "S1", "horarios": []}], 30),  # CSX41
+    (0, 0, [_turma(2)], None),                     # cabeçalho sem aulas não diz a carga
+])
+def test_carga_horaria(pres, assinc, turmas, horas):
+    assert carga_horaria(pres, assinc, turmas) == horas
+
+
+def test_indice_usa_as_turmas_de_todos_os_cursos():
+    a, b = oferta("X1", "A", [], pres=2), oferta("X1", "A", [], pres=2)
+    for o, t in ((a, _turma(4)), (b, _turma(3))):
+        o["disciplinas"][0]["aulas_semanais_assincronas"] = 1
+        o["disciplinas"][0]["turmas"] = [t]
+    idx, _ = gerar_indice({"1": a, "2": b}, "2026-2", "2026-12-18")
+    assert idx["disciplinas"][0]["carga_horaria"] == 60
