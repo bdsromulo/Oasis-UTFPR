@@ -518,6 +518,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
     - No celular, o voltar do Android fecha a ficha e o formulário um de cada vez, inclusive durante "Abrindo a ficha". O visual fica certo em 390px e 1366px, nos dois temas.
   - **Primeiro envio real (19/12/2026).** O dono enviou uma sugestão pelo botão flutuante. A linha chegou à planilha com a situação "novo" e o link da cópia. O ambiente saiu "producao" porque o build local não usa a marca do beta.
   - **Ajustes pedidos no teste.** A explicação do que a cópia leva aparece antes de a pessoa marcar a caixa. A confirmação deixou de ser uma tela quase vazia no painel. Agora o painel fecha, ou volta para a ficha, e um toast diz "Reporte recebido". Testes em `tests/reporte-confirmacao.test.ts`, com conferência em 1366px e 390px usando resposta simulada.
+  - **Nomes no Drive (19/12/2026).** Os arquivos continuam numa pasta só, e o nome passou a dizer dia, curso, matéria, tipo e começo do `id`. Subpasta por reporte ficou de fora, porque quase todo reporte tem um arquivo ou nenhum. Vale só depois que o dono colar `receptor.js` e `nucleo.js` no Apps Script e publicar uma nova versão.
   - **Falta conferir.** Reporte pela ficha com imagem anexa, o comentário `=1+1` como texto, o conteúdo da cópia, o resumo das 7h e o voltar do Android.
   - **Depois.** Com tudo certo, o dono autoriza a integração na `main` do sandbox (TASK-65, Tarefa 12). O teste de login (D1, Tarefa 11) segue à parte.
 

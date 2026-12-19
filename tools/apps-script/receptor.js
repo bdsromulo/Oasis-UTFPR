@@ -73,15 +73,14 @@ function receberReporte(corpo) {
     cache.put(chave, String(contagem + 1), 7200);
 
     var pasta = DriveApp.getFolderById(propriedades().getProperty("PASTA_ID"));
-    var prefixo = corpo.id.replace(/[^A-Za-z0-9-]/g, "").slice(0, 8);
     var links = (corpo.anexos || []).map(function (a, i) {
-      var nome = prefixo + "-" + (i + 1) + "-" + String(a.nome).replace(/[\\/:*?"<>|]/g, "_").slice(0, 80);
+      var nome = nomeDoArquivo(corpo, agora, "anexo " + (i + 1) + " · " + String(a.nome).slice(0, 80));
       var blob = Utilities.newBlob(Utilities.base64Decode(a.base64), a.tipo, nome);
       return pasta.createFile(blob).getUrl();
     });
     var linkSavefile = "";
     if (corpo.savefile) {
-      var arquivo = Utilities.newBlob(corpo.savefile, "application/json", prefixo + "-copia-oasis.json");
+      var arquivo = Utilities.newBlob(corpo.savefile, "application/json", nomeDoArquivo(corpo, agora, "cópia do Oásis.json"));
       linkSavefile = pasta.createFile(arquivo).getUrl();
     }
 

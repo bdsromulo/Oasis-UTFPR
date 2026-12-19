@@ -368,3 +368,29 @@ describe("marcasDeSituacao", () => {
     expect(nucleo.marcasDeSituacao(intervalo(2, COL_SITUACAO + 1, 1, 1), [["x"]], AGORA)).toEqual([]);
   });
 });
+
+describe("nome dos arquivos no Drive", () => {
+  it("diz o dia, o curso, a matéria, o tipo e o começo do id", () => {
+    expect(nucleo.nomeDoArquivo(envioValido(), AGORA, "cópia do Oásis.json")).toBe(
+      "2026-12-16 · SI981 · BCC31A · Pré-requisito · 11111111 · cópia do Oásis.json",
+    );
+  });
+
+  it("omite matéria e curso quando o reporte não os tem", () => {
+    const geral = envioValido({ categoria: "sugestao" });
+    Object.assign(geral.contexto, { materia: null, cursoId: null });
+    expect(nucleo.nomeDoArquivo(geral, AGORA, "anexo 1 · print.png")).toBe(
+      "2026-12-16 · Sugestão · 11111111 · anexo 1 · print.png",
+    );
+  });
+
+  it("usa o dia de Brasília, e não o de Londres", () => {
+    expect(nucleo.nomeDoArquivo(envioValido(), Date.parse("2026-12-17T01:30:00Z"), "x")).toMatch(/^2026-12-16 · /);
+  });
+
+  it("troca os caracteres que nome de arquivo não aceita", () => {
+    const nome = nucleo.nomeDoArquivo(envioValido({ id: "ab/..\\cd1234567" }), AGORA, 'a/b:c*?"<>|\n.png');
+    expect(nome).not.toMatch(/[\\/:*?"<>|\r\n]/);
+    expect(nome).toContain(" · abcd1234 · ");
+  });
+});

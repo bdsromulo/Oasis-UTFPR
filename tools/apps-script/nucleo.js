@@ -272,6 +272,29 @@ function dataHoraBr(valor) {
   );
 }
 
+/**
+ * Nome de um arquivo do reporte no Drive. Os arquivos do mesmo reporte começam
+ * igual e ficam juntos na lista. O trecho do id leva à linha da planilha.
+ */
+function nomeDoArquivo(corpo, agora, final) {
+  var ctx = corpo.contexto;
+  var dia = new Date(paraMs(agora) - 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  var partes = [
+    dia,
+    ctx.cursoId ? String(ctx.cursoId).toUpperCase() : "",
+    ctx.materia ? ctx.materia.codigo : "",
+    rotuloDaCategoria(ctx, corpo.categoria),
+    corpo.id.replace(/[^A-Za-z0-9-]/g, "").slice(0, 8),
+    final,
+  ];
+  return partes
+    .filter(function (p) {
+      return p !== "";
+    })
+    .join(" · ")
+    .replace(/[\\/:*?"<>|\r\n]/g, "_");
+}
+
 function ouVazio(valor) {
   // Quebras de linha do texto do aluno não podem forjar blocos no e-mail.
   var t = valor === null || valor === undefined ? "" : String(valor).replace(/\s*[\r\n]+\s*/g, " / ").trim();
@@ -360,6 +383,7 @@ if (typeof module !== "undefined") {
     COLUNAS_REPORTES: COLUNAS_REPORTES,
     validarEnvioReporte: validarEnvioReporte,
     linhaDoReporte: linhaDoReporte,
+    nomeDoArquivo: nomeDoArquivo,
     formatarResumo: formatarResumo,
     deveLimpar: deveLimpar,
     jaRecebido: jaRecebido,

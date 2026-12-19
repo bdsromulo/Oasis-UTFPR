@@ -64,6 +64,7 @@ A cópia do Oásis é o arquivo que o aluno pode anexar ao reporte. Ela fica na 
 
 - Cada reporte entra como uma linha na aba `Reportes` com a situação "novo".
 - Todo dia às 7h, se chegou reporte novo, vai um e-mail para oasisutfpr@gmail.com com o assunto `[Oásis] Resumo de DD/MM/AAAA · N reportes`. Sem novidade, não vai e-mail.
+- Os anexos e a cópia ficam todos na pasta "Oásis UTFPR · Anexos de reportes". O nome diz o dia, o curso, a matéria, o tipo e o começo do `id`, como `2026-12-19 · BSI-981 · Sugestão · 411993ac · cópia do Oásis.json`. Para achar a linha na planilha, procure pelo trecho do `id` com Ctrl+F.
 - Quando você muda a coluna `situacao` para "corrigido" ou "descartado", o script anota a data em `situacaoEm` sozinho. Vale também para várias linhas de uma vez, coladas ou arrastadas.
 - Todo dia às 3h, o script manda para a lixeira os anexos e a cópia dos reportes "corrigido" ou "descartado" há mais de 30 dias e apaga esses links da planilha.
 - O teto é de 30 reportes por hora. Passou disso, o site mostra que o envio está fechado e oferece o e-mail.
