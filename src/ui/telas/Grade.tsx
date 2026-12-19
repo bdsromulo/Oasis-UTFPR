@@ -1,4 +1,5 @@
-import { salaVisivel } from "../../domain/motor/modalidade";
+import { ROTULO_ONLINE, salaVisivel } from "../../domain/motor/modalidade";
+import { origemOnline } from "../../domain/motor/origemClassificacao";
 import { useMemo, useState, useRef } from "react";
 import { toPng } from "html-to-image";
 import type { OfertaSemestre } from "../../domain/tipos";
@@ -1015,7 +1016,7 @@ export function TelaGrade(props: {
                                     ? "ring-2 ring-zinc-950 dark:ring-white z-40 overflow-visible"
                                     : ""
                                 }`}
-                                title={`${nomeLegivel(o.item.disciplina.nome)} · ${o.item.turma.codigo}${o.sala ? ` (${o.sala})` : ""}`}
+                                title={`${nomeLegivel(o.item.disciplina.nome)} · ${o.item.turma.codigo}${o.sala ? ` (${o.sala})` : ""}${o.sala === ROTULO_ONLINE ? `. ${origemOnline(props.oferta.fonte)}` : ""}`}
                               >
                                 <div className="truncate min-w-0">
                                   <span className="font-mono font-bold">{codigoCurricular}</span>
@@ -1197,7 +1198,7 @@ export function TelaGrade(props: {
                         <span className="rounded-full bg-utfpr-500/10 px-2 py-0.5 font-sans text-[10px] font-bold text-utfpr-600 dark:bg-utfpr-500/20 dark:text-utfpr-400">
                           {catNome}
                         </span>
-                        {semHorario && <EtiquetaSemHorario tipo={semHorario} />}
+                        {semHorario && <EtiquetaSemHorario tipo={semHorario} fonte={props.oferta.fonte} />}
                       </div>
                       {semHorario && (
                         <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-300">

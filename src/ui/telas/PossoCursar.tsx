@@ -22,7 +22,7 @@ import { turmaViolaJanela, turmaViolaTurnos } from "../../domain/motor/grade-mag
 import type { SelecaoTurma } from "../App";
 import { itensDaSelecao, type PreviewTurma } from "../MiniGrade";
 import { EXIGE_HISTORICO } from "../SidebarNavegacao";
-import { Badge, Botao, Card, EtiquetaSemHorario, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
+import { Badge, Botao, Card, EtiquetaOnline, EtiquetaSemHorario, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
 import { tipoSemHorario } from "../../domain/motor/semHorario";
 import { obterCargaHoraria } from "../../domain/motor/progressoGrade";
 import {
@@ -31,7 +31,6 @@ import {
   IconEye,
   IconFilter,
   IconLock,
-  IconMonitor,
   IconPin,
   IconPlus,
   IconTrash,
@@ -103,8 +102,11 @@ function CardDisciplinaPossoCursar({
   matriz,
   perfil,
   turmaNoHorario = () => true,
+  fonte,
 }: {
   e: Elegivel;
+  /** fonte da oferta, para a etiqueta dizer de onde veio a classificação (TASK-98) */
+  fonte?: string;
   selecao: SelecaoTurma[];
   alternarTurma: (codDisciplina: string, codTurma: string) => void;
   onPreview: (p: PreviewTurma | null) => void;
@@ -283,7 +285,13 @@ function CardDisciplinaPossoCursar({
                               </span>
                               {Array.from(new Set(horariosUnicos(t).map((h) => localDoHorario(h))))
                                 .filter(Boolean)
-                                .map((s) => (
+                                .map((s) => s === ROTULO_ONLINE ? (
+                                  <EtiquetaOnline
+                                    key={s}
+                                    fonte={fonte}
+                                    classe="rounded bg-zinc-200 px-1.5 py-0.5 font-sans text-[10px] font-bold text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300"
+                                  />
+                                ) : (
                                   <span
                                     key={s}
                                     className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
@@ -292,14 +300,14 @@ function CardDisciplinaPossoCursar({
                                         : "bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300"
                                     }`}
                                   >
-                                    {s === ROTULO_ONLINE ? <IconMonitor className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> : <IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} {s}
+                                    <IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> {s}
                                   </span>
                                 ))}
                             </div>
                             <div className="mt-1 flex flex-wrap gap-1.5 font-mono text-xs text-zinc-600 dark:text-zinc-300">
                               {(() => {
                                 const tipo = tipoSemHorario(e.oferta!, t, e.disciplina.modelo);
-                                return tipo ? <EtiquetaSemHorario tipo={tipo} /> : null;
+                                return tipo ? <EtiquetaSemHorario tipo={tipo} fonte={fonte} /> : null;
                               })()}
                               {horariosUnicos(t).map((h, idx) => {
                                 const f = faixaDoSlot(h.turno, h.aula);
@@ -814,6 +822,7 @@ export function TelaPossoCursar(props: {
         {filtrados.map((e) => (
           <CardDisciplinaPossoCursar
             key={e.disciplina.codigo}
+            fonte={oferta.fonte}
             e={e}
             selecao={selecao}
             alternarTurma={alternarTurma}

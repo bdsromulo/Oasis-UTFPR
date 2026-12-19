@@ -6,7 +6,6 @@ import { useState, useMemo } from "react";
 import {
   IconClipboard,
   IconInfo,
-  IconMonitor,
   IconPin,
   IconTrash,
   IconX,
@@ -25,7 +24,7 @@ import {
 } from "../domain/motor/grade";
 import { faixaDoSlot } from "../domain/horarios";
 import type { SelecaoTurma } from "./App";
-import { Badge, Chevron } from "./componentes";
+import { Badge, Chevron, EtiquetaOnline } from "./componentes";
 import { disciplinaCanonicaDaOferta } from "../domain/motor/identidade";
 import { nomeLegivel } from "./textos";
 
@@ -601,7 +600,7 @@ export function MiniGrade(props: {
                                       </div>
                                       {ocup.sede && (
                                         <div className="mt-1 text-[10px] font-semibold opacity-90 flex items-center gap-0.5">
-                                          <span>{ocup.sede === ROTULO_ONLINE ? <IconMonitor className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> : <IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} {ocup.sede}</span>
+                                          {ocup.sede === ROTULO_ONLINE ? <EtiquetaOnline fonte={oferta.fonte} classe="font-semibold" /> : <span><IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> {ocup.sede}</span>}
                                         </div>
                                       )}
                                       {onRemoverTurma && (
