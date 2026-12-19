@@ -1,3 +1,5 @@
+import { modalidadeDaTurma, ROTULO_ONLINE, salaVisivel } from "../../domain/motor/modalidade";
+import { origemOnline } from "../../domain/motor/origemClassificacao";
 import { useMemo, useState, useRef } from "react";
 import { toPng } from "html-to-image";
 import type { OfertaSemestre } from "../../domain/tipos";
@@ -16,7 +18,8 @@ import { faixaDoSlot } from "../../domain/horarios";
 import { categoriaDe } from "../../domain/motor/elegiveis";
 import { disciplinaCanonicaDaOferta } from "../../domain/motor/identidade";
 import { calcularResumoProgressoGrade, obterCargaHoraria, type ResumoCategoriaGrade } from "../../domain/motor/progressoGrade";
-import { Badge, BalaoProgressoHover, BarraProgressoComPreview, Botao, Card, IconeStatusProgresso } from "../componentes";
+import { Badge, BalaoProgressoHover, BarraProgressoComPreview, Botao, Card, EtiquetaOnline, EtiquetaSemHorario, IconeStatusProgresso } from "../componentes";
+import { EXPLICACAO_SEM_HORARIO, tipoSemHorario } from "../../domain/motor/semHorario";
 import { IconCalendar, IconCheck, IconCopy, IconDownload, IconGraduationCap, IconHourglass, IconImage, IconInfo, IconLock, IconStar, IconTrash, IconUser, IconWarning, IconGrade, IconBan } from "../icons";
 import { ModalGradeMagica } from "./ModalGradeMagica";
 import { useToasts } from "../toasts/contexto";
@@ -323,7 +326,7 @@ export function TelaGrade(props: {
       for (const h of horariosUnicos(item.turma)) {
         const k = chaveSlot(h);
         const lista = mapa.get(k) ?? [];
-        lista.push({ item, cor: CORES[i % CORES.length], sala: h.sala });
+        lista.push({ item, cor: CORES[i % CORES.length], sala: salaVisivel(h) });
         mapa.set(k, lista);
       }
     });
@@ -1015,7 +1018,7 @@ export function TelaGrade(props: {
                                     ? "ring-2 ring-zinc-950 dark:ring-white z-40 overflow-visible"
                                     : ""
                                 }`}
-                                title={`${nomeLegivel(o.item.disciplina.nome)} · ${o.item.turma.codigo}${o.sala ? ` (${o.sala})` : ""}`}
+                                title={`${nomeLegivel(o.item.disciplina.nome)} · ${o.item.turma.codigo}${o.sala ? ` (${o.sala})` : ""}${o.sala === ROTULO_ONLINE ? `. ${origemOnline(props.oferta.fonte)}` : ""}`}
                               >
                                 <div className="truncate min-w-0">
                                   <span className="font-mono font-bold">{codigoCurricular}</span>
@@ -1131,6 +1134,9 @@ export function TelaGrade(props: {
                 ? item.turma.professores_raw.split(/\s*,\s*/).filter(Boolean)
                 : (item.turma.professores ?? []).filter(Boolean);
             const nomesProfessores = listaProfessores.join(", ") || "Professor a definir";
+            // Turma sem horário fica fora da grade, mas é matéria do semestre (TASK-91)
+            const semHorario = tipoSemHorario(item.disciplina, item.turma, discMatriz?.modelo);
+            const modalidade = modalidadeDaTurma(item.turma);
 
             const codIdentificador = item.selecaoOriginal?.codDisciplina ?? item.disciplina.codigo;
             const chaveElemento = `card-${codIdentificador}-${item.turma.codigo}-${i}`;
@@ -1195,7 +1201,23 @@ export function TelaGrade(props: {
                         <span className="rounded-full bg-utfpr-500/10 px-2 py-0.5 font-sans text-[10px] font-bold text-utfpr-600 dark:bg-utfpr-500/20 dark:text-utfpr-400">
                           {catNome}
                         </span>
+                        {/* Na célula a origem só existe no `title`, que o toque não abre. */}
+                        {(modalidade === "online" || modalidade === "hibrida") && (
+                          <EtiquetaOnline
+                            fonte={props.oferta.fonte}
+                            rotulo={modalidade === "hibrida" ? "Online em parte" : undefined}
+                            classe="rounded bg-zinc-200 px-1.5 py-0.5 font-sans text-[10px] font-bold text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300"
+                          />
+                        )}
+                        {semHorario && <EtiquetaSemHorario tipo={semHorario} fonte={props.oferta.fonte} />}
                       </div>
+                      {semHorario && (
+                        <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-300">
+                          {semHorario === "nao-informado"
+                            ? EXPLICACAO_SEM_HORARIO[semHorario]
+                            : "Fora da grade semanal, soma na carga do semestre."}
+                        </p>
+                      )}
                       <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-300 font-medium">
                         <IconUser className="h-4 w-4 shrink-0" />
                         <span className="truncate">{nomesProfessores}</span>

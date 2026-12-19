@@ -57,13 +57,54 @@ function bloqueio(d: DisciplinaMatriz, perfil: PerfilAluno | null, matriz: Matri
   return pendentes.length ? `falta: ${pendentes.join(", ")}` : null;
 }
 
+/**
+ * Disciplina ofertada vista pela matriz do aluno: se conta para a matriz, por
+ * qual código curricular e se ainda está pendente. Segue a mesma regra de
+ * `listarElegiveis`: código próprio, equivalente declarada e, por último, nome
+ * igual. Antes da TASK-91 o layout Grade na Hora comparava só o código exato, e
+ * a EST70A (equivalente da EST70C na 981) aparecia como de outro curso.
+ */
+export function estadoDaOfertaNaMatriz(
+  of: Pick<DisciplinaOfertada, "codigo" | "nome">,
+  matriz: Matriz,
+  perfil: PerfilAluno | null,
+  mapa: MapaIdentidade,
+): { naMatriz: boolean; pendente: boolean; codigoMatriz: string | null } {
+  const porCodigo = mapa.resolver(of.codigo);
+  const codigoMatriz = matriz.disciplinas.some((x) => x.codigo === porCodigo)
+    ? porCodigo
+    : (mapa.resolverPorNome(of.nome) ?? null);
+  if (!codigoMatriz || !matriz.disciplinas.some((x) => x.codigo === codigoMatriz)) {
+    return { naMatriz: false, pendente: false, codigoMatriz: null };
+  }
+  return { naMatriz: true, pendente: !cumpre(codigoMatriz, perfil, mapa), codigoMatriz };
+}
+
+/**
+ * Carga que a turma aberta sob o código `codOferta` soma para o aluno.
+ *
+ * A convalidação entra no histórico com a carga da disciplina da matriz do
+ * aluno, e não com a carga cursada (conferido em histórico na TASK-91). Quando
+ * a equivalência pede um grupo de disciplinas juntas, a carga de cada uma não
+ * está definida, e a função devolve 0 para o chamador usar a carga da oferta.
+ * Também devolve 0 quando não há disciplina de destino, caso da eletiva.
+ */
+export function cargaNaMatriz(discRef: DisciplinaMatriz | undefined, codOferta: string): number {
+  if (!discRef) return 0;
+  const eq = discRef.equivalentes.find((e) => e.codigo === codOferta);
+  if (eq?.grupo && discRef.equivalentes.filter((e) => e.grupo === eq.grupo).length > 1) return 0;
+  return discRef.horas.total;
+}
+
 export function categoriaDe(d: DisciplinaMatriz, matriz: Matriz): string {
   return rotuloDoConjunto(matriz, d.conjunto);
 }
 
 /**
- * Busca a oferta de turmas para o Planejamento de Grade, aplicando as regras essenciais:
- * 1. Apenas turmas COM HORÁRIOS DEFINIDOS (horarios.length > 0) são adicionadas no planejamento.
+ * Busca a oferta de turmas para o Planejamento de Grade:
+ * 1. Turma sem horário entra (TASK-91). Decisão do dono em 16/12/2026: EaD
+ *    assíncrona, TCC e estágio valem no histórico e aparecem como item à parte,
+ *    fora da grade. O subtipo vem de `tipoSemHorario` (`semHorario.ts`).
  * 2. Anexa automaticamente turmas de disciplinas equivalentes (declaradas na matriz ou por nome exatamente igual).
  */
 export function buscarOfertaParaPlanejamento(
@@ -101,9 +142,11 @@ export function buscarOfertaParaPlanejamento(
   for (const codigo of candidatosUnicos) {
     const encontrada = ofertadas.get(codigo);
     if (!encontrada) continue;
-    const turmas = encontrada.turmas
-      .filter((t) => t.horarios && t.horarios.length > 0)
-      .map((t) => ({ ...t, codDisciplinaOriginal: codigo, codTurmaOriginal: t.codigo }));
+    const turmas = encontrada.turmas.map((t) => ({
+      ...t,
+      codDisciplinaOriginal: codigo,
+      codTurmaOriginal: t.codigo,
+    }));
     if (turmas.length === 0) continue;
     return { ...encontrada, turmas };
   }
@@ -144,10 +187,12 @@ export function listarElegiveis(
     if (codigosAdicionados.has(codOf) || codOf.startsWith("ENADE")) continue;
     if (cumpre(codOf, perfil, mapa)) continue;
 
-    const turmasComHorario = of.turmas
-      .filter((t) => t.horarios && t.horarios.length > 0)
-      .map((t) => ({ ...t, codDisciplinaOriginal: codOf, codTurmaOriginal: t.codigo }));
-    if (turmasComHorario.length === 0) continue;
+    const turmasDaOferta = of.turmas.map((t) => ({
+      ...t,
+      codDisciplinaOriginal: codOf,
+      codTurmaOriginal: t.codigo,
+    }));
+    if (turmasDaOferta.length === 0) continue;
 
     // Verificar se esta disciplina ofertada é equivalente a alguma disciplina da matriz para herdar categoria, período e bloqueios
     let discRef: DisciplinaMatriz | undefined;
@@ -175,7 +220,7 @@ export function listarElegiveis(
         ad: discRef?.horas.ad ?? (aulasPresenciais * 15),
         chext: chext,
         chead: discRef?.horas.chead ?? (aulasAssincronas * 15),
-        total: (aulasPresenciais + aulasAssincronas) * 15,
+        total: cargaNaMatriz(discRef, codOf) || (aulasPresenciais + aulasAssincronas) * 15,
       },
       aulas_semanais: {
         teoricas: aulasPresenciais,
@@ -193,7 +238,7 @@ export function listarElegiveis(
       disciplina: discSimulada,
       oferta: {
         ...of,
-        turmas: turmasComHorario,
+        turmas: turmasDaOferta,
       },
       categoria: discRef ? categoriaDe(discRef, matriz) : "eletiva",
       motivoBloqueio: discRef ? bloqueio(discRef, perfil, matriz, mapa) : null,

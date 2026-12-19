@@ -24,7 +24,7 @@ describe("camada de anotação da matriz 981", () => {
       expect(naMatriz, `${anotada.codigo} sumiu da matriz`).toBeDefined();
       // "apos" é instrução de posicionamento e não pode vazar para o dado
       const { apos, ...esperado } = anotada;
-      expect(naMatriz).toEqual(esperado);
+      expect(naMatriz).toEqual({ ...esperado, origem: "curadoria" });
       expect(naMatriz.apos).toBeUndefined();
     }
   });
@@ -50,6 +50,24 @@ describe("camada de anotação da matriz 981", () => {
         ).toBe(true);
       }
     }
+  });
+
+  it("só o que a curadoria acrescenta leva a marca de origem", () => {
+    // a turma só pode ser pedida na matrícula pela equivalência declarada no PDF.
+    // A marca é o que separa as duas, e o que vem do PDF fica sem o campo.
+    const curadas = new Set(A.disciplinas.map((d: any) => d.codigo));
+    for (const d of M.disciplinas) {
+      expect(d.origem, `${d.codigo}`).toBe(curadas.has(d.codigo) ? "curadoria" : undefined);
+      const extras = new Set((A.equivalentes[d.codigo] ?? []).map((e: any) => e.codigo));
+      for (const e of d.equivalentes) {
+        expect(e.origem, `${d.codigo} ← ${e.codigo}`).toBe(extras.has(e.codigo) ? "curadoria" : undefined);
+      }
+    }
+    // a anotação não escreve a marca à mão
+    expect(JSON.stringify(A)).not.toContain('"origem"');
+    // IF69D, o caso de origem da regra, é equivalência curada de ICSV30
+    const pdi = porCodigo.get("ICSV30").equivalentes.find((e: any) => e.codigo === "IF69D");
+    expect(pdi.origem).toBe("curadoria");
   });
 
   it("o conjunto e o cabeçalho anotados estão na matriz servida", () => {

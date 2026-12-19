@@ -2,6 +2,7 @@ import type { Matriz, OfertaSemestre, PerfilAluno, SelecaoTurma, Turma } from ".
 import { listarElegiveis } from "./elegiveis";
 import { haveriaConflito, itensDaSelecao } from "./grade";
 import { criarMapaIdentidade } from "./identidade";
+import { horarioOnline } from "./modalidade";
 import { indiceDoSlot, SLOTS_ORDENADOS } from "../horarios";
 import {
   cargaAprovadaBlocoOptativo,
@@ -115,6 +116,8 @@ export function turmaViolaSedes(
   const n = restricoes.sedeNeoville ?? false;
 
   for (const h of turma.horarios) {
+    // aula online (sala D-PTO) não depende de sede
+    if (horarioOnline(h)) continue;
     if (h.sede === "Centro" && !c) return true;
     if (h.sede === "Ecoville" && !e) return true;
     if (h.sede === "Neoville" && !n) return true;
@@ -385,30 +388,39 @@ export function gerarSugestaoGrade(
   );
 
   // 2. Obter todas as disciplinas elegíveis (pendentes/liberadas) respeitando se a categoria já foi concluída
-  const elegiveis = listarElegiveis(perfil, matriz, oferta).filter((e) => {
-    if (e.motivoBloqueio || !e.oferta || e.oferta.turmas.length === 0) return false;
-    if (selecaoFinal.some((s) => s.codDisciplina === e.disciplina.codigo)) return false;
-    if (disciplinaEstaExcluida(e.disciplina, opcoes.disciplinasExcluidas)) return false;
-    if (ehHumanidades(e.disciplina.conjunto)) {
-      if (opcoes.semHumanidades) return false;
-      if (chFaltanteHumanidades <= 0) return false;
-    }
-    if (ehSegundoEstrato(e.disciplina.conjunto) && chFaltanteEstrato2 <= 0) return false;
-    // grupo de escolha já cumprido não recebe mais matéria: a hora extra ali não
-    // aproxima da integralização, e o aluno tem outros grupos em aberto
-    const grupoElegivel = grupoDa(e.disciplina.conjunto);
-    if (grupoElegivel !== null && faltaNoGrupo(grupoElegivel) <= 0) return false;
-    if (contaNoBlocoOptativo(curso, e.disciplina.conjunto)) {
-      if (opcoes.semTrilhas) return false;
-      if (opcoes.trilhasExcluidas && opcoes.trilhasExcluidas.includes(String(e.disciplina.conjunto))) return false;
-      if (chFaltanteTrilhas <= 0 && chFaltanteBlocoOptativo <= 0) return false;
-    }
-    if ((cjEletivas !== null && e.disciplina.conjunto === cjEletivas) || e.categoria === "eletiva") {
-      if (opcoes.semEletivas) return false;
-      if (chFaltanteEletivas <= 0) return false;
-    }
-    return true;
-  });
+  // Turma sem horário fica fora da sugestão (TASK-91). `listarElegiveis` passou
+  // a trazê-la para o aluno escolher à mão, mas aqui ela entraria sempre, por
+  // nunca chocar, e a janela de aulas pedida deixaria de ter efeito.
+  const elegiveis = listarElegiveis(perfil, matriz, oferta)
+    .map((e) =>
+      e.oferta
+        ? { ...e, oferta: { ...e.oferta, turmas: e.oferta.turmas.filter((t) => t.horarios.length > 0) } }
+        : e,
+    )
+    .filter((e) => {
+      if (e.motivoBloqueio || !e.oferta || e.oferta.turmas.length === 0) return false;
+      if (selecaoFinal.some((s) => s.codDisciplina === e.disciplina.codigo)) return false;
+      if (disciplinaEstaExcluida(e.disciplina, opcoes.disciplinasExcluidas)) return false;
+      if (ehHumanidades(e.disciplina.conjunto)) {
+        if (opcoes.semHumanidades) return false;
+        if (chFaltanteHumanidades <= 0) return false;
+      }
+      if (ehSegundoEstrato(e.disciplina.conjunto) && chFaltanteEstrato2 <= 0) return false;
+      // grupo de escolha já cumprido não recebe mais matéria: a hora extra ali não
+      // aproxima da integralização, e o aluno tem outros grupos em aberto
+      const grupoElegivel = grupoDa(e.disciplina.conjunto);
+      if (grupoElegivel !== null && faltaNoGrupo(grupoElegivel) <= 0) return false;
+      if (contaNoBlocoOptativo(curso, e.disciplina.conjunto)) {
+        if (opcoes.semTrilhas) return false;
+        if (opcoes.trilhasExcluidas && opcoes.trilhasExcluidas.includes(String(e.disciplina.conjunto))) return false;
+        if (chFaltanteTrilhas <= 0 && chFaltanteBlocoOptativo <= 0) return false;
+      }
+      if ((cjEletivas !== null && e.disciplina.conjunto === cjEletivas) || e.categoria === "eletiva") {
+        if (opcoes.semEletivas) return false;
+        if (chFaltanteEletivas <= 0) return false;
+      }
+      return true;
+    });
 
   // Mapear carga horária de turmas elegíveis e disponíveis no semestre por trilha
   const chDisponivelPorTrilha = new Map<string, number>();

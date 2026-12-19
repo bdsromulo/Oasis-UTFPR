@@ -129,6 +129,33 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Semestres anteriores:** documentar que as ofertas passadas são alimentadas a partir dos dados do **Grade na Hora**, e não do Portal.
   - Reaproveitar a estrutura visual de `TelaSobre.tsx` (seções numeradas, `Card`, `Badge`) para manter coerência entre as páginas institucionais.
 
+- **TASK-70 — Promover o redesign de sobriedade e a TASK-68 à produção:**
+  - **Registrado em 10/12/2026.** Onda 1. Depende de G0. Termina no marco G1.
+  - **Situação.** A `main` do sandbox tem 16 commits que a produção não tem. São as fases 1 e 2 e parte das fases 3 e 4 da TASK-67, o guia de interface e a TASK-68.
+  - **O que fazer.** (1) Repassar com o dono o que falta da TASK-67 (arrastar para fechar, service worker, privacidade, termos, capturas em Como usar, momento de conclusão e troca da fonte) e separar o que entra antes da promoção do que vira tarefa própria. (2) Rodar o checklist do §13 de `docs/GUIA-INTERFACE.md`, `npm test -- --run`, `npm run build` e o teto de bundle. (3) Conferir o beta nas três situações do §8 do plano do redesign, que são celular real, PC de laboratório e CPU limitada a 6x. (4) Com o aval do dono, promover pelo `REPOSITORIO.md` §7, com `git merge sandbox/main` no clone da produção. (5) Mover TASK-67 e TASK-68 para Concluída e reescrever Novidades.
+  - **Zona de arquivos.** `src/ui/**` exceto `src/ui/telas/Checkin.tsx`, e `src/ui/novidades.ts`.
+  - **Preparação em 12/12/2026 (branch `task-70-preparar-promocao`).** O dono definiu o corte. Sobe tudo o que está na `main` do sandbox, com a TASK-71 e a TASK-86. Ficam de fora a fase de inclusão e a prévia de grade com professores. Feito: Design citado em Como usar, Gestão da Informação e README, roadmap do Sobre sem os itens de inclusão e Novidades reescrita. Falta o dono validar no beta e autorizar o merge na produção.
+  - **Ajuste antes da promoção (12/12/2026).** O dono achou um caso no Simulador. Trocar a Humanidades de 2027.1 por Metropolização, que só abre em semestre par, levava a escolhida para 2027.2 e punha outra de Humanidades em 2027.1, com 45h de excedente. O preenchimento automático passou a descontar as horas das matérias pedidas que ainda vão entrar. O aviso de Novidades ficou só com o botão Fechar.
+  - **Prévia de grade incluída (12/12/2026).** O dono mudou o corte e a TASK-87 entra no pacote. O roadmap do Sobre a dá como entregue, e a escolha de professor segue planejada.
+  - **Pronto quando.** A produção serve o redesign e o dono aprovou no beta.
+  - **Promovida à produção em 13/12/2026**, por fast-forward da `main` do sandbox. Status corrigido no Tasks.md em 18/12/2026.
+
+- **TASK-68 — Simulador de Formatura: matéria pedida entra além do mínimo, aviso de excedente e três ações por matéria:**
+  - Spec em `docs/superpowers/specs/2026-11-19-simulador-fixadas-excedente-design.md`. Branch `simulador-fixadas-excedente`.
+  - Caso real (matriz 981): Humanidades 90/135 com Presença Africana fixada; Planejamento de Carreira (60h) era recusado com "a categoria dela fecha sem ela". Matéria pedida (quero cursar ou presa a semestre) agora entra com a categoria fechada, e o excedente aparece como aviso e no cartão da categoria.
+  - Ações por matéria: excluir (X, entra na lista de exclusão), tirar deste semestre (veto, não exclui) e trocar (a trocada só é vetada naquele semestre). Todas com "Desfazer".
+  - Fora do escopo: o plano automático continua cursando só o mínimo.
+  - **Promovida à produção em 13/12/2026**, por fast-forward da `main` do sandbox. Status corrigido no Tasks.md em 18/12/2026.
+
+- **TASK-67 — Redesign de sobriedade (visual, acessibilidade e desempenho em PC fraco):**
+  - Plano completo, diagnóstico e status por item em `docs/superpowers/plans/2026-11-18-redesign-sobriedade.md`.
+  - Fase 1 feita na branch `redesign-sobriedade`. Fundação visual, varredura de efeitos caros e de vícios visuais, cabeçalho em uma linha, barra de abas no rodapé do celular, controle segmentado único, faixa de semestre recolhível, "Desfazer" em remoções e esqueleto de carregamento no `index.html`.
+  - Fase 2 feita (duas levas): Resumo do Impacto em lista, paleta baixa, avisos neutros, cartões `rounded-xl`, ícones 1,5, menu de comandos Ctrl+K.
+  - Fase 3 feita em parte: ofertas por curso sob demanda (JS inicial 414 para 247 KiB gzip), `content-visibility` nas listas longas, avaliação sem envio duplo. Faltam arrastar para fechar e service worker.
+  - Fase 4 em parte: transição curta entre abas. Faltam privacidade, termos, capturas em "Como usar", momento de conclusão e a decisão da fonte, que dependem do dono.
+  - **Promoção à produção (10/12/2026).** Coordenada pela TASK-70, no épico TASK-69. É lá que o dono separa o que falta e entra antes da promoção do que vira tarefa própria.
+  - **Promovida à produção em 13/12/2026**, por fast-forward da `main` do sandbox. Status corrigido no Tasks.md em 18/12/2026.
+
 #### Segurança e Privacidade (Hardening)
 - **Auto-hospedagem de Fontes (Zero CDN Externo):** Substituição do `<link>` do Google Fonts por pacotes `@fontsource` empacotados no bundle (`Outfit` + `Plus Jakarta Sans`), eliminando a única requisição de rede externa e o vazamento de IP/referer ao Google — coerência real com o discurso de privacidade absoluta.
 - **Content-Security-Policy no Build de Produção:** Plugin do Vite injeta uma CSP restritiva (`default-src 'self'`, sem `unsafe-eval`) apenas no build, calculando automaticamente o hash SHA-256 do script inline de tema para nunca dessincronizar. Verificada em runtime (fontes, worker do pdf.js e script anti-flicker sem violações).
@@ -141,6 +168,26 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - Turma sem horário é aviso (legítimo em TCC e EaD); domínio inválido ou locais diferentes no mesmo slot são erros.
 
 ### Em Revisão
+
+- **TASK-98 — Mostrar de onde veio cada classificação feita por regra:**
+  - **Registrado em 19/12/2026, a pedido do dono.**
+  - **O que é.** Quando o Oásis classifica uma turma por regra, a etiqueta ganha um tooltip que diz a origem. O caso que motivou é o "Online" da TASK-91, deduzido da sala D-PTO.
+  - **Por quê.** Quem for validar a informação consegue ver de onde ela saiu e conferir na fonte.
+  - **Dois tipos de origem.** (1) A informação está escrita em Turmas Abertas, com texto como "Consta assim em Turmas Abertas". (2) O Oásis deduziu por regra, com o sinal usado, como "A sala no sistema é D-PTO". Os textos finais ficam para a implementação.
+  - **Onde começar.** `src/domain/motor/modalidade.ts` (Online e híbrida) e `src/domain/motor/semHorario.ts` (Assíncrona, Sem aula fixa e Horário não informado). O segundo já tem `EXPLICACAO_SEM_HORARIO`, que explica o efeito na grade e ainda não diz a origem. O texto da origem deve sair do domínio, junto da regra, para as telas não divergirem.
+  - **Cuidados.** A origem precisa abrir também no toque e no teclado, porque tooltip só de mouse não serve no celular. Seguir `docs/GUIA-INTERFACE.md`.
+  - **Relação.** A TASK-77 devolve a categoria da turma com o motivo, e o mesmo tooltip pode mostrar esse motivo.
+  - **Entregue em 19/12/2026**, na branch `task-98-origem-classificacao`. Os textos vivem em `src/domain/motor/origemClassificacao.ts` e citam a fonte da oferta em uso, Turmas Abertas ou Grade na Hora, porque semestres antigos de alguns cursos vieram do backup. "Online" diz que foi deduzido da sala D-PTO. "Assíncrona" diz que consta na fonte como EaD. "Sem aula fixa" diz que foi deduzida por ser TCC ou estágio. "Horário não informado" diz que a fonte não traz o horário.
+  - **Na tela.** `EtiquetaOnline` e `EtiquetaSemHorario` (`src/ui/componentes.tsx`) abrem a dica por mouse, clique e foco, e fecham com Esc ou ao tocar fora. Valem em Matérias abertas, na prévia expandida da grade e na lista da Minha grade. Na célula da Minha grade a origem entra na dica que já existia.
+  - **No celular.** O rótulo tem sublinhado pontilhado, para avisar que há explicação, e a área de toque é mais alta que a etiqueta. A lista da Minha grade ganhou a etiqueta "Online", ou "Online em parte" na turma híbrida, porque a dica da célula não abre no toque.
+  - **Conferido em 19/12/2026.** Toque emulado em 390px em Matérias abertas, na Minha grade e na prévia expandida, com ICSE20 S01, EST70A e GEE74F S73. A dica abre, fecha ao tocar fora, não marca a turma e não sai da tela. Mouse e teclado conferidos em Matérias abertas. Testes em `tests/origem-classificacao.test.ts`.
+  - **Pendência.** Conferir num celular físico. O modal da grade projetada do Simulador e a etiqueta "Online" do layout Grade na Hora (TASK-95) ainda não mostram a origem.
+
+- **TASK-92 — Medição de telas e cursos no GoatCounter:**
+  - **Registrado em 18/12/2026.** O painel do GoatCounter só mostrava o carregamento do site em "/". A troca de tela muda apenas o estado do React e o endereço nunca muda, então não dava para saber quais telas eram abertas nem de quais cursos eram os alunos.
+  - **Entregue.** Cada tela vai como caminho virtual (`/checkin`, `/situacao/painel`, `/situacao/catalogo`, `/situacao/trilhas`, `/planejamento/cursar`, `/planejamento/grade`, `/simulador`, `/match`, `/sobre`, `/como-usar`, `/gestao-informacao`). O curso vai como evento `curso/<id>` e a forma de entrada como `entrada/historico` ou `entrada/modo-livre`, uma vez por visita e de novo se mudar. Antes do check-in nada disso é enviado. Configurações, Novidades, Grade mágica e Grade projetada contam como `janela/<nome>` ao abrir. O endereço do navegador continua igual. O texto do Sobre passou a dizer o que é contado. O módulo fica em `src/ui/telemetria.ts`, com testes em `tests/telemetria.test.ts`. Desenho em `docs/superpowers/specs/2026-12-18-medicao-telas-design.md`.
+  - **Limites.** O GoatCounter não reconhece a mesma pessoa em dias diferentes, então o número por curso conta visitas e não alunos distintos. O beta tira o GoatCounter do HTML, então nada aparece no painel antes da promoção.
+  - **Pendência.** Conferir o painel do GoatCounter depois da promoção à produção.
 
 - **TASK-90 — Matéria já aprovada no quadro de matérias em curso e fim do aviso de horas a mais:**
   - **Registrado em 13/12/2026.** Um aluno matriculado em 8 matérias via 7 no quadro, porque a matéria de meio semestre já tinha saído como aprovada em "Disciplinas Matriculadas". Ele também recebia avisos de 15h e 30h a mais em 2º Estrato e Humanidades sem ter cursado nada nesses ciclos, só pelo tamanho das matérias que a projeção escolhe.
@@ -168,7 +215,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 - **TASK-86 — Matéria cancelada no semestre em curso:**
   - **Registrado em 12/12/2026.** O Portal mantém a matéria cancelada em "Disciplinas Matriculadas", com a situação "Cancelado" no lugar de "Cursando". O Oásis ignorava a situação, presumia a aprovação e tirava a matéria da grade do semestre seguinte. O formato foi confirmado em um histórico real, que fica fora do repositório.
   - **Entregue.** A regra fica em `src/domain/motor/matriculas.ts` e vale para a aprovação presumida, a elegibilidade, o Catálogo e o progresso da grade. Como é aplicada na hora de usar o dado, vale para históricos já importados. O quadro Matérias em curso mostra a cancelada em vermelho, desmarcada, com o texto "Matéria Cancelada", e pede para desmarcar o que foi cancelado depois da emissão do PDF. A leitura das cursadas passou a aceitar "Cancelada". Testes em `tests/materia-cancelada.test.ts`.
-  - **Pendência.** Promover à produção.
+  - **Promovida à produção em 13/12/2026**, junto da TASK-70.
 
 - **TASK-85 — Roadmap da página Sobre atualizado:**
   - **Registrado em 11/12/2026.** O roadmap parava em 5 de agosto, com a matriz 708 como único item futuro.
@@ -440,7 +487,20 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - O Roadmap mantém a matriz 708 de Controle e Automação como objetivo planejado após as matrizes já implementadas, enquanto sua implementação não é iniciada.
 
 ### Em Andamento
-*(nenhuma no momento)*
+
+- **TASK-91 — Regras de leitura e de classificação da oferta:**
+  - **Registrado em 15/12/2026.** Branch `task-91-regras-oferta`. Reúne as regras de leitura de Turmas Abertas e de classificação das matérias levantadas em `docs/pesquisa/revisao-classificacao-materias.md`, revisão que parte da BSI. Prepara a TASK-77 e a retomada da inclusão.
+  - **Regras do dono.** (1) A turma só pode ser pedida na matrícula quando o código dela está na matriz do aluno, como disciplina própria ou como equivalente explícita. Fora disso, só na inclusão. O caso de origem é IF69D S11. (2) A sala D-PTO é aula online, avaliada por horário. Uma turma pode ter um dia em sala física e outro em D-PTO. (3) Na inclusão não há regra de reserva. Entram as turmas com vaga sobrando, por ordem de chegada, e tipo de reserva, prioridade de curso e coeficiente deixam de valer.
+  - **Feito.** A regra D-PTO vive em `src/domain/motor/modalidade.ts`. A aula online saiu do alerta de deslocamento e do filtro de sedes da Sugestão de Grade, e as telas mostram "Online" no lugar de Centro ou D-PTO. A regra também entrou como R10 em `tools/validate_turmas.py`. Testes em `tests/modalidade-turma.test.ts`.
+  - **Falta.** A eletiva presumida soma 0h no planejamento. Por decisão do dono em 18/12/2026, ela espera a base de turmas do câmpus da TASK-80, sem solução parcial antes disso. A eletiva não está na matriz e a linha de matriculadas do histórico não traz carga, então hoje só há fontes parciais (a oferta do próprio curso e as 8 disciplinas de `data/eletivas.json`). O casamento por nome na oferta fica como está, por decisão do dono em 16/12/2026, até a inclusão ser retomada.
+  - **Marca de origem nas equivalências (18/12/2026).** `tools/aplicar_anotacoes.py` grava `"origem": "curadoria"` em toda disciplina e equivalência que acrescenta, e recusa a anotação que traga o campo escrito à mão. O que vem do PDF fica sem o campo, e a ausência significa fonte oficial. Isso evita regenerar as outras oito matrizes, que não têm curadoria. `data/matriz-981.json` foi refeita pela camada de anotação e mudou só nas 20 marcas (13 disciplinas e 7 equivalências, entre elas IF69D para ICSV30). O tipo `OrigemDado` está em `src/domain/tipos.ts`, e `tests/anotacoes-981.test.ts` confere que só a curadoria leva a marca. Nenhuma tela usa a marca ainda. Ela prepara a classificação da TASK-77.
+  - **Validador da coluna Optativa (18/12/2026).** `tools/validate_optativa.py` cruza a coluna Optativa de todas as ofertas com todas as matrizes de `data/`, sem precisar do PDF. As regras O1 a O8 estão na docstring. Código marcado precisa estar na matriz e não pode ser obrigatório nela, e optativa própria ofertada precisa vir marcada. O conjunto de eletivas fica de fora, e a divergência em item da curadoria vira aviso. Nas 17 ofertas contra as 9 matrizes deu 0 erros. Os 8 avisos são as 7 ofertas de backup das engenharias que perderam a coluna (lacuna L12) e ICSM49 S73 no backup de 2025/2 da BSI, marcada só com 981 quando os PDFs de 2026/1 e 2026/2 marcam 962 e 981 (regra O8). O JSON original desse backup saiu do ar, então não houve texto cru para reauditar. O validador acusou os quatro erros plantados num teste à parte. Ficou em arquivo próprio, e não em `validate_turmas.py`, porque não depende do PDF e porque a TASK-80 vai mexer nesse arquivo.
+  - **Turma sem horário no planejamento (18/12/2026).** `src/domain/motor/semHorario.ts` classifica a turma sem horário em Assíncrona, Sem aula fixa (TCC e estágio) ou Horário não informado, com os rótulos decididos pelo dono em 17/12/2026. `listarElegiveis` e `buscarOfertaParaPlanejamento` deixaram de descartar essas turmas. Elas aparecem nas listas de turmas dos dois layouts, no card da grade e na grade projetada do simulador, com etiqueta e sem ocupar horário. A Sugestão de Grade continua sem elas, para a janela de aulas valer. Conferido nos dois temas, no desktop (1366px) e no celular (390px), nos layouts Oásis e Grade na Hora. A etiqueta de horário não informado, que usa o tom de aviso do `Badge`, só foi coberta por teste.
+  - **Equivalentes no layout Grade na Hora (18/12/2026).** O layout procurava só o código exato na matriz e marcava como "Eletiva / Outro Curso" toda turma aberta sob equivalente, como a EST70A da 981. `estadoDaOfertaNaMatriz` (`elegiveis.ts`) aplica a mesma regra do layout Oásis: código próprio, equivalente declarada e nome igual. Em 2026/2 as disciplinas reconhecidas passaram de 9 para 69 na 806, de 10 para 121 na 844 e de 7 para 118 na 823. O pré-requisito pendente também passou a aparecer nessas turmas.
+  - **Carga da equivalente no planejamento (18/12/2026).** A convalidação entra no histórico com a carga da disciplina da matriz do aluno (conferido em histórico, ver seção 10.5 do relatório). A primeira turma equivalente já aparecia na linha da própria disciplina, com essa carga, e as seguintes caíam na carga da oferta. `cargaNaMatriz` (`elegiveis.ts`) iguala as duas, exceto na equivalência em grupo, que fica com a carga da oferta. Em 2026/2 mudam 37 linhas, 22 delas em matriz nova (EST70B passa de 30h para 60h na 981). Simulador, presunção e progresso já usavam a carga da matriz. Falta a eletiva presumida, que hoje soma 0h. As 9 disciplinas da 978 com aulas presenciais negativas em 2026/2 vêm assim do próprio PDF (regra R8). A fonte subtrai as assíncronas de um total que já não as incluía. `corrigirOferta` (`aulasOferta.ts`) soma de volta na leitura, sem mexer no JSON, e o número fecha com a carga da matriz nos 9 casos. O validador agora dá erro se a soma publicada for negativa.
+  - **Curadoria corrigida (16/12/2026).** Depois da resposta da coordenação da BSI, ED70U e FCH7XC saíram das humanidades da 981 e viraram eletivas de 30h em `data/anotacoes-981.json`. A matriz foi regenerada e o teste do Simulador passou a usar FCH7XB. Regra do dono para a tela, descrita na seção 8.1 da revisão: sem equivalência declarada a matéria é eletiva, e se nome e carga batem ela ganha um ícone de ajuda que explica a possível convalidação junto à coordenação.
+  - **Telas com turma online conferidas (18/12/2026).** Com ICSE20 S01 (toda em D-PTO) e GEE74F S73 (dois horários no CC-205 e dois em D-PTO) na grade de 2027.1, no modo livre da 981. Nos dois temas, no desktop (1366px) e no celular (390px), a lista de turmas dos layouts Oásis e Grade na Hora mostra "Online" com o ícone de monitor, e a híbrida mostra Centro e Online. A grade semanal e a prévia trazem "Online" nos horários em D-PTO e a sala física nos demais. A grade projetada do Simulador e o Oásis Match não foram abertos, porque pedem histórico e outra pessoa.
+  - **Zona de arquivos.** `src/domain/motor/modalidade.ts`, `src/domain/motor/grade.ts`, `src/domain/motor/grade-magica.ts`, as telas que mostram sede ou sala, `tools/validate_turmas.py`, `tools/validate_optativa.py`, `tools/aplicar_anotacoes.py`, o campo `origem` em `src/domain/tipos.ts`, `data/anotacoes-981.json`, `data/matriz-981.json` e o relatório da revisão.
 
 ### Pendente
 
@@ -471,16 +531,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Entregue nesta task.** O roadmap, os blocos TASK-70 a TASK-84 e o apontamento em `CLAUDE.md`, `AGENTS.md` e `REPOSITORIO.md` §5.
   - **Pronto quando.** O dono aprova o roadmap e as decisões D1 a D6 do §3 dele, e a data entra na tabela do §4.
   - **Absorve.** TASK-52 (inclusão e eletivas), e liga TASK-55 e TASK-63 (captação) à TASK-74.
-
-- **TASK-70 — Promover o redesign de sobriedade e a TASK-68 à produção:**
-  - **Registrado em 10/12/2026.** Onda 1. Depende de G0. Termina no marco G1.
-  - **Situação.** A `main` do sandbox tem 16 commits que a produção não tem. São as fases 1 e 2 e parte das fases 3 e 4 da TASK-67, o guia de interface e a TASK-68.
-  - **O que fazer.** (1) Repassar com o dono o que falta da TASK-67 (arrastar para fechar, service worker, privacidade, termos, capturas em Como usar, momento de conclusão e troca da fonte) e separar o que entra antes da promoção do que vira tarefa própria. (2) Rodar o checklist do §13 de `docs/GUIA-INTERFACE.md`, `npm test -- --run`, `npm run build` e o teto de bundle. (3) Conferir o beta nas três situações do §8 do plano do redesign, que são celular real, PC de laboratório e CPU limitada a 6x. (4) Com o aval do dono, promover pelo `REPOSITORIO.md` §7, com `git merge sandbox/main` no clone da produção. (5) Mover TASK-67 e TASK-68 para Concluída e reescrever Novidades.
-  - **Zona de arquivos.** `src/ui/**` exceto `src/ui/telas/Checkin.tsx`, e `src/ui/novidades.ts`.
-  - **Preparação em 12/12/2026 (branch `task-70-preparar-promocao`).** O dono definiu o corte. Sobe tudo o que está na `main` do sandbox, com a TASK-71 e a TASK-86. Ficam de fora a fase de inclusão e a prévia de grade com professores. Feito: Design citado em Como usar, Gestão da Informação e README, roadmap do Sobre sem os itens de inclusão e Novidades reescrita. Falta o dono validar no beta e autorizar o merge na produção.
-  - **Ajuste antes da promoção (12/12/2026).** O dono achou um caso no Simulador. Trocar a Humanidades de 2027.1 por Metropolização, que só abre em semestre par, levava a escolhida para 2027.2 e punha outra de Humanidades em 2027.1, com 45h de excedente. O preenchimento automático passou a descontar as horas das matérias pedidas que ainda vão entrar. O aviso de Novidades ficou só com o botão Fechar.
-  - **Prévia de grade incluída (12/12/2026).** O dono mudou o corte e a TASK-87 entra no pacote. O roadmap do Sobre a dá como entregue, e a escolha de professor segue planejada.
-  - **Pronto quando.** A produção serve o redesign e o dono aprovou no beta.
 
 - **TASK-71 — Curso de Design, matriz 976 (Câmpus Curitiba):**
   - **Registrado em 10/12/2026.** Onda 1. Depende de G0. Termina no marco GD. Roda em paralelo com a TASK-70, porque as zonas não se cruzam.
@@ -524,7 +574,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 - **TASK-76 — Desenho da experiência da inclusão:**
   - **Registrado em 10/12/2026.** Onda 2. Depende de G1 (base visual nova) e G2 (regras). Termina no marco G3. Só desenho e protótipo.
-  - **O que decidir.** (1) Onde a inclusão vive, por exemplo um modo do Planejamento de Matrícula que abre depois da grade montada. (2) Como o aluno acha uma turma de outro curso, com busca por nome ou código em toda a oferta do câmpus e filtro por horário livre na grade, curso ofertante, sede, reserva e vagas. (3) Os rótulos por turma, que dizem se ela conta como obrigatória, optativa, eletiva ou enriquecimento, ou se o Oásis não sabe. (4) Os avisos de carga máxima (RODP Art. 21 §2), do limite de três enriquecimentos (Art. 28), do coeficiente (Art. 20) e da prioridade menor de quem vem de outro curso (Art. 24). (5) Como fica no Modo Livre e no celular. (6) Efeito no Simulador de Formatura.
+  - **O que decidir.** (1) Onde a inclusão vive, por exemplo um modo do Planejamento de Matrícula que abre depois da grade montada. (2) Como o aluno acha uma turma de outro curso, com busca por nome ou código em toda a oferta do câmpus e filtro por horário livre na grade, curso ofertante, sede e vaga restante. A reserva não entra no filtro, porque na inclusão ela não vale (regra do dono, 15/12/2026). (3) Os rótulos por turma, que dizem se ela conta como obrigatória, optativa, eletiva ou enriquecimento, ou se o Oásis não sabe. (4) Os avisos de carga máxima (RODP Art. 21 §2), do limite de três enriquecimentos (Art. 28) e do coeficiente (Art. 20). Não há aviso de prioridade de curso, porque na inclusão a vaga restante vai por ordem de chegada e o Art. 24 vale só na matrícula. (5) Como fica no Modo Livre e no celular. (6) Efeito no Simulador de Formatura.
   - **Entrega.** Spec em `docs/superpowers/specs/` e protótipo navegável para o dono reagir, seguindo `docs/GUIA-INTERFACE.md`.
   - **Zona de arquivos.** `docs/superpowers/specs/*-inclusao-design.md`, protótipo fora de `src/`.
 
@@ -573,6 +623,23 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 #### Demais pendentes
 
+- **TASK-95 — Aposentar o layout Grade na Hora:**
+  - **Registrado em 18/12/2026, a pedido do dono.** Não é para executar agora. É uma decisão de rumo.
+  - **Por quê.** O layout Grade na Hora da aba Matérias Abertas teve pouca adesão e já não é o padrão. O dono acha que ele não precisa mais ser mantido como está e pode ser removido.
+  - **O que vale desde já.** Mudanças e conferências do site não precisam mais cobrir esse layout. Ele não entra em checklist de tela, em captura nem em conferência de tema ou de largura. Correção nele só se quebrar algo que o aluno ainda vê.
+  - **Quando for executar.** Tirar `src/ui/telas/LayoutGNH.tsx`, o tipo `Layout` e o ramo `"gnh"` em `src/ui/App.tsx`, a opção em `src/ui/telas/Configuracoes.tsx` e o que `tests/toasts-ui.test.ts` cobre dele. Quem já escolheu o layout precisa cair no Oásis sem erro, então a preferência `"gnh"` salva no navegador e no savefile vira `"oasis"` na leitura. Revisar textos que citam o layout em Como usar, Gestão da Informação e Novidades. Lógica que só ele usa sai junto. `estadoDaOfertaNaMatriz` (`elegiveis.ts`) hoje serve só a ele na tela, mas `tests/turma-sem-horario.test.ts` também a usa, então decidir se o teste muda ou se a função fica.
+  - **Fora do escopo.** O Modo Livre ("Entrar sem histórico (Grade na Hora)") e os backups do Grade na Hora usados como fonte de oferta são outra coisa e continuam. Se o nome do botão do Modo Livre deve perder a menção ao Grade na Hora fica para o dono decidir.
+
+- **TASK-96 — Tier 3 do Oásis sobre a base de turmas do câmpus:**
+  - **Registrado em 18/12/2026, a pedido do dono.** Não é para executar agora. Depende da Task 6 da TASK-80.
+  - **O que o dono quer.** Usar a coleta da TASK-80 também para separar as camadas de usuário. O Tier 3 deixa qualquer aluno de Curitiba usar o Oásis como hoje usa o Grade na Hora. O Oásis entra como uma versão um pouco melhor dele, com mais filtros e mais opções de busca, sem depender de muita informação. Sem histórico e sem matriz mapeada.
+  - **Numeração.** Vale a do brainstorm de 13/12/2026 (`docs/superpowers/specs/2026-12-13-tiers-de-usuario-design.md`). Tier 1 é o aluno com histórico, Tier 2 é o curso mapeado sem histórico e Tier 3 é o curso que o Oásis não mapeou. Confirmado pelo dono em 18/12/2026.
+  - **Por que a TASK-80 destrava.** A pergunta 1 do brainstorm era de onde viria a oferta dos cursos sem matriz. Para Curitiba, a base que a TASK-80 publica em `data/ofertas/curitiba/` traz todos os cursos do câmpus no semestre corrente.
+  - **Histórico de abertura de turmas (dono, 18/12/2026).** O JSON do Grade na Hora não é descartado. Ele é a fonte dos semestres passados, para o aluno do Tier 3 ver em que semestres uma matéria abriu turma, como o Grade na Hora já mostra. A ideia é guardar mais semestres que ele, porque o site só aponta para o atual e o anterior e o resto se perde (ver a docstring de `tools/coletar_gnh.py`). 2026/1 de Curitiba já está no acervo, em `Turmas Abertas 2026-1 Curitiba (Grade na Hora)/`, com 34 cursos, 1164 disciplinas e 1831 turmas, convertidos e com 0 erros em `validate_turmas_estrutura.py`. Falta decidir como o histórico entra no site (um arquivo por semestre ou um resumo só com código, semestre e turmas) e de que semestres para trás ainda dá para coletar. A pergunta do brainstorm sobre termos de uso do Grade na Hora continua valendo para publicar esse dado.
+  - **Ponto de partida no código.** O §3 do brainstorm lista o que já roda só com a oferta (busca, ordenação, montagem com prévia, choque de horário, grades A, B e C, exportar imagem). O trabalho principal é fazer isso funcionar sem matriz, porque hoje o Planejamento e o `DadosCurso` exigem uma. A camada de entrada usa o layout Oásis. O layout Grade na Hora vai sair (TASK-95) e não entra aqui.
+  - **A decidir com o dono.** Quais filtros e buscas são o "um pouco melhor" (por exemplo professor, horário livre, turno, sede, online, vagas e reserva). Como a página inicial recebe quem não tem histórico (o §4 do brainstorm tem uma proposta). Se o curso escolhido fica salvo para a próxima visita.
+  - **Relações.** TASK-80 (oferta do semestre corrente), coleta do Grade na Hora (semestres passados), TASK-95 (fim do layout Grade na Hora), TASK-91 (modalidade online e turma sem horário já aparecem para qualquer turma) e o brainstorm dos tiers.
+
 - **TASK-62 — TCC: o Oásis como artefato e caso de uso de pesquisa acadêmica:**
   - **Registrado em 2026-10-13.** Fase de **planejamento e pesquisa**, não de implementação: antes de escrever código ou texto, decidir como articular o projeto com base e bibliografia acadêmicas.
   - **O que o projeto já oferece como material:** `Estrategia.md` (Engenharia de Requisitos, Gestão da Informação com PEN, PETI e ciclo de vida, dimensões de Qualidade da Informação, heurísticas de IHC), o pipeline de dados com validadores e a arquitetura sem back-end (`REPOSITORIO.md`), o histórico de decisões e medições em `Tasks.md`, e a camada de avaliações da comunidade. O problema de origem está documentado no projeto: planejar a matrícula na UTFPR exige cruzar matriz, pré-requisitos, equivalências e oferta do semestre, e o Oásis existe para fazer esse cruzamento.
@@ -582,6 +649,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Ética e dados:** pesquisa com participantes humanos pode exigir submissão a Comitê de Ética (CEP, via Plataforma Brasil) e Termo de Consentimento. Decidir isso **antes** de coletar qualquer dado de uso ou de aluno, e respeitar a LGPD. Liga-se à TASK-63: dados de terceiros obtidos pelo crawler só viram corpus de pesquisa com consentimento e aprovação cabíveis.
   - **Entregáveis sugeridos, em ordem:** (1) pergunta de pesquisa e contribuição em uma página; (2) mapa da literatura; (3) método e plano de avaliação; (4) consulta ao orientador e ao regulamento; (5) só então o cronograma, que dita quais das TASK-52 e TASK-63 entram no escopo.
   - **Relações:** TASK-52 e TASK-63 podem virar contribuição ou ameaça à validade; o `Estrategia.md` é o primeiro rascunho de fundamentação.
+  - **Levantamento feito em 11/12/2026.** TCCs correlatos da UTFPR e da UFPR, formatos aceitos pelo BSI Curitiba e três enquadramentos possíveis estão em `docs/pesquisa/tcc-oasis-levantamento.md`.
 
 - **TASK-63 — Crawler autenticado do Portal do Aluno, para coleta automatizada e em massa:**
   - **Registrado em 2026-10-13.** Amplia a TASK-55 (oferta pública de Turmas Abertas, sem login): o objetivo agora é rodar, com credenciais do mantenedor ou de terceiros, uma coleta automatizada e em escala dos dados que o Portal da UTFPR expõe depois do login, no lugar do ciclo manual "baixar PDF do Portal e passar no parser".
@@ -825,23 +893,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - Publicado em `main` (merge de `fix/mobile-gating-pre-checkin`).
 
 ### Em Revisão
-*(nenhum no momento)*
-
-### Em Andamento
-- **TASK-68 — Simulador de Formatura: matéria pedida entra além do mínimo, aviso de excedente e três ações por matéria:**
-  - Spec em `docs/superpowers/specs/2026-11-19-simulador-fixadas-excedente-design.md`. Branch `simulador-fixadas-excedente`.
-  - Caso real (matriz 981): Humanidades 90/135 com Presença Africana fixada; Planejamento de Carreira (60h) era recusado com "a categoria dela fecha sem ela". Matéria pedida (quero cursar ou presa a semestre) agora entra com a categoria fechada, e o excedente aparece como aviso e no cartão da categoria.
-  - Ações por matéria: excluir (X, entra na lista de exclusão), tirar deste semestre (veto, não exclui) e trocar (a trocada só é vetada naquele semestre). Todas com "Desfazer".
-  - Fora do escopo: o plano automático continua cursando só o mínimo.
-- **TASK-67 — Redesign de sobriedade (visual, acessibilidade e desempenho em PC fraco):**
-  - Plano completo, diagnóstico e status por item em `docs/superpowers/plans/2026-11-18-redesign-sobriedade.md`.
-  - Fase 1 feita na branch `redesign-sobriedade`. Fundação visual, varredura de efeitos caros e de vícios visuais, cabeçalho em uma linha, barra de abas no rodapé do celular, controle segmentado único, faixa de semestre recolhível, "Desfazer" em remoções e esqueleto de carregamento no `index.html`.
-  - Fase 2 feita (duas levas): Resumo do Impacto em lista, paleta baixa, avisos neutros, cartões `rounded-xl`, ícones 1,5, menu de comandos Ctrl+K.
-  - Fase 3 feita em parte: ofertas por curso sob demanda (JS inicial 414 para 247 KiB gzip), `content-visibility` nas listas longas, avaliação sem envio duplo. Faltam arrastar para fechar e service worker.
-  - Fase 4 em parte: transição curta entre abas. Faltam privacidade, termos, capturas em "Como usar", momento de conclusão e a decisão da fonte, que dependem do dono.
-  - **Promoção à produção (10/12/2026).** Coordenada pela TASK-70, no épico TASK-69. É lá que o dono separa o que falta e entra antes da promoção do que vira tarefa própria.
-
-### Pendente
 - **BUG-06 — Quem já integralizou o curso não recebe data de formatura, recebe um traço:**
   - **Medido (2026-08-16)** com histórico real da matriz 844, 10º período, 68 disciplinas cursadas. O Quadro Resumo do Portal confirma que **nada falta**: obrigatórias 3460/3460 `faltante: 0`, optativas 270/270, eletivas 90/90.
   - **O que o motor devolve:** `semestreFormatura: null`, `semestres: []`, `horasRestantes: 0`, e **todos os requisitos com `atendido: true`**. Ou seja, o motor sabe que está tudo cumprido — ele só não tem um semestre projetado para chamar de formatura, porque não há nada a projetar.
@@ -849,7 +900,34 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Testado em ritmos 4, 6 e 8 e horizontes 24 e 40:** o resultado é idêntico em todos. Não é questão de horizonte curto; é o caso "conjunto vazio" não tratado.
   - **Correção sugerida:** tratar `horasRestantes === 0 && semestres.length === 0` como estado próprio — "curso integralizado" — em vez de deixá-lo cair no mesmo ramo de "não fecha". São situações opostas exibidas igual.
   - **Cobertura:** `tests/conservacao-formatura.test.ts` reconhece o caso e o isenta da asserção de fechamento, com a exceção comentada e apontando para este bug. Ao corrigir, remover a exceção.
+  - **Corrigido em 18/12/2026**, na branch `bug-06-curso-integralizado`. O motor ganhou `cursoIntegralizado` em `ResultadoSimulacao`, verdadeiro quando a projeção fecha sem nenhum semestre a projetar. A tela do Simulador mostra "Integralizado" com "Todas as exigências cumpridas" no lugar do traço, e a linha do tempo diz que não há semestre a projetar. `semestreFormatura` continua null nesse caso, porque não existe semestre para nomear.
+  - **Testes.** Dois casos novos em `tests/simulador-formatura.test.ts`, um perfil sintético da 981 com tudo cumprido e um de fim de curso que não pode ser chamado de integralizado. A exceção de `tests/conservacao-formatura.test.ts` caiu. O teste agora exige que a projeção feche ou que o curso esteja integralizado. Com o acervo do Drive, a concluinte da 844 cai no caso novo e passa. As duas falhas que sobram com o acervo completo já existiam na main do sandbox (o BUG-02 na 962 e a soma de optativas de um histórico da 973).
+  - **Promovida à produção em 18/12/2026.**
+  - **Tela conferida em 19/12/2026** com o histórico da concluinte da 844, nos dois temas, em 1366px e 390px.
 
+- **BUG-07 — Disciplina aprovada aparecia como consignada por causa da observação da vizinha:**
+  - **Sintoma.** No histórico do Portal, a linha ">> Consignação Manual - Programa de Convalidação" fica abaixo da disciplina consignada. Na camada de texto ela cai no bloco da disciplina seguinte, logo acima da situação dela. Como `acharSituacao` (`src/domain/historico/parser.ts`) testava a consignação antes da aprovação, a disciplina seguinte saía como consignada.
+  - **Correção (16/12/2026, branch `fix-situacao-consignacao`).** A linha que começa com `>>` só decide a situação quando o bloco não traz outra. A consignada cuja única marca é a observação continua consignada. Teste sintético em `tests/historico-sintetico.test.ts`, com a situação sozinha na linha, colada a um pedaço do nome e no formato "Aprovado Por Nota/Frequência".
+  - **Efeito no acervo.** Cinco cursadas mudam, todas de consignada para aprovada e todas conferidas no texto cru (981, 806 e Design 976). O progresso não muda.
+  - **Integrada à `main` do sandbox em 18/12/2026.** Suíte com 841 testes aprovados. Com o acervo do Drive, as quatro falhas restantes já existiam antes (BUG-01 na 978, BUG-02 na 962 e a soma de optativas de um histórico da 973).
+  - **Promovida à produção em 18/12/2026.**
+
+- **BUG-08 — Texto ilegível na prévia da grade no tema escuro:**
+  - **Sintoma.** Na grade expandida do tema escuro, o nome das matérias saía quase preto sobre fundo escuro. O contraste das oito cores ficava entre 2,0 e 3,0, e o guia pede 4,5.
+  - **Causa.** `CORES_GRADE` (`src/ui/MiniGrade.tsx`) trocava só o fundo no tema escuro. A paleta da Minha grade já trocava o texto.
+  - **Correção (19/12/2026, branch `bug-08-contraste-grade-escura`).** As oito cores ganharam texto claro no tema escuro. O código da turma e a sede perderam a transparência, que baixava o contraste. `tests/contraste-grade.test.ts` mede as duas paletas nos dois temas e reprova abaixo de 4,5.
+  - **Conferido.** Grade expandida em 1366px, nos dois temas, com cinco matérias.
+  - **Pendência.** Promover à produção.
+
+- **BUG-09 — Grade expandida mostrava o semestre errado e chamava matéria de aula:**
+  - **Sintoma.** O título dizia "2026-1" para quem planejava 2027.1, porque lia o semestre da oferta usada como base. O rodapé dizia "5 aulas semanais selecionadas" com cinco matérias na grade.
+  - **Correção (19/12/2026, branch `bug-09-textos-grade-expandida`).** O título usa o semestre planejado, e o rodapé mostra as duas contagens, como "5 matérias · 18 aulas semanais". Testes em `tests/textos-grade-expandida.test.ts`.
+  - **Pendência.** Promover à produção.
+
+### Em Andamento
+*(nenhuma no momento)*
+
+### Pendente
 - **BUG-05 — Situação e Simulador exibem números diferentes para o mesmo bloco de trilhas (BSI 806):**
   - **Medido (2026-08-16)** com histórico real da 806, na `main` e no sandbox — não é regressão, já está em produção.
   - **O aluno vê três números para a mesma pergunta.** Na tela **Situação**, somando trilha a trilha: **315h** (cada trilha capada no próprio piso de 90h por `prog()`, em `motor/situacao.ts`). No `blocoOptativo` do mesmo painel e no **Simulador**: **450h**, o agregado bruto do conjunto 934. O Portal, por sua vez, valida **345h** das 450h cursadas (`conj 934 exig=345 cursAprov=450 valid=345`).
@@ -880,9 +958,16 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ## 3. Tarefas em Backlog / Visão Futura (`[ ]`)
 
-- **Três tiers de usuário (brainstorm de 13/12/2026).** Como abrir o Oásis a cursos sem matriz mapeada e levar cada aluno até a visão completa. Registrado para consulta, sem tarefa aberta. Especificação em [`docs/superpowers/specs/2026-12-13-tiers-de-usuario-design.md`](docs/superpowers/specs/2026-12-13-tiers-de-usuario-design.md).
+- **Três tiers de usuário (brainstorm de 13/12/2026).** Como abrir o Oásis a cursos sem matriz mapeada e levar cada aluno até a visão completa. Registrado para consulta. O Tier 3 virou a TASK-96 em 18/12/2026. Especificação em [`docs/superpowers/specs/2026-12-13-tiers-de-usuario-design.md`](docs/superpowers/specs/2026-12-13-tiers-de-usuario-design.md).
 
 - **TASK-52 — Eletivas e matérias de inclusão** foi promovida a **Pendente** em 2026-10-13 (seção 1, Features), com escopo ampliado: ver lá.
+
+- **TASK-93 — Vídeos de tutorial do Oásis para YouTube e Reels:**
+  - **Registrado em 12/12/2026.** Status Pendente.
+  - **O que é.** Produzir vídeos que ensinem o aluno a usar o Oásis, em dois formatos. No YouTube, tutoriais em formato horizontal (16:9) com o passo a passo completo. No Instagram, Reels verticais (9:16) curtos, um assunto por vídeo.
+  - **Temas sugeridos.** Check-in com o histórico ou no Modo Livre, leitura da tela Situação, montagem da grade no Planejamento e Simulador de Formatura. As avaliações de professores saíram da interface na TASK-88 e ficam fora dos vídeos.
+  - **Dados pessoais.** As gravações não podem mostrar o histórico, o nome ou o RA de um aluno real. Usar o Modo Livre ou um perfil fictício. Os arquivos de vídeo ficam fora do repositório.
+  - **Quando gravar.** De preferência depois da TASK-70, para que as telas dos vídeos sejam as mesmas da produção.
 
 ---
 

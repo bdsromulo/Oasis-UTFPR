@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useCamadaHistorico } from "./hooks/useCamadaHistorico";
+import { useContarJanela } from "./hooks/useContarJanela";
+import { caminhoDaTela, medidasDeEntrada, telemetria } from "./telemetria";
 import type { OfertaSemestre, PerfilAluno } from "../domain/tipos";
 import { parseHistorico } from "../domain/historico/parser";
 import { matriculadasPresumiveis, perfilComPresuncao } from "../domain/motor/presuncao";
@@ -615,6 +617,37 @@ function Aplicacao() {
   useCamadaHistorico(mobileGradeDrawerAberto, () => setMobileGradeDrawerAberto(false), "mobileGradeDrawerAberto");
   useCamadaHistorico(modalGradeMagica, () => setModalGradeMagica(false), "modalGradeMagica");
   useCamadaHistorico(menuComandosAberto, () => setMenuComandosAberto(false), "menuComandosAberto");
+
+  // Medição no GoatCounter (TASK-92). O endereço não muda ao trocar de tela,
+  // então cada tela vai como caminho virtual e o curso como evento.
+  useEffect(() => {
+    telemetria.tela(
+      caminhoDaTela({
+        checkinVisivel: !perfil && !checkinConcluido,
+        comoUsarAberta,
+        sobreAberta,
+        giAberta,
+        aba,
+        abaSituacao,
+        abaPlanejamento,
+      }),
+    );
+  }, [perfil, checkinConcluido, comoUsarAberta, sobreAberta, giAberta, aba, abaSituacao, abaPlanejamento]);
+  const medidas = medidasDeEntrada({
+    temPerfil: !!perfil,
+    checkinConcluido,
+    cursoDoPerfil: cursoDoPerfil?.id ?? null,
+    cursoPreferido: preferencias.curso,
+  });
+  useEffect(() => {
+    if (medidas.curso) telemetria.evento(`curso/${medidas.curso}`);
+  }, [medidas.curso]);
+  useEffect(() => {
+    if (medidas.entrada) telemetria.evento(`entrada/${medidas.entrada}`);
+  }, [medidas.entrada]);
+  useContarJanela(modalConfigAberto, "configuracoes");
+  useContarJanela(modalNovidadesAberto, "novidades");
+  useContarJanela(modalGradeMagica, "grade-magica");
 
   // Sincronizar tema no DOM
   useEffect(() => {

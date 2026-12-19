@@ -13,6 +13,7 @@ import matriz978Json from "../../data/eng-controle/matriz-978.json";
 import matriz973Json from "../../data/eng-mecatronica/matriz-973.json";
 import matriz823Json from "../../data/eng-mecatronica/matriz-823.json";
 import matriz976Json from "../../data/design/matriz-976.json";
+import { corrigirOferta } from "./motor/aulasOferta";
 
 /**
  * Reúne, por curso, a matriz e as ofertas de turma que a interface consome.
@@ -246,6 +247,8 @@ function carregarGrupo(grupo: GrupoOferta): Promise<void> {
   if (andamento) return andamento;
   const promessa = CARREGADORES[grupo]()
     .then((ofertas) => {
+      // A fonte de 2026/2 da 978 publica aulas presenciais negativas (R8).
+      for (const oferta of Object.values(ofertas)) corrigirOferta(oferta);
       // Muta o objeto que os cursos já têm, em vez de trocar a referência:
       // quem guardou `curso.ofertas` passa a ver os dados reais.
       for (const c of CURSOS) {

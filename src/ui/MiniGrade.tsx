@@ -1,6 +1,7 @@
 // Sidebar de feedback contínuo (inspirada na minigrade do Grade na Hora):
 // grade semanal compacta sempre visível com as turmas escolhidas, preview da
 // turma sob o mouse, contador de aulas e alerta de conflitos.
+import { localDoHorario, ROTULO_ONLINE } from "../domain/motor/modalidade";
 import { useState, useMemo } from "react";
 import {
   IconClipboard,
@@ -23,7 +24,7 @@ import {
 } from "../domain/motor/grade";
 import { faixaDoSlot } from "../domain/horarios";
 import type { SelecaoTurma } from "./App";
-import { Badge, Chevron } from "./componentes";
+import { Badge, Chevron, EtiquetaOnline } from "./componentes";
 import { disciplinaCanonicaDaOferta } from "../domain/motor/identidade";
 import { nomeLegivel } from "./textos";
 
@@ -44,14 +45,14 @@ const SLOTS: [string, number][] = [
 // Mesma paleta de tons baixos da grade completa (Grade.tsx), num tom acima
 // porque aqui cada casa tem 14px e precisa aparecer contra o fundo zinc.
 export const CORES_GRADE = [
-  "bg-sky-300 text-sky-950 dark:bg-sky-700",
-  "bg-emerald-300 text-emerald-950 dark:bg-emerald-700",
-  "bg-rose-300 text-rose-950 dark:bg-rose-700",
-  "bg-indigo-300 text-indigo-950 dark:bg-indigo-700",
-  "bg-orange-300 text-orange-950 dark:bg-orange-700",
-  "bg-teal-300 text-teal-950 dark:bg-teal-700",
-  "bg-stone-400 text-stone-950 dark:bg-stone-600",
-  "bg-fuchsia-300 text-fuchsia-950 dark:bg-fuchsia-700",
+  "bg-sky-300 text-sky-950 dark:bg-sky-700 dark:text-sky-50",
+  "bg-emerald-300 text-emerald-950 dark:bg-emerald-700 dark:text-emerald-50",
+  "bg-rose-300 text-rose-950 dark:bg-rose-700 dark:text-rose-50",
+  "bg-indigo-300 text-indigo-950 dark:bg-indigo-700 dark:text-indigo-50",
+  "bg-orange-300 text-orange-950 dark:bg-orange-700 dark:text-orange-50",
+  "bg-teal-300 text-teal-950 dark:bg-teal-700 dark:text-teal-50",
+  "bg-stone-400 text-stone-950 dark:bg-stone-600 dark:text-stone-50",
+  "bg-fuchsia-300 text-fuchsia-950 dark:bg-fuchsia-700 dark:text-fuchsia-50",
 ];
 
 /**
@@ -75,6 +76,27 @@ export interface PreviewTurma {
 }
 
 export { itensDaSelecao };
+
+/**
+ * Título da grade expandida. Num semestre projetado, `semestreOferta` é só o
+ * espelho de onde as turmas vieram, e quem monta a grade pensa no de destino.
+ */
+export function tituloGradeExpandida(
+  semestreOferta: string,
+  semestreAtivo: string | undefined,
+  gradeAtiva: string,
+): string {
+  return `Grade Horária Completa · ${formatarSemestre(semestreAtivo ?? semestreOferta)} (Grade ${gradeAtiva})`;
+}
+
+/** Matérias e aulas por semana, que são contagens diferentes. */
+export function contagemGradeExpandida(itens: ItemGrade[]): string {
+  const aulas = aulasSemanais(itens);
+  return (
+    `${itens.length} ${itens.length === 1 ? "matéria" : "matérias"} · ` +
+    `${aulas} ${aulas === 1 ? "aula semanal" : "aulas semanais"}`
+  );
+}
 
 export function MiniGrade(props: {
   oferta: OfertaSemestre;
@@ -157,7 +179,7 @@ export function MiniGrade(props: {
           codigoSelecao: item.selecaoOriginal?.codDisciplina ?? item.disciplina.codigo,
           nome: item.disciplina.nome,
           turma: item.turma.codigo,
-          sede: h.sede,
+          sede: localDoHorario(h),
         });
         mapa.set(k, lista);
       }
@@ -534,7 +556,7 @@ export function MiniGrade(props: {
             <div className="flex items-center justify-between border-b border-zinc-100 pb-4 dark:border-zinc-800 shrink-0">
               <div>
                 <h3 className="font-display text-xl font-bold text-zinc-900 dark:text-zinc-100">
-                  Grade Horária Completa · {oferta.semestre} {gradeAtiva ? `(Grade ${gradeAtiva})` : ""}
+                  {tituloGradeExpandida(oferta.semestre, props.semestreAtivo, gradeAtiva)}
                 </h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                   Visualização ampliada da sua grade atual com matéria, turma e sede/sala por horário
@@ -592,14 +614,14 @@ export function MiniGrade(props: {
                                     >
                                       <div className="font-mono text-[11px] font-bold tracking-tight flex items-center justify-between">
                                         <span>{ocup.codigo}</span>
-                                        <span className="opacity-80">{ocup.turma}</span>
+                                        <span>{ocup.turma}</span>
                                       </div>
                                       <div className="font-display text-xs font-bold leading-tight mt-0.5 line-clamp-2">
                                         {nomeLegivel(ocup.nome)}
                                       </div>
                                       {ocup.sede && (
-                                        <div className="mt-1 text-[10px] font-semibold opacity-90 flex items-center gap-0.5">
-                                          <span>{<IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} {ocup.sede}</span>
+                                        <div className="mt-1 text-[10px] font-semibold flex items-center gap-0.5">
+                                          {ocup.sede === ROTULO_ONLINE ? <EtiquetaOnline fonte={oferta.fonte} classe="font-semibold" /> : <span><IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> {ocup.sede}</span>}
                                         </div>
                                       )}
                                       {onRemoverTurma && (
@@ -634,7 +656,7 @@ export function MiniGrade(props: {
             </div>
 
             <div className="mt-4 border-t border-zinc-100 pt-3 flex items-center justify-between text-xs text-zinc-500 dark:border-zinc-800 shrink-0">
-              <span>{itens.length} {itens.length === 1 ? "aula semanal selecionada" : "aulas semanais selecionadas"} na {gradeAtiva ? `Grade ${gradeAtiva}` : "grade atual"}</span>
+              <span>{contagemGradeExpandida(itens)}</span>
               <button
                 onClick={() => navigator.clipboard.writeText(relatorioTexto(itens))}
                 className="rounded-xl bg-utfpr-500 px-4 py-1.5 font-display text-xs font-bold text-zinc-950 hover:bg-utfpr-400 transition-colors"

@@ -119,8 +119,11 @@ describe("planejamento de Eng. Comp.", () => {
 describe("regressão: a BSI não muda com a busca por equivalente", () => {
   it("mantém a mesma contagem de elegíveis e de ofertas casadas", () => {
     const el = listarElegiveis(null as any, BSI.matriz, BSI.ofertas["2026-1"]) as any[];
-    expect(el).toHaveLength(162);
-    expect(el.filter((e) => e.oferta)).toHaveLength(72);
+    // 162 e 72 até a TASK-91. Turma sem horário passou a entrar no
+    // planejamento: EST70A, EST70B e QB54B viraram linhas novas, e CSX41 e
+    // ICSX41 (TCC 2, turma S73 sem horário) ganharam oferta.
+    expect(el).toHaveLength(165);
+    expect(el.filter((e) => e.oferta)).toHaveLength(77);
   });
 
   it("nenhuma disciplina da BSI depende de equivalente para achar turma", () => {

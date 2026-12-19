@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import {
   IconSortUpDown,
   IconCheck,
@@ -7,7 +8,17 @@ import {
   IconStar,
   IconTrophy,
   IconTrendUp,
+  IconMonitor,
+  IconCalendar,
+  IconWarning,
 } from "./icons";
+import {
+  EXPLICACAO_SEM_HORARIO,
+  ROTULO_SEM_HORARIO,
+  type TipoSemHorario,
+} from "../domain/motor/semHorario";
+import { ROTULO_ONLINE } from "../domain/motor/modalidade";
+import { origemOnline, origemSemHorario } from "../domain/motor/origemClassificacao";
 import { calcularProgressoMateria, type StatusIcone } from "../domain/motor/progressoGrade";
 import type { Matriz, PerfilAluno } from "../domain/tipos";
 import { nomeLegivel } from "./textos";
@@ -162,6 +173,130 @@ export function Badge(props: {
       {props.icon}
       {props.children}
     </span>
+  );
+}
+
+/**
+ * Etiqueta de classificação feita por regra, com a dica que diz de onde ela
+ * veio (TASK-98). Abre ao passar o mouse, ao tocar e ao receber foco, porque
+ * `title` não existe no toque. O clique não sobe, já que a etiqueta vive dentro
+ * de linhas e cartões clicáveis.
+ *
+ * No celular não há cursor de ajuda. O sublinhado pontilhado do rótulo, o mesmo
+ * dos códigos de disciplina, avisa que há explicação, e o `after` aumenta a
+ * altura do alvo sem mexer no desenho.
+ *
+ * A dica vai para o `body` porque as listas usam `content-visibility`, que
+ * recorta o que sai da linha.
+ */
+function EtiquetaComOrigem(props: { children: ReactNode; dica: string; classe?: string }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [pos, setPos] = useState<{ left: number; top?: number; bottom?: number } | null>(null);
+  const aberta = pos !== null;
+
+  const abrir = () => {
+    const r = ref.current?.getBoundingClientRect();
+    if (!r) return;
+    const left = Math.max(8, Math.min(r.left, window.innerWidth - LARGURA_DICA - 8));
+    setPos(
+      r.bottom + 120 > window.innerHeight
+        ? { left, bottom: window.innerHeight - r.top + 6 }
+        : { left, top: r.bottom + 6 },
+    );
+  };
+  const fechar = () => setPos(null);
+
+  useEffect(() => {
+    if (!aberta) return;
+    const aoTocarFora = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setPos(null);
+    };
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPos(null);
+    };
+    // Acompanha a etiqueta em vez de fechar: chegar por Tab rola a página.
+    const aoRolar = () => abrir();
+    document.addEventListener("pointerdown", aoTocarFora);
+    document.addEventListener("keydown", aoTeclar);
+    window.addEventListener("scroll", aoRolar, true);
+    window.addEventListener("resize", aoRolar);
+    return () => {
+      document.removeEventListener("pointerdown", aoTocarFora);
+      document.removeEventListener("keydown", aoTeclar);
+      window.removeEventListener("scroll", aoRolar, true);
+      window.removeEventListener("resize", aoRolar);
+    };
+  }, [aberta]);
+
+  return (
+    <button
+      type="button"
+      ref={ref}
+      onMouseEnter={abrir}
+      onMouseLeave={fechar}
+      onFocus={abrir}
+      onBlur={fechar}
+      onClick={(e) => {
+        e.stopPropagation();
+        abrir();
+      }}
+      className={`relative cursor-help after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] sm:after:hidden ${props.classe ?? "inline-flex font-sans"}`}
+    >
+      {props.children}
+      <span className="sr-only">. {props.dica}</span>
+      {pos &&
+        createPortal(
+          <span
+            aria-hidden
+            style={{ ...pos, width: "max-content", maxWidth: LARGURA_DICA }}
+            className="pointer-events-none fixed z-[90] rounded-md bg-zinc-900 px-2.5 py-1.5 text-left font-sans text-xs font-medium text-white dark:bg-zinc-100 dark:text-zinc-900"
+          >
+            {/* hífen sem quebra, para "D-PTO" não partir em duas linhas */}
+            {props.dica.replace("D-PTO", "D\u2011PTO")}
+          </span>,
+          document.body,
+        )}
+    </button>
+  );
+}
+
+/** Largura máxima da dica de origem, em px. Cabe em 320px com folga. */
+const LARGURA_DICA = 260;
+
+const ROTULO_COM_DICA = "underline decoration-dotted decoration-current/50 underline-offset-2";
+
+/** "Online" deduzido da sala D-PTO. `classe` segue a etiqueta de sede da tela. */
+export function EtiquetaOnline(props: { fonte?: string; classe?: string; rotulo?: string }) {
+  return (
+    <EtiquetaComOrigem dica={origemOnline(props.fonte)} classe={props.classe}>
+      <span>
+        <IconMonitor className="inline h-4 w-4 shrink-0 align-[-0.2em]" />{" "}
+        <span className={ROTULO_COM_DICA}>{props.rotulo ?? ROTULO_ONLINE}</span>
+      </span>
+    </EtiquetaComOrigem>
+  );
+}
+
+/**
+ * Etiqueta da turma sem horário na grade (TASK-91): assíncrona, sem aula fixa
+ * ou horário não informado. A dica traz o efeito na grade e a origem. Só o
+ * horário não informado leva cor, porque pode virar choque depois.
+ */
+export function EtiquetaSemHorario({ tipo, fonte }: { tipo: TipoSemHorario; fonte?: string }) {
+  const icone =
+    tipo === "assincrona" ? (
+      <IconMonitor className="h-3.5 w-3.5 shrink-0" />
+    ) : tipo === "sem-aula-fixa" ? (
+      <IconCalendar className="h-3.5 w-3.5 shrink-0" />
+    ) : (
+      <IconWarning className="h-3.5 w-3.5 shrink-0" />
+    );
+  return (
+    <EtiquetaComOrigem dica={`${EXPLICACAO_SEM_HORARIO[tipo]} ${origemSemHorario(tipo, fonte)}`}>
+      <Badge tom={tipo === "nao-informado" ? "aviso" : "neutro"} icon={icone}>
+        <span className={ROTULO_COM_DICA}>{ROTULO_SEM_HORARIO[tipo]}</span>
+      </Badge>
+    </EtiquetaComOrigem>
   );
 }
 

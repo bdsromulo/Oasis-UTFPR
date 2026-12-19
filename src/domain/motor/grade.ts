@@ -1,5 +1,6 @@
 // Montagem de grade: seleção de turmas, detecção de conflitos e relatório.
 import type { DisciplinaOfertada, Horario, OfertaSemestre, SelecaoTurma, Turma } from "../tipos";
+import { horarioOnline, localDoHorario } from "./modalidade";
 
 export interface ItemGrade {
   disciplina: DisciplinaOfertada;
@@ -26,7 +27,7 @@ export function rotuloSlot(h: Horario): string {
 }
 
 export function rotuloSlotComSede(h: Horario): string {
-  return `${DIAS[h.dia]} ${h.turno}${h.aula} (${h.sede})`;
+  return `${DIAS[h.dia]} ${h.turno}${h.aula} (${localDoHorario(h)})`;
 }
 
 /** horários únicos da turma (a fonte repete o bloco por professor) */
@@ -60,9 +61,12 @@ export function detectarConflitos(itens: ItemGrade[]): Conflito[] {
         });
         continue;
       }
-      // sedes diferentes no mesmo dia+turno ou em turnos sequenciais imediatos (M6->T1, T6->N1) = deslocamento inviável
+      // sedes diferentes no mesmo dia+turno ou em turnos sequenciais imediatos (M6->T1, T6->N1) = deslocamento inviável.
+      // Aula online (sala D-PTO) não tem sede, então fica fora da comparação.
+      const presenciaisB = hb.filter((x) => !horarioOnline(x));
       for (const h of ha) {
-        const mesmoTurno = hb.find(
+        if (horarioOnline(h)) continue;
+        const mesmoTurno = presenciaisB.find(
           (x) => x.dia === h.dia && x.turno === h.turno && x.sede !== h.sede,
         );
         if (mesmoTurno) {
@@ -75,7 +79,7 @@ export function detectarConflitos(itens: ItemGrade[]): Conflito[] {
           break;
         }
 
-        const sequencial = hb.find(
+        const sequencial = presenciaisB.find(
           (x) =>
             x.dia === h.dia &&
             x.sede !== h.sede &&

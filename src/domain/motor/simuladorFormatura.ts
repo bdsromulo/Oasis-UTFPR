@@ -335,8 +335,17 @@ export interface ExclusaoImpossivel {
 
 export interface ResultadoSimulacao {
   semestres: SemestreProjetado[];
-  /** null quando a projeção não fecha dentro do horizonte */
+  /**
+   * null quando a projeção não fecha dentro do horizonte, e também quando não
+   * há semestre a projetar porque o curso já está cumprido (ver
+   * `cursoIntegralizado`).
+   */
   semestreFormatura: string | null;
+  /**
+   * Tudo cumprido e nada a projetar (BUG-06). É o oposto de não fechar no
+   * horizonte, embora os dois deixem `semestreFormatura` em null.
+   */
+  cursoIntegralizado: boolean;
   requisitos: Requisito[];
   horasRestantes: number;
   avisos: string[];
@@ -1761,6 +1770,7 @@ export function simularFormatura(
   return {
     semestres,
     semestreFormatura: fechou ? semestres[semestres.length - 1]?.semestre ?? null : null,
+    cursoIntegralizado: fechou && semestres.length === 0,
     requisitos,
     horasRestantes: requisitos.reduce((a, r) => a + r.faltante, 0),
     avisos,

@@ -2,9 +2,12 @@
 // (TASK-87). Mostra dias, aulas, turma e professor de cada matéria, com
 // legenda. Os horários vêm da oferta-espelho (semestre
 // passado de mesma paridade), então a tela diz que são prováveis.
+import { ROTULO_ONLINE, salaVisivel } from "../../domain/motor/modalidade";
 import { useEffect, useMemo, useRef } from "react";
+import { useContarJanela } from "../hooks/useContarJanela";
 import type { Horario } from "../../domain/tipos";
 import { chaveSlot, horariosUnicos, type ItemGrade } from "../../domain/motor/grade";
+import { ROTULO_SEM_HORARIO, tipoSemHorario } from "../../domain/motor/semHorario";
 import { faixaDoSlot } from "../../domain/horarios";
 import { formatarSemestre } from "../../domain/semestres";
 import { docentesDaTurma } from "../../domain/reviews/professores";
@@ -63,6 +66,7 @@ export function ModalGradeProjetada(props: {
 }) {
   const { aberto, onFechar } = props;
   useCamadaHistorico(aberto, onFechar, "gradeProjetada");
+  useContarJanela(aberto, "grade-projetada");
 
   // Foco do teclado: entra no modal ao abrir, fica preso nele enquanto está
   // aberto e volta para quem o abriu ao fechar. Sem isso o Tab continuava
@@ -111,7 +115,7 @@ export function ModalGradeProjetada(props: {
         turnosUsados.add(h.turno);
         if (h.dia === 7) usaSabado = true;
         const lista = mapa.get(chaveSlot(h)) ?? [];
-        lista.push({ indice, codigo: item.codigoMatriz, sala: h.sala ?? null });
+        lista.push({ indice, codigo: item.codigoMatriz, sala: salaVisivel(h) });
         mapa.set(chaveSlot(h), lista);
       }
     });
@@ -212,7 +216,7 @@ export function ModalGradeProjetada(props: {
                                   <div
                                     key={o.codigo}
                                     className={`flex h-8 flex-col justify-center rounded-md px-1 text-center ${CORES_GRADE[o.indice % CORES_GRADE.length]}`}
-                                    title={`${o.codigo}${o.sala ? ` · sala ${o.sala}` : ""}`}
+                                    title={`${o.codigo}${o.sala ? ` · ${o.sala === ROTULO_ONLINE ? "aula online" : `sala ${o.sala}`}` : ""}`}
                                   >
                                     <span className="truncate font-mono text-[10px] font-bold">{o.codigo}</span>
                                     {o.sala && <span className="hidden truncate text-[9px] opacity-80 sm:block">{o.sala}</span>}
@@ -245,7 +249,14 @@ export function ModalGradeProjetada(props: {
                   <p className="mt-0.5 text-zinc-600 dark:text-zinc-300">
                     Turma {item.turma.codigo} · {professoresDaTurma(item, props.vocabulario)}
                   </p>
-                  <p className="text-zinc-500 dark:text-zinc-400">{resumoHorarios(horariosUnicos(item.turma))}</p>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    {(() => {
+                      const tipo = tipoSemHorario(item.disciplina, item.turma);
+                      return tipo
+                        ? `${ROTULO_SEM_HORARIO[tipo]}, fora da grade`
+                        : resumoHorarios(horariosUnicos(item.turma));
+                    })()}
+                  </p>
                 </div>
               </li>
             ))}
