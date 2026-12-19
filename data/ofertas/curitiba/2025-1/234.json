@@ -1,0 +1,2713 @@
+{
+ "curso": "LIC LETRAS",
+ "codigo_curso": "234",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-19T13:26:00",
+ "coletado_em": "2026-12-19",
+ "disciplinas": [
+  {
+   "codigo": "CL76D",
+   "nome": "Estudos Do Sentido",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S85",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Inglês"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Walker Douglas Pincerati",
+     "professores": [
+      "Walker Douglas Pincerati"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7FA",
+   "nome": "Filosofia Da Ciência E Da Tecnologia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S63",
+     "enquadramento": "Presencial",
+     "vagas_total": 54,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Administração"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Veronica Ferreira Bahr Calazans",
+     "professores": [
+      "Veronica Ferreira Bahr Calazans"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S71",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Veronica Ferreira Bahr Calazans",
+     "professores": [
+      "Veronica Ferreira Bahr Calazans"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S73",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alex Calazans",
+     "professores": [
+      "Alex Calazans"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 54,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-207",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alex Calazans",
+     "professores": [
+      "Alex Calazans"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-302",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Luiz Miotto",
+     "professores": [
+      "Marcio Luiz Miotto"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "MA66A",
+   "nome": "Fundamentos Da Estatística",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S31",
+     "enquadramento": "EaD",
+     "vagas_total": 35,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "Vanessa Ferreira Sehaber",
+     "professores": [
+      "Vanessa Ferreira Sehaber"
+     ],
+     "optativa_matrizes": [
+      "741",
+      "591"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ES70H",
+   "nome": "Fundamentos Da Ética",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S31",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Design"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-301",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andrea Maila Voss",
+     "professores": [
+      "Andrea Maila Voss"
+     ],
+     "optativa_matrizes": [
+      "806",
+      "888",
+      "875",
+      "873",
+      "845",
+      "867",
+      "675",
+      "708",
+      "709",
+      "823",
+      "805",
+      "804",
+      "759"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S41",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CC-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "CC-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Luiz Miotto",
+     "professores": [
+      "Marcio Luiz Miotto"
+     ],
+     "optativa_matrizes": [
+      "806",
+      "888",
+      "875",
+      "873",
+      "845",
+      "867",
+      "675",
+      "708",
+      "709",
+      "823",
+      "805",
+      "804",
+      "759"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Arilson Pereira Do Vale",
+     "professores": [
+      "Arilson Pereira Do Vale"
+     ],
+     "optativa_matrizes": [
+      "806",
+      "888",
+      "875",
+      "873",
+      "845",
+      "867",
+      "675",
+      "708",
+      "709",
+      "823",
+      "805",
+      "804",
+      "759"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Marcio Luiz Miotto",
+     "professores": [
+      "Marcio Luiz Miotto"
+     ],
+     "optativa_matrizes": [
+      "806",
+      "888",
+      "875",
+      "873",
+      "845",
+      "867",
+      "675",
+      "708",
+      "709",
+      "823",
+      "805",
+      "804",
+      "759"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7FB",
+   "nome": "Fundamentos Da Ética",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Marcio Luiz Miotto",
+     "professores": [
+      "Marcio Luiz Miotto"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "948",
+      "981",
+      "972",
+      "978",
+      "979",
+      "960",
+      "985",
+      "982",
+      "945",
+      "959",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Arilson Pereira Do Vale",
+     "professores": [
+      "Arilson Pereira Do Vale"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "948",
+      "981",
+      "972",
+      "978",
+      "979",
+      "960",
+      "985",
+      "982",
+      "945",
+      "959",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S15",
+     "enquadramento": "Presencial",
+     "vagas_total": 53,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EL-208",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-208",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-208",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Andrea Maila Voss",
+     "professores": [
+      "Andrea Maila Voss"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "948",
+      "981",
+      "972",
+      "978",
+      "979",
+      "960",
+      "985",
+      "982",
+      "945",
+      "959",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S31",
+     "enquadramento": "Presencial",
+     "vagas_total": 52,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Design"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alex Calazans",
+     "professores": [
+      "Alex Calazans"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "948",
+      "981",
+      "972",
+      "978",
+      "979",
+      "960",
+      "985",
+      "982",
+      "945",
+      "959",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S32",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Design"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Arilson Pereira Do Vale",
+     "professores": [
+      "Arilson Pereira Do Vale"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "948",
+      "981",
+      "972",
+      "978",
+      "979",
+      "960",
+      "985",
+      "982",
+      "945",
+      "959",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S63",
+     "enquadramento": "Presencial",
+     "vagas_total": 52,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Administração"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CA-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Luiz Miotto",
+     "professores": [
+      "Marcio Luiz Miotto"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "948",
+      "981",
+      "972",
+      "978",
+      "979",
+      "960",
+      "985",
+      "982",
+      "945",
+      "959",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "GE70K",
+   "nome": "Gestão De Oportunidades",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Paulo Apelles Camboim De Oliveira",
+     "professores": [
+      "Paulo Apelles Camboim De Oliveira"
+     ],
+     "optativa_matrizes": [
+      "867",
+      "709",
+      "708"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "GE79A",
+   "nome": "Gestão De Pessoas",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EK-104",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EK-104",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Luis Mauricio Martins De Resende",
+     "professores": [
+      "Luis Mauricio Martins De Resende"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GE70H",
+   "nome": "Gestão Financeira",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-304",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Armando Rasoto",
+     "professores": [
+      "Armando Rasoto"
+     ],
+     "optativa_matrizes": [
+      "708",
+      "709"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EB-311",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EB-311",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Rodrigo Alves Silva",
+     "professores": [
+      "Rodrigo Alves Silva"
+     ],
+     "optativa_matrizes": [
+      "708",
+      "709"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "GE70O",
+   "nome": "Gestão Mercadológica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcos Aurelio Nascimento Teixeira",
+     "professores": [
+      "Marcos Aurelio Nascimento Teixeira"
+     ],
+     "optativa_matrizes": [
+      "708",
+      "709"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S31",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Design"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcos Aurelio Nascimento Teixeira",
+     "professores": [
+      "Marcos Aurelio Nascimento Teixeira"
+     ],
+     "optativa_matrizes": [
+      "708",
+      "709"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7HA",
+   "nome": "História Da Técnica E Da Tecnologia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Maria Jose Menezes Lourega Belli",
+     "professores": [
+      "Maria Jose Menezes Lourega Belli"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "983",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "967",
+      "982",
+      "981",
+      "968",
+      "985",
+      "961",
+      "962",
+      "970",
+      "972",
+      "974",
+      "980",
+      "973"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S03",
+     "enquadramento": "Presencial",
+     "vagas_total": 42,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Elena Camargo Shizuno",
+     "professores": [
+      "Elena Camargo Shizuno"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "983",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "967",
+      "982",
+      "981",
+      "968",
+      "985",
+      "961",
+      "962",
+      "970",
+      "972",
+      "974",
+      "980",
+      "973"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S73",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-302",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gilson Leandro Queluz",
+     "professores": [
+      "Gilson Leandro Queluz"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "983",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "967",
+      "982",
+      "981",
+      "968",
+      "985",
+      "961",
+      "962",
+      "970",
+      "972",
+      "974",
+      "980",
+      "973"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ES81A",
+   "nome": "História Da Técnica E Da Tecnologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "M31",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecn Design Gráfico"
+      },
+      {
+       "ordem": 2,
+       "curso": "Design"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CC-206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CC-206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gilson Leandro Queluz",
+     "professores": [
+      "Gilson Leandro Queluz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "N31",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecn Design Gráfico"
+      },
+      {
+       "ordem": 2,
+       "curso": "Design"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Elena Camargo Shizuno",
+     "professores": [
+      "Elena Camargo Shizuno"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70J",
+   "nome": "Libras",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 33,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-304",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvia Andreis Witkoski",
+     "professores": [
+      "Silvia Andreis Witkoski"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvia Andreis Witkoski",
+     "professores": [
+      "Silvia Andreis Witkoski"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "CL76C",
+   "nome": "Literatura Em Língua Inglesa 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S85",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Inglês"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CC-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CC-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CC-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CC-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Regina Becker",
+     "professores": [
+      "Marcia Regina Becker"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7XE",
+   "nome": "Políticas Públicas",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Jose Menezes Lourega Belli",
+     "professores": [
+      "Maria Jose Menezes Lourega Belli"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "948",
+      "983",
+      "957",
+      "972",
+      "978",
+      "979",
+      "960",
+      "982",
+      "945",
+      "961",
+      "962",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7XC",
+   "nome": "Presença Africana No Brasil",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-301",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andrea Maila Voss",
+     "professores": [
+      "Andrea Maila Voss"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "983",
+      "957",
+      "976",
+      "978",
+      "979",
+      "960",
+      "920",
+      "968",
+      "985",
+      "945",
+      "959",
+      "962",
+      "974",
+      "980",
+      "973"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7PA",
+   "nome": "Psicologia Do Trabalho",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N31",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecn Design Gráfico"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-208",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana Lopes Da Silva",
+     "professores": [
+      "Juliana Lopes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S15",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CA-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CA-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana Lopes Da Silva",
+     "professores": [
+      "Juliana Lopes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S21",
+     "enquadramento": "Presencial",
+     "vagas_total": 47,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana Lopes Da Silva",
+     "professores": [
+      "Juliana Lopes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S25",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CA-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CA-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Luisa Carvalho",
+     "professores": [
+      "Maria Luisa Carvalho"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S41",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Juliana Lopes Da Silva",
+     "professores": [
+      "Juliana Lopes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Juliana Lopes Da Silva",
+     "professores": [
+      "Juliana Lopes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Juliana Lopes Da Silva",
+     "professores": [
+      "Juliana Lopes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S63",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Administração"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Luisa Carvalho",
+     "professores": [
+      "Maria Luisa Carvalho"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S73",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Sara De Lima Dias",
+     "professores": [
+      "Maria Sara De Lima Dias"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "T81",
+     "enquadramento": "Presencial",
+     "vagas_total": 52,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol.Em Radiologia"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Luisa Carvalho",
+     "professores": [
+      "Maria Luisa Carvalho"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7SD",
+   "nome": "Sociedade E Política No Brasil",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CQ-309",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CQ-309",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CQ-309",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Monica Helena Harrich Da Silva",
+     "professores": [
+      "Monica Helena Harrich Da Silva"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "961",
+      "962",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EB-311",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EB-311",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EB-311",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Monica Helena Harrich Da Silva",
+     "professores": [
+      "Monica Helena Harrich Da Silva"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "961",
+      "962",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7SB",
+   "nome": "Tecnologia E Sociedade",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Lino Trevisan",
+     "professores": [
+      "Lino Trevisan"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "982",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "985",
+      "945",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Roberto Ranna Keller",
+     "professores": [
+      "Roberto Ranna Keller"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "982",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "985",
+      "945",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S03",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-304",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lino Trevisan",
+     "professores": [
+      "Lino Trevisan"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "982",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "985",
+      "945",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S04",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberto Ranna Keller",
+     "professores": [
+      "Roberto Ranna Keller"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "982",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "985",
+      "945",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    }
+   ]
+  }
+ ]
+}

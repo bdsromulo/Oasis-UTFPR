@@ -14,7 +14,8 @@
 
 Estado em 18/12/2026. Desenho e plano aprovados e enviados ao sandbox na branch
 `task-80-turmas-curitiba`. As Tasks 1 a 5 foram implementadas em 18/12/2026, com 49 testes
-em `tools/tests/`. A Task 6 foi feita com o dono em 19/12/2026. As duas rodadas estão em
+em `tools/tests/`. A Task 6 foi feita com o dono em 19/12/2026, com 2026/2, 2026/1 e, a pedido
+dele, 2025/2 e 2025/1. As quatro rodadas estão em
 `data/ofertas/curitiba/` e a conferência com o PDF em `docs/pesquisa/conferencia-turmas-html.md`.
 Faltam o envio ao sandbox e o merge, que dependem do dono. Desvios do texto abaixo, já
 aplicados no código.
