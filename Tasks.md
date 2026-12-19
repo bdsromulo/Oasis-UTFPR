@@ -505,8 +505,8 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 ### Pendente
 
 - **TASK-94 — Validar o reporte de verdade antes de integrar o formulário nativo:**
-  - **Registrado em 18/12/2026.** O receptor do Apps Script foi publicado no passo D2 e o endereço entrou em `src/domain/feedback/receptor.ts` na branch `task-65-formulario-nativo`. A branch está no sandbox só como branch, fora da `main` do sandbox e da produção. Falta o dono testar.
-  - **Como testar.** Na pasta da branch, rodar `npm run build` e `npm run preview` e abrir `http://localhost:4173/`.
+  - **Registrado em 18/12/2026.** O receptor do Apps Script foi publicado no passo D2 e o endereço entrou em `src/domain/feedback/receptor.ts` na branch `task-65-formulario-nativo`. Em 19/12/2026, depois do primeiro envio real, o dono autorizou a integração na `main` do sandbox (merge `def8336`). A produção ainda não tem o formulário.
+  - **Como testar.** Abrir o beta em https://bdsromulo.github.io/oasisutfpr-sandbox/.
     - Abrir a ficha de uma matéria e enviar um reporte com uma imagem anexa, a cópia do Oásis ligada e o comentário `=1+1 teste de reporte`.
     - Enviar um segundo reporte pelo botão flutuante "Reportar ou sugerir".
   - **O que conferir.**
@@ -520,7 +520,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Ajustes pedidos no teste.** A explicação do que a cópia leva aparece antes de a pessoa marcar a caixa. A confirmação deixou de ser uma tela quase vazia no painel. Agora o painel fecha, ou volta para a ficha, e um toast diz "Reporte recebido". Testes em `tests/reporte-confirmacao.test.ts`, com conferência em 1366px e 390px usando resposta simulada.
   - **Nomes no Drive (19/12/2026).** Os arquivos continuam numa pasta só, e o nome passou a dizer dia, curso, matéria, tipo e começo do `id`. Subpasta por reporte ficou de fora, porque quase todo reporte tem um arquivo ou nenhum. Vale só depois que o dono colar `receptor.js` e `nucleo.js` no Apps Script e publicar uma nova versão.
   - **Falta conferir.** Reporte pela ficha com imagem anexa, o comentário `=1+1` como texto, o conteúdo da cópia, o resumo das 7h e o voltar do Android.
-  - **Depois.** Com tudo certo, o dono autoriza a integração na `main` do sandbox (TASK-65, Tarefa 12). O teste de login (D1, Tarefa 11) segue à parte.
+  - **Depois.** Com tudo certo, o dono autoriza a promoção à produção. O teste de login (D1, Tarefa 11) segue à parte.
 
 #### Épico TASK-69 — Inclusão entre cursos, todos os câmpus, curso de Design e promoção do redesign
 
@@ -612,8 +612,9 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
     - 2025/1 tem 1165 disciplinas e 1875 turmas distintas. O `indice.json` tem 331.463 bytes (21.175 com gzip) e os 44 cursos somam 7.559.038 (384.394 com gzip).
     - Cinco cursos vieram sem turma nos dois semestres (35, 208, 209, 210 e 218).
     - A BSI de 2025/2 tem 186 turmas no Portal e 185 no JSON do Grade na Hora de 04/08/2025, com 183 em comum. A diferença não foi investigada turma a turma.
-  - **Conferência com o PDF.** Controle e Automação bateu sem diferença nas 398 turmas. A BSI teve 10 diferenças em 173 turmas, todas por defeito do leitor de PDF, que corta o nome do curso na coluna Prioridade. Detalhes em `docs/pesquisa/conferencia-turmas-html.md`. O mesmo defeito está nas ofertas de 2026/2 já publicadas e ficou para uma correção à parte.
-  - **Falta.** Ordem do dono para enviar ao sandbox e integrar. Carregar o índice no app e corrigir a eletiva presumida são a segunda etapa.
+  - **Conferência com o PDF.** Controle e Automação bateu sem diferença nas 398 turmas. A BSI teve 10 diferenças em 173 turmas, todas por defeito do leitor de PDF, que corta o nome do curso na coluna Prioridade. Detalhes em `docs/pesquisa/conferencia-turmas-html.md`. O mesmo defeito estava nas ofertas de 2026/2 já publicadas e foi corrigido no BUG-10.
+  - **Integrada ao sandbox (19/12/2026).** Merge `e258f0e`, com ordem do dono e deploy do beta concluído.
+  - **Falta.** Promover à produção. Carregar o índice no app e corrigir a eletiva presumida são a segunda etapa.
   - **O que a fonte ensinou.** O HTML traz o que o PDF perdia, como o segundo professor e a sala de cada um quando a turma é dividida (ICSX10 S73 e S74 e ELT76F S21 em 2026/2). `validate_turmas_estrutura.py` passou a aceitar duas salas no mesmo horário como aviso quando a turma tem a lista de professores e um professor por sala. Sem a lista, a regra antiga continua, e a saída sobre os 17 JSON versionados ficou idêntica. A própria fonte repete horário às vezes (ELT7DG S01, 3N2 duas vezes) e o leitor preserva. Curso sem turma no semestre vira lista vazia.
   - **Relação.** A base publicada pela Task 6 também alimenta o Tier 3 (TASK-96), a camada sem histórico e sem matriz. O que o Tier 3 vai pedir dela são todos os cursos do câmpus por semestre, com busca por professor, horário, sede e vagas. Os JSON por curso já trazem esses campos por turma (`professores`, `horarios` com sala e sede, `vagas_total`, `vagas_calouros`), e o `indice.json` traz só disciplina, cursos e turmas. Semestres passados continuam vindo do JSON do Grade na Hora.
   - **O que fazer.** Captar a relação de Turmas Abertas de todos os cursos de Curitiba pelo caminho escolhido na TASK-74, com o parser de turmas generalizado e `validate_turmas_estrutura.py` com 0 erros. Ofertas de cursos sem matriz no Oásis entram só como oferta. Absorve a TASK-55 se o crawler for o caminho escolhido.
@@ -947,7 +948,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Sintoma.** "Lic Fisica 9" virava "Lic Fisica", "Lic Letras Inglês" virava "Lic Letras" e "Educação Física" virava "Educação". Eram 10 turmas na BSI, 10 em Engenharia de Computação, 10 em Eletrônica e 15 em Mecatrônica. Em MAT7GA S81 da BSI o "9" entrou na sala, e CE-208 virou CE-9208. Achado na TASK-80.
   - **Causa.** O perfil `COLS_ENG_COMP` de `tools/parse_turmas_pdf.py` encerrava a Prioridade em x=360. A última palavra da coluna começa até x≈366, e o horário só começa em x≈389.
   - **Correção (19/12/2026).** A fronteira passou para 378 e as quatro ofertas saíram de novo dos mesmos PDFs de agosto. Só mudaram os nomes, a sala e o campo `_hor_lixo`. Controle e Automação e Design usam outro perfil, que está certo em 360. A regra R11 de `validate_turmas.py` e `tests/prioridade-oferta.test.ts` impedem a volta.
-  - **Pendência.** Integrar ao sandbox e promover à produção.
+  - **Pendência.** Promover à produção. Está na `main` do sandbox desde 19/12/2026, no merge `e258f0e`.
 
 ### Em Andamento
 *(nenhuma no momento)*
