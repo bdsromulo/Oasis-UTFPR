@@ -1,3 +1,4 @@
+import { cargaPelasAulas } from "./aulasOferta";
 import type { Matriz, OfertaSemestre, PerfilAluno, SelecaoTurma, Turma } from "../tipos";
 import { listarElegiveis } from "./elegiveis";
 import { haveriaConflito, itensDaSelecao } from "./grade";
@@ -362,7 +363,7 @@ export function gerarSugestaoGrade(
   for (const s of selecaoFinal) {
     const dm = matriz?.disciplinas.find((x) => x.codigo === s.codDisciplina);
     const dOf = oferta.disciplinas.find((x) => x.codigo === s.codDisciplina);
-    const h = dm ? dm.horas.total : ((dOf?.aulas_semanais_presenciais || 4) * 15);
+    const h = dm ? dm.horas.total : (cargaPelasAulas(dOf) ?? 60);
     const c = dm?.conjunto ?? null;
     const grupo = grupoDa(c);
     chTotalAlocada += h;

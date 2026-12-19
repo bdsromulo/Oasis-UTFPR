@@ -12,7 +12,7 @@ def montar_rodada(tmp_path, codigos, com_html, data="2026-12-18"):
     r = tmp_path / "2026-2" / data
     r.mkdir(parents=True)
     (r / "cursos.json").write_text(
-        json.dumps([{"codigo": c, "nome": f"Curso {c}"} for c in codigos]), encoding="utf-8"
+        json.dumps([{"codigo": c, "nome": f"0{c} - Sist De Informação"} for c in codigos]), encoding="utf-8"
     )
     for c in com_html:
         shutil.copy(FIX, r / f"{c}.html")
@@ -88,3 +88,33 @@ def test_cli_com_erro_sai_com_1(tmp_path, capsys):
     assert main(["--rodada", str(r), "--semestre", "2026-2",
                  "--destino", str(tmp_path / "data")]) == 1
     assert "ERROS: 1" in capsys.readouterr().out
+
+
+def test_pagina_de_outro_curso_bloqueia(tmp_path):
+    # A página gravada em 999.html é da BSI, e o combo do Portal diz que 999 é outro curso.
+    r = montar_rodada(tmp_path, ["236", "999"], ["236", "999"])
+    (r / "cursos.json").write_text(json.dumps([
+        {"codigo": "236", "nome": "0236 - Sist De Informação"},
+        {"codigo": "999", "nome": "0999 - Eng Civil"},
+    ]), encoding="utf-8")
+    erros = publicar_rodada(r, "2026-2", tmp_path / "data")
+    assert len(erros) == 1
+    assert "999" in erros[0] and "Eng Civil" in erros[0] and "SIST DE INFORMAÇÃO" in erros[0]
+    assert not (tmp_path / "data").exists()
+
+
+def test_curso_sem_nome_bloqueia(tmp_path):
+    r = montar_rodada(tmp_path, ["236"], ["236"])
+    (r / "cursos.json").write_text(json.dumps([{"codigo": "236"}]), encoding="utf-8")
+    erros = publicar_rodada(r, "2026-2", tmp_path / "data")
+    assert len(erros) == 1 and "sem nome" in erros[0]
+
+
+def test_divergencia_entre_cursos_aparece_no_resumo(tmp_path, capsys):
+    r = montar_rodada(tmp_path, ["235", "236"], ["235", "236"])
+    pagina = r / "236.html"
+    pagina.write_bytes(pagina.read_bytes().replace(b"ICSHX0 - Acessibilidade", b"ICSHX0 - Acesso", 1))
+    destino = tmp_path / "data"
+    assert main(["--rodada", str(r), "--semestre", "2026-2", "--destino", str(destino)]) == 0
+    saida = capsys.readouterr().out
+    assert "avisos: 1" in saida and "ICSHX0 nome" in saida

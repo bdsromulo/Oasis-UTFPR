@@ -331,6 +331,14 @@ def ler_html(conteudo: bytes, semestre: str, codigo_curso: str, coletado_em: str
                     f" esperado {COLUNAS_TURMA}"
                 )
             atual["turmas"].append(_turma(ln, atual["codigo"]))
+        elif atual is not None or len(ln) == COLUNAS_TURMA:
+            # Depois do cabeçalho da página só existem as três linhas acima. Se o Portal
+            # trocar a classe de uma delas, a turma sumiria calada.
+            raise ErroLeitura(
+                f"linha não reconhecida (classe {primeira.classe!r}, {len(ln)} colunas)"
+                f" depois de {atual['codigo'] if atual else 'nenhuma disciplina'}:"
+                f" {primeira.texto()[:60]!r}"
+            )
 
     # Página sem disciplina é legítima. Curso sem turma no semestre vira lista vazia
     # (desenho da TASK-80, §6.1). O título já foi conferido acima, então uma página de
@@ -357,6 +365,11 @@ def ler_html(conteudo: bytes, semestre: str, codigo_curso: str, coletado_em: str
 RE_DATA_RODADA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
+def _nome_comparavel(nome: str) -> str:
+    """'0236 - Sist De Informação' e 'SIST DE INFORMAÇÃO' viram o mesmo texto."""
+    return _limpar(re.sub(r"^\s*\d+\s*-\s*", "", nome)).casefold()
+
+
 def _cursos_da_rodada(rodada: Path) -> tuple[list[dict], list[str]]:
     caminho = rodada / "cursos.json"
     try:
@@ -372,17 +385,23 @@ def _cursos_da_rodada(rodada: Path) -> tuple[list[dict], list[str]]:
             erros.append(f"cursos.json com item sem código: {item!r}")
         elif codigo in vistos:
             erros.append(f"cursos.json repete o curso {codigo}")
+        elif not _nome_comparavel(str(item.get("nome") or "")):
+            erros.append(f"cursos.json com o curso {codigo} sem nome")
         vistos.add(codigo)
     return cursos, erros
 
 
-def publicar_rodada(rodada: Path, semestre: str, destino: Path) -> list[str]:
+def publicar_rodada(
+    rodada: Path, semestre: str, destino: Path, avisos: list[str] | None = None
+) -> list[str]:
     """Converte, valida e publica uma rodada de coleta inteira, ou nada.
 
     `rodada` é a pasta `<AAAA-MM-DD>` com `cursos.json` e um `<código>.html` por curso.
     Com a lista de erros vazia, `destino` passa a ter exatamente os `<código>.json`, o
     `cursos.json` copiado e o `indice.json`. Com qualquer erro, `destino` fica intacto.
     Tudo é gerado numa pasta temporária ao lado de `destino` e só troca no fim.
+    O nome do curso no título de cada página precisa ser o do combo em `cursos.json`.
+    Se `avisos` vier, recebe as divergências entre cursos achadas ao montar o índice.
     """
     # Importados aqui porque validate_turmas_html importa este módulo.
     from gerar_indice_campus import gerar_indice, gravar_json
@@ -411,6 +430,10 @@ def publicar_rodada(rodada: Path, semestre: str, destino: Path) -> list[str]:
         except ErroLeitura as e:
             erros.append(f"curso {codigo}: {e}")
             continue
+        if _nome_comparavel(dados["curso"]) != _nome_comparavel(item["nome"]):
+            erros.append(
+                f"curso {codigo}: a página é de {dados['curso']!r} e o combo diz {item['nome']!r}"
+            )
         erros += [f"curso {codigo}: estrutura: {e}" for e in validar_estrutura(dados)[0]]
         erros += [
             f"curso {codigo}: cobertura: {e}"
@@ -421,7 +444,9 @@ def publicar_rodada(rodada: Path, semestre: str, destino: Path) -> list[str]:
     if erros:
         return erros
 
-    indice, _ = gerar_indice(ofertas, semestre, coletado_em)
+    indice, avisos_indice = gerar_indice(ofertas, semestre, coletado_em)
+    if avisos is not None:
+        avisos += avisos_indice
     destino.parent.mkdir(parents=True, exist_ok=True)
     temporaria = Path(tempfile.mkdtemp(prefix=f".{destino.name}-novo-", dir=destino.parent))
     antiga = destino.parent / f".{destino.name}-antigo"
@@ -459,7 +484,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     destino = args.destino or RAIZ_REPO / "data" / "ofertas" / "curitiba" / args.semestre
-    erros = publicar_rodada(args.rodada, args.semestre, destino)
+    avisos: list[str] = []
+    erros = publicar_rodada(args.rodada, args.semestre, destino, avisos)
     if not erros:
         for arq in sorted(destino.glob("*.json")):
             if arq.name in ("cursos.json", "indice.json"):
@@ -470,6 +496,9 @@ def main(argv: list[str] | None = None) -> int:
             horarios = sum(len(t["horarios"]) for d in disc for t in d["turmas"])
             print(f"{arq.stem}: {len(disc)} disciplinas, {turmas} turmas, {horarios} horários")
         print(f"publicado em: {destino}")
+        print(f"avisos: {len(avisos)}")
+        for a in avisos:
+            print("  ~", a)
     print(f"ERROS: {len(erros)}")
     for e in erros:
         print("  !!", e)

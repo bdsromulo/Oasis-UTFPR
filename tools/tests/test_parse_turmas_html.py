@@ -116,3 +116,17 @@ def test_curso_sem_turma_vira_lista_vazia():
 def test_decodificar_usa_charset_e_cai_em_iso():
     assert decodificar('<meta charset="utf-8">ção'.encode("utf-8")).endswith("ção")
     assert decodificar("<p>ção</p>".encode("iso-8859-1")) == "<p>ção</p>"
+
+
+def test_linha_de_turma_com_outra_classe_recusa():
+    html = FIX.read_bytes().replace(b'<tr><td class="sl">S73', b'<tr><td class="sl2">S73', 1)
+    assert html != FIX.read_bytes()
+    with pytest.raises(ErroLeitura, match="sl2"):
+        ler_html(html, "2026-2", "236", "2026-12-18")
+
+
+def test_primeiro_cabecalho_com_outra_classe_recusa():
+    html = FIX.read_bytes().replace(b'<td class="t" colspan="11"', b'<td class="t2" colspan="11"', 1)
+    assert html != FIX.read_bytes()
+    with pytest.raises(ErroLeitura):
+        ler_html(html, "2026-2", "236", "2026-12-18")

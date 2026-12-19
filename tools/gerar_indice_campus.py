@@ -9,7 +9,7 @@ Lê os ``<código do curso>.json`` da pasta (saída de ``parse_turmas_html.py``)
 
     {"semestre", "coletado_em", "disciplinas": [{"codigo", "nome",
       "aulas_semanais_presenciais", "aulas_semanais_assincronas",
-      "horas_semestrais_extensionistas", "cursos": [...], "turmas": [...]}]}
+      "horas_semestrais_extensionistas", "carga_horaria", "cursos": [...], "turmas": [...]}]}
 
 A mesma disciplina aparece na relação de vários cursos. O índice junta tudo numa
 linha, com os cursos em que ela aparece e as turmas sem repetição. É o que a tela de
@@ -19,6 +19,8 @@ cada curso.
 Quando a mesma disciplina vem com nome ou aulas diferentes em cursos diferentes, o
 índice fica com o valor do menor código de curso (comparado como número) e a
 divergência vira aviso com os dois valores.
+
+``carga_horaria`` é calculada, e não lida da fonte. Ver ``carga_horaria``.
 """
 from __future__ import annotations
 
@@ -39,22 +41,59 @@ def _ordem_curso(codigo: str):
     return (0, int(codigo), codigo) if codigo.isdigit() else (1, 0, codigo)
 
 
+def carga_horaria(presenciais, assincronas, turmas: list[dict]) -> int | float | None:
+    """Carga total em horas, 15 por aula semanal. ``None`` quando o cabeçalho não traz aulas.
+
+    Em muitas disciplinas o Portal desconta as assíncronas duas vezes. ELN8CB sai como
+    "2 presenciais, 1 assíncrona", tem 3 horários por semana e vale 60h. O sinal do
+    desconto em dobro é o número negativo ou a turma com tantos horários quanto a soma
+    publicada. Nesses casos as presenciais de verdade são a soma, e a carga leva as
+    assíncronas mais uma vez. A conta usa a turma com menos horários, porque turma
+    dividida imprime horários a mais, e deixa de fora as salas D-PT (aula online).
+
+    Conferida em 19/12/2026 com a carga das matrizes do Oásis e de ``eletivas.json``
+    nos quatro semestres. Acerta 161 de 168 disciplinas com assíncrona. Erra GEE73F,
+    GEE74F (2025/1) e ELT75E (2025/2 e 2026/1), cuja carga vem da matriz no app.
+    A mesma regra está em ``src/domain/motor/aulasOferta.ts``.
+    """
+    p, a = presenciais or 0, assincronas or 0
+    soma = p + a
+    por_turma = [
+        len({
+            (h["dia"], h["turno"], h["aula"])
+            for h in t.get("horarios", [])
+            if not (h.get("sala") or "").startswith("D-PT")
+        })
+        for t in turmas
+    ]
+    com_horario = [n for n in por_turma if n]
+    em_dobro = p < 0 or (com_horario and abs(min(com_horario) - soma) < 0.02)
+    aulas = max(0, soma) + a if em_dobro else soma
+    if aulas <= 0:
+        return None
+    horas = round(aulas * 15, 2)
+    return int(horas) if horas == int(horas) else horas
+
+
 def gerar_indice(
     ofertas: dict[str, dict], semestre: str, coletado_em: str
 ) -> tuple[dict, list[str]]:
     """Junta as ofertas dos cursos (chave é o código do curso no Portal)."""
     avisos: list[str] = []
     linhas: dict[str, dict] = {}
+    turmas: dict[str, list[dict]] = {}
     origem: dict[str, dict[str, str]] = {}  # disciplina -> campo -> curso do valor atual
 
     for curso in sorted(ofertas, key=_ordem_curso):
         for disc in ofertas[curso].get("disciplinas", []):
             codigo = disc["codigo"]
+            turmas.setdefault(codigo, []).extend(disc.get("turmas", []))
             linha = linhas.get(codigo)
             if linha is None:
                 linhas[codigo] = {
                     "codigo": codigo,
                     **{campo: disc.get(campo) for campo in CAMPOS},
+                    "carga_horaria": None,
                     "cursos": {curso},
                     "turmas": {t["codigo"] for t in disc.get("turmas", [])},
                 }
@@ -72,6 +111,9 @@ def gerar_indice(
     disciplinas = []
     for codigo in sorted(linhas):
         linha = linhas[codigo]
+        linha["carga_horaria"] = carga_horaria(
+            linha["aulas_semanais_presenciais"], linha["aulas_semanais_assincronas"], turmas[codigo]
+        )
         linha["cursos"] = sorted(linha["cursos"], key=_ordem_curso)
         linha["turmas"] = sorted(linha["turmas"])
         disciplinas.append(linha)

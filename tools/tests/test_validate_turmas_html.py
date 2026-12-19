@@ -22,6 +22,15 @@ def test_turma_perdida_e_erro():
     assert any("turma" in e for e in conferir_cobertura(TEXTO, d))
 
 
+def test_cobertura_conta_linha_de_turma_com_outra_classe():
+    # A contagem crua não pode depender da mesma classe que o leitor usa.
+    texto = TEXTO.replace('<tr><td class="sl">S73', '<tr><td class="sl2">S73', 1)
+    assert texto != TEXTO
+    d = copy.deepcopy(DADOS)
+    d["disciplinas"][0]["turmas"].pop(0)
+    assert any("S73" in e for e in conferir_cobertura(texto, d))
+
+
 def test_disciplina_perdida_e_erro():
     d = copy.deepcopy(DADOS)
     d["disciplinas"].pop()

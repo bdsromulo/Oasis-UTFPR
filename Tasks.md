@@ -950,6 +950,14 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Correção (19/12/2026).** A fronteira passou para 378 e as quatro ofertas saíram de novo dos mesmos PDFs de agosto. Só mudaram os nomes, a sala e o campo `_hor_lixo`. Controle e Automação e Design usam outro perfil, que está certo em 360. A regra R11 de `validate_turmas.py` e `tests/prioridade-oferta.test.ts` impedem a volta.
   - **Pendência.** Promover à produção. Está na `main` do sandbox desde 19/12/2026, no merge `e258f0e`.
 
+- **BUG-11 — Carga errada em disciplina com aula assíncrona e lacunas no validador da coleta:**
+  - **Sintoma.** Disciplina fora da matriz com aula assíncrona saía com carga a menos. ELN8CB aparecia com 45h e vale 60h. Na sugestão de grade, as assíncronas nem entravam na conta.
+  - **Causa.** O Portal desconta as assíncronas duas vezes em muitas disciplinas. O app só corrigia quando o resultado ficava negativo.
+  - **Correção (19/12/2026, branch `bug-carga-e-validador-turmas`).** `corrigirAulas` (`src/domain/motor/aulasOferta.ts`) também corrige quando a turma tem tantos horários quanto a soma publicada. As 46 disciplinas da 978 com assíncrona em 2026/2 fecham com a matriz, e antes eram 10. `cargaPelasAulas` virou a conta única da carga fora da matriz. O `indice.json` dos quatro semestres ganhou `carga_horaria`, pela mesma regra.
+  - **Medido na base do câmpus.** A regra acerta 161 de 168 disciplinas com carga conhecida, e a antiga acertava 27. Erram GEE73F nos quatro semestres, GEE74F em 2025/1 e ELT75E em 2025/2 e 2026/1. No app a carga dessas vem da matriz. `carga_horaria` fica nula em 11 a 13 disciplinas por semestre, que vêm sem aulas no cabeçalho.
+  - **Validador.** Linha com classe desconhecida agora é erro de leitura, e a cobertura conta a linha de turma sem depender da classe. Página com nome de curso diferente do combo bloqueia a rodada. As divergências entre cursos aparecem no resumo da publicação. As quatro rodadas foram refeitas com 0 erros e saíram iguais ao publicado, fora o campo novo.
+  - **Pendência.** Integrar ao sandbox e promover à produção. A eletiva presumida continua somando 0h até o app ler o índice (segunda etapa da TASK-80).
+
 ### Em Andamento
 *(nenhuma no momento)*
 

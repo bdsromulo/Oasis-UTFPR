@@ -247,7 +247,7 @@ function carregarGrupo(grupo: GrupoOferta): Promise<void> {
   if (andamento) return andamento;
   const promessa = CARREGADORES[grupo]()
     .then((ofertas) => {
-      // A fonte de 2026/2 da 978 publica aulas presenciais negativas (R8).
+      // A fonte desconta as aulas assíncronas em dobro em várias disciplinas (R8).
       for (const oferta of Object.values(ofertas)) corrigirOferta(oferta);
       // Muta o objeto que os cursos já têm, em vez de trocar a referência:
       // quem guardou `curso.ofertas` passa a ver os dados reais.

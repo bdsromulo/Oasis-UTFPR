@@ -1,3 +1,4 @@
+import { cargaPelasAulas } from "../../domain/motor/aulasOferta";
 import { useMemo, useState } from "react";
 import type { Matriz, OfertaSemestre, PerfilAluno, SelecaoTurma } from "../../domain/tipos";
 import { gerarSugestaoGrade, type OpcoesSugestaoGrade } from "../../domain/motor/grade-magica";
@@ -254,7 +255,7 @@ export function ModalSugestaoGrade({
           (acc, item) => {
             const dm = matriz?.disciplinas.find((x) => x.codigo === item.codDisciplina);
             const dOf = oferta.disciplinas.find((x) => x.codigo === item.codDisciplina);
-            return acc + (dm ? dm.horas.total : ((dOf?.aulas_semanais_presenciais || 4) * 15));
+            return acc + (dm ? dm.horas.total : (cargaPelasAulas(dOf) ?? 60));
           },
           0,
         );
