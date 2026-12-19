@@ -45,14 +45,14 @@ const SLOTS: [string, number][] = [
 // Mesma paleta de tons baixos da grade completa (Grade.tsx), num tom acima
 // porque aqui cada casa tem 14px e precisa aparecer contra o fundo zinc.
 export const CORES_GRADE = [
-  "bg-sky-300 text-sky-950 dark:bg-sky-700",
-  "bg-emerald-300 text-emerald-950 dark:bg-emerald-700",
-  "bg-rose-300 text-rose-950 dark:bg-rose-700",
-  "bg-indigo-300 text-indigo-950 dark:bg-indigo-700",
-  "bg-orange-300 text-orange-950 dark:bg-orange-700",
-  "bg-teal-300 text-teal-950 dark:bg-teal-700",
-  "bg-stone-400 text-stone-950 dark:bg-stone-600",
-  "bg-fuchsia-300 text-fuchsia-950 dark:bg-fuchsia-700",
+  "bg-sky-300 text-sky-950 dark:bg-sky-700 dark:text-sky-50",
+  "bg-emerald-300 text-emerald-950 dark:bg-emerald-700 dark:text-emerald-50",
+  "bg-rose-300 text-rose-950 dark:bg-rose-700 dark:text-rose-50",
+  "bg-indigo-300 text-indigo-950 dark:bg-indigo-700 dark:text-indigo-50",
+  "bg-orange-300 text-orange-950 dark:bg-orange-700 dark:text-orange-50",
+  "bg-teal-300 text-teal-950 dark:bg-teal-700 dark:text-teal-50",
+  "bg-stone-400 text-stone-950 dark:bg-stone-600 dark:text-stone-50",
+  "bg-fuchsia-300 text-fuchsia-950 dark:bg-fuchsia-700 dark:text-fuchsia-50",
 ];
 
 /**
@@ -593,13 +593,13 @@ export function MiniGrade(props: {
                                     >
                                       <div className="font-mono text-[11px] font-bold tracking-tight flex items-center justify-between">
                                         <span>{ocup.codigo}</span>
-                                        <span className="opacity-80">{ocup.turma}</span>
+                                        <span>{ocup.turma}</span>
                                       </div>
                                       <div className="font-display text-xs font-bold leading-tight mt-0.5 line-clamp-2">
                                         {nomeLegivel(ocup.nome)}
                                       </div>
                                       {ocup.sede && (
-                                        <div className="mt-1 text-[10px] font-semibold opacity-90 flex items-center gap-0.5">
+                                        <div className="mt-1 text-[10px] font-semibold flex items-center gap-0.5">
                                           {ocup.sede === ROTULO_ONLINE ? <EtiquetaOnline fonte={oferta.fonte} classe="font-semibold" /> : <span><IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> {ocup.sede}</span>}
                                         </div>
                                       )}
