@@ -595,6 +595,15 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 #### Demais pendentes
 
+- **TASK-98 — Mostrar de onde veio cada classificação feita por regra:**
+  - **Registrado em 19/12/2026, a pedido do dono.** Status Pendente, sem implementação ainda.
+  - **O que é.** Quando o Oásis classifica uma turma por regra, a etiqueta ganha um tooltip que diz a origem. O caso que motivou é o "Online" da TASK-91, deduzido da sala D-PTO.
+  - **Por quê.** Quem for validar a informação consegue ver de onde ela saiu e conferir na fonte.
+  - **Dois tipos de origem.** (1) A informação está escrita em Turmas Abertas, com texto como "Consta assim em Turmas Abertas". (2) O Oásis deduziu por regra, com o sinal usado, como "A sala no sistema é D-PTO". Os textos finais ficam para a implementação.
+  - **Onde começar.** `src/domain/motor/modalidade.ts` (Online e híbrida) e `src/domain/motor/semHorario.ts` (Assíncrona, Sem aula fixa e Horário não informado). O segundo já tem `EXPLICACAO_SEM_HORARIO`, que explica o efeito na grade e ainda não diz a origem. O texto da origem deve sair do domínio, junto da regra, para as telas não divergirem.
+  - **Cuidados.** A origem precisa abrir também no toque e no teclado, porque tooltip só de mouse não serve no celular. Seguir `docs/GUIA-INTERFACE.md`.
+  - **Relação.** A TASK-77 devolve a categoria da turma com o motivo, e o mesmo tooltip pode mostrar esse motivo.
+
 - **TASK-95 — Aposentar o layout Grade na Hora:**
   - **Registrado em 18/12/2026, a pedido do dono.** Não é para executar agora. É uma decisão de rumo.
   - **Por quê.** O layout Grade na Hora da aba Matérias Abertas teve pouca adesão e já não é o padrão. O dono acha que ele não precisa mais ser mantido como está e pode ser removido.
