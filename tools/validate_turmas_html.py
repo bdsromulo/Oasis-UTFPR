@@ -17,6 +17,10 @@ Três conferências:
    do mesmo retrato. As diferenças são impressas para investigação e não contam
    como erro, porque o PDF tem defeitos conhecidos (corta nomes de professor e de
    curso, perde a segunda sala de turma dividida e repete horário por professor).
+   Na conferência de 19/12/2026 a BSI deu 10 diferenças e a 978 nenhuma. As 10 vêm da
+   fronteira da coluna Prioridade do perfil largo do PDF (x=360), que joga o fim do
+   nome do curso na coluna de horário. O ``9`` de "Lic Fisica 9" chegou a virar a sala
+   CE-9208. Relatório em ``docs/pesquisa/conferencia-turmas-html.md``.
 
 Tolerância das aulas do cabeçalho. ``parse_turmas_pdf.py`` arredonda para duas casas
 (CSX41 traz 1,7333... e o PDF grava 1.73), então a conferência aceita diferença de

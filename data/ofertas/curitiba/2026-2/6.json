@@ -1,0 +1,4785 @@
+{
+ "curso": "ENG. PROD. CIVIL",
+ "codigo_curso": "6",
+ "semestre": "2026-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-19T13:02:16",
+ "coletado_em": "2026-12-19",
+ "disciplinas": [
+  {
+   "codigo": "COE70A",
+   "nome": "Comunicação Oral E Escrita",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "E11",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Sist. Telec."
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng De Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jamea Cristina Batista Silva Franklin",
+     "professores": [
+      "Jamea Cristina Batista Silva Franklin"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S21",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maurini De Souza",
+     "professores": [
+      "Maurini De Souza"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S23",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Denise Regina Stacheski",
+     "professores": [
+      "Denise Regina Stacheski"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S25",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CC-206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CC-206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gabriella Hauber Pimentel",
+     "professores": [
+      "Gabriella Hauber Pimentel"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S55",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cora Catalina Gaete Quinteros",
+     "professores": [
+      "Cora Catalina Gaete Quinteros"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "MAT7C1",
+   "nome": "Cálculo Diferencial E Integral 1",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S11",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Priscila Savulski Ferreira De Miranda",
+     "professores": [
+      "Priscila Savulski Ferreira De Miranda"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S15",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Christian Manuel Surco Chuno",
+     "professores": [
+      "Christian Manuel Surco Chuno"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S21",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-207",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andres David Baez Sanchez",
+     "professores": [
+      "Andres David Baez Sanchez"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S23",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Francismar Ferreira Lima",
+     "professores": [
+      "Francismar Ferreira Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S25",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Francismar Ferreira Lima",
+     "professores": [
+      "Francismar Ferreira Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S55",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EK-204",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EK-204",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EK-204",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EK-204",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Paula Olga Gneri",
+     "professores": [
+      "Paula Olga Gneri"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S73",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Christian Manuel Surco Chuno",
+     "professores": [
+      "Christian Manuel Surco Chuno"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Priscila Savulski Ferreira De Miranda",
+     "professores": [
+      "Priscila Savulski Ferreira De Miranda"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT7ED",
+   "nome": "Equações Diferenciais Ordinárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-301",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mateus Bernardes",
+     "professores": [
+      "Mateus Bernardes"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S11",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-208",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Felix Pedro Quispe Gomez",
+     "professores": [
+      "Felix Pedro Quispe Gomez"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S21",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-207",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andres David Baez Sanchez",
+     "professores": [
+      "Andres David Baez Sanchez"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S23",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Felix Pedro Quispe Gomez",
+     "professores": [
+      "Felix Pedro Quispe Gomez"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S25",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-201",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mateus Bernardes",
+     "professores": [
+      "Mateus Bernardes"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S41",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Luiz Pedro Palacio Daniel",
+     "professores": [
+      "Luiz Pedro Palacio Daniel"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S43",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-101",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EL-101",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-101",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EL-101",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Felipe Bertelli",
+     "professores": [
+      "Felipe Bertelli"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 42,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EB-303",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EB-303",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EB-302",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EB-302",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Felipe Bertelli",
+     "professores": [
+      "Felipe Bertelli"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S71",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-301",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Felix Pedro Quispe Gomez",
+     "professores": [
+      "Felix Pedro Quispe Gomez"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Kennedy Martins Pedroso",
+     "professores": [
+      "Kennedy Martins Pedroso"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS7E1",
+   "nome": "Física Experimental 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S11",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristovao Renato Morais Rincoski",
+     "professores": [
+      "Cristovao Renato Morais Rincoski"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S12",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frieda Saicla Barros",
+     "professores": [
+      "Frieda Saicla Barros"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S15",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo Fernandes Da Silva",
+     "professores": [
+      "Ricardo Fernandes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S16",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristovao Renato Morais Rincoski",
+     "professores": [
+      "Cristovao Renato Morais Rincoski"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S21",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo Fernandes Da Silva",
+     "professores": [
+      "Ricardo Fernandes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S23",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frieda Saicla Barros",
+     "professores": [
+      "Frieda Saicla Barros"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S24",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Pedro Zambianchi Junior",
+     "professores": [
+      "Pedro Zambianchi Junior"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S25",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristovao Renato Morais Rincoski",
+     "professores": [
+      "Cristovao Renato Morais Rincoski"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S26",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristovao Renato Morais Rincoski",
+     "professores": [
+      "Cristovao Renato Morais Rincoski"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S41",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EK-020",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EK-020",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Marcia Muller",
+     "professores": [
+      "Marcia Muller"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S42",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EK-020",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EK-020",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Marcia Muller",
+     "professores": [
+      "Marcia Muller"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S43",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EK-020",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EK-020",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Jose Luis Fabris",
+     "professores": [
+      "Jose Luis Fabris"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S44",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EK-020",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EK-020",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Marcia Muller",
+     "professores": [
+      "Marcia Muller"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frieda Saicla Barros",
+     "professores": [
+      "Frieda Saicla Barros"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S52",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristovao Renato Morais Rincoski",
+     "professores": [
+      "Cristovao Renato Morais Rincoski"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S55",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Walmor Cardoso Godoi",
+     "professores": [
+      "Walmor Cardoso Godoi"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S71",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristovao Renato Morais Rincoski",
+     "professores": [
+      "Cristovao Renato Morais Rincoski"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S72",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-137",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-137",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo Fernandes Da Silva",
+     "professores": [
+      "Ricardo Fernandes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "920",
+      "959"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS7F1",
+   "nome": "Física Teórica 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EB-202",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EB-202",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EB-202",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EB-202",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Fabiano Moreno Peres",
+     "professores": [
+      "Fabiano Moreno Peres"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Victor Zamperlini Dos Santos",
+     "professores": [
+      "Joao Victor Zamperlini Dos Santos"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S03",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Keli Fabiana Seidel",
+     "professores": [
+      "Keli Fabiana Seidel"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S11",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Victor Zamperlini Dos Santos",
+     "professores": [
+      "Joao Victor Zamperlini Dos Santos"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S15",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristhiane Goncalves",
+     "professores": [
+      "Cristhiane Goncalves"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S21",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Victor Zamperlini Dos Santos",
+     "professores": [
+      "Joao Victor Zamperlini Dos Santos"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S23",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CN-022",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CN-022",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Keli Fabiana Seidel",
+     "professores": [
+      "Keli Fabiana Seidel"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S25",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristhiane Goncalves",
+     "professores": [
+      "Cristhiane Goncalves"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Fabiano Moreno Peres",
+     "professores": [
+      "Fabiano Moreno Peres"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S55",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EK-105",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EK-105",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-208",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-208",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Fabiano Moreno Peres",
+     "professores": [
+      "Fabiano Moreno Peres"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S67",
+     "enquadramento": "Presencial",
+     "vagas_total": 61,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Química Ambiental"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "EC-205",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "EC-205",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "EC-205",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "EC-205",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Rita Zanlorensi Visneck Costa",
+     "professores": [
+      "Rita Zanlorensi Visneck Costa"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS7F2",
+   "nome": "Física Teórica 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Victor Zamperlini Dos Santos",
+     "professores": [
+      "Joao Victor Zamperlini Dos Santos"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EB-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EB-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EB-210",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EB-210",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Bergerson Van Hallen Vieira Da Silva",
+     "professores": [
+      "Bergerson Van Hallen Vieira Da Silva"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S11",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcos Brown Goncalves",
+     "professores": [
+      "Marcos Brown Goncalves"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S15",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diogenes Borges Vasconcelos",
+     "professores": [
+      "Diogenes Borges Vasconcelos"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S21",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sara Rachel Orsi Moretto",
+     "professores": [
+      "Sara Rachel Orsi Moretto"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S23",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcos Brown Goncalves",
+     "professores": [
+      "Marcos Brown Goncalves"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S25",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-207",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sara Rachel Orsi Moretto",
+     "professores": [
+      "Sara Rachel Orsi Moretto"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S41",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Bergerson Van Hallen Vieira Da Silva",
+     "professores": [
+      "Bergerson Van Hallen Vieira Da Silva"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Bergerson Van Hallen Vieira Da Silva",
+     "professores": [
+      "Bergerson Van Hallen Vieira Da Silva"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S45",
+     "enquadramento": "Presencial",
+     "vagas_total": 45,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Da Produção"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Mecânica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-104",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EL-104",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-101",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EL-101",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Emilson Ribeiro Viana Junior",
+     "professores": [
+      "Emilson Ribeiro Viana Junior"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-301",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo Fernandes Da Silva",
+     "professores": [
+      "Ricardo Fernandes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S55",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcos Brown Goncalves",
+     "professores": [
+      "Marcos Brown Goncalves"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S67",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Química Ambiental"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Emilson Ribeiro Viana Junior",
+     "professores": [
+      "Emilson Ribeiro Viana Junior"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S71",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-208",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael Carvalho Barreto",
+     "professores": [
+      "Rafael Carvalho Barreto"
+     ],
+     "optativa_matrizes": [
+      "959"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS7F3",
+   "nome": "Física Teórica 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S41",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Luciana Rocha Hirsch",
+     "professores": [
+      "Luciana Rocha Hirsch"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S43",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Bergerson Van Hallen Vieira Da Silva",
+     "professores": [
+      "Bergerson Van Hallen Vieira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S45",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Da Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Luciana Rocha Hirsch",
+     "professores": [
+      "Luciana Rocha Hirsch"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "EB-308",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EB-308",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "EB-301",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EB-301",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Luciana Rocha Hirsch",
+     "professores": [
+      "Luciana Rocha Hirsch"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S67",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      },
+      {
+       "ordem": 1,
+       "curso": "Química Ambiental"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "EL-103",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Luciana Rocha Hirsch",
+     "professores": [
+      "Luciana Rocha Hirsch"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S71",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-208",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael Carvalho Barreto",
+     "professores": [
+      "Rafael Carvalho Barreto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT7GA",
+   "nome": "Geometria Analítica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-301",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Aline Cristina Da Rocha",
+     "professores": [
+      "Aline Cristina Da Rocha"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Willian Goulart Gomes Velasco",
+     "professores": [
+      "Willian Goulart Gomes Velasco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S03",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Willian Goulart Gomes Velasco",
+     "professores": [
+      "Willian Goulart Gomes Velasco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-208",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thais Mariane Biembengut Faria",
+     "professores": [
+      "Thais Mariane Biembengut Faria"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GE70H",
+   "nome": "Gestão Financeira",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S71",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CA-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CA-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Armando Rasoto",
+     "professores": [
+      "Armando Rasoto"
+     ],
+     "optativa_matrizes": [
+      "708",
+      "709"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70J",
+   "nome": "Libras",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Téc.Em Multimeios Buti"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leticia Fernandes",
+     "professores": [
+      "Leticia Fernandes"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-305",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rita De Cassia Maestri",
+     "professores": [
+      "Rita De Cassia Maestri"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S03",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CQ-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CQ-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CQ-305",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leticia Fernandes",
+     "professores": [
+      "Leticia Fernandes"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S04",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rita De Cassia Maestri",
+     "professores": [
+      "Rita De Cassia Maestri"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-303",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leticia Fernandes",
+     "professores": [
+      "Leticia Fernandes"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CA-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvia Andreis Witkoski",
+     "professores": [
+      "Silvia Andreis Witkoski"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S85",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvia Andreis Witkoski",
+     "professores": [
+      "Silvia Andreis Witkoski"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ED70U",
+   "nome": "Libras B",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rita De Cassia Maestri",
+     "professores": [
+      "Rita De Cassia Maestri"
+     ],
+     "optativa_matrizes": [
+      "547",
+      "906",
+      "867",
+      "844",
+      "616",
+      "678",
+      "919",
+      "843"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EST70B",
+   "nome": "Noções De Estatística",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "EaD",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "Wesley Bertoli Da Silva",
+     "professores": [
+      "Wesley Bertoli Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S53",
+     "enquadramento": "EaD",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "Wesley Bertoli Da Silva Angelica Maria Tortola Ribeiro",
+     "professores": [
+      "Wesley Bertoli Da Silva",
+      "Angelica Maria Tortola Ribeiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT7AL",
+   "nome": "Álgebra Linear",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Willian Goulart Gomes Velasco",
+     "professores": [
+      "Willian Goulart Gomes Velasco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S11",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Kennedy Martins Pedroso",
+     "professores": [
+      "Kennedy Martins Pedroso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S15",
+     "enquadramento": "Presencial",
+     "vagas_total": 61,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-208",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Patricia Sanez Pacheco",
+     "professores": [
+      "Patricia Sanez Pacheco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S23",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-207",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Kennedy Martins Pedroso",
+     "professores": [
+      "Kennedy Martins Pedroso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S43",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Paula Olga Gneri",
+     "professores": [
+      "Paula Olga Gneri"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Mari Sano",
+     "professores": [
+      "Mari Sano"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S73",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-208",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Patricia Sanez Pacheco",
+     "professores": [
+      "Patricia Sanez Pacheco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

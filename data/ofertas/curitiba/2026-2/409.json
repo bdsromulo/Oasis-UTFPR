@@ -1,0 +1,7883 @@
+{
+ "curso": "LIC FISICA 9",
+ "codigo_curso": "409",
+ "semestre": "2026-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-19T13:04:35",
+ "coletado_em": "2026-12-19",
+ "disciplinas": [
+  {
+   "codigo": "FIS7AG",
+   "nome": "Biofísica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CN-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adilson Camilo De Barros",
+     "professores": [
+      "Adilson Camilo De Barros"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "INF71A",
+   "nome": "Computação 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CB-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CB-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CB-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CB-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvia Amelia Bim",
+     "professores": [
+      "Silvia Amelia Bim"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS74B",
+   "nome": "Computação Para O Ensino De Física",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Angela Emilia De Almeida Coral",
+     "professores": [
+      "Angela Emilia De Almeida Coral"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "COE70A",
+   "nome": "Comunicação Oral E Escrita",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "E11",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Sist. Telec."
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng De Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jamea Cristina Batista Silva Franklin",
+     "professores": [
+      "Jamea Cristina Batista Silva Franklin"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S21",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maurini De Souza",
+     "professores": [
+      "Maurini De Souza"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S23",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Denise Regina Stacheski",
+     "professores": [
+      "Denise Regina Stacheski"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S25",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CC-206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CC-206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gabriella Hauber Pimentel",
+     "professores": [
+      "Gabriella Hauber Pimentel"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S55",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cora Catalina Gaete Quinteros",
+     "professores": [
+      "Cora Catalina Gaete Quinteros"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70F",
+   "nome": "Currículo E Conhecimento Escolar",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Solange Freundel Filvock",
+     "professores": [
+      "Solange Freundel Filvock"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Solange Freundel Filvock",
+     "professores": [
+      "Solange Freundel Filvock"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "MAT7C1",
+   "nome": "Cálculo Diferencial E Integral 1",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S11",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Priscila Savulski Ferreira De Miranda",
+     "professores": [
+      "Priscila Savulski Ferreira De Miranda"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S15",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Christian Manuel Surco Chuno",
+     "professores": [
+      "Christian Manuel Surco Chuno"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S21",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-207",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andres David Baez Sanchez",
+     "professores": [
+      "Andres David Baez Sanchez"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S23",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Francismar Ferreira Lima",
+     "professores": [
+      "Francismar Ferreira Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S25",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Francismar Ferreira Lima",
+     "professores": [
+      "Francismar Ferreira Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S55",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EK-204",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EK-204",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EK-204",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EK-204",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EL-102",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Paula Olga Gneri",
+     "professores": [
+      "Paula Olga Gneri"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S73",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Christian Manuel Surco Chuno",
+     "professores": [
+      "Christian Manuel Surco Chuno"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Priscila Savulski Ferreira De Miranda",
+     "professores": [
+      "Priscila Savulski Ferreira De Miranda"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT7C2",
+   "nome": "Cálculo Diferencial E Integral 2",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-301",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adriano Verderio",
+     "professores": [
+      "Adriano Verderio"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S21",
+     "enquadramento": "Presencial",
+     "vagas_total": 59,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Luis Goncalves",
+     "professores": [
+      "Joao Luis Goncalves"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S25",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roy Wilhelm Probst",
+     "professores": [
+      "Roy Wilhelm Probst"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S43",
+     "enquadramento": "Presencial",
+     "vagas_total": 58,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Mari Sano",
+     "professores": [
+      "Mari Sano"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 59,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Luiz Pedro Palacio Daniel",
+     "professores": [
+      "Luiz Pedro Palacio Daniel"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S71",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-208",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Inacio Andruski Guimaraes",
+     "professores": [
+      "Inacio Andruski Guimaraes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Inacio Andruski Guimaraes Ana Cristina Correa Munaretto",
+     "professores": [
+      "Inacio Andruski Guimaraes",
+      "Ana Cristina Correa Munaretto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT7N1",
+   "nome": "Cálculo Numérico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S41",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Luiz Pedro Palacio Daniel",
+     "professores": [
+      "Luiz Pedro Palacio Daniel"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "959",
+      "962"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70E",
+   "nome": "Didática",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S65",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EB-210",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EB-210",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EB-210",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Lauro Rafael Cruz",
+     "professores": [
+      "Lauro Rafael Cruz"
+     ],
+     "optativa_matrizes": [
+      "982",
+      "985",
+      "945",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-304",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Carlos Pereira De Moraes",
+     "professores": [
+      "Joao Carlos Pereira De Moraes"
+     ],
+     "optativa_matrizes": [
+      "982",
+      "985",
+      "945",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CA-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CA-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CA-101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lauro Rafael Cruz",
+     "professores": [
+      "Lauro Rafael Cruz"
+     ],
+     "optativa_matrizes": [
+      "982",
+      "985",
+      "945",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S91",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lauro Rafael Cruz",
+     "professores": [
+      "Lauro Rafael Cruz"
+     ],
+     "optativa_matrizes": [
+      "982",
+      "985",
+      "945",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70I",
+   "nome": "Educação Especial E Processos Inclusivos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Téc.Em Multimeios Buti"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CA-103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CA-103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CA-103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Solange Freundel Filvock",
+     "professores": [
+      "Solange Freundel Filvock"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "976",
+      "920",
+      "970",
+      "973",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marta Rejane Proenca Filietaz",
+     "professores": [
+      "Marta Rejane Proenca Filietaz"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "976",
+      "920",
+      "970",
+      "973",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S85",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CA-103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CA-103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CA-103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Solange Freundel Filvock",
+     "professores": [
+      "Solange Freundel Filvock"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "976",
+      "920",
+      "970",
+      "973",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S91",
+     "enquadramento": "Presencial",
+     "vagas_total": 45,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "CE-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "CE-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Solange Freundel Filvock",
+     "professores": [
+      "Solange Freundel Filvock"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "976",
+      "920",
+      "970",
+      "973",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS76A",
+   "nome": "Eletricidade E Magnetismo",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CA-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CA-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcos Antonio Florczak",
+     "professores": [
+      "Marcos Antonio Florczak"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS75G",
+   "nome": "Estágio Curricular Obrigatório 1",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CN-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Angela Emilia De Almeida Coral",
+     "professores": [
+      "Angela Emilia De Almeida Coral"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS76G",
+   "nome": "Estágio Curricular Obrigatório 2",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CN-109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leandro De Oliveira Rabelo",
+     "professores": [
+      "Leandro De Oliveira Rabelo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS77G",
+   "nome": "Estágio Curricular Obrigatório 3",
+   "aulas_semanais_presenciais": 9,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CN-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CN-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CN-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CN-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CN-102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Noemi Sutil",
+     "professores": [
+      "Noemi Sutil"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS78G",
+   "nome": "Estágio Curricular Obrigatório 4",
+   "aulas_semanais_presenciais": 8,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CN-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silmara Alessi Guebur Roehrig",
+     "professores": [
+      "Silmara Alessi Guebur Roehrig"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7FA",
+   "nome": "Filosofia Da Ciência E Da Tecnologia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S63",
+     "enquadramento": "Presencial",
+     "vagas_total": 47,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Administração"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alex Calazans",
+     "professores": [
+      "Alex Calazans"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S71",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Veronica Ferreira Bahr Calazans",
+     "professores": [
+      "Veronica Ferreira Bahr Calazans"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S73",
+     "enquadramento": "Presencial",
+     "vagas_total": 45,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alex Calazans",
+     "professores": [
+      "Alex Calazans"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 47,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Luiz Miotto",
+     "professores": [
+      "Marcio Luiz Miotto"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS71B",
+   "nome": "Filosofia E História Da Física Clássica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-022",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CN-022",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-022",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CN-022",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adilson Camilo De Barros",
+     "professores": [
+      "Adilson Camilo De Barros"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS79D",
+   "nome": "Filosofia E História Da Física Moderna",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Nestor Cortez Saavedra Filho",
+     "professores": [
+      "Nestor Cortez Saavedra Filho"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS75A",
+   "nome": "Fluidos E Termodinâmica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CA-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diogenes Borges Vasconcelos",
+     "professores": [
+      "Diogenes Borges Vasconcelos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70C",
+   "nome": "Fundamentos Sociológicos Da Educação",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-022",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-022",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-022",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lauro Rafael Cruz",
+     "professores": [
+      "Lauro Rafael Cruz"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "976",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS77B",
+   "nome": "Física E Tecnologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silmara Alessi Guebur Roehrig",
+     "professores": [
+      "Silmara Alessi Guebur Roehrig"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS79B",
+   "nome": "Física Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "E01",
+     "enquadramento": "Presencial",
+     "vagas_total": 2,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "Diogenes Borges Vasconcelos",
+     "professores": [
+      "Diogenes Borges Vasconcelos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS74D",
+   "nome": "Física Matemática 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CA-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adilson Camilo De Barros",
+     "professores": [
+      "Adilson Camilo De Barros"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS75D",
+   "nome": "Física Matemática 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marlos De Oliveira Ribas",
+     "professores": [
+      "Marlos De Oliveira Ribas"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS78A",
+   "nome": "Física Moderna",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CC-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CC-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CC-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ilda Abe",
+     "professores": [
+      "Ilda Abe"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS71A",
+   "nome": "Física Na Educação Básica 1",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jorge Alberto Lenz",
+     "professores": [
+      "Jorge Alberto Lenz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS72A",
+   "nome": "Física Na Educação Básica 2",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo Canute Kamikawachi",
+     "professores": [
+      "Ricardo Canute Kamikawachi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT7GA",
+   "nome": "Geometria Analítica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-301",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Aline Cristina Da Rocha",
+     "professores": [
+      "Aline Cristina Da Rocha"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Willian Goulart Gomes Velasco",
+     "professores": [
+      "Willian Goulart Gomes Velasco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S03",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Willian Goulart Gomes Velasco",
+     "professores": [
+      "Willian Goulart Gomes Velasco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-208",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thais Mariane Biembengut Faria",
+     "professores": [
+      "Thais Mariane Biembengut Faria"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70G",
+   "nome": "Gestão Escolar",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CA-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CA-102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lauro Rafael Cruz",
+     "professores": [
+      "Lauro Rafael Cruz"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CA-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CA-102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Oseias Santos De Oliveira",
+     "professores": [
+      "Oseias Santos De Oliveira"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S85",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CA-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CA-102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Oseias Santos De Oliveira",
+     "professores": [
+      "Oseias Santos De Oliveira"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70A",
+   "nome": "História Da Profissão Docente",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CA-103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CA-103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Zinara Marcet De Andrade",
+     "professores": [
+      "Zinara Marcet De Andrade"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Zinara Marcet De Andrade",
+     "professores": [
+      "Zinara Marcet De Andrade"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S85",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CA-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Zinara Marcet De Andrade",
+     "professores": [
+      "Zinara Marcet De Andrade"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S91",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CC-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "CC-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Solange Freundel Filvock",
+     "professores": [
+      "Solange Freundel Filvock"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7HA",
+   "nome": "História Da Técnica E Da Tecnologia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Química Ambiental"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Maria Jose Menezes Lourega Belli",
+     "professores": [
+      "Maria Jose Menezes Lourega Belli"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "983",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "967",
+      "982",
+      "981",
+      "968",
+      "985",
+      "961",
+      "962",
+      "970",
+      "972",
+      "974",
+      "980",
+      "973"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S03",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gilson Leandro Queluz Elena Camargo Shizuno",
+     "professores": [
+      "Gilson Leandro Queluz",
+      "Elena Camargo Shizuno"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "983",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "967",
+      "982",
+      "981",
+      "968",
+      "985",
+      "961",
+      "962",
+      "970",
+      "972",
+      "974",
+      "980",
+      "973"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S73",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-302",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gilson Leandro Queluz Elena Camargo Shizuno",
+     "professores": [
+      "Gilson Leandro Queluz",
+      "Elena Camargo Shizuno"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "983",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "967",
+      "982",
+      "981",
+      "968",
+      "985",
+      "961",
+      "962",
+      "970",
+      "972",
+      "974",
+      "980",
+      "973"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS75B",
+   "nome": "Introdução À Astronomia E À Astrofísica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Felipe Braga Ribas",
+     "professores": [
+      "Felipe Braga Ribas"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS77C",
+   "nome": "Laboratório De Eletricidade E Magnetismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-136",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-136",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo Canute Kamikawachi",
+     "professores": [
+      "Ricardo Canute Kamikawachi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS76C",
+   "nome": "Laboratório De Fluidos E Termodinâmica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-133",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-133",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Muller",
+     "professores": [
+      "Marcia Muller"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS79C",
+   "nome": "Laboratório De Física Moderna",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-120",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CN-120",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jorge Alberto Lenz",
+     "professores": [
+      "Jorge Alberto Lenz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS74C",
+   "nome": "Laboratório De Mecânica Newtoniana",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CN-133",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CN-133",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jorge Alberto Lenz",
+     "professores": [
+      "Jorge Alberto Lenz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS75C",
+   "nome": "Laboratório De Oscilações, Ondas E Acústica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-133",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-133",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jorge Alberto Lenz",
+     "professores": [
+      "Jorge Alberto Lenz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS78C",
+   "nome": "Laboratório De Ótica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "E01",
+     "enquadramento": "Presencial",
+     "vagas_total": 1,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "Jose Luis Fabris",
+     "professores": [
+      "Jose Luis Fabris"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-136",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-136",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Luis Fabris",
+     "professores": [
+      "Jose Luis Fabris"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70J",
+   "nome": "Libras",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Téc.Em Multimeios Buti"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leticia Fernandes",
+     "professores": [
+      "Leticia Fernandes"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-305",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rita De Cassia Maestri",
+     "professores": [
+      "Rita De Cassia Maestri"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S03",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CQ-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CQ-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CQ-305",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leticia Fernandes",
+     "professores": [
+      "Leticia Fernandes"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S04",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rita De Cassia Maestri",
+     "professores": [
+      "Rita De Cassia Maestri"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-303",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leticia Fernandes",
+     "professores": [
+      "Leticia Fernandes"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CA-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvia Andreis Witkoski",
+     "professores": [
+      "Silvia Andreis Witkoski"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S85",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvia Andreis Witkoski",
+     "professores": [
+      "Silvia Andreis Witkoski"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS76B",
+   "nome": "Mecânica Analítica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diogenes Borges Vasconcelos",
+     "professores": [
+      "Diogenes Borges Vasconcelos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS73A",
+   "nome": "Mecânica Newtoniana",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alvaro Emilio Leite",
+     "professores": [
+      "Alvaro Emilio Leite"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS79A",
+   "nome": "Mecânica Quântica",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-306",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marlos De Oliveira Ribas",
+     "professores": [
+      "Marlos De Oliveira Ribas"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS73C",
+   "nome": "Metodologia Do Ensino De Física",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "E01",
+     "enquadramento": "Presencial",
+     "vagas_total": 3,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "Alisson Antonio De Oliveira",
+     "professores": [
+      "Alisson Antonio De Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alisson Antonio Martins",
+     "professores": [
+      "Alisson Antonio Martins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS74A",
+   "nome": "Oscilações, Ondas E Acústica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ilda Abe",
+     "professores": [
+      "Ilda Abe"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70B",
+   "nome": "Pesquisa Em Educação",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CA-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Flavia Dias De Souza",
+     "professores": [
+      "Flavia Dias De Souza"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Solange Freundel Filvock",
+     "professores": [
+      "Solange Freundel Filvock"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S91",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Solange Freundel Filvock",
+     "professores": [
+      "Solange Freundel Filvock"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS77D",
+   "nome": "Pesquisa Em Ensino De Física",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alisson Antonio Martins",
+     "professores": [
+      "Alisson Antonio Martins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70H",
+   "nome": "Política Educacional",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Oseias Santos De Oliveira",
+     "professores": [
+      "Oseias Santos De Oliveira"
+     ],
+     "optativa_matrizes": [
+      "982",
+      "985",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S65",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EB-309",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EB-309",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Silvana Stremel Leite",
+     "professores": [
+      "Silvana Stremel Leite"
+     ],
+     "optativa_matrizes": [
+      "982",
+      "985",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Stremel Leite",
+     "professores": [
+      "Silvana Stremel Leite"
+     ],
+     "optativa_matrizes": [
+      "982",
+      "985",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Oseias Santos De Oliveira",
+     "professores": [
+      "Oseias Santos De Oliveira"
+     ],
+     "optativa_matrizes": [
+      "982",
+      "985",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S85",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lauro Rafael Cruz",
+     "professores": [
+      "Lauro Rafael Cruz"
+     ],
+     "optativa_matrizes": [
+      "982",
+      "985",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S91",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lauro Rafael Cruz",
+     "professores": [
+      "Lauro Rafael Cruz"
+     ],
+     "optativa_matrizes": [
+      "982",
+      "985",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7SF",
+   "nome": "Política, Instituições E Cidadania No Paraná",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Monica Helena Harrich Da Silva",
+     "professores": [
+      "Monica Helena Harrich Da Silva"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "973",
+      "983",
+      "957",
+      "978",
+      "979",
+      "960",
+      "982",
+      "985",
+      "962",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7XE",
+   "nome": "Políticas Públicas",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Jose Menezes Lourega Belli",
+     "professores": [
+      "Maria Jose Menezes Lourega Belli"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "948",
+      "983",
+      "957",
+      "972",
+      "978",
+      "979",
+      "960",
+      "982",
+      "945",
+      "961",
+      "962",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7XC",
+   "nome": "Presença Africana No Brasil",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-302",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andrea Maila Voss",
+     "professores": [
+      "Andrea Maila Voss"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "983",
+      "957",
+      "976",
+      "978",
+      "979",
+      "960",
+      "920",
+      "968",
+      "985",
+      "945",
+      "959",
+      "962",
+      "974",
+      "980",
+      "973"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS76F",
+   "nome": "Projetos De Ensino Em Astronomia E Astrofísica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcos Antonio Florczak",
+     "professores": [
+      "Marcos Antonio Florczak"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS77E",
+   "nome": "Projetos De Ensino Em Eletricidade E Magnetismo",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Amadeus Pereira Alves",
+     "professores": [
+      "Joao Amadeus Pereira Alves"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS76E",
+   "nome": "Projetos De Ensino Em Fluidos E Termodinâmica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Amadeus Pereira Alves",
+     "professores": [
+      "Joao Amadeus Pereira Alves"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS79E",
+   "nome": "Projetos De Ensino Em Física Moderna",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Nestor Cortez Saavedra Filho",
+     "professores": [
+      "Nestor Cortez Saavedra Filho"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS74E",
+   "nome": "Projetos De Ensino Em Mecânica Newtoniana",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rita Zanlorensi Visneck Costa",
+     "professores": [
+      "Rita Zanlorensi Visneck Costa"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS75E",
+   "nome": "Projetos De Ensino Em Oscilações, Ondas E Acústica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alisson Antonio Martins",
+     "professores": [
+      "Alisson Antonio Martins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS78E",
+   "nome": "Projetos De Ensino Em Ótica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "E01",
+     "enquadramento": "Presencial",
+     "vagas_total": 1,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "Leandro De Oliveira Rabelo",
+     "professores": [
+      "Leandro De Oliveira Rabelo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CC-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CC-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leandro De Oliveira Rabelo",
+     "professores": [
+      "Leandro De Oliveira Rabelo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT7PC",
+   "nome": "Pré-Cálculo",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-207",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Moises Aparecido Do Nascimento",
+     "professores": [
+      "Moises Aparecido Do Nascimento"
+     ],
+     "optativa_matrizes": [
+      "985"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70D",
+   "nome": "Psicologia Da Educação",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CA-103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CA-103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CA-103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Samira Abdel Jalil",
+     "professores": [
+      "Samira Abdel Jalil"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "976",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CA-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CA-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CA-102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Solange Freundel Filvock",
+     "professores": [
+      "Solange Freundel Filvock"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "976",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S85",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Samira Abdel Jalil",
+     "professores": [
+      "Samira Abdel Jalil"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "976",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S91",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Letras Português"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Samira Abdel Jalil",
+     "professores": [
+      "Samira Abdel Jalil"
+     ],
+     "optativa_matrizes": [
+      "985",
+      "976",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "QBI7QT",
+   "nome": "Química Geral Teórica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EB-308",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EB-308",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EB-308",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EB-308",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Carlos Marcus Gomes Da Silva Cruz",
+     "professores": [
+      "Carlos Marcus Gomes Da Silva Cruz"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "985"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EC-203",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EC-203",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EC-203",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EC-203",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Jose Carlos Bianchi",
+     "professores": [
+      "Jose Carlos Bianchi"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "985"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7SD",
+   "nome": "Sociedade E Política No Brasil",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CQ-311",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CQ-311",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CQ-311",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Monica Helena Harrich Da Silva",
+     "professores": [
+      "Monica Helena Harrich Da Silva"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "961",
+      "962",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EB-311",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EB-311",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EB-311",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Monica Helena Harrich Da Silva",
+     "professores": [
+      "Monica Helena Harrich Da Silva"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "961",
+      "962",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS78B",
+   "nome": "Teoria Eletromagnética",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marlos De Oliveira Ribas",
+     "professores": [
+      "Marlos De Oliveira Ribas"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS72B",
+   "nome": "Teorias De Aprendizagem Para O Ensino De Física",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CN-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leandro De Oliveira Rabelo",
+     "professores": [
+      "Leandro De Oliveira Rabelo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS77F",
+   "nome": "Trabalho De Conclusão 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CN-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CN-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Noemi Sutil",
+     "professores": [
+      "Noemi Sutil"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS78F",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "E01",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Noemi Sutil",
+     "professores": [
+      "Noemi Sutil"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS73B",
+   "nome": "Tópicos De Informática Para O Ensino De Física",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CN-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CN-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CN-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CN-102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fausto Hideki Matsunaga",
+     "professores": [
+      "Fausto Hideki Matsunaga"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT7AL",
+   "nome": "Álgebra Linear",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Willian Goulart Gomes Velasco",
+     "professores": [
+      "Willian Goulart Gomes Velasco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S11",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Kennedy Martins Pedroso",
+     "professores": [
+      "Kennedy Martins Pedroso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S15",
+     "enquadramento": "Presencial",
+     "vagas_total": 61,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-208",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Patricia Sanez Pacheco",
+     "professores": [
+      "Patricia Sanez Pacheco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S23",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-207",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Kennedy Martins Pedroso",
+     "professores": [
+      "Kennedy Martins Pedroso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S43",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Paula Olga Gneri",
+     "professores": [
+      "Paula Olga Gneri"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EK-307",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Mari Sano",
+     "professores": [
+      "Mari Sano"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "S73",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-208",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Patricia Sanez Pacheco",
+     "professores": [
+      "Patricia Sanez Pacheco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS77A",
+   "nome": "Ótica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Fisica 9"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CN-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Luis Fabris",
+     "professores": [
+      "Jose Luis Fabris"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

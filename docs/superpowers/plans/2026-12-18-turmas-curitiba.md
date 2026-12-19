@@ -14,8 +14,10 @@
 
 Estado em 18/12/2026. Desenho e plano aprovados e enviados ao sandbox na branch
 `task-80-turmas-curitiba`. As Tasks 1 a 5 foram implementadas em 18/12/2026, com 49 testes
-em `tools/tests/`. Falta a Task 6, que precisa do dono para instalar o Playwright, fazer o
-login e baixar os PDFs. Desvios do texto abaixo, já aplicados no código.
+em `tools/tests/`. A Task 6 foi feita com o dono em 19/12/2026. As duas rodadas estão em
+`data/ofertas/curitiba/` e a conferência com o PDF em `docs/pesquisa/conferencia-turmas-html.md`.
+Faltam o envio ao sandbox e o merge, que dependem do dono. Desvios do texto abaixo, já
+aplicados no código.
   - O leitor recebeu página sem disciplina como válida (curso sem turma vira lista vazia,
     como pede o §6.1 do desenho). Página sem o título de Turmas Abertas segue recusada.
   - `comparar_com_pdf` aceita diferença de até 0,005 nas aulas do cabeçalho, porque
@@ -491,35 +493,35 @@ Esta task precisa do dono em três momentos. Parar e pedir em cada um.
 - Modify: `tools/tests/test_coletar_turmas_campus.py` (só se o formato real do iframe ou do combo for outro)
 - Modify: `Tasks.md` (só o bloco da TASK-80)
 
-- [ ] **Step 1: Pedir ao dono o aval para instalar o Playwright**
+- [x] **Step 1: Pedir ao dono o aval para instalar o Playwright**
 
 Comandos a mostrar, que só rodam depois do sim:
 `python -m pip install playwright` e `python -m playwright install chromium`.
 
-- [ ] **Step 2: Rodar o coletor com o dono**
+- [x] **Step 2: Rodar o coletor com o dono**
 
 Run: `python tools/coletar_turmas_campus.py --semestre 2026-2 --semestre 2026-1`
 O dono faz o login na janela que abrir. Expected: `cursos.json` e um HTML por código nas duas pastas de rodada, e a mensagem final sem curso faltando. No mesmo momento, pedir ao dono que baixe no Portal o PDF de Turmas Abertas de 2026/2 da BSI e o da 978 e diga onde salvou.
 
-- [ ] **Step 3: Conferir os dois leitores sobre o mesmo retrato**
+- [x] **Step 3: Conferir os dois leitores sobre o mesmo retrato**
 
 Para BSI e 978, gerar o JSON do PDF numa pasta temporária fora do repositório (`python tools/parse_turmas_pdf.py <pdf> 2026-2 <scratchpad>/<curso>-pdf.json`) e rodar `python tools/validate_turmas_html.py <html> <json do html> --pdf <json do pdf>`. Expected: `ERROS: 0` na cobertura. Cada diferença com o PDF precisa de causa achada no texto cru das duas fontes. Diferença que for erro do leitor de HTML volta para a Task 1 com um teste novo. Registrar as diferenças e as causas em `docs/pesquisa/conferencia-turmas-html.md`.
 
-- [ ] **Step 4: Publicar as duas rodadas**
+- [x] **Step 4: Publicar as duas rodadas**
 
 Run: `python tools/parse_turmas_html.py --rodada "<OASIS_MATERIAL>/Turmas Abertas HTML/2026-2/<data>" --semestre 2026-2` e o mesmo para 2026-1.
 Expected: `ERROS: 0` nas duas. Conferir que `data/ofertas/curitiba/2026-2/` tem um JSON por código de `cursos.json`, mais `cursos.json` e `indice.json`.
 
-- [ ] **Step 5: Medir e registrar**
+- [x] **Step 5: Medir e registrar**
 
 Medir o tamanho do `indice.json` e da soma dos arquivos de cada semestre, em bytes crus e comprimidos com `gzip.compress` do Python. Anotar no bloco da TASK-80 em `Tasks.md`, junto com o número de cursos, disciplinas e turmas por semestre, e mudar o status para Em Revisão.
 
-- [ ] **Step 6: Rodar a suíte inteira**
+- [x] **Step 6: Rodar a suíte inteira**
 
 Run: `python -m pytest tools/tests -q`, `npm test -- --run` e `npm run build`
 Expected: tudo verde. A suíte do app não muda, porque nada em `src/` lê a pasta nova.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add data/ofertas/curitiba docs/pesquisa/conferencia-turmas-html.md Tasks.md
