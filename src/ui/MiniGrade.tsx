@@ -77,6 +77,27 @@ export interface PreviewTurma {
 
 export { itensDaSelecao };
 
+/**
+ * Título da grade expandida. Num semestre projetado, `semestreOferta` é só o
+ * espelho de onde as turmas vieram, e quem monta a grade pensa no de destino.
+ */
+export function tituloGradeExpandida(
+  semestreOferta: string,
+  semestreAtivo: string | undefined,
+  gradeAtiva: string,
+): string {
+  return `Grade Horária Completa · ${formatarSemestre(semestreAtivo ?? semestreOferta)} (Grade ${gradeAtiva})`;
+}
+
+/** Matérias e aulas por semana, que são contagens diferentes. */
+export function contagemGradeExpandida(itens: ItemGrade[]): string {
+  const aulas = aulasSemanais(itens);
+  return (
+    `${itens.length} ${itens.length === 1 ? "matéria" : "matérias"} · ` +
+    `${aulas} ${aulas === 1 ? "aula semanal" : "aulas semanais"}`
+  );
+}
+
 export function MiniGrade(props: {
   oferta: OfertaSemestre;
   /**
@@ -535,7 +556,7 @@ export function MiniGrade(props: {
             <div className="flex items-center justify-between border-b border-zinc-100 pb-4 dark:border-zinc-800 shrink-0">
               <div>
                 <h3 className="font-display text-xl font-bold text-zinc-900 dark:text-zinc-100">
-                  Grade Horária Completa · {oferta.semestre} {gradeAtiva ? `(Grade ${gradeAtiva})` : ""}
+                  {tituloGradeExpandida(oferta.semestre, props.semestreAtivo, gradeAtiva)}
                 </h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                   Visualização ampliada da sua grade atual com matéria, turma e sede/sala por horário
@@ -635,7 +656,7 @@ export function MiniGrade(props: {
             </div>
 
             <div className="mt-4 border-t border-zinc-100 pt-3 flex items-center justify-between text-xs text-zinc-500 dark:border-zinc-800 shrink-0">
-              <span>{itens.length} {itens.length === 1 ? "aula semanal selecionada" : "aulas semanais selecionadas"} na {gradeAtiva ? `Grade ${gradeAtiva}` : "grade atual"}</span>
+              <span>{contagemGradeExpandida(itens)}</span>
               <button
                 onClick={() => navigator.clipboard.writeText(relatorioTexto(itens))}
                 className="rounded-xl bg-utfpr-500 px-4 py-1.5 font-display text-xs font-bold text-zinc-950 hover:bg-utfpr-400 transition-colors"

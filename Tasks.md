@@ -901,6 +901,11 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Conferido.** Grade expandida em 1366px, nos dois temas, com cinco matérias.
   - **Pendência.** Promover à produção.
 
+- **BUG-09 — Grade expandida mostrava o semestre errado e chamava matéria de aula:**
+  - **Sintoma.** O título dizia "2026-1" para quem planejava 2027.1, porque lia o semestre da oferta usada como base. O rodapé dizia "5 aulas semanais selecionadas" com cinco matérias na grade.
+  - **Correção (19/12/2026, branch `bug-09-textos-grade-expandida`).** O título usa o semestre planejado, e o rodapé mostra as duas contagens, como "5 matérias · 18 aulas semanais". Testes em `tests/textos-grade-expandida.test.ts`.
+  - **Pendência.** Promover à produção.
+
 ### Em Andamento
 *(nenhuma no momento)*
 
