@@ -169,6 +169,20 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-98 — Mostrar de onde veio cada classificação feita por regra:**
+  - **Registrado em 19/12/2026, a pedido do dono.**
+  - **O que é.** Quando o Oásis classifica uma turma por regra, a etiqueta ganha um tooltip que diz a origem. O caso que motivou é o "Online" da TASK-91, deduzido da sala D-PTO.
+  - **Por quê.** Quem for validar a informação consegue ver de onde ela saiu e conferir na fonte.
+  - **Dois tipos de origem.** (1) A informação está escrita em Turmas Abertas, com texto como "Consta assim em Turmas Abertas". (2) O Oásis deduziu por regra, com o sinal usado, como "A sala no sistema é D-PTO". Os textos finais ficam para a implementação.
+  - **Onde começar.** `src/domain/motor/modalidade.ts` (Online e híbrida) e `src/domain/motor/semHorario.ts` (Assíncrona, Sem aula fixa e Horário não informado). O segundo já tem `EXPLICACAO_SEM_HORARIO`, que explica o efeito na grade e ainda não diz a origem. O texto da origem deve sair do domínio, junto da regra, para as telas não divergirem.
+  - **Cuidados.** A origem precisa abrir também no toque e no teclado, porque tooltip só de mouse não serve no celular. Seguir `docs/GUIA-INTERFACE.md`.
+  - **Relação.** A TASK-77 devolve a categoria da turma com o motivo, e o mesmo tooltip pode mostrar esse motivo.
+  - **Entregue em 19/12/2026**, na branch `task-98-origem-classificacao`. Os textos vivem em `src/domain/motor/origemClassificacao.ts` e citam a fonte da oferta em uso, Turmas Abertas ou Grade na Hora, porque semestres antigos de alguns cursos vieram do backup. "Online" diz que foi deduzido da sala D-PTO. "Assíncrona" diz que consta na fonte como EaD. "Sem aula fixa" diz que foi deduzida por ser TCC ou estágio. "Horário não informado" diz que a fonte não traz o horário.
+  - **Na tela.** `EtiquetaOnline` e `EtiquetaSemHorario` (`src/ui/componentes.tsx`) abrem a dica por mouse, clique e foco, e fecham com Esc ou ao tocar fora. Valem em Matérias abertas, na prévia expandida da grade e na lista da Minha grade. Na célula da Minha grade a origem entra na dica que já existia.
+  - **No celular.** O rótulo tem sublinhado pontilhado, para avisar que há explicação, e a área de toque é mais alta que a etiqueta. A lista da Minha grade ganhou a etiqueta "Online", ou "Online em parte" na turma híbrida, porque a dica da célula não abre no toque.
+  - **Conferido em 19/12/2026.** Toque emulado em 390px em Matérias abertas, na Minha grade e na prévia expandida, com ICSE20 S01, EST70A e GEE74F S73. A dica abre, fecha ao tocar fora, não marca a turma e não sai da tela. Mouse e teclado conferidos em Matérias abertas. Testes em `tests/origem-classificacao.test.ts`.
+  - **Pendência.** Conferir num celular físico. O modal da grade projetada do Simulador e a etiqueta "Online" do layout Grade na Hora (TASK-95) ainda não mostram a origem.
+
 - **TASK-92 — Medição de telas e cursos no GoatCounter:**
   - **Registrado em 18/12/2026.** O painel do GoatCounter só mostrava o carregamento do site em "/". A troca de tela muda apenas o estado do React e o endereço nunca muda, então não dava para saber quais telas eram abertas nem de quais cursos eram os alunos.
   - **Entregue.** Cada tela vai como caminho virtual (`/checkin`, `/situacao/painel`, `/situacao/catalogo`, `/situacao/trilhas`, `/planejamento/cursar`, `/planejamento/grade`, `/simulador`, `/match`, `/sobre`, `/como-usar`, `/gestao-informacao`). O curso vai como evento `curso/<id>` e a forma de entrada como `entrada/historico` ou `entrada/modo-livre`, uma vez por visita e de novo se mudar. Antes do check-in nada disso é enviado. Configurações, Novidades, Grade mágica e Grade projetada contam como `janela/<nome>` ao abrir. O endereço do navegador continua igual. O texto do Sobre passou a dizer o que é contado. O módulo fica em `src/ui/telemetria.ts`, com testes em `tests/telemetria.test.ts`. Desenho em `docs/superpowers/specs/2026-12-18-medicao-telas-design.md`.
@@ -595,15 +609,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 #### Demais pendentes
 
-- **TASK-98 — Mostrar de onde veio cada classificação feita por regra:**
-  - **Registrado em 19/12/2026, a pedido do dono.** Status Pendente, sem implementação ainda.
-  - **O que é.** Quando o Oásis classifica uma turma por regra, a etiqueta ganha um tooltip que diz a origem. O caso que motivou é o "Online" da TASK-91, deduzido da sala D-PTO.
-  - **Por quê.** Quem for validar a informação consegue ver de onde ela saiu e conferir na fonte.
-  - **Dois tipos de origem.** (1) A informação está escrita em Turmas Abertas, com texto como "Consta assim em Turmas Abertas". (2) O Oásis deduziu por regra, com o sinal usado, como "A sala no sistema é D-PTO". Os textos finais ficam para a implementação.
-  - **Onde começar.** `src/domain/motor/modalidade.ts` (Online e híbrida) e `src/domain/motor/semHorario.ts` (Assíncrona, Sem aula fixa e Horário não informado). O segundo já tem `EXPLICACAO_SEM_HORARIO`, que explica o efeito na grade e ainda não diz a origem. O texto da origem deve sair do domínio, junto da regra, para as telas não divergirem.
-  - **Cuidados.** A origem precisa abrir também no toque e no teclado, porque tooltip só de mouse não serve no celular. Seguir `docs/GUIA-INTERFACE.md`.
-  - **Relação.** A TASK-77 devolve a categoria da turma com o motivo, e o mesmo tooltip pode mostrar esse motivo.
-
 - **TASK-95 — Aposentar o layout Grade na Hora:**
   - **Registrado em 18/12/2026, a pedido do dono.** Não é para executar agora. É uma decisão de rumo.
   - **Por quê.** O layout Grade na Hora da aba Matérias Abertas teve pouca adesão e já não é o padrão. O dono acha que ele não precisa mais ser mantido como está e pode ser removido.
@@ -880,7 +885,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Corrigido em 18/12/2026**, na branch `bug-06-curso-integralizado`. O motor ganhou `cursoIntegralizado` em `ResultadoSimulacao`, verdadeiro quando a projeção fecha sem nenhum semestre a projetar. A tela do Simulador mostra "Integralizado" com "Todas as exigências cumpridas" no lugar do traço, e a linha do tempo diz que não há semestre a projetar. `semestreFormatura` continua null nesse caso, porque não existe semestre para nomear.
   - **Testes.** Dois casos novos em `tests/simulador-formatura.test.ts`, um perfil sintético da 981 com tudo cumprido e um de fim de curso que não pode ser chamado de integralizado. A exceção de `tests/conservacao-formatura.test.ts` caiu. O teste agora exige que a projeção feche ou que o curso esteja integralizado. Com o acervo do Drive, a concluinte da 844 cai no caso novo e passa. As duas falhas que sobram com o acervo completo já existiam na main do sandbox (o BUG-02 na 962 e a soma de optativas de um histórico da 973).
   - **Promovida à produção em 18/12/2026.**
-  - **Pendência.** Conferir a tela no navegador com o histórico da concluinte da 844, nos dois temas e em 390px.
+  - **Tela conferida em 19/12/2026** com o histórico da concluinte da 844, nos dois temas, em 1366px e 390px.
 
 - **BUG-07 — Disciplina aprovada aparecia como consignada por causa da observação da vizinha:**
   - **Sintoma.** No histórico do Portal, a linha ">> Consignação Manual - Programa de Convalidação" fica abaixo da disciplina consignada. Na camada de texto ela cai no bloco da disciplina seguinte, logo acima da situação dela. Como `acharSituacao` (`src/domain/historico/parser.ts`) testava a consignação antes da aprovação, a disciplina seguinte saía como consignada.
