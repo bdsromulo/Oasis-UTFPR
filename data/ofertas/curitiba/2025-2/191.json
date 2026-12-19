@@ -1,0 +1,79 @@
+{
+ "curso": "TECN MECATRÔNICA IND",
+ "codigo_curso": "191",
+ "semestre": "2025-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-19T13:22:39",
+ "coletado_em": "2026-12-19",
+ "disciplinas": [
+  {
+   "codigo": "GE77D",
+   "nome": "Elaboração E Gestão De Projetos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 1,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "",
+     "professores": [],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GE70H",
+   "nome": "Gestão Financeira",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EB-311",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EB-311",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Rodrigo Alves Silva",
+     "professores": [
+      "Rodrigo Alves Silva"
+     ],
+     "optativa_matrizes": [
+      "708",
+      "709"
+     ],
+     "optativa": true
+    }
+   ]
+  }
+ ]
+}

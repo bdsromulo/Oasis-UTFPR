@@ -1,0 +1,6150 @@
+{
+ "curso": "EDUCAÇÃO FÍSICA",
+ "codigo_curso": "214",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-19T13:25:39",
+ "coletado_em": "2026-12-19",
+ "disciplinas": [
+  {
+   "codigo": "EFI71A",
+   "nome": "Anatomia Humana I",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 49,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Oslei De Matos",
+     "professores": [
+      "Oslei De Matos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI72A",
+   "nome": "Anatomia Humana Ii",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Oslei De Matos",
+     "professores": [
+      "Oslei De Matos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI73B",
+   "nome": "Aprendizagem Motora",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NF-007",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-007",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-007",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Raquel Nichele De Chaves",
+     "professores": [
+      "Raquel Nichele De Chaves"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI7BA",
+   "nome": "Aprofundamento Em Atletismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Gislaine Cristina De Souza",
+     "professores": [
+      "Gislaine Cristina De Souza"
+     ],
+     "optativa_matrizes": [
+      "945"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI7AK",
+   "nome": "Aprofundamento Em Natação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CS-000D",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CS-000D",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CS-000D",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CS-000D",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karini Borges Dos Santos",
+     "professores": [
+      "Karini Borges Dos Santos"
+     ],
+     "optativa_matrizes": [
+      "945"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI76F",
+   "nome": "Atividade Física Para Populações Em Condições Especiais De Saúde",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Adriano Eduardo Lima Da Silva",
+     "professores": [
+      "Adriano Eduardo Lima Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI74G",
+   "nome": "Atividade Física, Saúde E Qualidade De Vida",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 45,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Rogerio Cesar Fermino",
+     "professores": [
+      "Rogerio Cesar Fermino"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI75C",
+   "nome": "Atividades Aquáticas",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CQ-310",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CS-000D",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CS-000D",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karini Borges Dos Santos",
+     "professores": [
+      "Karini Borges Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI76A",
+   "nome": "Atividades Físicas Em Academia",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Cintia De Lourdes Nahhas Rodacki",
+     "professores": [
+      "Cintia De Lourdes Nahhas Rodacki"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI71G",
+   "nome": "Atletismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 49,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NZ-022",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NZ-022",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Gislaine Cristina De Souza",
+     "professores": [
+      "Gislaine Cristina De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI73F",
+   "nome": "Basquetebol",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NA-001",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NA-001",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NA-001",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Carlos Alberto Petroski",
+     "professores": [
+      "Carlos Alberto Petroski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI74A",
+   "nome": "Biomecânica Nos Esportes",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Cintia De Lourdes Nahhas Rodacki",
+     "professores": [
+      "Cintia De Lourdes Nahhas Rodacki"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI73C",
+   "nome": "Cinesiologia",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Oslei De Matos",
+     "professores": [
+      "Oslei De Matos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI71B",
+   "nome": "Citologia E Histologia Apicada À Educação Física",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 49,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "EC-201",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EC-201",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EC-201",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EC-201",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EC-201",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Aliandra Grana De Medeiros",
+     "professores": [
+      "Aliandra Grana De Medeiros"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "COE70A",
+   "nome": "Comunicação Oral E Escrita",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "E11",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Sist. Telec."
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng De Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CA-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CA-102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jamea Cristina Batista Silva Franklin",
+     "professores": [
+      "Jamea Cristina Batista Silva Franklin"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S15",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luiza Carolina Dos Santos",
+     "professores": [
+      "Luiza Carolina Dos Santos"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S21",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Janete Terezinha Ferron",
+     "professores": [
+      "Janete Terezinha Ferron"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S23",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Janete Terezinha Ferron",
+     "professores": [
+      "Janete Terezinha Ferron"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S25",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cora Catalina Gaete Quinteros",
+     "professores": [
+      "Cora Catalina Gaete Quinteros"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EB-304",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EB-304",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Janete Terezinha Ferron",
+     "professores": [
+      "Janete Terezinha Ferron"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S53",
+     "enquadramento": "Presencial",
+     "vagas_total": 47,
+     "vagas_calouros": 23,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Arquitet E Urbanismo"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Stein De Lima Sousa",
+     "professores": [
+      "Marcelo Stein De Lima Sousa"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S55",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cora Catalina Gaete Quinteros",
+     "professores": [
+      "Cora Catalina Gaete Quinteros"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Camilo Catto",
+     "professores": [
+      "Camilo Catto"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "T81",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 26,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol.Em Radiologia"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "CE-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Janete Terezinha Ferron",
+     "professores": [
+      "Janete Terezinha Ferron"
+     ],
+     "optativa_matrizes": [
+      "995",
+      "983",
+      "981",
+      "985",
+      "959",
+      "962",
+      "970",
+      "974"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI7BP",
+   "nome": "Corrida De Rua Para Atletas Amadores",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 32,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Adriano Eduardo Lima Da Silva",
+     "professores": [
+      "Adriano Eduardo Lima Da Silva"
+     ],
+     "optativa_matrizes": [
+      "945"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI72H",
+   "nome": "Crescimento E Desenvolvimento",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Raquel Nichele De Chaves",
+     "professores": [
+      "Raquel Nichele De Chaves"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI73D",
+   "nome": "Dança",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "NO-001",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NO-001",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NO-001",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NO-001",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Daniela Isabel Kuhn",
+     "professores": [
+      "Daniela Isabel Kuhn"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7AA",
+   "nome": "Dança E Tecnologia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana Maria Greca",
+     "professores": [
+      "Juliana Maria Greca"
+     ],
+     "optativa_matrizes": [
+      "980",
+      "957",
+      "978",
+      "979",
+      "960",
+      "982",
+      "985",
+      "945",
+      "961",
+      "962",
+      "973"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CQ-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CQ-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CQ-302",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana Maria Greca",
+     "professores": [
+      "Juliana Maria Greca"
+     ],
+     "optativa_matrizes": [
+      "980",
+      "957",
+      "978",
+      "979",
+      "960",
+      "982",
+      "985",
+      "945",
+      "961",
+      "962",
+      "973"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7XD",
+   "nome": "Direitos Humanos, Segurança E Diversidade",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-306",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Elena Camargo Shizuno",
+     "professores": [
+      "Elena Camargo Shizuno"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "948",
+      "985",
+      "963",
+      "957",
+      "959",
+      "976",
+      "972",
+      "978",
+      "979",
+      "960",
+      "967",
+      "982",
+      "945",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "EL-208",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EL-208",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EL-208",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Elena Camargo Shizuno",
+     "professores": [
+      "Elena Camargo Shizuno"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "948",
+      "985",
+      "963",
+      "957",
+      "959",
+      "976",
+      "972",
+      "978",
+      "979",
+      "960",
+      "967",
+      "982",
+      "945",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI75D",
+   "nome": "Epidemiologia Da Atividade Física",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Rogerio Cesar Fermino",
+     "professores": [
+      "Rogerio Cesar Fermino"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EF68E",
+   "nome": "Esportes Alternativos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Julio Cesar Bassan",
+     "professores": [
+      "Julio Cesar Bassan"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI72C",
+   "nome": "Estatística Aplicada À Educação Física",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Marcio Jose Kerkoski",
+     "professores": [
+      "Marcio Jose Kerkoski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI76C",
+   "nome": "Exercícios E Treinamento De Força",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Anderson Caetano Paulo",
+     "professores": [
+      "Anderson Caetano Paulo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7FA",
+   "nome": "Filosofia Da Ciência E Da Tecnologia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S63",
+     "enquadramento": "Presencial",
+     "vagas_total": 54,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Administração"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Veronica Ferreira Bahr Calazans",
+     "professores": [
+      "Veronica Ferreira Bahr Calazans"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S71",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Veronica Ferreira Bahr Calazans",
+     "professores": [
+      "Veronica Ferreira Bahr Calazans"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S73",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alex Calazans",
+     "professores": [
+      "Alex Calazans"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S83",
+     "enquadramento": "Presencial",
+     "vagas_total": 54,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-207",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alex Calazans",
+     "professores": [
+      "Alex Calazans"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-302",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Luiz Miotto",
+     "professores": [
+      "Marcio Luiz Miotto"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "983",
+      "957",
+      "976",
+      "972",
+      "979",
+      "978",
+      "960",
+      "920",
+      "968",
+      "985",
+      "982",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI74D",
+   "nome": "Fisiologia E Bioquímica Do Exercício",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Ciro Romelio Rodriguez Anez",
+     "professores": [
+      "Ciro Romelio Rodriguez Anez"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI73A",
+   "nome": "Fisiologia Humana",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-007",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-007",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NF-007",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "NF-007",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Ciro Romelio Rodriguez Anez",
+     "professores": [
+      "Ciro Romelio Rodriguez Anez"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI74B",
+   "nome": "Fundamentos Da Atividade Física Adaptada",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Raquel Nichele De Chaves",
+     "professores": [
+      "Raquel Nichele De Chaves"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ES70H",
+   "nome": "Fundamentos Da Ética",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S31",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Design"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-301",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andrea Maila Voss",
+     "professores": [
+      "Andrea Maila Voss"
+     ],
+     "optativa_matrizes": [
+      "806",
+      "888",
+      "875",
+      "873",
+      "845",
+      "867",
+      "675",
+      "708",
+      "709",
+      "823",
+      "805",
+      "804",
+      "759"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S41",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CC-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "CC-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Luiz Miotto",
+     "professores": [
+      "Marcio Luiz Miotto"
+     ],
+     "optativa_matrizes": [
+      "806",
+      "888",
+      "875",
+      "873",
+      "845",
+      "867",
+      "675",
+      "708",
+      "709",
+      "823",
+      "805",
+      "804",
+      "759"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Arilson Pereira Do Vale",
+     "professores": [
+      "Arilson Pereira Do Vale"
+     ],
+     "optativa_matrizes": [
+      "806",
+      "888",
+      "875",
+      "873",
+      "845",
+      "867",
+      "675",
+      "708",
+      "709",
+      "823",
+      "805",
+      "804",
+      "759"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Marcio Luiz Miotto",
+     "professores": [
+      "Marcio Luiz Miotto"
+     ],
+     "optativa_matrizes": [
+      "806",
+      "888",
+      "875",
+      "873",
+      "845",
+      "867",
+      "675",
+      "708",
+      "709",
+      "823",
+      "805",
+      "804",
+      "759"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7FB",
+   "nome": "Fundamentos Da Ética",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Marcio Luiz Miotto",
+     "professores": [
+      "Marcio Luiz Miotto"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "948",
+      "981",
+      "972",
+      "978",
+      "979",
+      "960",
+      "985",
+      "982",
+      "945",
+      "959",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Arilson Pereira Do Vale",
+     "professores": [
+      "Arilson Pereira Do Vale"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "948",
+      "981",
+      "972",
+      "978",
+      "979",
+      "960",
+      "985",
+      "982",
+      "945",
+      "959",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S15",
+     "enquadramento": "Presencial",
+     "vagas_total": 53,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EL-208",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-208",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-208",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Andrea Maila Voss",
+     "professores": [
+      "Andrea Maila Voss"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "948",
+      "981",
+      "972",
+      "978",
+      "979",
+      "960",
+      "985",
+      "982",
+      "945",
+      "959",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S31",
+     "enquadramento": "Presencial",
+     "vagas_total": 52,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Design"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alex Calazans",
+     "professores": [
+      "Alex Calazans"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "948",
+      "981",
+      "972",
+      "978",
+      "979",
+      "960",
+      "985",
+      "982",
+      "945",
+      "959",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S32",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Design"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Arilson Pereira Do Vale",
+     "professores": [
+      "Arilson Pereira Do Vale"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "948",
+      "981",
+      "972",
+      "978",
+      "979",
+      "960",
+      "985",
+      "982",
+      "945",
+      "959",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S63",
+     "enquadramento": "Presencial",
+     "vagas_total": 52,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Administração"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CA-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CA-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Luiz Miotto",
+     "professores": [
+      "Marcio Luiz Miotto"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "948",
+      "981",
+      "972",
+      "978",
+      "979",
+      "960",
+      "985",
+      "982",
+      "945",
+      "959",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI71F",
+   "nome": "Fundamentos De Ginástica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NO-001",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NO-001",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NO-001",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NO-001",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Cintia De Lourdes Nahhas Rodacki",
+     "professores": [
+      "Cintia De Lourdes Nahhas Rodacki"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI74F",
+   "nome": "Futsal",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Elto Legnani",
+     "professores": [
+      "Elto Legnani"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI7AE",
+   "nome": "Genética Em Atividade Física E Saúde",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Julio Cesar Bassan",
+     "professores": [
+      "Julio Cesar Bassan"
+     ],
+     "optativa_matrizes": [
+      "945"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "GE70K",
+   "nome": "Gestão De Oportunidades",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Paulo Apelles Camboim De Oliveira",
+     "professores": [
+      "Paulo Apelles Camboim De Oliveira"
+     ],
+     "optativa_matrizes": [
+      "867",
+      "709",
+      "708"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "GE79A",
+   "nome": "Gestão De Pessoas",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EK-104",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EK-104",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Luis Mauricio Martins De Resende",
+     "professores": [
+      "Luis Mauricio Martins De Resende"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GE60L",
+   "nome": "Gestão De Qualidade",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Francisco Rodrigues Lima Junior",
+     "professores": [
+      "Francisco Rodrigues Lima Junior"
+     ],
+     "optativa_matrizes": [
+      "540"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI77B",
+   "nome": "Gestão Do Esporte",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Ana Paula Cabral Bonin Maoski",
+     "professores": [
+      "Ana Paula Cabral Bonin Maoski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GE70H",
+   "nome": "Gestão Financeira",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-304",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Armando Rasoto",
+     "professores": [
+      "Armando Rasoto"
+     ],
+     "optativa_matrizes": [
+      "708",
+      "709"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EB-311",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EB-311",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Rodrigo Alves Silva",
+     "professores": [
+      "Rodrigo Alves Silva"
+     ],
+     "optativa_matrizes": [
+      "708",
+      "709"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI76B",
+   "nome": "Ginástica Laboral",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Gislaine Cristina De Souza",
+     "professores": [
+      "Gislaine Cristina De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI73G",
+   "nome": "Handebol",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NA-001",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NA-001",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NA-001",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Gilmar Francisco Afonso",
+     "professores": [
+      "Gilmar Francisco Afonso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI71D",
+   "nome": "História Da Educação Física",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 49,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Julio Cesar Bassan",
+     "professores": [
+      "Julio Cesar Bassan"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EF68D",
+   "nome": "Legislação Esportiva",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CQ-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CQ-305",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ana Paula Cabral Bonin Maoski",
+     "professores": [
+      "Ana Paula Cabral Bonin Maoski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EDU70J",
+   "nome": "Libras",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 33,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-304",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvia Andreis Witkoski",
+     "professores": [
+      "Silvia Andreis Witkoski"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S81",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Física"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Matemática"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Inglês"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic Letras Português"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvia Andreis Witkoski",
+     "professores": [
+      "Silvia Andreis Witkoski"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "985",
+      "957",
+      "948",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "920",
+      "967",
+      "982",
+      "961",
+      "962",
+      "970",
+      "945",
+      "972",
+      "973",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI74E",
+   "nome": "Lutas, Artes Marciais E Esportes De Combate",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-008",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Julio Cesar Bassan",
+     "professores": [
+      "Julio Cesar Bassan"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EF68F",
+   "nome": "Marketing Esportivo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-009",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-009",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Camilo Catto",
+     "professores": [
+      "Camilo Catto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI74C",
+   "nome": "Medidas E Avaliação Em Educação Fisica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-007",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-007",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-007",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-007",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Carlos Alberto Petroski",
+     "professores": [
+      "Carlos Alberto Petroski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI76D",
+   "nome": "Metodologia Da Pesquisa Científica",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-010",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Maressa Priscila Krause Mocellin",
+     "professores": [
+      "Maressa Priscila Krause Mocellin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI72D",
+   "nome": "Movimento E Consciência Corporal",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NO-001",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NO-001",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NO-001",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Daniela Isabel Kuhn",
+     "professores": [
+      "Daniela Isabel Kuhn"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI73E",
+   "nome": "Natação",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CQ-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CQ-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CS-000D",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CS-000D",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karini Borges Dos Santos",
+     "professores": [
+      "Karini Borges Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI75B",
+   "nome": "Nutrição Aplicada À Atividade Física, Exercício E Esporte",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-009",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-009",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-009",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Adriano Eduardo Lima Da Silva",
+     "professores": [
+      "Adriano Eduardo Lima Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI71E",
+   "nome": "Pedagogia Do Movimento Humano",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Anderson Caetano Paulo",
+     "professores": [
+      "Anderson Caetano Paulo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI71H",
+   "nome": "Planejamento E Desenvolvimento De Carreira",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 52,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Ana Paula Cabral Bonin Maoski",
+     "professores": [
+      "Ana Paula Cabral Bonin Maoski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7XE",
+   "nome": "Políticas Públicas",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Jose Menezes Lourega Belli",
+     "professores": [
+      "Maria Jose Menezes Lourega Belli"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "973",
+      "948",
+      "983",
+      "957",
+      "972",
+      "978",
+      "979",
+      "960",
+      "982",
+      "945",
+      "961",
+      "962",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7XC",
+   "nome": "Presença Africana No Brasil",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-301",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andrea Maila Voss",
+     "professores": [
+      "Andrea Maila Voss"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "995",
+      "983",
+      "957",
+      "976",
+      "978",
+      "979",
+      "960",
+      "920",
+      "968",
+      "985",
+      "945",
+      "959",
+      "962",
+      "974",
+      "980",
+      "973"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI71I",
+   "nome": "Primeiros Socorros",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 49,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Carlos Alberto Petroski",
+     "professores": [
+      "Carlos Alberto Petroski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI7AN",
+   "nome": "Princípios Básicos Do Yoga",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "NA-002",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "NA-002",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "NA-002",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "NA-002",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Daniela Isabel Kuhn",
+     "professores": [
+      "Daniela Isabel Kuhn"
+     ],
+     "optativa_matrizes": [
+      "945"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI72E",
+   "nome": "Psicologia Do Esporte",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-006",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Marcio Jose Kerkoski",
+     "professores": [
+      "Marcio Jose Kerkoski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7PA",
+   "nome": "Psicologia Do Trabalho",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N31",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecn Design Gráfico"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-208",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-208",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana Lopes Da Silva",
+     "professores": [
+      "Juliana Lopes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S15",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CA-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CA-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana Lopes Da Silva",
+     "professores": [
+      "Juliana Lopes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S21",
+     "enquadramento": "Presencial",
+     "vagas_total": 47,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "CE-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana Lopes Da Silva",
+     "professores": [
+      "Juliana Lopes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S25",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Contr/Automação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CA-203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CA-203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Luisa Carvalho",
+     "professores": [
+      "Maria Luisa Carvalho"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S41",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Juliana Lopes Da Silva",
+     "professores": [
+      "Juliana Lopes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Juliana Lopes Da Silva",
+     "professores": [
+      "Juliana Lopes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S51",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Juliana Lopes Da Silva",
+     "professores": [
+      "Juliana Lopes Da Silva"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S63",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Administração"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Luisa Carvalho",
+     "professores": [
+      "Maria Luisa Carvalho"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S73",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CC-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CC-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Sara De Lima Dias",
+     "professores": [
+      "Maria Sara De Lima Dias"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "T81",
+     "enquadramento": "Presencial",
+     "vagas_total": 52,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol.Em Radiologia"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Luisa Carvalho",
+     "professores": [
+      "Maria Luisa Carvalho"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "982",
+      "968",
+      "985",
+      "945",
+      "959",
+      "961",
+      "962",
+      "980",
+      "973",
+      "977"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI72I",
+   "nome": "Recreação E Lazer",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NZ-002",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NZ-002",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NZ-002",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NZ-002",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Gislaine Cristina De Souza",
+     "professores": [
+      "Gislaine Cristina De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7SA",
+   "nome": "Sociologia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S63",
+     "enquadramento": "Presencial",
+     "vagas_total": 54,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Administração"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberto Ranna Keller",
+     "professores": [
+      "Roberto Ranna Keller"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "982",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "985",
+      "945",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S71",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CE-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Geraldo Augusto Pinto",
+     "professores": [
+      "Geraldo Augusto Pinto"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "982",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "985",
+      "945",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S73",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Geraldo Augusto Pinto",
+     "professores": [
+      "Geraldo Augusto Pinto"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "982",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "985",
+      "945",
+      "961",
+      "974",
+      "980"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI72B",
+   "nome": "Sociologia Do Esporte",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CE-302",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CE-302",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gilmar Francisco Afonso",
+     "professores": [
+      "Gilmar Francisco Afonso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI77A",
+   "nome": "Tcc 1 - Projeto De Pesquisa",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 70,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 1,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-005",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Gilmar Francisco Afonso",
+     "professores": [
+      "Gilmar Francisco Afonso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7SB",
+   "nome": "Tecnologia E Sociedade",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Lino Trevisan",
+     "professores": [
+      "Lino Trevisan"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "982",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "985",
+      "945",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Roberto Ranna Keller",
+     "professores": [
+      "Roberto Ranna Keller"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "982",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "985",
+      "945",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S03",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-304",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lino Trevisan",
+     "professores": [
+      "Lino Trevisan"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "982",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "985",
+      "945",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S04",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CE-104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CE-104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberto Ranna Keller",
+     "professores": [
+      "Roberto Ranna Keller"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "982",
+      "957",
+      "948",
+      "976",
+      "978",
+      "979",
+      "960",
+      "968",
+      "985",
+      "945",
+      "961",
+      "962",
+      "970",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EFI72F",
+   "nome": "Tecnologia Em Educação Física",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvia Amelia Bim",
+     "professores": [
+      "Silvia Amelia Bim"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7XA",
+   "nome": "Tecnologia Social E Economia Solidária",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "EL-211",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Marcos Antonio Silverio Lino Trevisan",
+     "professores": [
+      "Marcos Antonio Silverio",
+      "Lino Trevisan"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "976",
+      "972",
+      "978",
+      "979",
+      "960",
+      "920",
+      "982",
+      "985",
+      "945",
+      "961",
+      "962",
+      "974",
+      "980",
+      "973",
+      "948"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "CE-305",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcos Antonio Silverio Maria Luisa Carvalho",
+     "professores": [
+      "Marcos Antonio Silverio",
+      "Maria Luisa Carvalho"
+     ],
+     "optativa_matrizes": [
+      "957",
+      "976",
+      "972",
+      "978",
+      "979",
+      "960",
+      "920",
+      "982",
+      "985",
+      "945",
+      "961",
+      "962",
+      "974",
+      "980",
+      "973",
+      "948"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FCH7SC",
+   "nome": "Tecnologia, Trabalho E Saúde",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S01",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "EL-105",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Armenes De Jesus Ramos Junior",
+     "professores": [
+      "Armenes De Jesus Ramos Junior"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "957",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "920",
+      "845",
+      "784",
+      "873",
+      "888",
+      "806",
+      "982",
+      "968",
+      "985",
+      "945",
+      "961",
+      "867",
+      "755",
+      "870",
+      "844",
+      "708",
+      "709",
+      "906",
+      "919",
+      "823",
+      "962",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S02",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CA-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CA-107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CA-107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Armenes De Jesus Ramos Junior",
+     "professores": [
+      "Armenes De Jesus Ramos Junior"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "957",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "920",
+      "845",
+      "784",
+      "873",
+      "888",
+      "806",
+      "982",
+      "968",
+      "985",
+      "945",
+      "961",
+      "867",
+      "755",
+      "870",
+      "844",
+      "708",
+      "709",
+      "906",
+      "919",
+      "823",
+      "962",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "S03",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "CE-304",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "CE-304",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Armenes De Jesus Ramos Junior",
+     "professores": [
+      "Armenes De Jesus Ramos Junior"
+     ],
+     "optativa_matrizes": [
+      "990",
+      "973",
+      "957",
+      "981",
+      "976",
+      "978",
+      "979",
+      "960",
+      "920",
+      "845",
+      "784",
+      "873",
+      "888",
+      "806",
+      "982",
+      "968",
+      "985",
+      "945",
+      "961",
+      "867",
+      "755",
+      "870",
+      "844",
+      "708",
+      "709",
+      "906",
+      "919",
+      "823",
+      "962",
+      "974",
+      "980",
+      "977"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EF67G",
+   "nome": "Trabalho De Conclusão De Curso 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "E01",
+     "enquadramento": "Presencial",
+     "vagas_total": 6,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "",
+     "professores": [],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EF68G",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CA-103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CA-103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CA-103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 6,
+       "sala": "CA-103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maressa Priscila Krause Mocellin",
+     "professores": [
+      "Maressa Priscila Krause Mocellin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI77C",
+   "nome": "Treinamento Esportivo: Futebol",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NZ-002",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NZ-002",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NZ-002",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Elto Legnani",
+     "professores": [
+      "Elto Legnani"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI75A",
+   "nome": "Treinamento Esportivo: Teoria E Metodologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "NF-009",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NF-009",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NF-009",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NF-009",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Maressa Priscila Krause Mocellin",
+     "professores": [
+      "Maressa Priscila Krause Mocellin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFI72G",
+   "nome": "Voleibol",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S93",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Educação Física"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "NP-107",
+       "sede": "Neoville"
+      }
+     ],
+     "professores_raw": "Gilmar Francisco Afonso",
+     "professores": [
+      "Gilmar Francisco Afonso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

@@ -140,6 +140,12 @@ Respeite os limites arquiteturais: a lógica de domínio (`src/domain/`) não im
 # Instalar dependências Node
 npm install
 
+# Instalar dependências Python do pipeline de dados e dos testes de tools/
+python -m pip install -r requirements.txt
+
+# Testes Python das ferramentas
+python -m pytest tools/tests -q
+
 # Rodar servidor de desenvolvimento local
 npm run dev
 
@@ -196,6 +202,23 @@ python tools/validate_matriz_976.py
 # no repositório de produção; local só para depurar, nunca para publicar direto
 URL_CSV_REVIEWS="<url do CSV publicado da aba Homologado>" npx tsx scripts/ingerir-reviews.ts
 ```
+
+### Dependências em mais de uma máquina
+
+O projeto é trabalhado em duas máquinas, e o que está instalado numa não vale para a outra.
+Por isso nenhuma biblioteca é suposta instalada, nem dada como ausente.
+
+- **Python** fica em `requirements.txt`, na raiz. Instale com
+  `python -m pip install -r requirements.txt` antes de rodar `tools/`.
+- **Node** fica em `package.json` e `package-lock.json`. Instale com `npm install`.
+- **Biblioteca nova** entra no arquivo de dependências no mesmo commit do script ou teste
+  que a importa. Se a biblioteca ainda depende de aval do dono, como o Playwright da
+  TASK-80, ela fica fora até o aval e o script avisa com mensagem clara quando faltar.
+- **Planos e tarefas** não registram "já instalado na máquina do dono" como fato. Quando o
+  ambiente importa, o plano manda instalar pelo arquivo de dependências.
+- **Versão de leitor de PDF.** Os parsers leem por coordenada de palavra. Uma versão diferente
+  do `pdfplumber` pode mudar a extração, então a reextração que precisa sair idêntica aos
+  JSON versionados deve usar a mesma versão nas duas máquinas.
 
 ### Acervo de referência (`OASIS_MATERIAL`)
 

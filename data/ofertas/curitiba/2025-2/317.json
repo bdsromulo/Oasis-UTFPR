@@ -1,0 +1,107 @@
+{
+ "curso": "PFOL",
+ "codigo_curso": "317",
+ "semestre": "2025-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-19T13:24:12",
+ "coletado_em": "2026-12-19",
+ "disciplinas": [
+  {
+   "codigo": "CL21P",
+   "nome": "Pfol 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "PFOL",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 20,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "CN-017",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "CN-017",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CA-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CA-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Do Socorro Goncalves Gabriel",
+     "professores": [
+      "Maria Do Socorro Goncalves Gabriel"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "PFOL2",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 20,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "CN-019",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CN-019",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "CN-019",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "CN-019",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jeniffer Imaregna Alcantara De Albuquerque",
+     "professores": [
+      "Jeniffer Imaregna Alcantara De Albuquerque"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

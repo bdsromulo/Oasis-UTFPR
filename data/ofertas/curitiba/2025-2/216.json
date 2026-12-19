@@ -1,0 +1,151 @@
+{
+ "curso": "TECNOL PROCESSOS AMB",
+ "codigo_curso": "216",
+ "semestre": "2025-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-19T13:23:10",
+ "coletado_em": "2026-12-19",
+ "disciplinas": [
+  {
+   "codigo": "QB7AH",
+   "nome": "Educação Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "S65",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "EC-204",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "EC-204",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Jana Magaly Tesserolli De Souza",
+     "professores": [
+      "Jana Magaly Tesserolli De Souza"
+     ],
+     "optativa_matrizes": [
+      "826",
+      "844",
+      "845",
+      "888",
+      "873",
+      "675",
+      "701",
+      "591",
+      "709",
+      "741",
+      "708",
+      "596",
+      "805",
+      "804"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "QB50D",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "E01",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Processos Amb"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Lucila Adriani De Almeida Coral",
+     "professores": [
+      "Lucila Adriani De Almeida Coral"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QB55A",
+   "nome": "Tratamento De Águas Residuárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "E01",
+     "enquadramento": "Presencial",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "EB-202",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "EB-202",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "EB-202",
+       "sede": "Ecoville"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "EB-202",
+       "sede": "Ecoville"
+      }
+     ],
+     "professores_raw": "Fernando Hermes Passig",
+     "professores": [
+      "Fernando Hermes Passig"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}
