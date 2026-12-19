@@ -2,18 +2,20 @@
 // disciplinas com turmas abertas no semestre, marcação direta e preview na
 // minigrade lateral — com as melhorias que o nosso motor permite (filtro de
 // pendentes do MEU curso, liberadas por pré-requisito, busca).
+import { localDoHorario, ROTULO_ONLINE, salaVisivel } from "../../domain/motor/modalidade";
 import { useMemo, useState, useRef } from "react";
 import {
   IconBarChart,
   IconEye,
   IconLock,
+  IconMonitor,
   IconPin,
   IconWarning,
   IconGrade,
   IconCheck,
 } from "../icons";
 import type { DisciplinaOfertada, Matriz, OfertaSemestre, PerfilAluno } from "../../domain/tipos";
-import { cumpre, listarElegiveis } from "../../domain/motor/elegiveis";
+import { estadoDaOfertaNaMatriz, listarElegiveis } from "../../domain/motor/elegiveis";
 import { criarMapaIdentidade } from "../../domain/motor/identidade";
 import { EXIGE_HISTORICO } from "../SidebarNavegacao";
 import {
@@ -27,9 +29,11 @@ import { avisarChoque } from "../toasts/avisos";
 import { faixaDoSlot } from "../../domain/horarios";
 import type { SelecaoTurma } from "../App";
 import { itensDaSelecao, type PreviewTurma } from "../MiniGrade";
-import { Badge, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
+import { Badge, Botao, EtiquetaSemHorario, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
+import { tipoSemHorario } from "../../domain/motor/semHorario";
 import { obterCargaHoraria } from "../../domain/motor/progressoGrade";
 import { nomeLegivel } from "../textos";
+import { useAbrirFicha } from "../feedback/abrirFicha";
 
 export function normalizarTextoBusca(str: string): string {
   return str
@@ -53,7 +57,7 @@ function DisciplinaGNHItem({
   matriz,
 }: {
   d: DisciplinaOfertada;
-  est: { pendente: boolean; bloqueio: string | null; naMatriz: boolean };
+  est: { pendente: boolean; bloqueio: string | null; naMatriz: boolean; codigoMatriz: string | null };
   selecao: SelecaoTurma[];
   alternar: (codDisciplina: string, codTurma: string) => void;
   onPreview: (p: PreviewTurma | null) => void;
@@ -64,6 +68,7 @@ function DisciplinaGNHItem({
   matriz?: Matriz | null;
 }) {
   const isMobile = useIsMobile();
+  const abrirFicha = useAbrirFicha();
   const temHistorico = Boolean(perfil && perfil.cursadas && perfil.cursadas.length > 0);
   const [statusHoverTurma, setStatusHoverTurma] = useState<string | null>(null);
   const [progressoCarregadoTurma, setProgressoCarregadoTurma] = useState<string | null>(null);
@@ -138,6 +143,15 @@ function DisciplinaGNHItem({
           ) : est.pendente && est.naMatriz ? (
             <Badge tom="ok"><IconCheck className="inline h-3.5 w-3.5 shrink-0" /> Liberada</Badge>
           ) : null}
+          {/* No cabeçalho do cartão, fora das linhas de turma, que são rótulos
+              de caixa de seleção (TASK-65). */}
+          <Botao
+            variante="sutil"
+            onClick={() => abrirFicha(d.codigo, "materias-abertas")}
+            classe="min-h-11 !py-1 text-xs"
+          >
+            Ver ficha
+          </Botao>
         </div>
       </div>
 
@@ -149,6 +163,11 @@ function DisciplinaGNHItem({
         ) : (
           turmasExibidas.map((t) => {
             const sel = marcada(d.codigo, t.codigo);
+            const semHorario = tipoSemHorario(
+              d,
+              t,
+              matriz?.disciplinas.find((x) => x.codigo === d.codigo)?.modelo,
+            );
             return (
               <label
                 key={t.codigo}
@@ -226,7 +245,7 @@ function DisciplinaGNHItem({
                       )}
                     </div>
                   )}
-                  {Array.from(new Set(horariosUnicos(t).map((h) => h.sede)))
+                  {Array.from(new Set(horariosUnicos(t).map((h) => localDoHorario(h))))
                     .filter(Boolean)
                     .map((s) => (
                       <span
@@ -237,24 +256,28 @@ function DisciplinaGNHItem({
                             : "bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300"
                         }`}
                       >
-                        {<IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} {s}
+                        {s === ROTULO_ONLINE ? <IconMonitor className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> : <IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} {s}
                       </span>
                     ))}
+                  {semHorario ? (
+                    <EtiquetaSemHorario tipo={semHorario} />
+                  ) : (
                   <span
                     className="font-mono text-xs text-zinc-500 dark:text-zinc-400"
                     title={horariosUnicos(t)
                       .map((h) => {
                         const f = faixaDoSlot(h.turno, h.aula);
-                        return `${h.dia}${h.turno}${h.aula} (${h.sede})${f ? ` ${f.inicio}–${f.fim}` : ""}`;
+                        return `${h.dia}${h.turno}${h.aula} (${localDoHorario(h)})${f ? ` ${f.inicio}–${f.fim}` : ""}`;
                       })
                       .join("  ")}
                   >
                     [{" "}
                     {horariosUnicos(t)
-                      .map((h) => `${h.dia}${h.turno}${h.aula} ${h.sala ?? ""}`)
-                      .join(" - ") || "sem horário"}{" "}
+                      .map((h) => `${h.dia}${h.turno}${h.aula} ${salaVisivel(h) ?? ""}`)
+                      .join(" - ")}{" "}
                     ]
                   </span>
+                  )}
                 </div>
               </label>
             );
@@ -295,14 +318,19 @@ export function TelaLayoutGNH(props: {
         e.motivoBloqueio,
       ]),
     );
-    const m = new Map<string, { pendente: boolean; bloqueio: string | null; naMatriz: boolean }>();
+    const m = new Map<
+      string,
+      { pendente: boolean; bloqueio: string | null; naMatriz: boolean; codigoMatriz: string | null }
+    >();
     for (const d of oferta.disciplinas) {
-      const naMatriz = matriz.disciplinas.some((x) => x.codigo === d.codigo);
-      const cumprida = naMatriz && cumpre(d.codigo, perfil, mapa);
+      // Equivalente declarada conta como da matriz, como no layout Oásis
+      const estado = estadoDaOfertaNaMatriz(d, matriz, perfil, mapa);
       m.set(d.codigo, {
-        naMatriz,
-        pendente: naMatriz && !cumprida,
-        bloqueio: bloqueios.get(d.codigo) ?? null,
+        ...estado,
+        bloqueio:
+          bloqueios.get(d.codigo) ??
+          (estado.codigoMatriz ? bloqueios.get(estado.codigoMatriz) : null) ??
+          null,
       });
     }
     return m;
@@ -339,8 +367,10 @@ export function TelaLayoutGNH(props: {
         return true;
       })
       .sort((a, b) => {
-        const dmA = matriz.disciplinas.find((x) => x.codigo === a.codigo);
-        const dmB = matriz.disciplinas.find((x) => x.codigo === b.codigo);
+        const cmA = estadoPorCodigo.get(a.codigo)?.codigoMatriz ?? a.codigo;
+        const cmB = estadoPorCodigo.get(b.codigo)?.codigoMatriz ?? b.codigo;
+        const dmA = matriz.disciplinas.find((x) => x.codigo === cmA);
+        const dmB = matriz.disciplinas.find((x) => x.codigo === cmB);
         const nomeA = a.nome;
         const nomeB = b.nome;
         const chA = dmA ? dmA.horas.total : (a.turmas[0]?.horarios.length || 2) * 15;

@@ -83,20 +83,20 @@ describe("fixada em categoria que as outras pedidas já fecharam", () => {
   });
 
   it("duas fixadas entram mesmo que uma bastasse (caso Presença Africana + Planejamento de Carreira)", () => {
-    // Presença Africana (FCH7XC) fecha as 45h sozinha; o Planejamento de Carreira
+    // Presença Africana (FCH7XB) fecha as 45h sozinha; o Planejamento de Carreira
     // era recusado com "a categoria dela fecha sem ela"
-    const r = simular({ disciplinasFixadas: ["FCH7XC", "FCH7PC"] });
-    expect(codigosDe(r, "humanidades").sort()).toEqual(["FCH7PC", "FCH7XC"]);
+    const r = simular({ disciplinasFixadas: ["FCH7XB", "FCH7PC"] });
+    expect(codigosDe(r, "humanidades").sort()).toEqual(["FCH7PC", "FCH7XB"]);
     expect(r.exclusoesImpossiveis.filter((x) => x.tipo === "disciplina-fixada")).toEqual([]);
-    expect(humanidades(r).excedente).toBe(horasDe("FCH7XC") + horasDe("FCH7PC") - 45);
+    expect(humanidades(r).excedente).toBe(horasDe("FCH7XB") + horasDe("FCH7PC") - 45);
   });
 
   it("a fixada presa a um semestre também entra com a categoria fechada", () => {
     const r = simular({
-      disciplinasFixadas: ["FCH7XC"],
+      disciplinasFixadas: ["FCH7XB"],
       fixacoesPorSemestre: { "2027-2": ["FCH7PC"] },
     });
-    expect(codigosDe(r, "humanidades").sort()).toEqual(["FCH7PC", "FCH7XC"]);
+    expect(codigosDe(r, "humanidades").sort()).toEqual(["FCH7PC", "FCH7XB"]);
   });
 
   it("sem fixar nada o plano cursa só o necessário: uma matéria para as 45h que faltam", () => {

@@ -17,9 +17,24 @@ Regras aprendidas na auditoria de 2026/1 (cada uma verificada no texto cru do PD
       compensar uma carga assíncrona maior (ex.: -1 presencial + 2 assíncronas).
       Os valores são preservados como publicados; a soma continua sendo a quantidade
       semanal esperada de horários.
+      Causa, auditada em 18/12/2026 no PDF de 2026/2 contra a matriz 978. A fonte
+      subtrai as assíncronas de um total que, nessas disciplinas, já não as incluía.
+      As 9 de 2026/2 (ELT74F -4+6, ELT76F -3+5, ELT78B -4+6, ELT77F -2+3, ELT77H,
+      ELT7DC, ELT7DE, ELT7DG e ELT7DI com -1+2) fecham com a carga da matriz quando
+      a presencial vira a soma publicada (ELT74F fica 2+6 = 8 aulas = 120h), e os
+      horários impressos ficam em sala física. O app corrige na leitura, em
+      src/domain/motor/aulasOferta.ts. Aqui a soma negativa vira ERRO, porque nem a
+      correção explicaria, e cada caso aceito sai como aviso para conferência.
   R9. A oferta 2026/2 de Mecatrônica publica ME79B S01 como Presencial, com quatro
       aulas semanais, mas deixa a coluna Horário vazia. Preservar a turma sem inventar
       slots e registrar a anomalia como aviso.
+  R10. Sala "D-PTO" é aula online (regra do dono, 15/12/2026). O horário é fixo, mas
+      não há sala física. Vale por horário, e não pela turma: GEE74F S73 tem dois
+      horários no CC-205 e dois em D-PTO. O enquadramento não indica isso, porque
+      IF69D S11 (2026/2) está toda em D-PTO e vem rotulada Presencial. A fonte não
+      imprime asterisco nesses horários e o parser grava sede Centro, que ali não
+      significa nada. Preservar a leitura como está. Quem compara sedes ou mostra o
+      local usa src/domain/motor/modalidade.ts.
 
 Uso: python tools/validate_turmas.py <turmas.pdf> <turmas.json>
 """
@@ -57,6 +72,14 @@ if raw_m != got_m: erros.append(f"R1 Matriz: PDF={raw_m} JSON={got_m}")
 if raw_d != len(ds): erros.append(f"R1 disciplinas: PDF={raw_d} JSON={len(ds)}")
 
 for d in ds:
+    # R8: presencial negativa só é aceita se a soma publicada não for negativa
+    if d["aulas_semanais_presenciais"] < 0 or d["aulas_semanais_assincronas"] < 0:
+        soma = d["aulas_semanais_presenciais"] + d["aulas_semanais_assincronas"]
+        if d["aulas_semanais_assincronas"] < 0 or soma < 0:
+            erros.append(f"{d['codigo']}: aulas negativas sem explicação "
+                         f"({d['aulas_semanais_presenciais']}+{d['aulas_semanais_assincronas']})")
+        else:
+            avisos.append(f"{d['codigo']}: presencial negativa na fonte, o app lê {soma} (R8)")
     for t in d["turmas"]:
         tag = f"{d['codigo']} {t['codigo']}"
         # dominio basico

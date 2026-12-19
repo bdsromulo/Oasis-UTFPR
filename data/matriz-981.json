@@ -467,7 +467,8 @@
     {
      "codigo": "EST70B",
      "cht": 60,
-     "grupo": null
+     "grupo": null,
+     "origem": "curadoria"
     }
    ]
   },
@@ -590,7 +591,8 @@
     {
      "codigo": "ES81A",
      "cht": 45,
-     "grupo": null
+     "grupo": null,
+     "origem": "curadoria"
     }
    ]
   },
@@ -792,7 +794,8 @@
     {
      "codigo": "IF69D",
      "cht": 60,
-     "grupo": null
+     "grupo": null,
+     "origem": "curadoria"
     }
    ]
   },
@@ -865,28 +868,6 @@
    "equivalentes": []
   },
   {
-   "codigo": "ED70U",
-   "nome": "Libras B",
-   "periodo": 3,
-   "conjunto": 1161,
-   "modelo": "Formação Básica E Científica",
-   "aulas_semanais": {
-    "teoricas": 3,
-    "praticas": 0,
-    "total": 3,
-    "aps": 0,
-    "apcc": 0
-   },
-   "horas": {
-    "ad": 0,
-    "chext": 0,
-    "chead": 0,
-    "total": 45
-   },
-   "prerequisitos": [],
-   "equivalentes": []
-  },
-  {
    "codigo": "EDU70K",
    "nome": "Tecnologias Digitais Na Educação",
    "periodo": 3,
@@ -932,7 +913,8 @@
     {
      "codigo": "ES70H",
      "cht": 45,
-     "grupo": null
+     "grupo": null,
+     "origem": "curadoria"
     }
    ]
   },
@@ -1158,31 +1140,10 @@
     {
      "codigo": "QB70J",
      "cht": 30,
-     "grupo": null
+     "grupo": null,
+     "origem": "curadoria"
     }
    ]
-  },
-  {
-   "codigo": "FCH7XC",
-   "nome": "Presença Africana No Brasil",
-   "periodo": 3,
-   "conjunto": 1161,
-   "modelo": "Formação Básica E Científica",
-   "aulas_semanais": {
-    "teoricas": 3,
-    "praticas": 0,
-    "total": 3,
-    "aps": 0,
-    "apcc": 0
-   },
-   "horas": {
-    "ad": 0,
-    "chext": 0,
-    "chead": 0,
-    "total": 45
-   },
-   "prerequisitos": [],
-   "equivalentes": []
   },
   {
    "codigo": "GEE7E1",
@@ -1722,7 +1683,8 @@
     {
      "codigo": "CSM43",
      "cht": 60,
-     "grupo": null
+     "grupo": null,
+     "origem": "curadoria"
     }
    ]
   },
@@ -3831,7 +3793,8 @@
     {
      "codigo": "CSX41",
      "cht": 30,
-     "grupo": null
+     "grupo": null,
+     "origem": "curadoria"
     }
    ]
   },
@@ -3855,7 +3818,8 @@
     "total": 45
    },
    "prerequisitos": [],
-   "equivalentes": []
+   "equivalentes": [],
+   "origem": "curadoria"
   },
   {
    "codigo": "GEE73F",
@@ -3877,7 +3841,8 @@
     "total": 30
    },
    "prerequisitos": [],
-   "equivalentes": []
+   "equivalentes": [],
+   "origem": "curadoria"
   },
   {
    "codigo": "GEE74F",
@@ -3899,7 +3864,8 @@
     "total": 60
    },
    "prerequisitos": [],
-   "equivalentes": []
+   "equivalentes": [],
+   "origem": "curadoria"
   },
   {
    "codigo": "QB54B",
@@ -3921,7 +3887,8 @@
     "total": 30
    },
    "prerequisitos": [],
-   "equivalentes": []
+   "equivalentes": [],
+   "origem": "curadoria"
   },
   {
    "codigo": "FCH7XE",
@@ -3943,7 +3910,8 @@
     "total": 45
    },
    "prerequisitos": [],
-   "equivalentes": []
+   "equivalentes": [],
+   "origem": "curadoria"
   },
   {
    "codigo": "DIN83A",
@@ -3965,7 +3933,8 @@
     "total": 60
    },
    "prerequisitos": [],
-   "equivalentes": []
+   "equivalentes": [],
+   "origem": "curadoria"
   },
   {
    "codigo": "FCH7SD",
@@ -3987,7 +3956,8 @@
     "total": 45
    },
    "prerequisitos": [],
-   "equivalentes": []
+   "equivalentes": [],
+   "origem": "curadoria"
   },
   {
    "codigo": "QB7AH",
@@ -4009,7 +3979,8 @@
     "total": 30
    },
    "prerequisitos": [],
-   "equivalentes": []
+   "equivalentes": [],
+   "origem": "curadoria"
   },
   {
    "codigo": "GE79A",
@@ -4031,7 +4002,8 @@
     "total": 30
    },
    "prerequisitos": [],
-   "equivalentes": []
+   "equivalentes": [],
+   "origem": "curadoria"
   },
   {
    "codigo": "GE70H",
@@ -4053,7 +4025,8 @@
     "total": 30
    },
    "prerequisitos": [],
-   "equivalentes": []
+   "equivalentes": [],
+   "origem": "curadoria"
   },
   {
    "codigo": "MAT7T1",
@@ -4075,7 +4048,54 @@
     "total": 90
    },
    "prerequisitos": [],
-   "equivalentes": []
+   "equivalentes": [],
+   "origem": "curadoria"
+  },
+  {
+   "codigo": "ED70U",
+   "nome": "Libras B",
+   "periodo": 4,
+   "conjunto": 1199,
+   "modelo": "Eletiva",
+   "aulas_semanais": {
+    "teoricas": 2,
+    "praticas": 0,
+    "total": 2,
+    "aps": 0,
+    "apcc": 0
+   },
+   "horas": {
+    "ad": 30,
+    "chext": 0,
+    "chead": 0,
+    "total": 30
+   },
+   "prerequisitos": [],
+   "equivalentes": [],
+   "origem": "curadoria"
+  },
+  {
+   "codigo": "FCH7XC",
+   "nome": "Presença Africana No Brasil",
+   "periodo": 4,
+   "conjunto": 1199,
+   "modelo": "Eletiva",
+   "aulas_semanais": {
+    "teoricas": 2,
+    "praticas": 0,
+    "total": 2,
+    "aps": 0,
+    "apcc": 0
+   },
+   "horas": {
+    "ad": 30,
+    "chext": 0,
+    "chead": 0,
+    "total": 30
+   },
+   "prerequisitos": [],
+   "equivalentes": [],
+   "origem": "curadoria"
   }
  ]
 }

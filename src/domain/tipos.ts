@@ -42,8 +42,24 @@ export interface DisciplinaMatriz {
   horas: { ad: number; chext: number; chead: number; total: number };
   /** códigos de disciplina ou "Período:N" */
   prerequisitos: string[];
-  equivalentes: { codigo: string; cht: number | null; grupo: string | null }[];
+  equivalentes: {
+    codigo: string;
+    cht: number | null;
+    grupo: string | null;
+    /** "curadoria" quando a equivalência veio de data/anotacoes-<matriz>.json. Ausente = PDF oficial. */
+    origem?: OrigemDado;
+  }[];
+  /** "curadoria" quando a disciplina não está na Consulta e foi acrescentada pela anotação. Ausente = PDF oficial. */
+  origem?: OrigemDado;
 }
+
+/**
+ * De onde veio uma disciplina ou equivalência da matriz servida. Só a curadoria é
+ * marcada (tools/aplicar_anotacoes.py). A regra do dono pede essa distinção: a turma
+ * só pode ser pedida na matrícula quando a equivalência está declarada na matriz
+ * oficial, e a curada vale por consignação (revisão de classificação, seção 8.1).
+ */
+export type OrigemDado = "curadoria";
 
 // ---------- turmas do semestre ----------
 export interface OfertaSemestre {

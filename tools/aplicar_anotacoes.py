@@ -15,6 +15,14 @@ O que a anotação pode fazer (só acrescentar; nunca sobrescrever a fonte):
                   a disciplina vai para o fim da lista;
   - equivalentes: acrescentar equivalências ausentes da coluna do PDF.
 
+MARCA DE ORIGEM (TASK-91): toda disciplina e toda equivalência que esta etapa
+acrescenta sai com "origem": "curadoria". O que vem do PDF fica sem o campo, e a
+ausência significa fonte oficial. Sem a marca o produto final não distinguia uma
+equivalência do PDF de uma levantada de históricos, e o app oferecia IF69D ao aluno
+da 981 na matrícula como se fosse equivalência declarada (revisão de classificação,
+docs/pesquisa/revisao-classificacao-materias.md, lacuna L1 e seção 8.2). A anotação
+não pode trazer o campo escrito à mão, porque quem decide a origem é esta etapa.
+
 ERRO ALTO, NÃO SILENCIOSO: se a fonte passar a trazer o que a anotação
 acrescenta, a aplicação FALHA em vez de duplicar. Isso obriga a revisar a
 anotação quando a universidade publica uma Consulta mais completa.
@@ -36,6 +44,7 @@ OUT = sys.argv[3] if len(sys.argv) > 3 else BASE
 base = json.load(open(BASE, encoding="utf-8"))
 anot = json.load(open(ANOT, encoding="utf-8"))
 erros = []
+ORIGEM = "curadoria"
 
 if anot.get("matriz") != base.get("matriz"):
     erros.append(f"anotação é da matriz {anot.get('matriz')}, base é da {base.get('matriz')}")
@@ -55,7 +64,10 @@ for disciplina in anot.get("disciplinas", []):
     if codigo in por_codigo:
         erros.append(f"disciplina {codigo} já vem do PDF: remova a anotação")
         continue
+    if "origem" in disciplina:
+        erros.append(f"disciplina {codigo}: 'origem' é posta pela aplicação, tire da anotação")
     nova = {k: v for k, v in disciplina.items() if k != "apos"}
+    nova["origem"] = ORIGEM
     apos = disciplina.get("apos")
     if apos is None:
         base["disciplinas"].append(nova)
@@ -77,8 +89,10 @@ for codigo, extras in anot.get("equivalentes", {}).items():
     for extra in extras:
         if extra["codigo"] in ja:
             erros.append(f"{codigo}: equivalente {extra['codigo']} já vem do PDF: remova a anotação")
+        elif "origem" in extra:
+            erros.append(f"{codigo}: equivalente {extra['codigo']} traz 'origem', tire da anotação")
         else:
-            alvo["equivalentes"].append(extra)
+            alvo["equivalentes"].append({**extra, "origem": ORIGEM})
 
 if erros:
     print(f"ERROS: {len(erros)}")

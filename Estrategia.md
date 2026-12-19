@@ -276,6 +276,8 @@ A interface visual adota as **10 Heurísticas de Nielsen** e princípios moderno
 
 ## 5. Arquitetura da Camada de Comunidade (Avaliações Autenticadas)
 
+> **Registro (2026-12-17):** o reporte nativo com Apps Script e o login Google restrito à review de professor estão descritos na abertura da §6 e no desenho de 2026-12-17. Esta seção segue como análise do caminho com back-end, que não foi adotado.
+>
 > **Status (2026-08-02): NÃO é o caminho adotado.** O dono homologou a alternativa sem back-end descrita na **§6**, que mantém a RNF02 intacta. Esta seção permanece como registro da análise: ela documenta *por que* o caminho com back-end foi preterido e qual é o teto de segurança que nenhuma solução client-side ultrapassa (§5.1) — limite que continua valendo para a §6. Se algum dia a autenticação forte de RA virar requisito, é aqui que a discussão recomeça.
 
 ### 5.1 O problema e o teto de segurança
@@ -321,6 +323,8 @@ Avaliações atreladas a vínculo institucional são tratamento de dado pessoal:
 ## 6. Pipeline de Avaliações sem Back-end (Arquitetura Homologada)
 
 > **Status (2026-08-02):** caminho **homologado pelo dono**. Preserva a RNF02 — nenhum serviço em runtime, nenhum segredo versionado, custo zero em todos os estágios. Implementa RF15, RF16 e RF17.
+>
+> **Atualização (2026-12-17):** o dono decidiu receber reportes e sugestões pelo próprio site, com um Apps Script como receptor (`tools/apps-script/`) e planilha privada no Drive do projeto. O reporte não exige login e aceita até 3 anexos. O login Google entra só na review de professor (fase 2), com verificação do token no receptor. A RNF02 continua valendo para o site, que segue estático e sem servidor próprio. O único elemento em runtime é o Apps Script, hospedado pelo Google. Nenhum dado do histórico sai do navegador, a não ser a cópia limpa do Oásis que o aluno escolhe anexar ao reporte. O desenho está em `docs/superpowers/specs/2026-12-17-formulario-nativo-design.md`.
 >
 > **Atualização (2026-08-04):** o estágio [1] deixou de ser um formulário nativo do site com Apps Script como endpoint (`tools/apps-script/recebe-review.gs`, `ModalAvaliacao.tsx`, `envio.ts` — todos removidos) e passou a ser um **Google Forms hospedado em conta Workspace da UTFPR**, com login obrigatório em domínio `@*.utfpr.edu.br`. Os estágios [2]–[4] não mudaram: mesma planilha de duas abas, mesma fronteira de confiança, mesma ingestão semanal para `data/reviews.json`. O desenho completo da troca, com o motivo, está em `docs/superpowers/specs/2026-08-04-reviews-forms-design.md`. §6.2, §6.5, §6.6 e §6.9 abaixo foram atualizadas para o fluxo atual; o texto anterior sobre o Apps Script existe só como registro de que essa vantagem (resposta de sucesso/erro, validação antes de gravar) foi trocada conscientemente pela autenticação institucional, que fecha a maior parte do limite do §5.1.
 

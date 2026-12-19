@@ -18,6 +18,7 @@ import {
   grupoOpcaoDe,
 } from "../../domain/cursos";
 import { nomeLegivel } from "../textos";
+import { useAbrirFicha } from "../feedback/abrirFicha";
 
 /**
  * Selo do componente que não tem turma (ENADE, Atividades Complementares,
@@ -96,6 +97,7 @@ export function TelaCatalogo(props: {
   onVoltar?: () => void;
 }) {
   const { perfil, matriz, oferta } = props;
+  const abrirFicha = useAbrirFicha();
   const curso = descricaoDoCurso(matriz);
   const temBlocoTrilhas = curso.agregadorTrilhas !== null || (curso.trilhas?.length ?? 0) > 0;
   const [categoria, setCategoria] = useState<CategoriaCatalogo>(props.categoriaInicial ?? "todas");
@@ -804,8 +806,17 @@ export function TelaCatalogo(props: {
                     )}
                   </div>
 
+                  {/* O nome abre a ficha da matéria (TASK-65). O padding com margem
+                      negativa leva o alvo a 44px sem mudar o desenho do cartão. */}
                   <h3 className="font-display text-base font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
-                    {nomeLegivel(d.nome)}
+                    <button
+                      type="button"
+                      onClick={() => abrirFicha(d.codigo, "catalogo")}
+                      aria-label={`Ver ficha de ${nomeLegivel(d.nome)}`}
+                      className="-my-3 block w-full cursor-pointer rounded py-3 text-left decoration-zinc-400 underline-offset-4 hover:underline"
+                    >
+                      {nomeLegivel(d.nome)}
+                    </button>
                   </h3>
 
                   <div className="mt-2 flex flex-wrap gap-1.5">

@@ -34,7 +34,7 @@ UTFPR.
 |---|---|---|
 | Art. 21 §2 | A carga máxima do semestre é a do período mais pesado da matriz somada a 90h, com teto de 600h. | A grade com as inclusões precisa caber nesse teto, e a tela avisa quando passar. |
 | Art. 23 | O aluno pode adiantar matérias de até dois períodos à frente, com pré-requisito e vaga. | Já modelado pela janela de período (TASK-48). |
-| Art. 24 | A vaga segue prioridade. Formandos primeiro, depois alunos do curso, depois alunos de outro curso. Dentro de cada grupo vale o coeficiente normalizado. | Turma de outro curso tem chance menor de vaga. A tela diz isso ao aluno. |
+| Art. 24 | A vaga segue prioridade. Formandos primeiro, depois alunos do curso, depois alunos de outro curso. Dentro de cada grupo vale o coeficiente normalizado. | A prioridade vale só na matrícula. Na inclusão vale a vaga restante, por ordem de chegada, e a tela não fala em prioridade de curso. |
 | Art. 24 §4 | Matrícula em outro câmpus é permitida a quem mantém ao menos uma matéria no câmpus de origem. | A inclusão entre câmpus entra no desenho, com essa trava. |
 | Art. 26 | A alteração de matrícula tem três etapas. Ajuste no próprio curso, inclusão no próprio curso e em outros, e inclusão depois do início das aulas. | A segunda etapa é a que o dono chama de inclusão. É nela que a oferta de outros cursos importa. |
 | Art. 28 | Enriquecimento curricular é a matéria que não está na matriz do aluno nem tem equivalente nela. Até três por período, sem exigência de pré-requisito, proibido para estágio, TCC e atividades complementares. Não dá direito a diploma. | É uma categoria que o Oásis ainda não conhece. Precisa de rótulo próprio e do limite de três. |
@@ -42,8 +42,11 @@ UTFPR.
 
 O cabeçalho de todo PDF de Turmas Abertas define três tipos de reserva (Sem Reserva,
 Aberta e Fechada) e diz que elas valem para "os cursos que tenham a disciplina na matriz
-curricular". O texto não deixa claro se uma turma Fechada aceita aluno em enriquecimento.
-Essa é uma das perguntas da TASK-72.
+curricular". Essas regras de reserva governam só a matrícula. Na inclusão não há regra de
+reserva (informação do dono, 15/12/2026). Entram as turmas que ficaram com vaga, e a vaga vai
+por ordem de chegada. Isso responde à dúvida sobre a turma Fechada. Na inclusão ela aceita
+qualquer aluno, inclusive em enriquecimento, enquanto houver vaga. A TASK-72 segue procurando
+uma norma escrita que confirme essa prática.
 
 O RODP está em revisão. A comissão do novo regulamento (REGRAD), instituída pela Portaria
 Gabir nº 32/2025, previa submeter a minuta ao COGEP até 30/09/2026 e analisá-la em 2026/2.

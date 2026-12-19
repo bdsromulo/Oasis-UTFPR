@@ -54,7 +54,8 @@ cada uma pode escrever e quais marcos só o dono aprova.
   específico por matriz: `validate_matriz_806/823/968/973/978.py`.
 - `tools/parse_turmas_pdf.py` + `tools/validate_turmas.py` → `data/<curso>/turmas/{sem}.json`
   (fonte primária: PDF oficial de Turmas Abertas); `validate_turmas_estrutura.py` valida
-  qualquer fonte de oferta, inclusive backup.
+  qualquer fonte de oferta, inclusive backup. `validate_optativa.py` cruza a coluna
+  Optativa de todas as ofertas com todas as matrizes, sem precisar do PDF.
 - `tools/parse_gnh.py` / `tools/parse_gnh_html.py` → leitor secundário (backup do
   Grade na Hora).
 - `scripts/ingerir-reviews.ts` → `data/reviews.json`, avaliações da comunidade

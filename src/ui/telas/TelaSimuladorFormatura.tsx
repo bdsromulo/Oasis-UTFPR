@@ -72,6 +72,12 @@ import {
   type ValorExclusoes,
 } from "./SeletorExclusoes";
 import { nomeLegivel } from "../textos";
+import { useAbrirFicha } from "../feedback/abrirFicha";
+
+/** Códigos que o motor inventa para ocupar lugar. Não existem na matriz nem na oferta. */
+function ehCodigoDoMotor(codigo: string): boolean {
+  return codigo === "ELETIVA" || codigo === "EXTENSAO" || codigo.startsWith("PLACEHOLDER_");
+}
 
 function converterParaSelecao(
   disciplinasPlanejadas: DisciplinaPlanejada[],
@@ -84,7 +90,7 @@ function converterParaSelecao(
   const ofertadas = new Map(oferta.disciplinas.map((x) => [x.codigo, x]));
 
   for (const d of disciplinasPlanejadas) {
-    if (d.codigo === "ELETIVA" || d.codigo === "EXTENSAO" || d.codigo.startsWith("PLACEHOLDER_")) {
+    if (ehCodigoDoMotor(d.codigo)) {
       continue;
     }
 
@@ -277,6 +283,7 @@ export function TelaSimuladorFormatura(props: {
   onMudarPresumidas?: (presumidas: string[]) => void;
 }) {
   const { perfil, matriz, ofertas, ritmo, exclusoes, modelagem } = props;
+  const abrirFicha = useAbrirFicha();
   const setRitmo = props.onMudarRitmo;
   const setExclusoes = props.onMudarExclusoes;
   const setModelagem = props.onMudarModelagem;
@@ -853,8 +860,17 @@ export function TelaSimuladorFormatura(props: {
             Formatura estimada
           </span>
           <div className="mt-1 font-display text-2xl font-bold text-utfpr-600 dark:text-utfpr-400">
-            {resultado.semestreFormatura ? formatarSemestre(resultado.semestreFormatura) : "—"}
+            {resultado.semestreFormatura
+              ? formatarSemestre(resultado.semestreFormatura)
+              : resultado.cursoIntegralizado
+                ? "Integralizado"
+                : "—"}
           </div>
+          {resultado.cursoIntegralizado && (
+            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+              Todas as exigências cumpridas
+            </span>
+          )}
           {resultado.semestreFormatura && (
             <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
               {formatarSemestreExtenso(resultado.semestreFormatura)} ·{" "}
@@ -986,6 +1002,14 @@ export function TelaSimuladorFormatura(props: {
         </div>
 
         <div className="space-y-3">
+          {/* BUG-06: sem esta linha, quem já cumpriu tudo via a seção vazia. */}
+          {resultado.cursoIntegralizado && (
+            <Card>
+              <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
+                Nenhum semestre a projetar. O histórico já cumpre todas as exigências da matriz.
+              </p>
+            </Card>
+          )}
           {resultado.semestres.map((s, i) => {
             const ultimo = i === resultado.semestres.length - 1;
             const ofertaDoSemestre = ofertas.find((o) => o.semestre === s.semestre);
@@ -1195,7 +1219,20 @@ export function TelaSimuladorFormatura(props: {
                       <span
                         className={`h-2 w-2 shrink-0 rounded-full ${CORES_CATEGORIA[d.categoria].ponto}`}
                       />
-                      <span className="font-medium text-zinc-800 dark:text-zinc-200">{nomeLegivel(d.nome)}</span>
+                      {/* O nome abre a ficha (TASK-65). O que o motor inventa para
+                          ocupar lugar não tem ficha e segue como texto. */}
+                      {ehCodigoDoMotor(d.codigo) ? (
+                        <span className="font-medium text-zinc-800 dark:text-zinc-200">{nomeLegivel(d.nome)}</span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => abrirFicha(d.codigo, "simulador")}
+                          aria-label={`Ver ficha de ${nomeLegivel(d.nome)}`}
+                          className="inline-flex cursor-pointer items-center rounded text-left font-medium text-zinc-800 decoration-zinc-400 underline-offset-4 hover:underline max-sm:min-h-11 dark:text-zinc-200"
+                        >
+                          {nomeLegivel(d.nome)}
+                        </button>
+                      )}
                       <span
                         className={`rounded-md border px-1.5 py-0.5 font-display text-[10px] font-bold ${CORES_CATEGORIA[d.categoria].chip}`}
                       >

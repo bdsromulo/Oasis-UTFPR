@@ -2,6 +2,17 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { createHash } from "node:crypto";
+import { execSync } from "node:child_process";
+
+// Hash curto do commit, mostrado no reporte para o dono saber qual versão do site
+// gerou o problema. Sem git (ou fora de repositório) cai em "dev".
+function versaoDoSite(): string {
+  try {
+    return execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim() || "dev";
+  } catch {
+    return "dev";
+  }
+}
 
 // Únicas exceções de terceiro na CSP: o GoatCounter (analytics sem cookies nem
 // dados pessoais). O count.js vem do CDN gc.zgo.at e registra o hit tentando
@@ -35,12 +46,15 @@ function csp(): Plugin {
       const connectExtra = BETA ? "" : ` ${GC_ENDPOINT}`;
       const politica = [
         "default-src 'self'",
-        `script-src 'self'${scriptExtra} ${hashes.join(" ")}`.trim(),
+        // accounts.google.com: Google Identity Services (login do formulário de reporte)
+        `script-src 'self'${scriptExtra} https://accounts.google.com ${hashes.join(" ")}`.trim(),
         // React/Tailwind aplicam estilos inline em runtime (baixo risco vs. script)
-        "style-src 'self' 'unsafe-inline'",
+        "style-src 'self' 'unsafe-inline' https://accounts.google.com",
         `img-src 'self' data:${imgExtra}`,
         "font-src 'self'",
-        `connect-src 'self'${connectExtra}`,
+        // script.google.com e script.googleusercontent.com: Apps Script que recebe os reportes (redireciona para o segundo)
+        `connect-src 'self'${connectExtra} https://script.google.com https://script.googleusercontent.com https://accounts.google.com`,
+        "frame-src https://accounts.google.com",
         // worker do pdf.js: mesma origem (bundle) e, em alguns navegadores, via blob:
         "worker-src 'self' blob:",
         "object-src 'none'",
@@ -129,7 +143,10 @@ export default defineConfig({
   // A interface precisa saber que está no beta para exibir o aviso de ambiente.
   // Constante trocada no build, e não variável de runtime: na produção o valor
   // vira `false` literal e o bloco inteiro sai do bundle.
-  define: { __OASIS_BETA__: JSON.stringify(BETA) },
+  define: {
+    __OASIS_BETA__: JSON.stringify(BETA),
+    __OASIS_VERSAO__: JSON.stringify(versaoDoSite()),
+  },
   test: {
     environment: "node",
     include: ["tests/**/*.test.ts"],
