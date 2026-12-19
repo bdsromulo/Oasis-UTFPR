@@ -12,6 +12,7 @@
 // simulador consertaria só o simulador, e Catálogo, Posso Cursar e o painel de
 // Situação divergiriam.
 import type { DisciplinaCursada, Matriz, PerfilAluno, ResumoConjunto } from "../tipos";
+import type { CargasDoCampus } from "../cargasDoCampus";
 import { chextCreditavel, contaNoBlocoOptativo, descricaoDoCurso } from "../cursos";
 import { disciplinaCanonicaDaOferta } from "./identidade";
 import { matriculasAtivas } from "./matriculas";
@@ -27,11 +28,15 @@ export function matriculadasPresumiveis(perfil: PerfilAluno | null): PerfilAluno
  *
  * Devolve o próprio perfil quando não há nada a presumir, para o `useMemo` da
  * interface não invalidar a árvore inteira à toa.
+ *
+ * `cargasDoCampus` traz a carga das matérias de fora da matriz, que o histórico
+ * não informa. Sem ela, a eletiva conta como cursada e soma 0h.
  */
 export function perfilComPresuncao(
   perfil: PerfilAluno | null,
   presumidas: string[],
   matriz: Matriz,
+  cargasDoCampus?: CargasDoCampus | null,
 ): PerfilAluno | null {
   if (!perfil) return null;
 
@@ -54,6 +59,8 @@ export function perfilComPresuncao(
         eletivas: { ...perfil.resumoGeral.eletivas },
       }
     : null;
+  const eletivas = perfil.eletivas ? { ...perfil.eletivas } : null;
+  const cjEletivas = curso.categorias.find((c) => c.id === "eletivas")?.conjunto ?? null;
   const extensao = perfil.extensao ? { ...perfil.extensao } : null;
 
   /** Soma horas numa linha do Resumo Optativas, criando-a se o histórico não a trouxe. */
@@ -76,16 +83,43 @@ export function perfilComPresuncao(
     });
   }
 
+  /**
+   * Soma horas no bloco de eletivas. O Portal só integraliza até a exigência,
+   * então o que passa dela fica na carga cursada e não vira progresso.
+   */
+  function somarEmEletivas(horas: number) {
+    if (eletivas) {
+      const validas = Math.min(horas, eletivas.chFaltante);
+      eletivas.chCursadaAprovada += horas;
+      eletivas.chValidada += validas;
+      eletivas.chFaltante -= validas;
+    }
+    if (resumoGeral) {
+      const r = resumoGeral.eletivas;
+      const validas = Math.min(horas, r.faltante);
+      r.aprovada += validas;
+      r.faltante -= validas;
+      if (r.cursada !== undefined) r.cursada += horas;
+      if (r.aprovadaTotal !== undefined) r.aprovadaTotal += horas;
+    }
+  }
+
   for (const m of alvos) {
     aprovadas.add(m.codigo);
 
     const dm = disciplinaCanonicaDaOferta(matriz, m.codigo, m.nome);
-    const horas = dm?.horas?.total ?? 0;
+    const horas = dm?.horas?.total ?? cargasDoCampus?.get(m.codigo) ?? 0;
     // Só o CHEXT que a matriz credita de fato. Em Design e na 978 as optativas
     // imprimem CHEXT que não cumpre exigência nenhuma (ver `chextCreditavel`).
     const chext = chextCreditavel(matriz, dm);
     const conjunto = dm?.conjunto ?? null;
-    const origem: DisciplinaCursada["origem"] = conjunto === null ? "obrigatoria" : "optativa";
+    // Fora da matriz só existe eletiva. A 981 ainda declara a pool dela como conjunto.
+    const ehEletiva = !dm || (cjEletivas !== null && conjunto === cjEletivas);
+    const origem: DisciplinaCursada["origem"] = ehEletiva
+      ? "eletiva"
+      : conjunto === null
+        ? "obrigatoria"
+        : "optativa";
 
     // Uma cursada sintética para quem lê `perfil.cursadas` em vez de `aprovadas`
     // — o mapa do Catálogo e o fallback de `progressoGlobalDoCurso`.
@@ -103,7 +137,9 @@ export function perfilComPresuncao(
     });
 
     if (horas > 0) {
-      if (conjunto === null) {
+      if (ehEletiva) {
+        somarEmEletivas(horas);
+      } else if (conjunto === null) {
         if (resumoGeral) {
           resumoGeral.obrigatorias.aprovada += horas;
           resumoGeral.obrigatorias.faltante = Math.max(
@@ -163,6 +199,7 @@ export function perfilComPresuncao(
     cursadas,
     resumoConjuntos: conjuntos,
     resumoGeral,
+    eletivas,
     extensao,
     obrigatoriasFaltantes,
   };
