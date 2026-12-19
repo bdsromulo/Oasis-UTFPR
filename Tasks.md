@@ -179,8 +179,9 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Relação.** A TASK-77 devolve a categoria da turma com o motivo, e o mesmo tooltip pode mostrar esse motivo.
   - **Entregue em 19/12/2026**, na branch `task-98-origem-classificacao`. Os textos vivem em `src/domain/motor/origemClassificacao.ts` e citam a fonte da oferta em uso, Turmas Abertas ou Grade na Hora, porque semestres antigos de alguns cursos vieram do backup. "Online" diz que foi deduzido da sala D-PTO. "Assíncrona" diz que consta na fonte como EaD. "Sem aula fixa" diz que foi deduzida por ser TCC ou estágio. "Horário não informado" diz que a fonte não traz o horário.
   - **Na tela.** `EtiquetaOnline` e `EtiquetaSemHorario` (`src/ui/componentes.tsx`) abrem a dica por mouse, clique e foco, e fecham com Esc ou ao tocar fora. Valem em Matérias abertas, na prévia expandida da grade e na lista da Minha grade. Na célula da Minha grade a origem entra na dica que já existia.
-  - **Conferido.** Matérias abertas em 1366px e 390px, nos dois temas, com ICSE20 e EST70A. Testes em `tests/origem-classificacao.test.ts`.
-  - **Pendência.** Conferir o toque num celular real. O modal da grade projetada do Simulador e a etiqueta "Online" do layout Grade na Hora (TASK-95) ainda não mostram a origem.
+  - **No celular.** O rótulo tem sublinhado pontilhado, para avisar que há explicação, e a área de toque é mais alta que a etiqueta. A lista da Minha grade ganhou a etiqueta "Online", ou "Online em parte" na turma híbrida, porque a dica da célula não abre no toque.
+  - **Conferido em 19/12/2026.** Toque emulado em 390px em Matérias abertas, na Minha grade e na prévia expandida, com ICSE20 S01, EST70A e GEE74F S73. A dica abre, fecha ao tocar fora, não marca a turma e não sai da tela. Mouse e teclado conferidos em Matérias abertas. Testes em `tests/origem-classificacao.test.ts`.
+  - **Pendência.** Conferir num celular físico. O modal da grade projetada do Simulador e a etiqueta "Online" do layout Grade na Hora (TASK-95) ainda não mostram a origem.
 
 - **TASK-92 — Medição de telas e cursos no GoatCounter:**
   - **Registrado em 18/12/2026.** O painel do GoatCounter só mostrava o carregamento do site em "/". A troca de tela muda apenas o estado do React e o endereço nunca muda, então não dava para saber quais telas eram abertas nem de quais cursos eram os alunos.

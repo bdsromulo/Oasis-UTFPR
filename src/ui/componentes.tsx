@@ -182,6 +182,10 @@ export function Badge(props: {
  * `title` não existe no toque. O clique não sobe, já que a etiqueta vive dentro
  * de linhas e cartões clicáveis.
  *
+ * No celular não há cursor de ajuda. O sublinhado pontilhado do rótulo, o mesmo
+ * dos códigos de disciplina, avisa que há explicação, e o `after` aumenta a
+ * altura do alvo sem mexer no desenho.
+ *
  * A dica vai para o `body` porque as listas usam `content-visibility`, que
  * recorta o que sai da linha.
  */
@@ -236,7 +240,7 @@ function EtiquetaComOrigem(props: { children: ReactNode; dica: string; classe?: 
         e.stopPropagation();
         abrir();
       }}
-      className={`cursor-help ${props.classe ?? "inline-flex font-sans"}`}
+      className={`relative cursor-help after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] sm:after:hidden ${props.classe ?? "inline-flex font-sans"}`}
     >
       {props.children}
       <span className="sr-only">. {props.dica}</span>
@@ -259,12 +263,15 @@ function EtiquetaComOrigem(props: { children: ReactNode; dica: string; classe?: 
 /** Largura máxima da dica de origem, em px. Cabe em 320px com folga. */
 const LARGURA_DICA = 260;
 
+const ROTULO_COM_DICA = "underline decoration-dotted decoration-current/50 underline-offset-2";
+
 /** "Online" deduzido da sala D-PTO. `classe` segue a etiqueta de sede da tela. */
-export function EtiquetaOnline(props: { fonte?: string; classe?: string }) {
+export function EtiquetaOnline(props: { fonte?: string; classe?: string; rotulo?: string }) {
   return (
     <EtiquetaComOrigem dica={origemOnline(props.fonte)} classe={props.classe}>
       <span>
-        <IconMonitor className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> {ROTULO_ONLINE}
+        <IconMonitor className="inline h-4 w-4 shrink-0 align-[-0.2em]" />{" "}
+        <span className={ROTULO_COM_DICA}>{props.rotulo ?? ROTULO_ONLINE}</span>
       </span>
     </EtiquetaComOrigem>
   );
@@ -287,7 +294,7 @@ export function EtiquetaSemHorario({ tipo, fonte }: { tipo: TipoSemHorario; font
   return (
     <EtiquetaComOrigem dica={`${EXPLICACAO_SEM_HORARIO[tipo]} ${origemSemHorario(tipo, fonte)}`}>
       <Badge tom={tipo === "nao-informado" ? "aviso" : "neutro"} icon={icone}>
-        {ROTULO_SEM_HORARIO[tipo]}
+        <span className={ROTULO_COM_DICA}>{ROTULO_SEM_HORARIO[tipo]}</span>
       </Badge>
     </EtiquetaComOrigem>
   );
