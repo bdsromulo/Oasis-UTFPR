@@ -894,6 +894,13 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Integrada à `main` do sandbox em 18/12/2026.** Suíte com 841 testes aprovados. Com o acervo do Drive, as quatro falhas restantes já existiam antes (BUG-01 na 978, BUG-02 na 962 e a soma de optativas de um histórico da 973).
   - **Promovida à produção em 18/12/2026.**
 
+- **BUG-08 — Texto ilegível na prévia da grade no tema escuro:**
+  - **Sintoma.** Na grade expandida do tema escuro, o nome das matérias saía quase preto sobre fundo escuro. O contraste das oito cores ficava entre 2,0 e 3,0, e o guia pede 4,5.
+  - **Causa.** `CORES_GRADE` (`src/ui/MiniGrade.tsx`) trocava só o fundo no tema escuro. A paleta da Minha grade já trocava o texto.
+  - **Correção (19/12/2026, branch `bug-08-contraste-grade-escura`).** As oito cores ganharam texto claro no tema escuro. O código da turma e a sede perderam a transparência, que baixava o contraste. `tests/contraste-grade.test.ts` mede as duas paletas nos dois temas e reprova abaixo de 4,5.
+  - **Conferido.** Grade expandida em 1366px, nos dois temas, com cinco matérias.
+  - **Pendência.** Promover à produção.
+
 ### Em Andamento
 *(nenhuma no momento)*
 
