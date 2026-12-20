@@ -67,14 +67,21 @@ const TELAS: TelaTutorial[] = [
   {
     id: "ficha",
     titulo: "Abra a ficha da matéria",
-    texto:
-      "Toque no botão Ver ficha ou no nome da matéria. Pela busca, na lupa do topo ou com Ctrl+K, você abre a ficha de qualquer matéria do curso.",
+    texto: (
+      <>
+        Toque no botão Ver ficha ou no nome da matéria. Pela busca, na lupa{" "}
+        <IconSearch aria-hidden="true" className="inline h-5 w-5 align-[-0.2em] text-zinc-950 dark:text-white" /> do topo
+        ou com Ctrl+K, você abre a ficha de qualquer matéria do curso.
+      </>
+    ),
     desenho: (
       <div className={CLASSE_PAPEL}>
-        <p className="mb-5 flex items-center gap-2 rounded-lg border border-zinc-300 px-3 py-2 text-xs text-zinc-700 outline-3 outline-offset-2 outline-utfpr-500 dark:border-zinc-600 dark:text-zinc-200">
-          <IconSearch className="h-4 w-4 shrink-0" />
-          <span>estruturas de dados</span>
-        </p>
+        <div className="mb-4 flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-700">
+          <p className="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">Oásis UTFPR</p>
+          <span className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-950 outline-3 outline-utfpr-500 dark:text-white">
+            <IconSearch className="h-6 w-6" />
+          </span>
+        </div>
         <Materia />
         <div className="mt-2 flex gap-1.5">
           {["obrigatória", "60h"].map((t) => (
