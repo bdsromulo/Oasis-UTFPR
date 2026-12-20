@@ -103,7 +103,8 @@ export interface Horario {
   /** 1..6 */
   aula: number;
   sala: string | null;
-  sede: "Centro" | "Ecoville" | "Neoville";
+  /** vazia nos câmpus de uma sede só, onde não há o que mostrar (TASK-96) */
+  sede: "" | "Centro" | "Ecoville" | "Neoville";
 }
 
 // ---------- perfil do aluno (derivado do Histórico Escolar; nunca sai do navegador) ----------

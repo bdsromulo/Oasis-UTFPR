@@ -9,7 +9,6 @@ import {
   IconShieldLock,
   IconUpload,
   IconWarning,
-  LogoUTFPR,
 } from "../icons";
 
 export interface DadosCheckin {
@@ -163,25 +162,21 @@ export function TelaCheckin(props: Props) {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 pt-4">
-      {/* A modelagem de GI é sobre o projeto, não sobre o aluno: fica acessível
-          aqui, antes de escolher entre importar o histórico ou entrar sem ele. */}
-      <div className="flex justify-end">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 max-w-xl">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            Monte sua grade
+          </h2>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            Escolha o curso e use as turmas abertas do Portal. Feito por estudantes, sem vínculo com a UTFPR.
+          </p>
+        </div>
+        {/* A modelagem de GI é sobre o projeto, não sobre o aluno: fica acessível
+            aqui, antes de escolher entre importar o histórico ou entrar sem ele. */}
         <Botao variante="sutil" onClick={props.onAbrirGestaoInformacao} classe="!text-xs">
           <IconFolders className="h-4 w-4 shrink-0" />
           <span>Gestão da Informação</span>
         </Botao>
-      </div>
-
-      <div className="flex items-center gap-3">
-        <LogoUTFPR className="h-11 w-11 shrink-0 text-utfpr-600 dark:text-utfpr-400" />
-        <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-            Oásis UTFPR
-          </h1>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            Monte sua grade com as turmas abertas do seu curso. Feito por estudantes, sem vínculo com a UTFPR.
-          </p>
-        </div>
       </div>
 
       <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">

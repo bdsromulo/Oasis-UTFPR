@@ -65,6 +65,8 @@ export function telaDoReporte(t: TelaVisivel): { origem: TelaOrigem; selecao: Re
       };
     case "simulador":
       return { origem: "simulador", selecao: { Tela: "Simulador de Formatura", ...semestre } };
+    case "completar":
+      return { origem: "outra", selecao: { Tela: "Deixe seu Oásis mais completo" } };
     default:
       return { origem: "outra", selecao: { Tela: "Oásis Match", ...semestre } };
   }

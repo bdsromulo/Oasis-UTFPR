@@ -56,6 +56,10 @@ cada uma pode escrever e quais marcos só o dono aprova.
   (fonte primária: PDF oficial de Turmas Abertas); `validate_turmas_estrutura.py` valida
   qualquer fonte de oferta, inclusive backup. `validate_optativa.py` cruza a coluna
   Optativa de todas as ofertas com todas as matrizes, sem precisar do PDF.
+- `tools/coletar_turmas_campus.py --campus` (com o login do dono) + `tools/publicar_campus.py`
+  → `data/ofertas/<câmpus>/<semestre>/`, as turmas de todos os cursos do câmpus. No fim,
+  `tools/gerar_catalogo_cursos.py` refaz `data/catalogo/cursos.json`, a lista da página
+  inicial. Curso sem matriz entra por aí, como Tier 3 (TASK-96).
 - `tools/parse_gnh.py` / `tools/parse_gnh_html.py` → leitor secundário (backup do
   Grade na Hora).
 - `scripts/ingerir-reviews.ts` → `data/reviews.json`, avaliações da comunidade

@@ -68,7 +68,7 @@ describe("como o tutorial aparece", () => {
   const app = readFileSync(new URL("../src/ui/App.tsx", import.meta.url), "utf8");
 
   it("abre sozinho no lugar das Novidades", () => {
-    expect(app).toContain("if (checkinConcluido && !tutorialVisto && !retornoLogin) setTutorialAberto(true)");
+    expect(app).toContain("if (checkinConcluido && !soOferta && !tutorialVisto && !retornoLogin) setTutorialAberto(true)");
     expect(app).not.toContain("if (checkinConcluido && !novidadesLidas) setModalNovidadesAberto(true)");
   });
 

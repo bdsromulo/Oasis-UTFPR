@@ -23,7 +23,7 @@ import { descritorDoSemestre, formatarSemestre } from "../../domain/semestres";
 import { Botao, BotaoIconeComDica, CarregadorPontos } from "../componentes";
 import { escDaCamada, useCamadaHistorico } from "../hooks/useCamadaHistorico";
 import { IconWarning, IconX } from "../icons";
-import { nomeLegivel } from "../textos";
+import { listarSemestres, nomeLegivel } from "../textos";
 import { criarMapaIdentidade } from "../../domain/motor/identidade";
 import { agregar, criarConsulta } from "../../domain/reviews/acervo";
 import { alvoDaFicha } from "../../domain/reviews/alvos";
@@ -103,6 +103,13 @@ function ItemRequisito(props: { valor: string; curso: DadosCurso }) {
       {nome && <span className="min-w-0 break-words">{nomeLegivel(nome)}</span>}
     </li>
   );
+}
+
+/** Semestres em que a matéria abriu turma no curso, do mais antigo para o mais novo. */
+function semestresComTurma(curso: DadosCurso, codigo: string): string[] {
+  return semestresReaisDoCurso(curso)
+    .filter((s) => curso.ofertas[s].disciplinas.some((d) => d.codigo === codigo && d.turmas.length > 0))
+    .reverse();
 }
 
 function ListaRequisitos(props: { valores: string[]; vazio: string; curso: DadosCurso }) {
@@ -318,7 +325,7 @@ export default function FichaMateria(props: PropsFichaMateria) {
               </span>
             </h2>
             <p className={`mt-0.5 text-xs ${CLASSE_ROTULO}`}>
-              {curso.rotuloCurto} · Matriz {curso.matriz.matriz}
+              {curso.rotuloCurto} · {curso.soOferta ? `Câmpus ${curso.matriz.campus}` : `Matriz ${curso.matriz.matriz}`}
             </p>
           </div>
           <BotaoIconeComDica dica="Fechar" onClick={onFechar}>
@@ -330,7 +337,11 @@ export default function FichaMateria(props: PropsFichaMateria) {
           {!resumo ? (
             // Fora da matriz, o nome vem da oferta. Enquanto ela não chega, a espera fica nas turmas.
             prontas && (
-              <p>O Oásis não achou esta matéria na sua matriz nem nas turmas de {rotuloSemestre}.</p>
+              <p>
+                {curso.soOferta
+                  ? "O Oásis não achou esta matéria nas turmas do seu curso."
+                  : `O Oásis não achou esta matéria na sua matriz nem nas turmas de ${rotuloSemestre}.`}
+              </p>
             )
           ) : resumo.naMatriz ? (
             <>
@@ -352,6 +363,11 @@ export default function FichaMateria(props: PropsFichaMateria) {
                 </div>
               </dl>
             </>
+          ) : curso.soOferta ? (
+            <p className="text-zinc-900 dark:text-zinc-100">
+              {resumo.cargaHoraria !== null && `${resumo.cargaHoraria.toLocaleString("pt-BR")}h. `}
+              Abriu em {listarSemestres(semestresComTurma(curso, codigo))}.
+            </p>
           ) : (
             <p className="font-medium text-zinc-900 dark:text-zinc-100">
               Esta matéria não faz parte da sua matriz.

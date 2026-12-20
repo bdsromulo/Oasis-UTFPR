@@ -65,12 +65,13 @@ export function ofertasSoOfertaProntas(curso: DadosCurso): boolean {
 }
 
 /**
- * O asterisco da sala marca Ecoville e Neoville em Curitiba. Em outro câmpus ele não
- * teria esse sentido, então tudo fica numa sede só e não há conta de deslocamento.
+ * Centro, Ecoville e Neoville são sedes de Curitiba, e o leitor da oferta grava "Centro"
+ * quando a sala não tem asterisco. Nos outros câmpus a sede fica vazia. A tela não mostra
+ * nada e a grade não acusa deslocamento.
  */
 function umaSede(oferta: OfertaSemestre): void {
   for (const d of oferta.disciplinas) {
-    for (const t of d.turmas) for (const h of t.horarios) h.sede = "Centro";
+    for (const t of d.turmas) for (const h of t.horarios) h.sede = "";
   }
 }
 

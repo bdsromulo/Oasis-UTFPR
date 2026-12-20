@@ -1,0 +1,143 @@
+// Tier 3 (TASK-96): só planejamento, sem nada que dependa de matriz ou de histórico.
+import { createElement, type ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { carregarOfertasDoCurso, dadosDoCurso, ofertaDoSemestre } from "../src/domain/dadosCurso";
+import { montarContextoReporte, resumoDaMateria } from "../src/domain/feedback/contexto";
+import { ehExtra, preverOferta } from "../src/domain/motor/previsaoOferta";
+import { SidebarNavegacao } from "../src/ui/SidebarNavegacao";
+import { ProvedorFicha } from "../src/ui/feedback/abrirFicha";
+import { telaDoReporte } from "../src/ui/feedback/abrirReporte";
+import { linkDoPedido, TelaCompletar } from "../src/ui/telas/TelaCompletar";
+import { TelaConfiguracoes } from "../src/ui/telas/Configuracoes";
+import { TelaGrade } from "../src/ui/telas/Grade";
+import { ofertaCorrespondeBusca, TelaTurmasDoCurso } from "../src/ui/telas/TurmasDoCurso";
+import { ProvedorToasts } from "../src/ui/toasts/contexto";
+
+const nada = () => undefined;
+const html = (el: ReactElement) => 
+  renderToStaticMarkup(
+    createElement(ProvedorToasts, null, createElement(ProvedorFicha, { abrir: nada, children: el })),
+  );
+const curso = dadosDoCurso("curitiba-39");
+await carregarOfertasDoCurso(curso);
+const base = ofertaDoSemestre(curso, "2027-1");
+const { oferta, previsoes } = preverOferta(base, curso.ofertas);
+
+function lista(props: Partial<Parameters<typeof TelaTurmasDoCurso>[0]> = {}) {
+  return html(
+    createElement(TelaTurmasDoCurso, {
+      oferta,
+      previsoes,
+      ofertas: curso.ofertas,
+      selecao: [],
+      setSelecao: nada,
+      onPreview: nada,
+      onAbrirMobilePreview: nada,
+      filtrarConflitos: false,
+      onMudarFiltrarConflitos: nada,
+      ...props,
+    }),
+  );
+}
+
+describe("matérias abertas da Tier 3", () => {
+  it("mostra as matérias do semestre espelhado, com a etiqueta de previsão", () => {
+    const tela = lista();
+    const visiveis = base.disciplinas.filter((d) => d.turmas.length > 0);
+    expect(tela).toContain(`${visiveis.length} matérias`);
+    expect(tela).toContain("Muito provável");
+  });
+
+  it("deixa as matérias de outros semestres fora até o filtro ser ligado", () => {
+    const extra = oferta.disciplinas.find((d) => ehExtra(previsoes.get(d.codigo)))!;
+    expect(extra).toBeDefined();
+    expect(lista()).not.toContain(`>${extra.codigo}<`);
+    // a que já está na grade aparece, para dar para remover
+    const selecao = [{ codDisciplina: extra.codigo, codTurma: extra.turmas[0].codigo }];
+    expect(lista({ selecao })).toContain(`>${extra.codigo}<`);
+  });
+
+  it("não fala de pré-requisito, matéria cursada nem Sugestão de Grade", () => {
+    expect(lista()).not.toMatch(/pré-requisito|já cursada|Sugestão de Grade|Categoria/i);
+  });
+
+  it("num semestre com oferta própria não há etiqueta de previsão", () => {
+    const real = ofertaDoSemestre(curso, "2026-2");
+    expect(lista({ oferta: real, previsoes: new Map() })).not.toMatch(/Muito provável|Incerta/);
+  });
+
+  it("busca por nome, código e professor", () => {
+    const d = base.disciplinas.find((x) => x.turmas.some((t) => t.professores_raw))!;
+    const professor = d.turmas.find((t) => t.professores_raw)!.professores_raw.split(" ")[0];
+    expect(ofertaCorrespondeBusca(d, d.codigo.toLowerCase())).toBe(true);
+    expect(ofertaCorrespondeBusca(d, professor.toLowerCase())).toBe(true);
+    expect(ofertaCorrespondeBusca(d, "zzzz")).toBe(false);
+  });
+});
+
+describe("grade e navegação da Tier 3", () => {
+  const grade = (selecao: { codDisciplina: string; codTurma: string }[], soOferta: boolean) =>
+    html(createElement(TelaGrade, { oferta, selecao, setSelecao: nada, soOferta }));
+
+  it("a grade não oferece Sugestão de Grade, vazia ou montada", () => {
+    const d = base.disciplinas.find((x) => x.turmas.length > 0)!;
+    const selecao = [{ codDisciplina: d.codigo, codTurma: d.turmas[0].codigo }];
+    for (const s of [[], selecao]) {
+      expect(grade(s, true)).not.toMatch(/Sugestão de Grade|grade ideal|Eletiva|Impacto/);
+      expect(grade(s, false)).toContain("Sugestão de Grade");
+    }
+    expect(grade(selecao, true)).toContain("Copiar relatório para a matrícula");
+  });
+
+  it("a navegação tem dois itens e nenhum bloqueado", () => {
+    const nav = renderToStaticMarkup(
+      createElement(SidebarNavegacao, {
+        abaAtiva: "planejamento", onSelecionarAba: nada, temPerfil: false, qtdTurmasSelecao: 0, soOferta: true,
+      }),
+    );
+    expect(nav).toContain("Deixe seu Oásis mais completo");
+    expect(nav).not.toMatch(/Match|Simulador|Minha Situação|disabled/);
+  });
+
+  it("as Configurações não falam de histórico nem de layout", () => {
+    const tela = renderToStaticMarkup(
+      createElement(TelaConfiguracoes, {
+        aberto: true, onFechar: nada, preferencias: { tema: "claro", layout: "oasis" }, onSalvarPreferencias: nada,
+        perfil: null, onAtualizarPDF: nada, onExportarSavefile: nada,
+        onAnalisarSavefile: async () => { throw new Error("não usado"); },
+        onConfirmarSavefile: nada, onTrocarUsuario: nada, onLimparDados: nada, carregandoPDF: false,
+        cursoSoOferta: curso.rotulo,
+      }),
+    );
+    expect(tela).toContain("Trocar de curso");
+    expect(tela).not.toMatch(/histórico|Layout|modo privado/i);
+  });
+});
+
+describe("ficha, reporte e página de completar", () => {
+  it("a ficha acha a matéria que só abriu em outro semestre", () => {
+    const extra = oferta.disciplinas.find((d) => ehExtra(previsoes.get(d.codigo)))!;
+    expect(resumoDaMateria(curso, extra.codigo, "2027-1")).toMatchObject({ nome: extra.nome, naMatriz: false });
+  });
+
+  it("o reporte sai sem número de matriz", () => {
+    const c = montarContextoReporte({ origem: "outra", curso, semestre: "2027-1", versao: "x", agora: new Date(0) });
+    expect(c).toMatchObject({ cursoId: "curitiba-39", matriz: null });
+    const tela = telaDoReporte({
+      dentroDaPlataforma: true, comoUsar: false, sobre: false, gestaoInformacao: false,
+      aba: "completar", secaoSituacao: "painel", secaoPlanejamento: "cursar", semestre: "2027.1",
+    });
+    expect(tela.selecao.Tela).toBe("Deixe seu Oásis mais completo");
+  });
+
+  it("o pedido leva curso, câmpus e código, e a página não tem campo de arquivo", () => {
+    const link = decodeURIComponent(linkDoPedido("Tecnologia em Radiologia", "Curitiba", "39"));
+    expect(link).toMatch(/^mailto:oasisutfpr@gmail\.com\?/);
+    for (const parte of ["Tecnologia em Radiologia", "Curitiba", "39"]) expect(link).toContain(parte);
+    const tela = html(createElement(TelaCompletar, { cursoId: "curitiba-39" }));
+    expect(tela).toContain("Simulador de Formatura");
+    expect(tela).toContain("Consulta Curso e Matriz Curricular");
+    expect(tela).not.toContain("<input");
+  });
+});

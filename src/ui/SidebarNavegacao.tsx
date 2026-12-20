@@ -7,13 +7,15 @@ import {
   IconUser,
 } from "./icons";
 
-export type AbaPrincipal = "situacao" | "planejamento" | "simulador" | "match";
+export type AbaPrincipal = "situacao" | "planejamento" | "simulador" | "match" | "completar";
 
 interface SidebarNavegacaoProps {
   abaAtiva: AbaPrincipal;
   onSelecionarAba: (aba: AbaPrincipal) => void;
   temPerfil: boolean;
   qtdTurmasSelecao: number;
+  /** curso da Tier 3: só Planejamento e a página de completar o curso (TASK-96) */
+  soOferta?: boolean;
 }
 
 /** Mensagem única para tudo que depende do Histórico Escolar. */
@@ -25,6 +27,7 @@ export function SidebarNavegacao({
   onSelecionarAba,
   temPerfil,
   qtdTurmasSelecao,
+  soOferta = false,
 }: SidebarNavegacaoProps) {
   const [colapsado, setColapsado] = useState(false);
 
@@ -40,7 +43,27 @@ export function SidebarNavegacao({
     badge?: string | number;
   };
 
-  const itens: ItemNav[] = [
+  const planejamento: ItemNav = {
+    id: "planejamento",
+    rotulo: "Planejamento",
+    rotuloCurto: "Planejar",
+    subrotulo: "Grade & Matérias Abertas",
+    bloqueado: false,
+    icone: <IconBookOpen className="h-5 w-5 shrink-0" />,
+    badge: qtdTurmasSelecao > 0 ? qtdTurmasSelecao : undefined,
+  };
+
+  // Na Tier 3 o que depende de matriz não aparece, nem bloqueado.
+  const itens: ItemNav[] = soOferta ? [
+    planejamento,
+    {
+      id: "completar",
+      rotulo: "Deixe seu Oásis mais completo",
+      rotuloCurto: "Mais completo",
+      bloqueado: false,
+      icone: <IconGraduationCap className="h-5 w-5 shrink-0" />,
+    },
+  ] : [
     {
       id: "situacao",
       rotulo: "Minha Situação",
@@ -51,15 +74,7 @@ export function SidebarNavegacao({
       bloqueado: false,
       icone: <IconUser className="h-5 w-5 shrink-0" />,
     },
-    {
-      id: "planejamento",
-      rotulo: "Planejamento",
-      rotuloCurto: "Planejar",
-      subrotulo: "Grade & Matérias Abertas",
-      bloqueado: false,
-      icone: <IconBookOpen className="h-5 w-5 shrink-0" />,
-      badge: qtdTurmasSelecao > 0 ? qtdTurmasSelecao : undefined,
-    },
+    planejamento,
     {
       // a projeção parte das horas já cumpridas: sem histórico ela apenas
       // reprojetaria o curso inteiro do zero, o que não informa nada
@@ -125,7 +140,7 @@ export function SidebarNavegacao({
                 {!colapsado && (
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center justify-between gap-1">
-                      <span className="truncate text-sm font-semibold">{item.rotulo}</span>
+                      <span className={`text-sm font-semibold ${item.subrotulo ? "truncate" : "leading-snug"}`}>{item.rotulo}</span>
                       {item.badge !== undefined && (
                         <span className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold text-zinc-500 ring-1 ring-zinc-200 dark:text-zinc-400 dark:ring-zinc-700">
                           {item.badge}
@@ -165,7 +180,7 @@ export function SidebarNavegacao({
         aria-label="Navegação principal"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden dark:border-zinc-800 dark:bg-zinc-950"
       >
-        <div className="mx-auto grid max-w-lg grid-cols-4">
+        <div className={`mx-auto grid max-w-lg ${soOferta ? "grid-cols-2" : "grid-cols-4"}`}>
           {itens.map((item) => {
             const ativo = abaAtiva === item.id;
             return (
