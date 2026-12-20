@@ -57,6 +57,7 @@ import { FichaSobDemanda, ProvedorFicha } from "./feedback/abrirFicha";
 import { montarContextoReporte, type ContextoReporte, type TelaOrigem } from "../domain/feedback/contexto";
 import { telaDoReporte } from "./feedback/abrirReporte";
 import { apagarRascunhos } from "../domain/feedback/rascunho";
+import { esquecerConta } from "../domain/feedback/login";
 import { TelaAmigosMatch } from "./telas/TelaAmigosMatch";
 import { TelaGestaoInformacao } from "./telas/TelaGestaoInformacao";
 import { TelaFluxograma } from "./telas/TelaFluxograma";
@@ -947,6 +948,7 @@ function Aplicacao() {
 
   function handleLimparDados() {
     apagarRascunhos();
+    esquecerConta();
     localStorage.clear();
     sessionStorage.removeItem(CHAVE_PERFIL);
     setPerfil(null);
@@ -969,6 +971,7 @@ function Aplicacao() {
 
   function handleTrocarUsuario() {
     apagarRascunhos();
+    esquecerConta();
     localStorage.removeItem(CHAVE_PERFIL);
     sessionStorage.removeItem(CHAVE_PERFIL);
     localStorage.removeItem(CHAVE_CHECKIN);
@@ -1975,6 +1978,7 @@ function Aplicacao() {
           semestre={semestreAtivo}
           gerarSavefile={montarSavefileAtual}
           identidade={identidadeReporte}
+          cursadas={perfil?.cursadas ?? null}
           onFechar={fecharFicha}
         />
       )}

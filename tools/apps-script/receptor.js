@@ -1,5 +1,5 @@
 // Receptor de reportes do Oásis UTFPR. Roda no Apps Script, preso à planilha do dono.
-// Usa as funções de nucleo.js, que vivem no mesmo escopo global do projeto.
+// Usa as funções de nucleo.js e avaliacao.js, que vivem no mesmo escopo global do projeto.
 // Não tem teste automático. A conferência é o passo D2 descrito no README.
 
 var ABA_REPORTES = "Reportes";
@@ -24,6 +24,7 @@ function doPost(e) {
   }
   try {
     if (corpo && corpo.tipo === "reporte") return responder(receberReporte(corpo));
+    if (corpo && corpo.tipo === "review") return responder(receberReview(corpo));
     if (corpo && corpo.tipo === "medicao") {
       if (propriedades().getProperty("MEDICAO_ATIVA") !== "sim") {
         return responder({ ok: false, motivo: "invalido", detalhe: "medição desligada" });
@@ -170,6 +171,8 @@ function configurar() {
   props.setProperty("PASTA_ID", pasta.getId());
   if (!props.getProperty("EMAIL_DESTINO")) props.setProperty("EMAIL_DESTINO", EMAIL_PADRAO);
 
+  configurarAvaliacoes(planilha);
+
   garantirGatilho("enviarResumoDiario", 7);
   garantirGatilho("limparAnexosAntigos", 3);
 
@@ -186,17 +189,24 @@ function enviarResumoDiario() {
   var props = propriedades();
   var ultimo = paraMs(props.getProperty("ULTIMO_RESUMO"));
   var colRecebido = COLUNAS_REPORTES.indexOf("recebidoEm");
-  var novas = linhasDaAba().filter(function (l) {
-    var ms = paraMs(l[colRecebido]);
-    return ms !== null && (ultimo === null || ms > ultimo);
-  });
-  if (novas.length === 0) return;
+  function novasDe(linhas, coluna) {
+    return linhas.filter(function (l) {
+      var ms = paraMs(l[coluna]);
+      return ms !== null && (ultimo === null || ms > ultimo);
+    });
+  }
+  var novas = novasDe(linhasDaAba(), colRecebido);
+  var colCarimbo = COLUNAS_REVIEWS.indexOf("carimbo");
+  var reviews = novasDe(linhasDeReviews(), colCarimbo);
+  if (novas.length + reviews.length === 0) return;
 
   var hoje = Utilities.formatDate(new Date(), FUSO, "yyyy-MM-dd");
-  var resumo = formatarResumo(novas, hoje);
+  var resumo = formatarResumo(novas, hoje, reviews, SpreadsheetApp.getActiveSpreadsheet().getUrl());
   MailApp.sendEmail(props.getProperty("EMAIL_DESTINO") || EMAIL_PADRAO, resumo.assunto, resumo.corpo);
 
-  var maior = Math.max.apply(null, novas.map(function (l) { return paraMs(l[colRecebido]); }));
+  var instantes = novas.map(function (l) { return paraMs(l[colRecebido]); })
+    .concat(reviews.map(function (l) { return paraMs(l[colCarimbo]); }));
+  var maior = Math.max.apply(null, instantes);
   props.setProperty("ULTIMO_RESUMO", new Date(maior).toISOString());
 }
 

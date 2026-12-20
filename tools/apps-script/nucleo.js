@@ -314,8 +314,9 @@ function ouVazio(valor) {
 /**
  * Resumo diário. `reportes` são linhas na ordem de COLUNAS_REPORTES.
  * `data` é o dia do resumo como texto "AAAA-MM-DD", que o receptor formata no fuso do script.
+ * `reviews` são linhas na ordem de COLUNAS_REVIEWS (avaliacao.js), e `urlPlanilha` leva à moderação.
  */
-function formatarResumo(reportes, data) {
+function formatarResumo(reportes, data, reviews, urlPlanilha) {
   var n = reportes.length;
   var assunto = "[Oásis] Resumo de " + dataBr(data) + " · " + n + (n === 1 ? " reporte" : " reportes");
   var blocos = reportes.map(function (linha, i) {
@@ -342,6 +343,10 @@ function formatarResumo(reportes, data) {
     ];
     return linhas.join("\n");
   });
+  if (reviews && reviews.length > 0) {
+    assunto += ", " + reviews.length + (reviews.length === 1 ? " avaliação" : " avaliações");
+    blocos = blocos.concat(reviews.map(blocoDaReview), ["Planilha: " + urlPlanilha]);
+  }
   return { assunto: assunto, corpo: blocos.join("\n\n") };
 }
 

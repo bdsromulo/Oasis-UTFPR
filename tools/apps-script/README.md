@@ -1,4 +1,4 @@
-# Receptor de reportes (Apps Script)
+# Receptor de reportes e avaliações (Apps Script)
 
 Este diretório guarda o script que recebe os reportes do site, grava numa planilha do Google e manda um resumo por e-mail todo dia às 7h. Você faz os passos abaixo uma vez, com a conta oasisutfpr@gmail.com.
 
@@ -6,6 +6,7 @@ Este diretório guarda o script que recebe os reportes do site, grava numa plani
 
 - `nucleo.js` tem as regras puras, como validação, montagem da linha e texto do resumo. Os testes cobrem este arquivo.
 - `receptor.js` tem o que fala com o Google, como `doPost`, `configurar` e os gatilhos.
+- `avaliacao.js` tem a avaliação de professor, com a conferência do login Google e as abas `Reviews` e `Homologado`.
 - `appsscript.json` é o manifesto do projeto, com fuso de São Paulo e a publicação aberta a qualquer pessoa.
 - `package.json` existe só para os testes lerem o `nucleo.js`. Não cole esse arquivo no Apps Script.
 
@@ -24,7 +25,7 @@ Este diretório guarda o script que recebe os reportes do site, grava numa plani
 ## Passo 3. Colar o código
 
 1. No `Código.gs`, apague tudo e cole o conteúdo de `receptor.js`. Renomeie o arquivo para `receptor`, passando o mouse sobre ele, abrindo o menu de três pontos e escolhendo Renomear.
-2. Ao lado de "Arquivos", clique no sinal de mais e escolha Script. Dê o nome `nucleo` e cole o conteúdo de `nucleo.js`.
+2. Ao lado de "Arquivos", clique no sinal de mais e escolha Script. Dê o nome `nucleo` e cole o conteúdo de `nucleo.js`. Repita para criar o arquivo `avaliacao` com o conteúdo de `avaliacao.js`. Os três funcionam juntos, então nunca atualize um só.
 3. Clique na engrenagem Configurações do projeto, na barra da esquerda. Marque a caixa "Mostrar o arquivo de manifesto appsscript.json no editor".
 4. Volte para Editor, abra o `appsscript.json` na lista de arquivos, apague o conteúdo e cole o de `appsscript.json` deste diretório.
 5. Clique no disquete para salvar.
@@ -70,11 +71,20 @@ A cópia do Oásis é o arquivo que o aluno pode anexar ao reporte. Ela fica na 
 - O teto é de 30 reportes por hora. Passou disso, o site mostra que o envio está fechado e oferece o e-mail.
 - O mesmo reporte enviado duas vezes grava uma linha só.
 
+## Avaliações de professor
+
+- Cada avaliação entra na aba `Reviews` com `aprovado` em branco. Nada vai ao site antes de você escolher "sim".
+- O e-mail não é gravado. A coluna `hash` é um código embaralhado que só serve para reconhecer a mesma conta.
+- Quem avalia de novo a mesma matéria no mesmo semestre troca a avaliação anterior, que sai do site até você aprovar a nova.
+- A aba `Homologado` junta sozinha as aprovadas que vieram do site oficial. Não escreva nela. Se ela mostrar erro depois do `configurar()`, avise quem mantém o site.
+- Só a aba `Homologado` pode ser publicada na web. A `Reviews` e a `Reportes` nunca.
+
 ## Propriedades do script
 
 Ficam em Configurações do projeto, na seção Propriedades do script. Não há segredo no repositório.
 
 - `PASTA_ID` guarda a pasta dos anexos e é criada pelo `configurar()`.
 - `EMAIL_DESTINO` guarda o e-mail do resumo e começa em oasisutfpr@gmail.com. Mude aqui se precisar.
+- `SEGREDO_HASH` embaralha o e-mail de quem avalia. Nasce no `configurar()`. Não mude nem apague, porque a mesma conta passaria a contar como outra.
 - `ULTIMO_RESUMO` marca o último reporte já enviado no resumo e o script atualiza sozinho.
 - `MEDICAO_ATIVA` vale `sim` só durante o teste de tamanho máximo de envio. Fora disso, não crie esta propriedade.

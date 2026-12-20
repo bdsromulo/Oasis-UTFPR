@@ -4,6 +4,7 @@
 // SEU curso: se a mesma exigência curricular tem código distinto entre matrizes,
 // as avaliações continuam sendo um acervo só do ponto de vista do leitor.
 import type { MapaIdentidade } from "../motor/identidade";
+import type { Tag } from "./etiquetas";
 import { unidadeInclui } from "./professores";
 import type { AgregadoReviews, Review, SistemaAvaliativo } from "./tipos";
 
@@ -36,8 +37,10 @@ export function agregar(reviews: Review[], limiar = LIMIAR_ESTATISTICA): Agregad
   const exibivel = n >= limiar;
 
   const porSistema = new Map<SistemaAvaliativo, number>();
+  const porTag = new Map<Tag, number>();
   for (const r of reviews) {
-    porSistema.set(r.avaliacao, (porSistema.get(r.avaliacao) ?? 0) + 1);
+    if (r.avaliacao) porSistema.set(r.avaliacao, (porSistema.get(r.avaliacao) ?? 0) + 1);
+    for (const t of r.tags ?? []) porTag.set(t, (porTag.get(t) ?? 0) + 1);
   }
 
   return {
@@ -50,6 +53,9 @@ export function agregar(reviews: Review[], limiar = LIMIAR_ESTATISTICA): Agregad
     avaliacao: [...porSistema]
       .map(([sistema, qtd]) => ({ sistema, n: qtd }))
       .sort((a, b) => b.n - a.n || a.sistema.localeCompare(b.sistema)),
+    tags: [...porTag]
+      .map(([tag, qtd]) => ({ tag, n: qtd }))
+      .sort((a, b) => b.n - a.n || a.tag.localeCompare(b.tag)),
     reviews: [...reviews].sort(maisRecentePrimeiro),
   };
 }

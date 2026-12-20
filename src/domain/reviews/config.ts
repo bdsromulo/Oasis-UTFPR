@@ -18,6 +18,17 @@
  */
 export const MATRIZES_COM_REVIEWS: number[] = [981, 806, 823, 844, 962, 968, 973, 978];
 
+declare const __OASIS_BETA__: boolean;
+
+/**
+ * Formulário nativo e leitura na ficha, por enquanto só no beta (TASK-65, fase 2). Abrir no site
+ * oficial depende dos passos do dono no Google e no Apps Script, então a promoção do código não
+ * abre a avaliação sozinha.
+ */
+export function avaliacaoAberta(matriz: number | null | undefined): boolean {
+  return __OASIS_BETA__ && reviewsHabilitadasPara(matriz);
+}
+
 /** A interface de avaliações aparece para esta matriz? */
 export function reviewsHabilitadasPara(matriz: number | null | undefined): boolean {
   return matriz !== null && matriz !== undefined && MATRIZES_COM_REVIEWS.includes(matriz);

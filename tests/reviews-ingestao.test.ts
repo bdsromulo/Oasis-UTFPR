@@ -304,3 +304,22 @@ describe("roster completo: ofertas carregadas sob demanda", () => {
     expect(resolverProfessor("Marcelo Maldaner", completo)).toBe("marcelo-maldaner");
   });
 });
+
+describe("campos da avaliação nativa (TASK-65, fase 2)", () => {
+  const comTags = (tags: string, over: Record<string, string> = {}) =>
+    validarEConverter([[...CABECALHO, "tags"], [...linha(over), tags]]);
+
+  it("aceita sistema avaliativo em branco, como não informado", () => {
+    const { reviews, erros } = comTags("", { avaliacao: "" });
+    expect(erros).toEqual([]);
+    expect(reviews[0]).not.toHaveProperty("avaliacao");
+    expect(reviews[0]).not.toHaveProperty("tags");
+  });
+  it("lê as etiquetas", () => {
+    expect(comTags("aula-pratica, aula-gravada").reviews[0].tags).toEqual(["aula-pratica", "aula-gravada"]);
+  });
+  it("recusa etiqueta desconhecida e par de opostas", () => {
+    expect(comTags("gente-boa").erros).toHaveLength(1);
+    expect(comTags("acessivel,pouco-acessivel").erros).toHaveLength(1);
+  });
+});

@@ -13,6 +13,8 @@ export interface CargaDoToken {
   email_verified?: boolean;
   name?: string;
   aud?: string;
+  /** Vencimento, em segundos. */
+  exp?: number;
 }
 
 export function lerCargaDoToken(token: string): CargaDoToken {
@@ -28,4 +30,32 @@ export function lerCargaDoToken(token: string): CargaDoToken {
 /** Conta verificada cujo domínio é utfpr.edu.br ou um subdomínio dele. */
 export function contaDaUtfpr(carga: CargaDoToken): boolean {
   return carga.email_verified === true && /(^|\.)utfpr\.edu\.br$/i.test(carga.hd ?? "");
+}
+
+export interface ContaGoogle {
+  credencial: string;
+  email: string;
+}
+
+// Só na memória da página. Some ao recarregar ou fechar a aba.
+let sessao: (ContaGoogle & { venceEm: number }) | null = null;
+
+/** Folga para a credencial não vencer no meio do envio. */
+const FOLGA_MS = 30_000;
+
+/** Guarda a conta se ela for da UTFPR. Devolve se aceitou. */
+export function guardarConta(credencial: string): boolean {
+  const carga = lerCargaDoToken(credencial);
+  if (!carga || !contaDaUtfpr(carga) || !carga.email) return false;
+  sessao = { credencial, email: carga.email, venceEm: (carga.exp ?? 0) * 1000 };
+  return true;
+}
+
+export function contaAtual(agora: number = Date.now()): ContaGoogle | null {
+  if (!sessao || agora > sessao.venceEm - FOLGA_MS) return null;
+  return { credencial: sessao.credencial, email: sessao.email };
+}
+
+export function esquecerConta() {
+  sessao = null;
 }

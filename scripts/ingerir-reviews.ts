@@ -25,6 +25,8 @@ import {
   type Review,
   type SistemaAvaliativo,
 } from "../src/domain/reviews/tipos";
+import { PADROES_PESSOAIS } from "../src/domain/reviews/dadosPessoais";
+import { etiquetasCoerentes } from "../src/domain/reviews/etiquetas";
 import {
   construirRoster,
   idDaUnidade,
@@ -33,13 +35,6 @@ import {
 import { CURSOS, carregarTodasOfertas } from "../src/domain/dadosCurso";
 
 const CAMINHO_SAIDA = "data/reviews.json";
-
-/** Padrões que não podem chegar ao acervo público, mesmo aprovados na planilha. */
-const PII: { re: RegExp; rotulo: string }[] = [
-  { re: /\b\d{7}\b/, rotulo: "RA" },
-  { re: /[\w.+-]+@[\w-]+\.[\w.]+/, rotulo: "e-mail" },
-  { re: /\(?\d{2}\)?\s*9?\d{4}[-\s]?\d{4}/, rotulo: "telefone" },
-];
 
 /**
  * Parser de CSV conforme RFC 4180.
@@ -223,7 +218,11 @@ export function validarEConverter(tabela: string[][]): ResultadoIngestao {
     if (!/^20\d{2}\/[12]$/.test(campos.semestre)) problemas.push(`semestre "${campos.semestre}" fora de AAAA/S`);
     if (!campos.autor) problemas.push("autor vazio");
     const avaliacao = resolverSistemaAvaliativo(campos.avaliacao ?? "");
-    if (!avaliacao) problemas.push(`sistema avaliativo "${campos.avaliacao}" inválido`);
+    // em branco é "não informado", porque o formulário nativo não obriga a responder
+    if (!avaliacao && campos.avaliacao) problemas.push(`sistema avaliativo "${campos.avaliacao}" inválido`);
+
+    const tags = (campos.tags ?? "").split(",").map((t) => t.trim()).filter(Boolean);
+    if (!etiquetasCoerentes(tags)) problemas.push(`etiquetas "${campos.tags}" desconhecidas, repetidas ou opostas`);
 
     const notas: Record<string, number> = {};
     for (const campo of ["personalidade", "didatica", "dificuldade", "cargaTrabalho"]) {
@@ -248,7 +247,7 @@ export function validarEConverter(tabela: string[][]): ResultadoIngestao {
     if (campos.comentario.length > LIMITE_COMENTARIO) {
       problemas.push(`comentário com ${campos.comentario.length} caracteres (máximo ${LIMITE_COMENTARIO})`);
     }
-    for (const { re, rotulo } of PII) {
+    for (const { re, rotulo } of PADROES_PESSOAIS) {
       if (re.test(campos.comentario)) problemas.push(`comentário contém ${rotulo}`);
     }
 
@@ -300,9 +299,10 @@ export function validarEConverter(tabela: string[][]): ResultadoIngestao {
       didatica: notas.didatica as Review["didatica"],
       dificuldade: notas.dificuldade as Review["dificuldade"],
       cargaTrabalho: notas.cargaTrabalho as Review["cargaTrabalho"],
-      avaliacao: avaliacao!,
+      ...(avaliacao ? { avaliacao } : {}),
       ...(quantidades.qtdProvas !== undefined ? { qtdProvas: quantidades.qtdProvas } : {}),
       ...(quantidades.qtdTrabalhos !== undefined ? { qtdTrabalhos: quantidades.qtdTrabalhos } : {}),
+      ...(tags.length && etiquetasCoerentes(tags) ? { tags } : {}),
       comentario: campos.comentario,
     });
   }

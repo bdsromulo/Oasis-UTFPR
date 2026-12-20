@@ -20,7 +20,9 @@ export const RASCUNHO_VAZIO: Rascunho = {
   categoria: "", comentario: "", email: "", incluirCopia: false, anexos: [], anexosPerdidos: 0,
 };
 
-const PREFIXO = "oasis.reporte_rascunho.";
+/** Também é o começo da chave dos rascunhos da avaliação (rascunhoReview.ts). */
+export const PREFIXO_RASCUNHO = "oasis.reporte_rascunho.";
+const PREFIXO = PREFIXO_RASCUNHO;
 const memoria = new Map<string, Rascunho>();
 const ouvintes = new Map<string, Set<() => void>>();
 
