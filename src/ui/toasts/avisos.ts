@@ -48,6 +48,17 @@ export function avisarReporteRecebido(toasts: ApiToasts): void {
   });
 }
 
+/** Confirmação da avaliação de professor. */
+export function avisarAvaliacaoRecebida(toasts: ApiToasts): void {
+  toasts.publicar({
+    chave: "avaliacao:recebida",
+    tom: "ok",
+    titulo: "Avaliação recebida",
+    descricao: "Ela aparece no site depois da moderação.",
+    duracaoMs: 8_000,
+  });
+}
+
 /**
  * Choque de horário ao tentar adicionar turma.
  *

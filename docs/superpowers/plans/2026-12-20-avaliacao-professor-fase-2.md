@@ -19,9 +19,9 @@
 
 - [x] **1. Modelo e regras no site.** `src/domain/reviews/etiquetas.ts`, `src/domain/reviews/reguas.ts`, `src/domain/feedback/envioReview.ts`. Etiquetas e opostas de agosto, quatro réguas da v1, validação e envio. `Review` ganha `tags`, e `avaliacao` passa a ser opcional. A ingestão aceita as duas mudanças sem invalidar as avaliações antigas.
 - [x] **2. Rota `review` no receptor.** `tools/apps-script/avaliacao.js`, com abas `Reviews` e `Homologado`, conferência da credencial, HMAC, uma avaliação por conta, matéria e semestre, teto diário e resumo por e-mail.
-- [ ] **3. Login reaproveitável.** Componente do botão do Google a partir de `TesteLogin.tsx`, sem a moldura branca do tema escuro. A tela de teste sai do código.
-- [ ] **4. Formulário da avaliação.** `src/ui/feedback/FormularioReview.tsx`, com professor do histórico ou do roster, "Não está na lista", quatro notas, "Mais detalhes" fechado, "Assinar como" vazio com "Usar nome do histórico" e consentimento. Rascunho pelo mesmo mecanismo do reporte, com chave própria.
-- [ ] **5. Ficha da matéria.** Botão "Avaliar professor" só para quem concluiu a matéria, resumo por turma e lista por professor.
+- [x] **3. Login reaproveitável.** Componente do botão do Google a partir de `TesteLogin.tsx`, sem a moldura branca do tema escuro. A tela de teste sai do código.
+- [x] **4. Formulário da avaliação.** `src/ui/feedback/FormularioReview.tsx`, com professor do histórico ou do roster, "Não está na lista", quatro notas, "Mais detalhes" fechado, "Assinar como" vazio com "Usar nome do histórico" e consentimento. Rascunho pelo mesmo mecanismo do reporte, com chave própria.
+- [x] **5. Ficha da matéria.** Botão "Avaliar professor" só para quem concluiu a matéria, resumo por turma e lista por professor.
 - [ ] **6. Política de privacidade.** Página pública do site, exigida pelo Google para abrir o login a todos. O texto precisa da aprovação do dono.
 - [ ] **7. Publicação.** Passos do dono, na ordem.
   1. Colar `nucleo.js`, `receptor.js` e `avaliacao.js` no Apps Script, rodar `configurar()` de novo, autorizar o acesso novo e publicar "Nova versão".

@@ -1,10 +1,12 @@
 // Ficha da matéria (TASK-65, desenho §5). Chega com import() pelo App, e o
 // formulário de reporte vem junto neste mesmo pedaço. O contêiner (gaveta no
-// computador, folha no celular) é o PainelFicha de abrirFicha.tsx. O bloco de
-// reviews entra na fase 2.
+// computador, folha no celular) é o PainelFicha de abrirFicha.tsx. A avaliação
+// de professor e a leitura dela ficam atrás de avaliacaoAberta().
 import { useEffect, useRef, useState } from "react";
 import {
+  CURSOS,
   carregarOfertasDoCurso,
+  carregarTodasOfertas,
   ofertasProntas,
   semestresReaisDoCurso,
   type DadosCurso,
@@ -22,7 +24,16 @@ import { Botao, BotaoIconeComDica, CarregadorPontos } from "../componentes";
 import { escDaCamada, useCamadaHistorico } from "../hooks/useCamadaHistorico";
 import { IconWarning, IconX } from "../icons";
 import { nomeLegivel } from "../textos";
+import { criarMapaIdentidade } from "../../domain/motor/identidade";
+import { agregar, criarConsulta } from "../../domain/reviews/acervo";
+import { alvoDaFicha } from "../../domain/reviews/alvos";
+import { avaliacaoAberta } from "../../domain/reviews/config";
+import { construirRoster, idDaUnidade } from "../../domain/reviews/professores";
+import type { AcervoReviews, Review } from "../../domain/reviews/tipos";
+import type { DisciplinaCursada } from "../../domain/tipos";
+import { BlocoAvaliacoes, contagem, mediasEmLinha } from "./BlocoAvaliacoes";
 import FormularioReporte from "./FormularioReporte";
+import FormularioReview from "./FormularioReview";
 
 export interface PropsFichaMateria {
   codigo: string;
@@ -33,10 +44,48 @@ export interface PropsFichaMateria {
   gerarSavefile: (() => SavefileOasis) | null;
   /** Nome e RA originais, só para a guarda da cópia limpa. Nunca vão no contexto. */
   identidade: { nome: string; matricula: string | null } | null;
+  /** Matérias do histórico, para saber se o aluno concluiu esta. Nunca saem do navegador. */
+  cursadas: DisciplinaCursada[] | null;
   onFechar: () => void;
 }
 
 const CLASSE_ROTULO = "text-zinc-500 dark:text-zinc-400";
+
+interface Leitura {
+  reviews: Review[];
+  nomes: Map<string, string>;
+}
+
+/**
+ * Avaliações publicadas desta matéria. Os nomes dos professores vêm das turmas de todos os
+ * cursos, baixadas só quando há o que mostrar. Nulo enquanto carrega ou se a rede falhar.
+ */
+function useAvaliacoes(aberta: boolean, curso: DadosCurso, codigo: string): Leitura | null {
+  const [leitura, setLeitura] = useState<Leitura | null>(null);
+  useEffect(() => {
+    if (!aberta) return;
+    let ativo = true;
+    void (async () => {
+      const acervo = (await import("../../../data/reviews.json")).default as unknown as AcervoReviews;
+      const reviews = criarConsulta(acervo.reviews, criarMapaIdentidade(curso.matriz)).daDisciplina(codigo);
+      const nomes = new Map<string, string>();
+      if (reviews.length > 0) {
+        await carregarTodasOfertas();
+        const roster = construirRoster(CURSOS);
+        for (const r of reviews) {
+          if (r.professorId) nomes.set(r.professorId, roster.porId(r.professorId)?.nome ?? r.professorId);
+        }
+      }
+      if (ativo) setLeitura({ reviews, nomes });
+    })().catch(() => {
+      // Sem rede, a ficha segue sem o bloco de avaliações.
+    });
+    return () => {
+      ativo = false;
+    };
+  }, [aberta, curso, codigo]);
+  return leitura;
+}
 
 /** Pré-requisito da matriz. "Período:4" vira texto, código vira código com o nome ao lado. */
 function ItemRequisito(props: { valor: string; curso: DadosCurso }) {
@@ -96,6 +145,37 @@ export default function FichaMateria(props: PropsFichaMateria) {
   }
 
   const rolagemRef = useRef<HTMLDivElement>(null);
+
+  // A avaliação é outra camada, com o mesmo caminho de volta do reporte.
+  const aberta = avaliacaoAberta(curso.matriz.matriz);
+  const leitura = useAvaliacoes(aberta, curso, codigo);
+  const [avaliacaoMontada, setAvaliacaoMontada] = useState(false);
+  const [avaliando, setAvaliando] = useState(false);
+  const ehTopoAvaliacao = useCamadaHistorico(avaliando, () => setAvaliando(false), "fichaMateriaReview");
+  const reviewRef = useRef<HTMLDivElement>(null);
+  const jaAvaliou = useRef(false);
+
+  function sairDaAvaliacao(fecharTambem: boolean) {
+    setAvaliando(false);
+    if (fecharTambem) onFechar();
+  }
+
+  useEffect(() => {
+    const aoTeclar = (e: KeyboardEvent) => escDaCamada(e, ehTopoAvaliacao, () => sairDaAvaliacao(false));
+    window.addEventListener("keydown", aoTeclar);
+    return () => window.removeEventListener("keydown", aoTeclar);
+  });
+
+  useEffect(() => {
+    if (avaliando) {
+      jaAvaliou.current = true;
+      if (rolagemRef.current) rolagemRef.current.scrollTop = 0;
+      reviewRef.current?.querySelector("button")?.focus();
+    } else if (jaAvaliou.current) {
+      tituloRef.current?.focus();
+    }
+  }, [avaliando]);
+
   const tituloRef = useRef<HTMLHeadingElement>(null);
   const reportarRef = useRef<HTMLDivElement>(null);
   const formularioRef = useRef<HTMLDivElement>(null);
@@ -151,6 +231,15 @@ export default function FichaMateria(props: PropsFichaMateria) {
   const descritor = descritorDoSemestre(semestre, semestresReaisDoCurso(curso));
   const rotuloSemestre = formatarSemestre(semestre);
 
+  const alvo = aberta ? alvoDaFicha(props.cursadas, codigo, curso) : null;
+
+  function avaliacoesDaTurma(docentes: string[]): string | null {
+    const id = idDaUnidade(docentes);
+    const dele = leitura?.reviews.filter((r) => r.professorId === id) ?? [];
+    if (dele.length === 0) return null;
+    return [contagem(dele.length), mediasEmLinha(agregar(dele))].filter(Boolean).join(" · ");
+  }
+
   function abrirReporte() {
     if (!contexto) {
       // Só dado público. O perfil do aluno não entra aqui.
@@ -195,7 +284,23 @@ export default function FichaMateria(props: PropsFichaMateria) {
         </div>
       )}
 
-      <div hidden={reportando} className="flex min-h-full flex-col">
+      {avaliacaoMontada && alvo && (
+        <div ref={reviewRef} hidden={!avaliando} className="min-h-full">
+          <FormularioReview
+            alvo={alvo}
+            matriz={curso.matriz.matriz}
+            nomeHistorico={props.identidade?.nome ?? null}
+            onVoltar={() => sairDaAvaliacao(false)}
+            onEnviado={() => {
+              setAvaliacaoMontada(false);
+              setAvaliando(false);
+            }}
+            onFechar={() => sairDaAvaliacao(true)}
+          />
+        </div>
+      )}
+
+      <div hidden={reportando || avaliando} className="flex min-h-full flex-col">
         <header className="sticky top-0 z-10 flex items-start gap-2 border-b border-zinc-200 bg-white py-2 pr-2 pl-4 dark:border-zinc-800 dark:bg-zinc-900">
           <div className="min-w-0 flex-1 py-1.5">
             <h2
@@ -280,6 +385,7 @@ export default function FichaMateria(props: PropsFichaMateria) {
                 <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
                   {turmas.map((t) => {
                     const horarios = [...new Set(t.horarios)];
+                    const avaliacoes = avaliacoesDaTurma(t.docentes);
                     return (
                       <li key={`${t.codigoOferta ?? ""}/${t.turma}`} className="py-2.5">
                         <p className="text-zinc-900 dark:text-zinc-100">
@@ -295,6 +401,7 @@ export default function FichaMateria(props: PropsFichaMateria) {
                         <p className={`mt-0.5 text-xs ${CLASSE_ROTULO}`}>
                           {horarios.length > 0 ? horarios.join(", ") : "Sem horário na grade"}
                         </p>
+                        {avaliacoes && <p className={`mt-0.5 text-xs ${CLASSE_ROTULO}`}>{avaliacoes}</p>}
                       </li>
                     );
                   })}
@@ -302,16 +409,32 @@ export default function FichaMateria(props: PropsFichaMateria) {
               )}
             </div>
           </section>
+
+          {leitura && (
+            <BlocoAvaliacoes reviews={leitura.reviews} nomeDoProfessor={(id) => leitura.nomes.get(id) ?? id} />
+          )}
         </div>
 
         {/* Neutro de propósito. A ficha é de leitura e o amarelo fica com o "Enviar" do formulário. */}
         <footer
           ref={reportarRef}
-          className="sticky bottom-0 border-t border-zinc-200 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] dark:border-zinc-800 dark:bg-zinc-900"
+          className="sticky bottom-0 flex flex-wrap gap-2 border-t border-zinc-200 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] dark:border-zinc-800 dark:bg-zinc-900"
         >
-          <Botao variante="sutil" onClick={abrirReporte} classe="min-h-11 w-full sm:w-auto">
+          <Botao variante="sutil" onClick={abrirReporte} classe="min-h-11 flex-1 sm:flex-none">
             Reportar um problema
           </Botao>
+          {alvo && (
+            <Botao
+              variante="sutil"
+              onClick={() => {
+                setAvaliacaoMontada(true);
+                setAvaliando(true);
+              }}
+              classe="min-h-11 flex-1 sm:flex-none"
+            >
+              Avaliar professor
+            </Botao>
+          )}
         </footer>
       </div>
     </div>

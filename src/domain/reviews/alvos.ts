@@ -1,4 +1,5 @@
-import type { DadosCurso } from "../dadosCurso";
+import { CURSOS, type DadosCurso } from "../dadosCurso";
+import { descricaoDoCurso } from "../cursos";
 import type { DisciplinaCursada, Matriz } from "../tipos";
 import { criarMapaIdentidade } from "../motor/identidade";
 import { nomeDeEletiva } from "../eletivas";
@@ -87,4 +88,23 @@ export function criarAlvoAvaliacao(
     situacao: cursada.situacao as "aprovado" | "consignado",
     professoresHistorico: cursada.professores,
   };
+}
+
+/** O que o aluno pode avaliar a partir da ficha de uma matéria, ou nulo. Vale a conclusão mais recente. */
+export function alvoDaFicha(
+  cursadas: readonly DisciplinaCursada[] | null,
+  codigo: string,
+  curso: DadosCurso,
+): AlvoAvaliacao | null {
+  if (!cursadas) return null;
+  const mapa = criarMapaIdentidade(curso.matriz);
+  const canonico = mapa.resolver(codigo);
+  const estagios = descricaoDoCurso(curso.matriz).estagios.map((e) => e.codigo);
+  return (
+    cursadas
+      .filter((c) => !c.presumida && mapa.resolver(c.codigo) === canonico)
+      .map((c) => criarAlvoAvaliacao(c, curso.matriz, CURSOS, estagios))
+      .filter((a): a is AlvoAvaliacao => a !== null)
+      .sort((a, b) => b.semestre.localeCompare(a.semestre))[0] ?? null
+  );
 }
