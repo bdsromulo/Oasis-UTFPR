@@ -187,7 +187,8 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Registrado em 20/12/2026.** O dono achou que a volta das avaliações merecia um pop-up próprio, com setas e telas curtas, porque pouca gente lê as Novidades. Ele aprovou a proposta de cinco telas no mesmo dia.
   - **Entregue (branch `task-100-tutorial-da-ficha`).** `src/ui/telas/TutorialFicha.tsx` abre uma vez, no lugar das Novidades, que ficam só com o ponto no sino. Anda pelas setas da tela e do teclado e pelo gesto de deslizar. Dá para rever pelas Novidades, por Como usar e pelo Ctrl+K. Os desenhos são feitos em HTML e seguem o tema. Curso sem avaliação aberta vê só a ficha e o reporte.
   - **Conferido (20/12/2026).** 360, 390 e 1366 px, nos dois temas, no Edge com toque simulado. Falta num celular real.
-  - **Pendência.** Promover à produção junto da abertura da avaliação (TASK-65).
+  - **Teste do dono (20/12/2026).** Aprovado no celular, pelo beta, com ordem de promover à produção junto da abertura da avaliação (TASK-65).
+  - **Publicação das avaliações.** No mesmo dia o dono pediu a rotina duas vezes ao dia. `ingerir-reviews.yml` roda às 10h07 e às 22h07 de Brasília.
 
 - **TASK-99 — Mostrar matérias já cursadas em Matérias abertas:**
   - **Pedido do dono (20/12/2026).** A lista escondia a matéria já cursada ou convalidada e não havia como exibi-la. Sem isso, também era difícil chegar na ficha para avaliar o professor.

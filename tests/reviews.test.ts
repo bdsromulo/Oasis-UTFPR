@@ -356,7 +356,7 @@ describe("acervo publicado", () => {
     expect(acervoJson.fonte).toBeTruthy();
   });
 
-  // Este bloco roda no Action DEPOIS da ingestão semanal: é a última barreira
+  // Este bloco roda no Action DEPOIS da ingestão diária: é a última barreira
   // antes de um acervo malformado ser commitado. Por isso valida o conteúdo real
   // do arquivo, e não que ele esteja vazio — afirmar vazio quebraria o workflow
   // na primeira ingestão bem-sucedida.

@@ -75,7 +75,7 @@ oasis-utfpr/
 │   ├── parse_gnh_html.py     # Leitor terciário: página salva do GNH (ofertas passadas)
 │   └── publicar_reviews.py   # Roda o fluxo inteiro de reviews (CSV -> validação -> testes -> push)
 ├── scripts/                  # Automação em TypeScript, fora do pipeline Python de dados
-│   ├── ingerir-reviews.ts    # Ingestão semanal do CSV de reviews -> data/reviews.json
+│   ├── ingerir-reviews.ts    # Ingestão diária do CSV de reviews -> data/reviews.json
 │   ├── semear-reviews.ts     # Gera reviews sintéticas para desenvolvimento local
 │   └── verificar-bundle.mjs  # Reprova o build se o bundle inicial passar do teto gzip
 ├── src/                      # Código fonte da aplicação web (Vite + React 19 + TypeScript)
@@ -198,7 +198,7 @@ python tools/validate_turmas.py "Turmas Abertas 2026-2 Design.pdf" data/design/t
 python tools/parse_gnh.py "Grade na Hora 2026-1 Design.json" 2026-1 data/design/turmas/2026-1.json
 python tools/validate_matriz_976.py
 
-# Ingestão semanal das avaliações da comunidade (Estrategia.md §6) — roda via Action
+# Ingestão diária das avaliações da comunidade (Estrategia.md §6) — roda via Action
 # no repositório de produção; local só para depurar, nunca para publicar direto
 # As avaliações antigas do Forms vêm de data/reviews-forms.json, e só as novas vêm da planilha
 URL_CSV_REVIEWS="<url do CSV publicado da aba Homologado>" npx tsx scripts/ingerir-reviews.ts
@@ -348,7 +348,7 @@ Este repositório consolida as seguintes definições canônicas de interface e 
    - Qualquer menção a códigos de disciplina em *Minha Situação* (lista de pendentes, dependências, avisos de importação) passa pela função `renderizarTextoComCodigos`, recebendo sublinhado interativo pontilhado e revelando em tooltip instantâneo o código, nome completo, período e carga horária.
 
 6. **Camada de avaliações da comunidade, savefile e Modo Livre:**
-   - **Fora da interface desde 13/12/2026 (TASK-88).** A v1 das avaliações saiu de todas as telas. O código de interface está na tag `arquivo/reviews-v1`, e `docs/arquivo/reviews-v1.md` explica o que saiu, o que ficou e como recuperar. A coleta pelo Google Forms e a ingestão semanal continuam rodando, e `src/domain/reviews/` segue no repositório (o roster de `professores.ts` também serve a prévia de grade e o Simulador).
+   - **Fora da interface desde 13/12/2026 (TASK-88).** A v1 das avaliações saiu de todas as telas. O código de interface está na tag `arquivo/reviews-v1`, e `docs/arquivo/reviews-v1.md` explica o que saiu, o que ficou e como recuperar. A coleta pelo Google Forms e a ingestão diária continuam rodando, e `src/domain/reviews/` segue no repositório (o roster de `professores.ts` também serve a prévia de grade e o Simulador).
    - Arquitetura e pipeline completos em `Estrategia.md` §6, não repetidos aqui. A coleta é um Google Forms externo (`src/domain/reviews/forms.ts` monta a URL de prefill) e o acervo publicado é `data/reviews.json`, regenerado só pelo workflow `ingerir-reviews.yml`.
    - **Publicação sob demanda:** `python tools/publicar_reviews.py` roda localmente a mesma sequência do workflow — baixa o CSV homologado, valida, regenera `data/reviews.json`, roda a suíte e publica com confirmação. Serve para não esperar o cron de segunda; o Action continua sendo o caminho normal. Use `--somente-gerar` para inspecionar sem publicar. A URL do CSV fica em `.env.local` (coberto pelo `.gitignore`) ou na variável `URL_CSV_REVIEWS` do repositório. As avaliações do Google Forms estão congeladas em `data/reviews-forms.json` e entram em toda rodada. Para tirar uma, apague o bloco dela nesse arquivo. Quando o acervo muda, o workflow também pede o deploy do site.
    - **Modo Livre:** o aluno pode navegar sem carregar histórico, escolhendo curso e matriz manualmente. Sem `perfil`, a aba *Minha Situação* fica bloqueada e o Planejamento vira ponto de entrada (item 1 acima).
@@ -435,7 +435,7 @@ envie sempre com `git push origin <branch>`.
 - `deploy.yml` roda só em `bdsromulo/Oasis-UTFPR` e `deploy-sandbox.yml` só em
   `bdsromulo/oasisutfpr-sandbox` (`if: github.repository == …`). Sem a guarda, o
   repositório de produção tentaria publicar um build de subpasta por cima do site real.
-- A ingestão semanal de reviews (`ingerir-reviews.yml`) é gerada **só na produção**. No
+- A ingestão diária de reviews (`ingerir-reviews.yml`) é gerada **só na produção**. No
   sandbox o job aparece como `skipped`. `data/reviews.json` chega ao sandbox pelo merge da
   `main` e nunca é editado à mão: dois geradores divergiriam o arquivo e quebrariam a
   relação de fast-forward entre os repositórios.

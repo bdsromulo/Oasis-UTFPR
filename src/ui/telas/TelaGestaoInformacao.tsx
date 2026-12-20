@@ -256,7 +256,7 @@ const ELEMENTOS_TI = [
   {
     rotulo: "Plano de Hardware e Infraestrutura",
     texto:
-      "Nenhum servidor próprio. Hospedagem estática no GitHub Pages, GitHub Actions para a ingestão semanal das avaliações, e o navegador do usuário como unidade de processamento. Interface responsiva do celular ao desktop.",
+      "Nenhum servidor próprio. Hospedagem estática no GitHub Pages, GitHub Actions para a ingestão diária das avaliações, e o navegador do usuário como unidade de processamento. Interface responsiva do celular ao desktop.",
   },
   {
     rotulo: "Plano de Informação",
@@ -415,7 +415,7 @@ const FONTES = [
     fonte: "Avaliação de turma",
     formato: "Formulário com login institucional obrigatório",
     quem: "Aluno contribuidor",
-    quando: "Contínuo, com publicação semanal",
+    quando: "Contínuo, com publicação duas vezes ao dia",
   },
 ];
 
@@ -486,7 +486,7 @@ const AQUISICAO = [
     fonte: (
       <>
         Formulário com login institucional, moderado na planilha privada e publicado em{" "}
-        <Cod>data/reviews.json</Cod> pela ingestão semanal
+        <Cod>data/reviews.json</Cod> pela ingestão diária
       </>
     ),
   },
@@ -523,7 +523,7 @@ const DISTRIBUICAO = [
   },
   {
     quem: "Mantenedor",
-    como: "Repositório versionado, validadores que reprovam a importação em qualquer erro, e Action semanal que regenera as avaliações publicadas.",
+    como: "Repositório versionado, validadores que reprovam a importação em qualquer erro, e Action diária que regenera as avaliações publicadas.",
   },
 ];
 

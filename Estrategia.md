@@ -99,7 +99,7 @@ A operação segue como site estático, decisão que mantém custo nulo, elimina
 #### 2.2 Elementos de TI sugeridos
 
 - **Plano de Software.** React 19, TypeScript, Vite e Tailwind CSS v4 na interface. A biblioteca `pdfjs-dist` lê o histórico em tempo de execução. Python 3 com `pypdf` e `pdfplumber` alimenta os parsers de matriz e de turmas, que rodam fora do site.
-- **Plano de Hardware e Infraestrutura.** Nenhum servidor próprio. Hospedagem estática no GitHub Pages, GitHub Actions para a ingestão semanal das avaliações, e o navegador do usuário como unidade de processamento. Interface responsiva do celular ao desktop.
+- **Plano de Hardware e Infraestrutura.** Nenhum servidor próprio. Hospedagem estática no GitHub Pages, GitHub Actions para a ingestão diária das avaliações, e o navegador do usuário como unidade de processamento. Interface responsiva do celular ao desktop.
 - **Plano de Informação.** Importação validada por matriz, camada de anotações curadas separada da fonte oficial, e o ciclo de GI do bloco 3 como contrato de manutenção semestral.
 - **Plano de RH.** Manutenção pelo dono do projeto, com moderação semanal das avaliações e revisão semestral da oferta. A comunidade contribui pela submissão de avaliação, sem acesso de escrita ao repositório.
 
@@ -145,7 +145,7 @@ O ciclo percorre quatro etapas canônicas, que são **Determinação das Exigên
 | **Grade na Hora** | Página exportada em HTML | Mantenedor | Conferência secundária da oferta, quando o PDF oficial atrasa |
 | **Projeto Pedagógico de Curso** | PDF público do curso | Mantenedor | Referência das regras de estágio, extensão e trilhas |
 | **Histórico escolar** | PDF gerado pelo próprio aluno no Portal | O aluno, dentro do navegador dele | A cada semestre, ou quando quiser reconferir |
-| **Avaliação de turma** | Formulário com login institucional obrigatório | Aluno Contribuidor | Contínuo, com publicação semanal |
+| **Avaliação de turma** | Formulário com login institucional obrigatório | Aluno Contribuidor | Contínuo, com publicação duas vezes ao dia |
 
 ##### 3.2.2 Plano de aquisição de dados
 
@@ -157,7 +157,7 @@ O ciclo percorre quatro etapas canônicas, que são **Determinação das Exigên
 | **Conferência da oferta publicada** | Turmas e horários divulgados fora do PDF oficial | Exportação do Grade na Hora, lida por `tools/parse_gnh_html.py` como leitura secundária de backup |
 | **Correções vindas da vivência do curso** | Divergências entre a matriz publicada e a prática, como o pré-requisito de TC1 | Camada curada em `data/anotacoes-981.json`, aplicada por `tools/aplicar_anotacoes.py` sem sobrescrever a fonte oficial |
 | **Progresso individual do aluno** | RA, disciplinas cursadas, notas, frequência, situação e créditos | Histórico Escolar em PDF, **processado apenas no navegador, sem trânsito em rede** |
-| **Avaliação de disciplina e de professor** | Didática, personalidade, dificuldade, carga de trabalho, recomendação e comentário em texto | Formulário com login institucional, moderado na planilha privada e publicado em `data/reviews.json` pela ingestão semanal (ver §6) |
+| **Avaliação de disciplina e de professor** | Didática, personalidade, dificuldade, carga de trabalho, recomendação e comentário em texto | Formulário com login institucional, moderado na planilha privada e publicado em `data/reviews.json` pela ingestão diária (ver §6) |
 
 #### 3.3 Distribuição da informação — *quem recebe, e como*
 
@@ -170,7 +170,7 @@ O ciclo percorre quatro etapas canônicas, que são **Determinação das Exigên
 | **Aluno Contribuidor** | Botão **Avaliar** nas disciplinas concluídas, seletor de professor montado a partir da oferta, aviso do que ficará público antes do envio, e a lista das próprias avaliações enviadas |
 | **Aluno planejando com colegas** | **Amigos e Match**, com compartilhamento de grade por link e comparação de horários entre pessoas do mesmo curso |
 | **Moderador** | Planilha privada com as respostas brutas, coluna de aprovação preenchida à mão, e nada publicado por omissão |
-| **Mantenedor** | Repositório versionado, validadores que reprovam a importação em qualquer erro, e Action semanal que regenera as avaliações publicadas |
+| **Mantenedor** | Repositório versionado, validadores que reprovam a importação em qualquer erro, e Action diária que regenera as avaliações publicadas |
 
 #### 3.4 Feedback da Utilização
 - Alertas visuais imediatos de observações do parser e inconsistências (`perfil.avisos`, `painel.inconsistencias`).
@@ -326,13 +326,13 @@ Avaliações atreladas a vínculo institucional são tratamento de dado pessoal:
 >
 > **Atualização (2026-12-17):** o dono decidiu receber reportes e sugestões pelo próprio site, com um Apps Script como receptor (`tools/apps-script/`) e planilha privada no Drive do projeto. O reporte não exige login e aceita até 3 anexos. O login Google entra só na review de professor (fase 2), com verificação do token no receptor. A RNF02 continua valendo para o site, que segue estático e sem servidor próprio. O único elemento em runtime é o Apps Script, hospedado pelo Google. Nenhum dado do histórico sai do navegador, a não ser a cópia limpa do Oásis que o aluno escolhe anexar ao reporte. O desenho está em `docs/superpowers/specs/2026-12-17-formulario-nativo-design.md`.
 >
-> **Atualização (2026-08-04):** o estágio [1] deixou de ser um formulário nativo do site com Apps Script como endpoint (`tools/apps-script/recebe-review.gs`, `ModalAvaliacao.tsx`, `envio.ts` — todos removidos) e passou a ser um **Google Forms hospedado em conta Workspace da UTFPR**, com login obrigatório em domínio `@*.utfpr.edu.br`. Os estágios [2]–[4] não mudaram: mesma planilha de duas abas, mesma fronteira de confiança, mesma ingestão semanal para `data/reviews.json`. O desenho completo da troca, com o motivo, está em `docs/superpowers/specs/2026-08-04-reviews-forms-design.md`. §6.2, §6.5, §6.6 e §6.9 abaixo foram atualizadas para o fluxo atual; o texto anterior sobre o Apps Script existe só como registro de que essa vantagem (resposta de sucesso/erro, validação antes de gravar) foi trocada conscientemente pela autenticação institucional, que fecha a maior parte do limite do §5.1.
+> **Atualização (2026-08-04):** o estágio [1] deixou de ser um formulário nativo do site com Apps Script como endpoint (`tools/apps-script/recebe-review.gs`, `ModalAvaliacao.tsx`, `envio.ts` — todos removidos) e passou a ser um **Google Forms hospedado em conta Workspace da UTFPR**, com login obrigatório em domínio `@*.utfpr.edu.br`. Os estágios [2]–[4] não mudaram: mesma planilha de duas abas, mesma fronteira de confiança, mesma ingestão diária para `data/reviews.json`. O desenho completo da troca, com o motivo, está em `docs/superpowers/specs/2026-08-04-reviews-forms-design.md`. §6.2, §6.5, §6.6 e §6.9 abaixo foram atualizadas para o fluxo atual; o texto anterior sobre o Apps Script existe só como registro de que essa vantagem (resposta de sucesso/erro, validação antes de gravar) foi trocada conscientemente pela autenticação institucional, que fecha a maior parte do limite do §5.1.
 
 ### 6.1 Princípio: Git como banco de dados
 
 A avaliação compartilhada exige *alguma* camada comum, mas não exige um servidor. O acordo é: **a coleta é externa e gratuita; a publicação é um artefato versionado no próprio repositório.** O site consome um JSON commitado, exatamente como já consome `data/turmas/<sem>.json`.
 
-Consequência que sustenta a RNF02: **o site nunca fala com o Google em runtime.** Se a planilha cair, for apagada ou a automação falhar, a plataforma continua servindo o último estado bom. A dependência externa existe só no momento da ingestão semanal, offline, e sua falha é silenciosa e reversível.
+Consequência que sustenta a RNF02: **o site nunca fala com o Google em runtime.** Se a planilha cair, for apagada ou a automação falhar, a plataforma continua servindo o último estado bom. A dependência externa existe só no momento da ingestão diária, offline, e sua falha é silenciosa e reversível.
 
 ### 6.2 Os quatro estágios e a fronteira de confiança
 
@@ -341,7 +341,7 @@ Consequência que sustenta a RNF02: **o site nunca fala com o Google em runtime.
 [2] Bruto         Aba "Respostas" — NÃO publicada, contém e-mail          só o moderador vê
 ──────────────────────── fronteira de confiança ────────────────────────
 [3] Curadoria     Aba "Homologado" — publicada como CSV    só linhas aprovadas, só colunas públicas
-[4] Publicação    Action semanal → data/reviews.json       público e versionado
+[4] Publicação    Action diária → data/reviews.json       público e versionado
 ```
 
 A fronteira fica **entre [2] e [3]**, não na entrada. É o que permite ser "público e aberto" sem publicar texto não moderado: o que é público é a *saída curada*.
@@ -469,7 +469,7 @@ As tags são agrupadas em quatro categorias — **Conteúdo e avaliação**, **D
 | `trabalho-em-grupo-pesado` | Parcela relevante da nota depende de trabalho em grupo |
 | `aula-pratica` | O tempo de aula é majoritariamente mão na massa |
 
-### 6.6 Submissão restrita à plataforma e ingestão semanal
+### 6.6 Submissão restrita à plataforma e ingestão diária
 
 **Origem restrita (RF15).** O botão *Avaliar* só existe na tela de quem carregou o histórico, e só nas disciplinas concluídas por aprovação ou consignação. A consignação preserva duas identidades: o código original cursado alimenta nome, professor e formulário; o código canônico da matriz continua alimentando progresso, equivalências e Planejamento. Reprovações ficam fora.
 
@@ -491,7 +491,7 @@ Três coisas que essa projeção garante por construção, sem depender de disci
 - **A fórmula filtra por `aprovado = SIM`** — nada não aprovado sai.
 - **`professor` chega como nome, não como slug.** A ingestão resolve o nome contra o roster (`resolverProfessor`); quando não resolve, a linha entra na rota *Professor Não Ofertado* — não publica e **não é erro**, fica pendente até o nome ser promovido ao roster.
 
-**Regeneração total, nunca append.** A automação semanal reconstrói `data/reviews.json` **inteiro** a partir das linhas aprovadas. Com `id` estável por linha, o JSON é função pura da planilha: rodar duas vezes produz o mesmo resultado, e desaprovar uma linha a remove da próxima publicação. É a mesma disciplina dos parsers de `tools/`.
+**Regeneração total, nunca append.** A automação diária reconstrói `data/reviews.json` **inteiro** a partir das linhas aprovadas. Com `id` estável por linha, o JSON é função pura da planilha: rodar duas vezes produz o mesmo resultado, e desaprovar uma linha a remove da próxima publicação. É a mesma disciplina dos parsers de `tools/`.
 
 **Validador (RNF03, `0 erros`).** Implementado em `scripts/ingerir-reviews.ts`, no espírito de `validate_turmas.py`: **qualquer erro aborta a ingestão inteira e nada é publicado.**
 
@@ -534,7 +534,7 @@ Escrito em TypeScript, e não em Python como o resto de `tools/`, por correção
 | A qualquer momento | Aluno | *Avaliar* disponível em toda disciplina concluída, na tela de progresso |
 | Ao montar a grade | Aluno | Clica no professor da turma e abre o painel lateral com o agregado daquele docente (RF17) |
 | 1× por semana | Moderador | Percorre as linhas novas na planilha privada e marca `aprovado` |
-| 1× por semana, automático | GitHub Actions | Baixa o CSV, valida, regenera `data/reviews.json`, commita; o deploy existente publica |
+| 2× por dia, às 10h e às 22h, automático | GitHub Actions | Baixa o CSV, valida, regenera `data/reviews.json`, commita; o deploy existente publica |
 | Sempre | Site | Lê o JSON versionado — sem rede, sem chave, sem custo |
 
 ### 6.9 Controle de abuso por volume — o que é e o que não é possível
