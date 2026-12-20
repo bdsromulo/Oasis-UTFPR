@@ -89,7 +89,7 @@ export default function FichaMateria(props: PropsFichaMateria) {
     if (fecharTambem) onFechar();
   }
 
-  /** Volta para a ficha e descarta o formulário, para o próximo reporte começar limpo e com id novo. */
+  /** Volta para a ficha e fecha o formulário já enviado, para o próximo reporte começar limpo e com id novo. */
   function aoEnviarReporte() {
     setContexto(null);
     setReportando(false);

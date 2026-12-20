@@ -4,6 +4,15 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import type { SavefileOasis } from "../../domain/savefile";
 import type { ContextoReporte, TelaOrigem } from "../../domain/feedback/contexto";
+import {
+  RASCUNHO_VAZIO,
+  aoDescartarRascunho,
+  chaveDoRascunho,
+  descartarRascunho,
+  guardarRascunho,
+  lerRascunho,
+  type Rascunho,
+} from "../../domain/feedback/rascunho";
 import { conferirLimpeza, limparSavefile } from "../../domain/feedback/savefileLimpo";
 import {
   CATEGORIAS_GERAL,
@@ -208,19 +217,26 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
   const [id] = useState(novoId);
   const [abertoEm] = useState(() => Date.now());
 
-  const [categoria, setCategoria] = useState("");
-  const [comentario, setComentario] = useState("");
-  const [email, setEmail] = useState("");
+  // O que ficou da última vez que este formulário foi aberto, para a mesma matéria ou no geral.
+  const chaveRascunho = chaveDoRascunho(contexto);
+  const [inicial] = useState(() => lerRascunho(chaveRascunho));
+
+  const [categoria, setCategoria] = useState(inicial.categoria);
+  const [comentario, setComentario] = useState(inicial.comentario);
+  const [email, setEmail] = useState(inicial.email);
   const [isca, setIsca] = useState("");
-  const [incluirCopia, setIncluirCopia] = useState(false);
-  const [anexos, setAnexos] = useState<AnexoNaLista[]>([]);
+  const [incluirCopia, setIncluirCopia] = useState(inicial.incluirCopia);
+  const [anexos, setAnexos] = useState<AnexoNaLista[]>(() =>
+    inicial.anexos.map((anexo, chave) => ({ chave, anexo })),
+  );
+  const [anexosPerdidos, setAnexosPerdidos] = useState(inicial.anexosPerdidos);
   const [avisosAnexo, setAvisosAnexo] = useState<string[]>([]);
   const [preparando, setPreparando] = useState(false);
   const [tentou, setTentou] = useState(false);
   const [estado, setEstado] = useState<Estado>({ fase: "editando" });
 
   const enviandoRef = useRef(false);
-  const proximaChave = useRef(0);
+  const proximaChave = useRef(inicial.anexos.length);
   const entradaArquivoRef = useRef<HTMLInputElement>(null);
   const botaoAnexarRef = useRef<HTMLDivElement>(null);
   const focarAnexarRef = useRef(false);
@@ -260,6 +276,28 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
     };
   }
 
+  const rascunho = useMemo<Rascunho>(
+    () => ({ categoria, comentario, email, incluirCopia, anexos: anexos.map((a) => a.anexo), anexosPerdidos }),
+    [categoria, comentario, email, incluirCopia, anexos, anexosPerdidos],
+  );
+
+  useEffect(() => guardarRascunho(chaveRascunho, rascunho), [chaveRascunho, rascunho]);
+
+  // Chega quando o envio dá certo, mesmo se ele começou num painel que já foi fechado.
+  useEffect(
+    () =>
+      aoDescartarRascunho(chaveRascunho, () => {
+        setCategoria(RASCUNHO_VAZIO.categoria);
+        setComentario(RASCUNHO_VAZIO.comentario);
+        setEmail(RASCUNHO_VAZIO.email);
+        setIncluirCopia(RASCUNHO_VAZIO.incluirCopia);
+        setAnexos([]);
+        setAnexosPerdidos(0);
+        setTentou(false);
+      }),
+    [chaveRascunho],
+  );
+
   const erros = tentou ? validarReporte(montarEnvio(abertoEm)) : [];
 
   useEffect(() => {
@@ -294,6 +332,7 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
     if (escolhidos.length === 0) return;
 
     setPreparando(true);
+    setAnexosPerdidos(0);
     const avisos: string[] = [];
     const novos: AnexoNaLista[] = [];
     for (const arquivo of escolhidos) {
@@ -344,20 +383,21 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
   async function enviar() {
     if (enviandoRef.current) return;
     setTentou(true);
-    const rascunho = montarEnvio(Date.now());
-    if (validarReporte(rascunho).length > 0) return;
+    const envio = montarEnvio(Date.now());
+    if (validarReporte(envio).length > 0) return;
 
     enviandoRef.current = true;
     setEstado({ fase: "enviando" });
     // O script recusa envio com menos de 3 segundos desde a abertura. Quem é rápido espera o resto.
     const falta = LIMITES.tempoMinimoMs - (Date.now() - abertoEm);
     if (falta > 0) await esperar(falta);
-    const resposta = await enviarReporte({ ...rascunho, enviadoEm: Date.now() });
+    const resposta = await enviarReporte({ ...envio, enviadoEm: Date.now() });
     enviandoRef.current = false;
     if (!resposta.ok) {
       setEstado({ fase: "erro", motivo: resposta.motivo });
       return;
     }
+    descartarRascunho(chaveRascunho, rascunho);
     avisarReporteRecebido(toasts);
     // Quem fechou o painel durante o envio pode já ter aberto outro formulário.
     if (montadoRef.current) props.onEnviado();
@@ -489,6 +529,13 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
               <p>Até {LIMITES.anexos} arquivos em PNG, JPEG, WebP ou PDF, com até 5 MB cada.</p>
               <p>Antes de anexar, apague ou cubra seu nome e RA no print ou no documento.</p>
             </div>
+            {anexosPerdidos > 0 && (
+              <p className="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
+                {anexosPerdidos === 1
+                  ? "A página foi recarregada e o anexo saiu. Anexe de novo."
+                  : "A página foi recarregada e os anexos saíram. Anexe de novo."}
+              </p>
+            )}
             {avisosAnexo.length > 0 && (
               <ul role="alert" className="mt-2 space-y-1 text-sm text-red-700 dark:text-red-300">
                 {avisosAnexo.map((a, i) => (

@@ -77,7 +77,8 @@ const cacheFormulario: CacheDeModulo<PropsFormularioReporte> = { componente: nul
 
 /**
  * Formulário do reporte geral numa gaveta à direita no computador e numa folha
- * que cobre a barra de abas no celular. Fechar descarta o que foi digitado.
+ * que cobre a barra de abas no celular. O que foi digitado fica como
+ * rascunho até o envio (domain/feedback/rascunho.ts).
  */
 export function ReporteGeralSobDemanda(props: {
   contexto: ContextoReporte;
