@@ -20,6 +20,13 @@ describe("telas do tutorial", () => {
     expect(desenhar(0, false) + desenhar(1, false)).not.toMatch(/avalia/i);
   });
 
+  it("ensina que a busca abre a ficha de qualquer matéria do curso, em todo curso", () => {
+    for (const html of [desenhar(1), desenhar(0, false)]) {
+      expect(html).toContain("qualquer matéria do curso");
+      expect(html).toContain("lupa");
+    }
+  });
+
   it("a capa oferece seguir ou sair", () => {
     expect(desenhar(0)).toContain("Ver como funciona");
     expect(desenhar(0)).toContain("Agora não");

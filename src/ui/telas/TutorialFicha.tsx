@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type KeyboardEvent as EventoTeclado, type 
 import { Botao, Chevron } from "../componentes";
 import { focaveis } from "../feedback/abrirFicha";
 import { escDaCamada, useCamadaHistorico } from "../hooks/useCamadaHistorico";
-import { IconStar, IconWarning } from "../icons";
+import { IconSearch, IconStar, IconWarning } from "../icons";
 
 interface TelaTutorial {
   id: "capa" | "ficha" | "ler" | "avaliar" | "reportar";
@@ -67,9 +67,14 @@ const TELAS: TelaTutorial[] = [
   {
     id: "ficha",
     titulo: "Abra a ficha da matéria",
-    texto: "Toque no nome da matéria ou no botão Ver ficha. Lá estão a carga, os pré-requisitos e as turmas do semestre.",
+    texto:
+      "Toque no botão Ver ficha ou no nome da matéria. Pela busca, na lupa do topo ou com Ctrl+K, você abre a ficha de qualquer matéria do curso.",
     desenho: (
       <div className={CLASSE_PAPEL}>
+        <p className="mb-5 flex items-center gap-2 rounded-lg border border-zinc-300 px-3 py-2 text-xs text-zinc-700 outline-3 outline-offset-2 outline-utfpr-500 dark:border-zinc-600 dark:text-zinc-200">
+          <IconSearch className="h-4 w-4 shrink-0" />
+          <span>estruturas de dados</span>
+        </p>
         <Materia />
         <div className="mt-2 flex gap-1.5">
           {["obrigatória", "60h"].map((t) => (
