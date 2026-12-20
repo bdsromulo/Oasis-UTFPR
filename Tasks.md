@@ -599,7 +599,9 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Registrado em 10/12/2026.** Onda 3. Depende de G3. Faz parte do marco G4.
   - **O que fazer.** Módulo de domínio puro que recebe turma e matriz e devolve a categoria (obrigatória, optativa da matriz, optativa pela marca `Matriz:NNN`, eletiva, enriquecimento ou não reconhecida), com o motivo. Consome `optativa_matrizes`, que hoje é gravado e nunca lido. Tira de `listarElegiveis` o "eletiva por exclusão". As regras do RODP ficam todas aqui, para que uma mudança do REGRAD seja local.
   - **Pode sair antes da tela.** Se a matrícula de 2027/1 apertar, os rótulos novos já melhoram Posso Cursar, Grade e Catálogo como estão.
-  - **Zona de arquivos.** `src/domain/motor/classificacaoOferta.ts` (novo), `src/domain/motor/elegiveis.ts`, `tests/classificacao-oferta*.test.ts`.
+  - **Em Andamento desde 20/12/2026**, na branch local `task-77-fase-da-turma`. O dono aprovou o desenho em `docs/superpowers/specs/2026-12-20-fase-da-turma-e-inclusao-design.md`, que separa fase (matrícula ou inclusão) de crédito e divide o trabalho em três etapas. Plano da primeira em `docs/superpowers/plans/2026-12-20-fase-da-turma-etapa-1.md`.
+  - **Regra de fase (dono, 20/12/2026).** Código escrito na matriz do aluno é matrícula, o resto é inclusão. Vale também para turma fora da lista do curso. Curadoria, convalidação e nome igual só decidem crédito.
+  - **Zona de arquivos.** `src/domain/motor/faseDaTurma.ts` (novo), `src/domain/motor/elegiveis.ts`, `src/domain/motor/grade.ts`, `tests/fase-da-turma.test.ts`. A marca nas telas usa `src/ui/componentes.tsx`, `src/ui/MiniGrade.tsx`, `src/index.css` e as telas Posso Cursar, Grade na Hora e Grade.
 
 - **TASK-78 — Oferta consolidada do câmpus:**
   - **Registrado em 10/12/2026.** Onda 3. Depende de G3. Faz parte do marco G4.

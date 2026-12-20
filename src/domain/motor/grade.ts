@@ -1,5 +1,6 @@
 // Montagem de grade: seleção de turmas, detecção de conflitos e relatório.
-import type { DisciplinaOfertada, Horario, OfertaSemestre, SelecaoTurma, Turma } from "../tipos";
+import type { DisciplinaOfertada, Horario, Matriz, OfertaSemestre, SelecaoTurma, Turma } from "../tipos";
+import { ROTULO_SO_INCLUSAO, soNaInclusao } from "./faseDaTurma";
 import { horarioOnline, localDoHorario } from "./modalidade";
 
 export interface ItemGrade {
@@ -146,9 +147,17 @@ export function aulasSemanais(itens: ItemGrade[]): number {
   return itens.reduce((s, i) => s + horariosUnicos(i.turma).length, 0);
 }
 
-/** lista concisa no formato do Grade na Hora para colar na matrícula */
-export function relatorioTexto(itens: ItemGrade[]): string {
-  return itens.map((i) => `${i.disciplina.codigo} — ${i.turma.codigo}`).join("\n");
+/**
+ * Lista concisa no formato do Grade na Hora para colar na matrícula. As turmas
+ * que só abrem na inclusão vão num bloco à parte, porque a matrícula as recusa.
+ */
+export function relatorioTexto(itens: ItemGrade[], matriz?: Matriz | null): string {
+  const linhas = (lista: ItemGrade[]) =>
+    lista.map((i) => `${i.disciplina.codigo} — ${i.turma.codigo}`).join("\n");
+  const inclusao = itens.filter((i) => soNaInclusao(i, matriz));
+  if (inclusao.length === 0) return linhas(itens);
+  const matricula = itens.filter((i) => !inclusao.includes(i));
+  return [linhas(matricula), `${ROTULO_SO_INCLUSAO}\n${linhas(inclusao)}`].filter(Boolean).join("\n\n");
 }
 
 export function itensDaSelecao(oferta: OfertaSemestre, selecao: SelecaoTurma[]): ItemGrade[] {
