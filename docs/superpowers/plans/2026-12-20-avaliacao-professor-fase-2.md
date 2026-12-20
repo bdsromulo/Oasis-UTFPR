@@ -27,6 +27,6 @@
   1. Colar `nucleo.js`, `receptor.js` e `avaliacao.js` no Apps Script, rodar `configurar()` de novo, autorizar o acesso novo e publicar "Nova versão".
   2. Enviar uma avaliação de teste no beta e conferir a planilha.
   3. Publicar o app do Google, com a página inicial e a política de privacidade.
-  4. Publicar a aba `Homologado` como CSV. A ingestão lê as duas planilhas durante a transição do Forms (§10).
+  4. Publicar a aba `Homologado` como CSV e juntar o endereço ao que já está em `vars.URL_CSV_REVIEWS`, separado por espaço. As duas planilhas ficam de vez, e não só por uma semana como dizia o §10, porque a ingestão refaz o arquivo inteiro. O código que lê as duas precisa estar na produção antes disso.
 
 As tarefas 1 e 2 não aparecem para o aluno. A 4 depende da 1 e da 3. A 5 depende da 4.

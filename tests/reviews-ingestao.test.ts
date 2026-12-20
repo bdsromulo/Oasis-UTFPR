@@ -9,6 +9,7 @@ import {
   resolverSistemaAvaliativo,
   resolverProfessor,
   epocaDoCarimbo,
+  enderecosDosCsvs,
   COLUNAS_OBRIGATORIAS,
 } from "../scripts/ingerir-reviews";
 import { construirRoster } from "../src/domain/reviews/professores";
@@ -321,5 +322,72 @@ describe("campos da avaliação nativa (TASK-65, fase 2)", () => {
   it("recusa etiqueta desconhecida e par de opostas", () => {
     expect(comTags("gente-boa").erros).toHaveLength(1);
     expect(comTags("acessivel,pouco-acessivel").erros).toHaveLength(1);
+  });
+});
+
+describe("duas planilhas, a do Forms e a do formulário nativo (TASK-65)", () => {
+  // As colunas da planilha nova vêm em outra ordem e têm as etiquetas.
+  const nova = (...extras: Record<string, string>[]) => {
+    const cab = ["tags", ...CABECALHO.filter((c) => c !== "turma")];
+    return [cab, ...extras.map((x) => {
+      const l = linha(x);
+      return cab.map((c) => (c === "tags" ? x.tags ?? "" : l[CABECALHO.indexOf(c)]));
+    })];
+  };
+
+  it("junta as avaliações das duas", () => {
+    const r = validarEConverter(tabela(linha({ autor: "Do Forms" })), nova({ autor: "Do Site", tags: "aula-pratica" }));
+    expect(r.erros).toEqual([]);
+    expect(r.reviews.map((x) => x.autor).sort()).toEqual(["Do Forms", "Do Site"]);
+    expect(r.reviews.find((x) => x.autor === "Do Site")?.tags).toEqual(["aula-pratica"]);
+  });
+
+  it("a mesma pessoa e matéria nas duas vale uma vez, a mais recente, em qualquer ordem", () => {
+    const forms = tabela(linha({ carimbo: "02/08/2026 10:00:00", comentario: "antiga" }));
+    const site = nova({ carimbo: "2026-12-20T10:00:00.000Z", comentario: "nova" });
+    for (const r of [validarEConverter(forms, site), validarEConverter(site, forms)]) {
+      expect(r.reviews.map((x) => x.comentario)).toEqual(["nova"]);
+      expect(r.ignoradas).toBe(1);
+    }
+  });
+
+  it("planilha nova só com o cabeçalho não tira as antigas", () => {
+    const r = validarEConverter(tabela(linha()), nova());
+    expect(r.erros).toEqual([]);
+    expect(r.reviews).toHaveLength(1);
+  });
+
+  it("uma planilha vazia ou sem coluna derruba a rodada inteira", () => {
+    expect(validarEConverter(tabela(linha()), []).erros.join()).toContain("planilha 2");
+    const quebrada = validarEConverter(tabela(linha()), [["carimbo"]]);
+    expect(quebrada.erros[0]).toContain("planilha 2");
+    expect(quebrada.reviews).toEqual([]);
+  });
+
+  it("o erro diz em qual planilha está a linha", () => {
+    expect(validarEConverter(tabela(linha()), nova({ didatica: "9" })).erros[0]).toContain("planilha 2, linha 2");
+    expect(validarEConverter(tabela(linha({ didatica: "9" }))).erros[0]).toMatch(/^linha 2/);
+  });
+
+  it("recusa a aba privada publicada por engano", () => {
+    const vazando = nova({});
+    vazando[0][0] = "hash";
+    expect(validarEConverter(tabela(linha()), vazando).erros.join()).toContain('"hash"');
+  });
+
+  it("lê um ou dois endereços da mesma variável", () => {
+    expect(enderecosDosCsvs("https://a/pub")).toEqual(["https://a/pub"]);
+    expect(enderecosDosCsvs("  https://a/pub\n https://b/pub ")).toEqual(["https://a/pub", "https://b/pub"]);
+    expect(enderecosDosCsvs(undefined)).toEqual([]);
+  });
+});
+
+describe("workflow da ingestão", () => {
+  const fluxo = readFileSync(fileURLToPath(new URL("../.github/workflows/ingerir-reviews.yml", import.meta.url)), "utf-8");
+  it("pede a publicação do site depois do push, só quando o acervo mudou", () => {
+    expect(fluxo).toMatch(/actions: write/);
+    const passo = fluxo.slice(fluxo.indexOf("Commitar o acervo"));
+    expect(passo.indexOf("exit 0")).toBeLessThan(passo.indexOf("git push"));
+    expect(passo.indexOf("git push")).toBeLessThan(passo.indexOf("gh workflow run deploy.yml"));
   });
 });

@@ -17,6 +17,10 @@
 // Uso:
 //   npx tsx scripts/ingerir-reviews.ts <url-do-csv>
 //   URL_CSV_REVIEWS=<url> npx tsx scripts/ingerir-reviews.ts
+//
+// A variável aceita mais de um endereço, separados por espaço ou quebra de linha. São duas
+// planilhas, a do Google Forms e a do formulário nativo (TASK-65), e as duas precisam estar
+// nela. Como o arquivo é refeito por inteiro, tirar uma tira as avaliações dela do site.
 import { createHash } from "node:crypto";
 import { writeFileSync, readFileSync } from "node:fs";
 import {
@@ -162,21 +166,38 @@ export const COLUNAS_OBRIGATORIAS = [
   "personalidade", "didatica", "dificuldade", "cargaTrabalho", "avaliacao", "comentario",
 ] as const;
 
-export function validarEConverter(tabela: string[][]): ResultadoIngestao {
+function errosDoCabecalho(tabela: string[][]): string[] {
+  if (!tabela.length) return ["CSV vazio ou inacessível."];
   const erros: string[] = [];
-  if (!tabela.length) return { reviews: [], erros: ["CSV vazio ou inacessível."], ignoradas: 0, pendentes: [] };
-
   const cabecalho = tabela[0].map((c) => c.trim());
   for (const col of COLUNAS_OBRIGATORIAS) {
     if (!cabecalho.includes(col)) erros.push(`Coluna obrigatória ausente no CSV: "${col}".`);
   }
   // colunas que JAMAIS podem aparecer: a projeção da aba Homologado não as inclui,
   // e se aparecerem é porque a fórmula foi alterada e está vazando dado privado
-  for (const proibida of ["ra", "identidade"]) {
+  for (const proibida of ["ra", "identidade", "hash", "email"]) {
     if (cabecalho.includes(proibida)) {
       erros.push(`Coluna privada "${proibida}" presente no CSV público — corrija a projeção da aba Homologado.`);
     }
   }
+  return erros;
+}
+
+/** Valida e junta as planilhas. Um problema de cabeçalho em qualquer uma derruba a rodada inteira. */
+export function validarEConverter(...tabelas: string[][][]): ResultadoIngestao {
+  const erros: string[] = [];
+  const linhas: { onde: string; campos: Record<string, string> }[] = [];
+  tabelas.forEach((tabela, k) => {
+    const planilha = tabelas.length > 1 ? `planilha ${k + 1}, ` : "";
+    erros.push(...errosDoCabecalho(tabela).map((e) => planilha + e));
+    const cabecalho = (tabela[0] ?? []).map((c) => c.trim());
+    tabela.slice(1).forEach((celulas, i) => {
+      const campos: Record<string, string> = {};
+      cabecalho.forEach((col, j) => (campos[col] = (celulas[j] ?? "").trim()));
+      linhas.push({ onde: `${planilha}linha ${i + 2}`, campos });
+    });
+  });
+  if (!tabelas.length) erros.push("Nenhuma planilha informada.");
   if (erros.length) return { reviews: [], erros, ignoradas: 0, pendentes: [] };
 
   const roster = construirRoster(CURSOS);
@@ -192,10 +213,7 @@ export function validarEConverter(tabela: string[][]): ResultadoIngestao {
   let ignoradas = 0;
   const pendentes: string[] = [];
 
-  for (let i = 1; i < tabela.length; i++) {
-    const campos: Record<string, string> = {};
-    cabecalho.forEach((col, j) => (campos[col] = (tabela[i][j] ?? "").trim()));
-    const onde = `linha ${i + 1}`;
+  for (const { onde, campos } of linhas) {
     const problemas: string[] = [];
 
     // ---- coerência com o dado oficial (o que o Forms não consegue checar)
@@ -329,9 +347,13 @@ function falhar(mensagem: string): void {
   process.exitCode = 1;
 }
 
+export function enderecosDosCsvs(valor: string | undefined): string[] {
+  return (valor ?? "").split(/\s+/).filter(Boolean);
+}
+
 async function principal() {
-  const url = process.argv[2] || process.env.URL_CSV_REVIEWS;
-  if (!url) {
+  const urls = enderecosDosCsvs(process.argv.slice(2).join(" ") || process.env.URL_CSV_REVIEWS);
+  if (!urls.length) {
     return falhar("uso: npx tsx scripts/ingerir-reviews.ts <url-do-csv-publicado>");
   }
 
@@ -343,18 +365,23 @@ async function principal() {
   // caíam na rota "Professor Não Ofertado" mesmo com o docente visível na UI.
   await carregarTodasOfertas();
 
-  const resposta = await fetch(url, { redirect: "follow" });
-  if (!resposta.ok) {
-    return falhar(`falha ao baixar o CSV: HTTP ${resposta.status}`);
-  }
-  const csv = await resposta.text();
-  if (/<html/i.test(csv.slice(0, 200))) {
-    return falhar(
-      "a URL devolveu HTML, não CSV — a aba provavelmente não está publicada na web.",
-    );
+  // Qualquer planilha fora do ar para tudo. Seguir com uma só apagaria as avaliações da outra.
+  const tabelas: string[][][] = [];
+  for (const [i, url] of urls.entries()) {
+    const resposta = await fetch(url, { redirect: "follow" });
+    if (!resposta.ok) {
+      return falhar(`falha ao baixar o CSV da planilha ${i + 1}: HTTP ${resposta.status}`);
+    }
+    const csv = await resposta.text();
+    if (/<html/i.test(csv.slice(0, 200))) {
+      return falhar(
+        `a URL da planilha ${i + 1} devolveu HTML, não CSV — a aba provavelmente não está publicada na web.`,
+      );
+    }
+    tabelas.push(parseCsv(csv));
   }
 
-  const { reviews, erros, ignoradas, pendentes } = validarEConverter(parseCsv(csv));
+  const { reviews, erros, ignoradas, pendentes } = validarEConverter(...tabelas);
 
   if (erros.length) {
     console.error(`\n${erros.length} erro(s) na ingestão — nada foi publicado:\n`);

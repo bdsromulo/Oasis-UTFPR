@@ -31,6 +31,9 @@ pergunta. A URL não é segredo (a aba publicada é pública por construção), 
 isso mora em *variable*, nunca em *secret* — esconder da revisão uma informação
 já pública só atrapalha a auditoria.
 
+São duas planilhas, a do Google Forms e a do formulário nativo. Os dois endereços ficam
+no mesmo valor, separados por espaço.
+
 Requisitos: Node com as dependências instaladas (`npm ci`), Git e, opcional,
 o `gh` autenticado para ler/gravar a variável do repositório.
 """
@@ -196,7 +199,12 @@ def salvar_env_local(url: str) -> None:
     ok(f"URL salva em {ENV_LOCAL.name} (ignorado pelo Git)")
 
 
-def validar_forma_da_url(url: str) -> None:
+def validar_forma_da_url(urls: str) -> None:
+    for url in urls.split():
+        validar_um_endereco(url)
+
+
+def validar_um_endereco(url: str) -> None:
     if not url.startswith("https://"):
         abortar("a URL precisa começar com https://")
     if "docs.google.com" not in url:
