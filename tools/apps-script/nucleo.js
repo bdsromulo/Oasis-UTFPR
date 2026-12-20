@@ -251,6 +251,16 @@ function linhaDoReporte(corpo, linksAnexos, linkSavefile, agora) {
   });
 }
 
+/**
+ * Marca a célula como texto com o apóstrofo, que a planilha não mostra nem devolve em getValues().
+ * Sem ele, setValues() calcula "=1+1" e lê "1E+16" como número, mesmo com o formato texto (BUG-13).
+ * Vale para todo campo, porque o envio pode ser forjado fora do site.
+ */
+function celulaDeTexto(valor) {
+  if (typeof valor === "number" || valor === "" || valor === null || valor === undefined) return valor;
+  return "'" + String(valor);
+}
+
 function dois(n) {
   return n < 10 ? "0" + n : String(n);
 }
@@ -383,6 +393,7 @@ if (typeof module !== "undefined") {
     COLUNAS_REPORTES: COLUNAS_REPORTES,
     validarEnvioReporte: validarEnvioReporte,
     linhaDoReporte: linhaDoReporte,
+    celulaDeTexto: celulaDeTexto,
     nomeDoArquivo: nomeDoArquivo,
     formatarResumo: formatarResumo,
     deveLimpar: deveLimpar,
