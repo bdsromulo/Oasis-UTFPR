@@ -193,6 +193,8 @@ describe("contrato com o site e com a ingestão", () => {
     const f = (ctx.formulaHomologado as (c: string) => string)("autor");
     expect(f).toContain('="sim"');
     expect(f).toContain('="producao"');
+    // Planilha em português dá #ERROR! com vírgula. O ponto e vírgula vale em qualquer idioma.
+    expect(f).not.toContain(",");
   });
 });
 

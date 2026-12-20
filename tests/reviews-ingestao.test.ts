@@ -13,7 +13,8 @@ import {
 } from "../scripts/ingerir-reviews";
 import { construirRoster } from "../src/domain/reviews/professores";
 import { CURSOS } from "../src/domain/dadosCurso";
-import { LIMITE_COMENTARIO } from "../src/domain/reviews/tipos";
+import { LIMITE_COMENTARIO, type Review } from "../src/domain/reviews/tipos";
+import congeladas from "../data/reviews-forms.json";
 
 // uma unidade docente e uma disciplina que existem de verdade nas ofertas
 const roster = construirRoster(CURSOS);
@@ -321,5 +322,59 @@ describe("campos da avaliação nativa (TASK-65, fase 2)", () => {
   it("recusa etiqueta desconhecida e par de opostas", () => {
     expect(comTags("gente-boa").erros).toHaveLength(1);
     expect(comTags("acessivel,pouco-acessivel").erros).toHaveLength(1);
+  });
+});
+
+describe("avaliações antigas do Forms, congeladas no projeto (TASK-65)", () => {
+  const antigas = congeladas.reviews as unknown as Review[];
+  const antiga: Review = {
+    id: "antiga", professorId: DOCENTE.id, codigo: CODIGO, semestre: "2025/1", autor: "Alguem Ficticio",
+    personalidade: 3, didatica: 3, dificuldade: 3, cargaTrabalho: 3, comentario: "antiga",
+  };
+
+  it("planilha nova só com o cabeçalho mantém todas as antigas", () => {
+    const r = validarEConverter(tabela(), antigas);
+    expect(r.erros).toEqual([]);
+    expect(r.reviews).toEqual([...antigas].sort((a, b) => a.id.localeCompare(b.id)));
+  });
+
+  it("soma as novas às antigas", () => {
+    const r = validarEConverter(tabela(linha({ autor: "Outra Pessoa" })), [antiga]);
+    expect(r.reviews.map((x) => x.autor).sort()).toEqual(["Alguem Ficticio", "Outra Pessoa"]);
+  });
+
+  it("quem reavalia a mesma matéria troca a antiga", () => {
+    const r = validarEConverter(tabela(linha({ autor: "ALGUEM FICTICIO", comentario: "nova" })), [antiga]);
+    expect(r.reviews.map((x) => x.comentario)).toEqual(["nova"]);
+    expect(r.ignoradas).toBe(1);
+  });
+
+  it("planilha com problema não publica nada, nem só as antigas", () => {
+    expect(validarEConverter([], [antiga]).erros).not.toEqual([]);
+    expect(validarEConverter([["carimbo"]], [antiga]).reviews).toEqual([]);
+  });
+
+  it("recusa a aba privada publicada por engano", () => {
+    expect(validarEConverter([[...CABECALHO, "hash"]], [antiga]).erros.join()).toContain('"hash"');
+  });
+
+  it("o arquivo congelado segue íntegro e só com campos públicos", () => {
+    expect(new Set(antigas.map((r) => r.id)).size).toBe(antigas.length);
+    const publicos = ["id", "professorId", "codigo", "semestre", "autor", "personalidade", "didatica", "dificuldade",
+      "cargaTrabalho", "avaliacao", "qtdProvas", "qtdTrabalhos", "comentario"];
+    for (const r of antigas) {
+      expect(roster.porId(r.professorId!), r.id).toBeTruthy();
+      for (const campo of Object.keys(r)) expect(publicos).toContain(campo);
+    }
+  });
+});
+
+describe("workflow da ingestão", () => {
+  const fluxo = readFileSync(fileURLToPath(new URL("../.github/workflows/ingerir-reviews.yml", import.meta.url)), "utf-8");
+  it("pede a publicação do site depois do push, só quando o acervo mudou", () => {
+    expect(fluxo).toMatch(/actions: write/);
+    const passo = fluxo.slice(fluxo.indexOf("Commitar o acervo"));
+    expect(passo.indexOf("exit 0")).toBeLessThan(passo.indexOf("git push"));
+    expect(passo.indexOf("git push")).toBeLessThan(passo.indexOf("gh workflow run deploy.yml"));
   });
 });

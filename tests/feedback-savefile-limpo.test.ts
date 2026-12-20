@@ -106,7 +106,9 @@ function savefile(perfil: PerfilAluno | null): SavefileOasis {
 describe("cópia limpa do savefile", () => {
   it("não deixa nome, RA, notas nem frequência no JSON", () => {
     const limpo = limparSavefile(savefile(perfilFicticio()));
-    const json = JSON.stringify(limpo);
+    // A hora da exportação fica de fora, porque "33.154Z" contém "3.1" e o teste falhava ao acaso.
+    expect(limpo.exportadoEm).toMatch(/^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/);
+    const json = JSON.stringify({ ...limpo, exportadoEm: "" });
     for (const proibido of ["Estudante", RA, "8,2", "8.2", "4.6", "3.1", "90%", "0.75"]) {
       expect(json).not.toContain(proibido);
     }

@@ -12,6 +12,11 @@ export interface Elegivel {
   categoria: "obrigatória" | "2º estrato" | "humanidades" | string; // trilhas usam o nome
   motivoBloqueio: string | null; // null = liberada
   jaMatriculada: boolean;
+  /**
+   * Nulo na matéria pendente. "presumida" é a que o aluno está cursando e mandou
+   * contar como aprovada. Só vem preenchido com `incluirConcluidas`.
+   */
+  conclusao: "concluida" | "presumida" | null;
 }
 
 /** aluno cumpre `codigo`? (aprovação direta ou por equivalente declarada na matriz) */
@@ -31,6 +36,14 @@ export function cumpre(codigo: string, perfil: PerfilAluno | null, mapa: MapaIde
     }
   }
   return false;
+}
+
+/** Como uma matéria já cumprida aparece na lista. */
+function conclusaoDe(codigo: string, perfil: PerfilAluno | null, mapa: MapaIdentidade): "concluida" | "presumida" {
+  const canonico = mapa.resolver(codigo);
+  return perfil?.cursadas.some((c) => c.presumida && mapa.mesmaExigencia(canonico, c.codigo))
+    ? "presumida"
+    : "concluida";
 }
 
 function bloqueio(d: DisciplinaMatriz, perfil: PerfilAluno | null, matriz: Matriz, mapa: MapaIdentidade): string | null {
@@ -153,12 +166,18 @@ export function buscarOfertaParaPlanejamento(
   return null;
 }
 
-/** Todas as disciplinas da matriz ainda não cumpridas e disciplinas ofertadas no semestre, com estado de liberação e oferta. */
+/**
+ * Todas as disciplinas da matriz ainda não cumpridas e disciplinas ofertadas no semestre, com
+ * estado de liberação e oferta. Com `incluirConcluidas` (TASK-99), as já cursadas ou convalidadas
+ * entram também, marcadas em `conclusao`.
+ */
 export function listarElegiveis(
   perfil: PerfilAluno | null,
   matriz: Matriz,
   oferta: OfertaSemestre,
+  opcoes: { incluirConcluidas?: boolean } = {},
 ): Elegivel[] {
+  const incluirConcluidas = opcoes.incluirConcluidas === true;
   const mapa = criarMapaIdentidade(matriz);
   const ofertadas = new Map(oferta.disciplinas.map((d) => [d.codigo, d]));
   const matriculadas = new Set(matriculasAtivas(perfil).map((m) => m.codigo));
@@ -167,7 +186,8 @@ export function listarElegiveis(
 
   for (const d of matriz.disciplinas) {
     if (d.codigo.startsWith("ENADE")) continue;
-    if (cumpre(d.codigo, perfil, mapa)) continue;
+    const cumprida = cumpre(d.codigo, perfil, mapa);
+    if (cumprida && !incluirConcluidas) continue;
     codigosAdicionados.add(d.codigo);
     const ofertaDaDisciplina = buscarOfertaParaPlanejamento(d, ofertadas, mapa);
     // quando a turma veio pelo equivalente, esse código já foi consumido: sem
@@ -177,15 +197,17 @@ export function listarElegiveis(
       disciplina: d,
       oferta: ofertaDaDisciplina,
       categoria: categoriaDe(d, matriz),
-      motivoBloqueio: bloqueio(d, perfil, matriz, mapa),
+      motivoBloqueio: cumprida ? null : bloqueio(d, perfil, matriz, mapa),
       jaMatriculada: matriculadas.has(d.codigo),
+      conclusao: cumprida ? conclusaoDe(d.codigo, perfil, mapa) : null,
     });
   }
 
   // Adicionar disciplinas ofertadas no semestre que não estão diretamente na matriz (por equivalência ou optativas/eletivas)
   for (const [codOf, of] of ofertadas.entries()) {
     if (codigosAdicionados.has(codOf) || codOf.startsWith("ENADE")) continue;
-    if (cumpre(codOf, perfil, mapa)) continue;
+    const cumprida = cumpre(codOf, perfil, mapa);
+    if (cumprida && !incluirConcluidas) continue;
 
     const turmasDaOferta = of.turmas.map((t) => ({
       ...t,
@@ -243,7 +265,39 @@ export function listarElegiveis(
       categoria: discRef ? categoriaDe(discRef, matriz) : "eletiva",
       motivoBloqueio: discRef ? bloqueio(discRef, perfil, matriz, mapa) : null,
       jaMatriculada: matriculadas.has(codOf),
+      conclusao: cumprida ? conclusaoDe(codOf, perfil, mapa) : null,
     });
+  }
+
+  // Eletiva cursada que não é da matriz nem tem turma neste semestre.
+  if (incluirConcluidas) {
+    for (const c of perfil?.cursadas ?? []) {
+      if (c.situacao !== "aprovado" && c.situacao !== "consignado" && c.situacao !== "dispensado") continue;
+      const nome = c.nome?.trim();
+      if (!nome || nome === c.codigo || c.codigo.startsWith("ENADE") || codigosAdicionados.has(c.codigo)) continue;
+      const canonico = mapa.resolver(c.codigo);
+      const daMatriz = matriz.disciplinas.some((d) => d.codigo === canonico || mapa.mesmaExigencia(d.codigo, c.codigo));
+      if (daMatriz || mapa.resolverPorNome(nome)) continue;
+      codigosAdicionados.add(c.codigo);
+      out.push({
+        disciplina: {
+          codigo: c.codigo,
+          nome,
+          periodo: 0,
+          conjunto: null,
+          modelo: "padrão",
+          horas: { ad: c.cht ?? 0, chext: 0, chead: 0, total: c.cht ?? 0 },
+          aulas_semanais: { teoricas: 0, praticas: 0, total: 0, aps: 0, apcc: 0 },
+          prerequisitos: [],
+          equivalentes: [],
+        },
+        oferta: null,
+        categoria: "eletiva",
+        motivoBloqueio: null,
+        jaMatriculada: false,
+        conclusao: c.presumida ? "presumida" : "concluida",
+      });
+    }
   }
 
   // liberadas e ofertadas primeiro; depois por período na matriz

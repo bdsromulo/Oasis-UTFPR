@@ -22,11 +22,11 @@
 - [x] **3. Login reaproveitável.** Componente do botão do Google a partir de `TesteLogin.tsx`, sem a moldura branca do tema escuro. A tela de teste sai do código.
 - [x] **4. Formulário da avaliação.** `src/ui/feedback/FormularioReview.tsx`, com professor do histórico ou do roster, "Não está na lista", quatro notas, "Mais detalhes" fechado, "Assinar como" vazio com "Usar nome do histórico" e consentimento. Rascunho pelo mesmo mecanismo do reporte, com chave própria.
 - [x] **5. Ficha da matéria.** Botão "Avaliar professor" só para quem concluiu a matéria, resumo por turma e lista por professor.
-- [ ] **6. Política de privacidade.** Página pública do site, exigida pelo Google para abrir o login a todos. O texto precisa da aprovação do dono.
+- [ ] **6. Política de privacidade (rascunho em `docs/politica-de-privacidade-rascunho.md`).** Página pública do site, exigida pelo Google para abrir o login a todos. O texto precisa da aprovação do dono.
 - [ ] **7. Publicação.** Passos do dono, na ordem.
   1. Colar `nucleo.js`, `receptor.js` e `avaliacao.js` no Apps Script, rodar `configurar()` de novo, autorizar o acesso novo e publicar "Nova versão".
   2. Enviar uma avaliação de teste no beta e conferir a planilha.
   3. Publicar o app do Google, com a página inicial e a política de privacidade.
-  4. Publicar a aba `Homologado` como CSV. A ingestão lê as duas planilhas durante a transição do Forms (§10).
+  4. Depois que o código estiver na produção, fechar o Forms, publicar a aba `Homologado` da planilha nova como CSV e trocar o valor de `vars.URL_CSV_REVIEWS` por esse endereço. Antes da troca, congelar de novo `data/reviews-forms.json` se o Forms tiver recebido avaliação desde 20/12/2026. Trocar também o endereço no `.env.local` do computador do dono, que o `publicar_reviews.py` lê antes da variável. Feita a troca, a planilha antiga pode ser desativada. Decisão do dono em 20/12/2026, no lugar da leitura dupla do §10.
 
 As tarefas 1 e 2 não aparecem para o aluno. A 4 depende da 1 e da 3. A 5 depende da 4.

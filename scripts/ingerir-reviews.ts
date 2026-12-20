@@ -9,6 +9,10 @@
 // uma linha na planilha a remove da publicação seguinte. Mesma disciplina dos
 // parsers de `tools/`.
 //
+// As avaliações do Google Forms não dependem mais de planilha. Elas estão congeladas em
+// `data/reviews-forms.json` e entram em toda rodada, somadas às da planilha (TASK-65). Para
+// tirar uma delas do site, apague o bloco dela nesse arquivo.
+//
 // Escrito em TypeScript, e não em Python como o resto de `tools/`, por um motivo
 // de correção: o vocabulário de tags, os limites e o tipo `Review` moram no
 // domínio TS. Reimplementá-los em Python criaria duas fontes da verdade que
@@ -35,6 +39,7 @@ import {
 import { CURSOS, carregarTodasOfertas } from "../src/domain/dadosCurso";
 
 const CAMINHO_SAIDA = "data/reviews.json";
+const CAMINHO_CONGELADAS = "data/reviews-forms.json";
 
 /**
  * Parser de CSV conforme RFC 4180.
@@ -129,6 +134,11 @@ export function resolverProfessor(nome: string, roster: Roster): string | null {
   return id && roster.porId(id) ? id : null;
 }
 
+/** Uma avaliação por pessoa e por matéria. */
+function chaveDaPessoa(r: { autor?: string; codigo?: string }): string {
+  return `${(r.autor ?? "").trim().toLowerCase()}|${r.codigo}`;
+}
+
 /** Avaliação com os campos que só a ingestão usa, retirados antes de publicar. */
 type ReviewEmTriagem = Review & { chavePessoa: string; carimbo: string };
 
@@ -162,7 +172,8 @@ export const COLUNAS_OBRIGATORIAS = [
   "personalidade", "didatica", "dificuldade", "cargaTrabalho", "avaliacao", "comentario",
 ] as const;
 
-export function validarEConverter(tabela: string[][]): ResultadoIngestao {
+/** `antigas` são as congeladas do Forms. Quem avalia a mesma matéria de novo troca a antiga. */
+export function validarEConverter(tabela: string[][], antigas: readonly Review[] = []): ResultadoIngestao {
   const erros: string[] = [];
   if (!tabela.length) return { reviews: [], erros: ["CSV vazio ou inacessível."], ignoradas: 0, pendentes: [] };
 
@@ -172,7 +183,7 @@ export function validarEConverter(tabela: string[][]): ResultadoIngestao {
   }
   // colunas que JAMAIS podem aparecer: a projeção da aba Homologado não as inclui,
   // e se aparecerem é porque a fórmula foi alterada e está vazando dado privado
-  for (const proibida of ["ra", "identidade"]) {
+  for (const proibida of ["ra", "identidade", "hash", "email"]) {
     if (cabecalho.includes(proibida)) {
       erros.push(`Coluna privada "${proibida}" presente no CSV público — corrija a projeção da aba Homologado.`);
     }
@@ -274,7 +285,7 @@ export function validarEConverter(tabela: string[][]): ResultadoIngestao {
      * ordem de chegada, mas depender disso deixaria o resultado à mercê de
      * qualquer reordenação da aba.
      */
-    const chavePessoa = `${campos.autor.trim().toLowerCase()}|${campos.codigo}`;
+    const chavePessoa = chaveDaPessoa(campos);
     const anterior = reviews.findIndex((r) => r.chavePessoa === chavePessoa);
     if (anterior >= 0) {
       // epocaDoCarimbo() nunca é null aqui: a validação de forma, acima, já
@@ -307,11 +318,15 @@ export function validarEConverter(tabela: string[][]): ResultadoIngestao {
     });
   }
 
+  const reavaliadas = new Set(reviews.map((r) => r.chavePessoa));
+  const mantidas = antigas.filter((r) => !reavaliadas.has(chaveDaPessoa(r)));
+  ignoradas += antigas.length - mantidas.length;
+
+  // os campos de triagem não pertencem ao acervo publicado
+  const publicaveis = [...mantidas, ...reviews.map(({ chavePessoa: _c, carimbo: _t, ...r }): Review => r)];
   // ordem determinística: sem isso o JSON muda de ordem a cada execução e o Action
   // commita ruído mesmo quando nada mudou de fato
-  reviews.sort((a, b) => a.id.localeCompare(b.id));
-  // os campos de triagem não pertencem ao acervo publicado
-  const publicaveis = reviews.map(({ chavePessoa: _c, carimbo: _t, ...r }) => r);
+  publicaveis.sort((a, b) => a.id.localeCompare(b.id));
   return { reviews: publicaveis, erros, ignoradas, pendentes };
 }
 
@@ -343,6 +358,9 @@ async function principal() {
   // caíam na rota "Professor Não Ofertado" mesmo com o docente visível na UI.
   await carregarTodasOfertas();
 
+  // Sem o arquivo das antigas a rodada para aqui, em vez de publicar o site sem elas.
+  const congeladas = JSON.parse(readFileSync(CAMINHO_CONGELADAS, "utf-8")) as { reviews: Review[] };
+
   const resposta = await fetch(url, { redirect: "follow" });
   if (!resposta.ok) {
     return falhar(`falha ao baixar o CSV: HTTP ${resposta.status}`);
@@ -354,7 +372,7 @@ async function principal() {
     );
   }
 
-  const { reviews, erros, ignoradas, pendentes } = validarEConverter(parseCsv(csv));
+  const { reviews, erros, ignoradas, pendentes } = validarEConverter(parseCsv(csv), congeladas.reviews);
 
   if (erros.length) {
     console.error(`\n${erros.length} erro(s) na ingestão — nada foi publicado:\n`);
