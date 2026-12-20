@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Coletor das Turmas Abertas de todos os cursos de Curitiba (TASK-80).
+"""Coletor das Turmas Abertas de todos os cursos de um ou mais câmpus (TASK-80 e TASK-96).
 
 Uso, só na máquina do dono e com o login dele:
     python tools/coletar_turmas_campus.py --semestre 2026-2 [--semestre 2026-1] [--pausa 1.5]
+    python tools/coletar_turmas_campus.py --campus todos --semestre 2026-1 --semestre 2026-2
+Sem ``--campus`` coleta Curitiba. A opção aceita sigla ou nome, e pode repetir.
 
 O script abre um Chromium visível, num contexto sem persistência, na tela de Turmas
 Abertas do Portal do Aluno. O dono faz o login à mão. O script nunca toca no formulário
@@ -10,7 +12,7 @@ de login e espera, sem prazo fixo, até a tela abrir fora de ``/login``. Depois 
 próprio contexto do navegador (``context.request``) para as chamadas da tela, então o
 cookie nunca sai dele.
 
-1. ``POST aluno01/mpListaHorario.pcComboCurso`` com ``p_unidcodnr=1`` dá a lista de
+1. ``POST aluno01/mpListaHorario.pcComboCurso`` com o ``p_unidcodnr`` do câmpus dá a lista de
    cursos do câmpus, gravada em ``cursos.json`` na pasta da rodada.
 2. Para cada curso que ainda não tem arquivo na rodada, ``POST
    aluno01/mpListaHorario.pcMostrarHTML`` gera a página no servidor e responde com um
@@ -29,8 +31,10 @@ Regras (desenho da TASK-80, §4):
   - cada arquivo é gravado por inteiro ou não é gravado (``gravar_atomico``), então
     rodar de novo no mesmo dia retoma a rodada e pula só o que está completo.
 
-Saída em ``<OASIS_MATERIAL>/Turmas Abertas HTML/<semestre>/<AAAA-MM-DD>/``, fora do
-repositório. Depois da coleta, publicar com ``parse_turmas_html.py --rodada``.
+Saída de Curitiba em ``<OASIS_MATERIAL>/Turmas Abertas HTML/<semestre>/<AAAA-MM-DD>/``, e
+dos outros câmpus em ``.../Turmas Abertas HTML/<câmpus>/<semestre>/<AAAA-MM-DD>/``, fora do
+repositório. Depois da coleta, publicar com ``publicar_campus.py``, ou uma rodada só com
+``parse_turmas_html.py --rodada``.
 
 O Playwright não está em ``requirements.txt`` e só é instalado com aval do dono:
     python -m pip install playwright
@@ -51,6 +55,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 import material
+from campus import Campus, escolher_campi
 from parse_turmas_html import ErroLeitura, decodificar
 
 BASE = "https://sistemas2.utfpr.edu.br/dpls/sistema/"
@@ -58,7 +63,6 @@ BASE_ALUNO = urljoin(BASE, "aluno01/")
 URL_TELA = urljoin(BASE_ALUNO, "mplistahorario.inicioAluno")
 URL_COMBO = urljoin(BASE_ALUNO, "mpListaHorario.pcComboCurso")
 URL_MOSTRAR = urljoin(BASE_ALUNO, "mpListaHorario.pcMostrarHTML")
-CAMPUS_CURITIBA = "1"
 PAUSA_MINIMA = 1.0
 
 RE_OPCAO = re.compile(r"<option\b[^>]*\bvalue\s*=\s*[\"']?([^\"'\s>]*)[\"']?[^>]*>(.*?)</option>",
@@ -108,8 +112,14 @@ def parametros_semestre(semestre: str) -> dict[str, str]:
     return {"p_turmanonr": m.group(1), "p_turmperanonr": m.group(2)}
 
 
-def pasta_da_rodada(raiz: Path, semestre: str, data: str) -> Path:
-    return Path(raiz) / "Turmas Abertas HTML" / semestre / data
+def pasta_do_campus(raiz: Path, campus: Campus | None = None) -> Path:
+    """Curitiba foi coletada antes dos outros câmpus e continua sem subpasta própria."""
+    base = Path(raiz) / "Turmas Abertas HTML"
+    return base if campus is None or campus.id == "curitiba" else base / campus.id
+
+
+def pasta_da_rodada(raiz: Path, semestre: str, data: str, campus: Campus | None = None) -> Path:
+    return pasta_do_campus(raiz, campus) / semestre / data
 
 
 def faltantes(pasta: Path, codigos: list[str]) -> list[str]:
@@ -153,19 +163,19 @@ def _get(context, url: str, pausa: float):
     return context.request.get(url)
 
 
-def _coletar(context, raiz: Path, semestres: list[str], pausa: float) -> int:
-    resp = _post(context, URL_COMBO, {"p_unidcodnr": CAMPUS_CURITIBA}, pausa)
+def _coletar(context, raiz: Path, campus: Campus, semestres: list[str], pausa: float) -> None:
+    resp = _post(context, URL_COMBO, {"p_unidcodnr": campus.unidade}, pausa)
     if resp.status != 200:
-        raise ErroColeta(f"pcComboCurso respondeu {resp.status}")
+        raise ErroColeta(f"pcComboCurso respondeu {resp.status} em {campus.nome}")
     cursos = ler_combo_cursos(decodificar(resp.body()))
     if not cursos:
-        raise ErroColeta("pcComboCurso não trouxe nenhum curso (sessão caída?)")
-    print(f"cursos no câmpus: {len(cursos)}")
+        raise ErroColeta(f"pcComboCurso não trouxe nenhum curso de {campus.nome} (sessão caída?)")
+    print(f"{campus.nome}: {len(cursos)} cursos")
 
     hoje = date.today().isoformat()
     for semestre in semestres:
         params = parametros_semestre(semestre)
-        pasta = pasta_da_rodada(raiz, semestre, hoje)
+        pasta = pasta_da_rodada(raiz, semestre, hoje, campus)
         pasta.mkdir(parents=True, exist_ok=True)
         gravar_atomico(
             pasta / "cursos.json",
@@ -177,7 +187,7 @@ def _coletar(context, raiz: Path, semestres: list[str], pausa: float) -> int:
         for i, codigo in enumerate(pendentes, start=1):
             onde = f"curso {codigo} ({nomes[codigo]}), semestre {semestre}"
             resp = _post(context, URL_MOSTRAR, {
-                **params, "p_curscodnr": codigo, "p_unidcodnr": CAMPUS_CURITIBA,
+                **params, "p_curscodnr": codigo, "p_unidcodnr": campus.unidade,
             }, pausa)
             if resp.status != 200:
                 raise ErroColeta(f"pcMostrarHTML respondeu {resp.status} no {onde}")
@@ -194,19 +204,21 @@ def _coletar(context, raiz: Path, semestres: list[str], pausa: float) -> int:
             print(f"  [{i}/{len(pendentes)}] {codigo} ok")
         restantes = faltantes(pasta, [c["codigo"] for c in cursos])
         print(f"{semestre}: {'rodada completa' if not restantes else f'faltam {restantes}'}")
-    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Coleta as Turmas Abertas de Curitiba pelo navegador logado.")
+    ap = argparse.ArgumentParser(description="Coleta as Turmas Abertas pelo navegador logado.")
     ap.add_argument("--semestre", action="append", required=True, help="ex.: 2026-2 (pode repetir)")
+    ap.add_argument("--campus", action="append",
+                    help="sigla, nome ou 'todos' (pode repetir). Sem ele, Curitiba")
     ap.add_argument("--pausa", type=float, default=1.5, help="segundos entre chamadas (mínimo 1)")
     args = ap.parse_args(argv)
 
     try:
         for s in args.semestre:
             parametros_semestre(s)  # recusa formato errado antes de abrir o navegador
-    except ErroColeta as e:
+        campi = escolher_campi(args.campus)
+    except (ErroColeta, ValueError) as e:
         sys.exit(str(e))
     pausa = max(PAUSA_MINIMA, args.pausa)
 
@@ -229,7 +241,9 @@ def main(argv: list[str] | None = None) -> int:
             page = context.new_page()
             page.goto(URL_TELA)
             _esperar_login(page)
-            return _coletar(context, Path(raiz), args.semestre, pausa)
+            for campus in campi:
+                _coletar(context, Path(raiz), campus, args.semestre, pausa)
+            return 0
         except (ErroColeta, ErroLeitura) as e:
             print(f"COLETA PAROU: {e}")
             print("Rodar de novo hoje retoma a rodada e pula os cursos já gravados.")
