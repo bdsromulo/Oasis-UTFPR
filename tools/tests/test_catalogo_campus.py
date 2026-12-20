@@ -68,7 +68,7 @@ def test_campus_coletado_tira_curso_vazio(tmp_path):
     entrada, vazios = catalogo.montar_campus(
         ct, [["39", "Radiologia"], ["218", "Comunicação"]], catalogo.turmas_por_curso(tmp_path)
     )
-    assert entrada["coletado"] is True
+    assert entrada["semestres"] == ["2025-1", "2026-1"]
     assert entrada["cursos"] == [{"codigo": "39", "nome": "Radiologia", "semestres": ["2025-1", "2026-1"]}]
     assert vazios == ["CT 218 Comunicação"]
 
@@ -77,7 +77,7 @@ def test_campus_sem_coleta_mantem_os_cursos(tmp_path):
     entrada, vazios = catalogo.montar_campus(
         campus_por_nome("PG"), [["39", "Ciência Da Computação"]], catalogo.turmas_por_curso(tmp_path / "nada")
     )
-    assert entrada["coletado"] is False and vazios == []
+    assert entrada["semestres"] == [] and vazios == []
     assert entrada["cursos"] == [{"codigo": "39", "nome": "Ciência da Computação", "semestres": []}]
 
 

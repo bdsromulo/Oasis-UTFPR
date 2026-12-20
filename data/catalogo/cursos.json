@@ -1,5 +1,5 @@
 {"campi": [
- {"id": "apucarana", "nome": "Apucarana", "coletado": false, "cursos": [
+ {"id": "apucarana", "nome": "Apucarana", "semestres": [], "cursos": [
   {"codigo": "18", "nome": "Engenharia Civil", "semestres": []},
   {"codigo": "22", "nome": "Engenharia de Computação", "semestres": []},
   {"codigo": "19", "nome": "Engenharia Elétrica", "semestres": []},
@@ -11,7 +11,7 @@
   {"codigo": "37", "nome": "Tecnologia em Inteligência Artificial e Ciência de Dados", "semestres": []},
   {"codigo": "5", "nome": "Tecnologia em Processos Químicos", "semestres": []}
  ]},
- {"id": "campo-mourao", "nome": "Campo Mourão", "coletado": false, "cursos": [
+ {"id": "campo-mourao", "nome": "Campo Mourão", "semestres": [], "cursos": [
   {"codigo": "35", "nome": "Ciência da Computação", "semestres": []},
   {"codigo": "22", "nome": "Engenharia Ambiental", "semestres": []},
   {"codigo": "60", "nome": "Engenharia Ambiental e Sanitária", "semestres": []},
@@ -24,7 +24,7 @@
   {"codigo": "62", "nome": "Tecnologia em Inteligência Artificial Aplicada", "semestres": []},
   {"codigo": "63", "nome": "Tecnologia em Inteligência Artificial e Sistemas Autônomos", "semestres": []}
  ]},
- {"id": "cornelio-procopio", "nome": "Cornélio Procópio", "coletado": false, "cursos": [
+ {"id": "cornelio-procopio", "nome": "Cornélio Procópio", "semestres": [], "cursos": [
   {"codigo": "65", "nome": "Bacharelado em Engenharia de Software", "semestres": []},
   {"codigo": "41", "nome": "Engenharia de Computação", "semestres": []},
   {"codigo": "96", "nome": "Engenharia de Computação", "semestres": []},
@@ -38,7 +38,7 @@
   {"codigo": "29", "nome": "Tecnologia em Análise e Desenvolvimento de Sistemas", "semestres": []},
   {"codigo": "99", "nome": "Tecnologia em Inteligência Artificial", "semestres": []}
  ]},
- {"id": "curitiba", "nome": "Curitiba", "coletado": true, "cursos": [
+ {"id": "curitiba", "nome": "Curitiba", "semestres": ["2025-1", "2025-2", "2026-1", "2026-2"], "cursos": [
   {"codigo": "34", "nome": "Alemão", "semestres": ["2025-1", "2025-2", "2026-1", "2026-2"]},
   {"codigo": "274", "nome": "Bacharelado em Administração", "semestres": ["2025-1", "2025-2", "2026-1", "2026-2"]},
   {"codigo": "239", "nome": "Bacharelado em Arquitetura e Urbanismo", "semestres": ["2025-1", "2025-2", "2026-1", "2026-2"]},
@@ -79,7 +79,7 @@
   {"codigo": "39", "nome": "Tecnologia em Radiologia", "semestres": ["2025-1", "2025-2", "2026-1", "2026-2"]},
   {"codigo": "215", "nome": "Tecnologia em Sistemas de Telecomunicações", "semestres": ["2025-1", "2025-2", "2026-1", "2026-2"]}
  ]},
- {"id": "dois-vizinhos", "nome": "Dois Vizinhos", "coletado": false, "cursos": [
+ {"id": "dois-vizinhos", "nome": "Dois Vizinhos", "semestres": [], "cursos": [
   {"codigo": "11", "nome": "Bacharelado em Agronomia", "semestres": []},
   {"codigo": "40", "nome": "Bacharelado em Ciências Biológicas", "semestres": []},
   {"codigo": "18", "nome": "Bacharelado em Engenharia de Software", "semestres": []},
@@ -90,7 +90,7 @@
   {"codigo": "9", "nome": "Licenciatura em Educação no Campo", "semestres": []},
   {"codigo": "46", "nome": "Tecnologia em Inteligência Artificial", "semestres": []}
  ]},
- {"id": "francisco-beltrao", "nome": "Francisco Beltrão", "coletado": false, "cursos": [
+ {"id": "francisco-beltrao", "nome": "Francisco Beltrão", "semestres": [], "cursos": [
   {"codigo": "21", "nome": "Agronomia", "semestres": []},
   {"codigo": "25", "nome": "Bacharelado em Sistemas de Informação", "semestres": []},
   {"codigo": "2", "nome": "Engenharia Ambiental", "semestres": []},
@@ -101,7 +101,7 @@
   {"codigo": "1", "nome": "Tecnologia em Alimentos", "semestres": []},
   {"codigo": "34", "nome": "Tecnologia em Jogos Digitais com Inteligência Artificial", "semestres": []}
  ]},
- {"id": "guarapuava", "nome": "Guarapuava", "coletado": false, "cursos": [
+ {"id": "guarapuava", "nome": "Guarapuava", "semestres": [], "cursos": [
   {"codigo": "16", "nome": "Bacharelado em Arquitetura e Urbanismo", "semestres": []},
   {"codigo": "5", "nome": "Engenharia Civil", "semestres": []},
   {"codigo": "1", "nome": "Engenharia Mecânica", "semestres": []},
@@ -110,7 +110,7 @@
   {"codigo": "6", "nome": "Tecnologia em Manutenção Industrial", "semestres": []},
   {"codigo": "2", "nome": "Tecnologia em Sistemas para Internet", "semestres": []}
  ]},
- {"id": "londrina", "nome": "Londrina", "coletado": false, "cursos": [
+ {"id": "londrina", "nome": "Londrina", "semestres": [], "cursos": [
   {"codigo": "45", "nome": "Bacharelado em Ciência de Dados e Inteligência Artificial", "semestres": []},
   {"codigo": "44", "nome": "Bacharelado em Sistemas de Informação", "semestres": []},
   {"codigo": "43", "nome": "Engenharia Ambiental", "semestres": []},
@@ -122,7 +122,7 @@
   {"codigo": "17", "nome": "Licenciatura em Química", "semestres": []},
   {"codigo": "1", "nome": "Tecnologia em Alimentos", "semestres": []}
  ]},
- {"id": "medianeira", "nome": "Medianeira", "coletado": false, "cursos": [
+ {"id": "medianeira", "nome": "Medianeira", "semestres": [], "cursos": [
   {"codigo": "282", "nome": "Bacharelado em Química Industrial", "semestres": []},
   {"codigo": "219", "nome": "Ciência da Computação", "semestres": []},
   {"codigo": "202", "nome": "Engenharia Ambiental", "semestres": []},
@@ -138,7 +138,7 @@
   {"codigo": "175", "nome": "Tecnologia em Manutenção Industrial", "semestres": []},
   {"codigo": "288", "nome": "Tecnologia em Segurança Cibernética", "semestres": []}
  ]},
- {"id": "pato-branco", "nome": "Pato Branco", "coletado": false, "cursos": [
+ {"id": "pato-branco", "nome": "Pato Branco", "semestres": [], "cursos": [
   {"codigo": "259", "nome": "Bacharelado em Administração", "semestres": []},
   {"codigo": "167", "nome": "Bacharelado em Administração (anual)", "semestres": []},
   {"codigo": "228", "nome": "Bacharelado em Agronomia", "semestres": []},
@@ -159,7 +159,7 @@
   {"codigo": "275", "nome": "Tecnologia em Gestão de Negócios com Inteligência Artificial", "semestres": []},
   {"codigo": "172", "nome": "Tecnologia em Manutenção Industrial", "semestres": []}
  ]},
- {"id": "ponta-grossa", "nome": "Ponta Grossa", "coletado": false, "cursos": [
+ {"id": "ponta-grossa", "nome": "Ponta Grossa", "semestres": [], "cursos": [
   {"codigo": "39", "nome": "Ciência da Computação", "semestres": []},
   {"codigo": "82", "nome": "Engenharia de Bioprocessos e Biotecnologia", "semestres": []},
   {"codigo": "41", "nome": "Engenharia de Produção", "semestres": []},
@@ -189,13 +189,13 @@
   {"codigo": "25", "nome": "Tecnologia em Fabricação Mecânica", "semestres": []},
   {"codigo": "107", "nome": "Tecnologia em Inteligência Artificial", "semestres": []}
  ]},
- {"id": "santa-helena", "nome": "Santa Helena", "coletado": false, "cursos": [
+ {"id": "santa-helena", "nome": "Santa Helena", "semestres": [], "cursos": [
   {"codigo": "13", "nome": "Bacharelado em Administração", "semestres": []},
   {"codigo": "5", "nome": "Bacharelado em Agronomia", "semestres": []},
   {"codigo": "2", "nome": "Bacharelado em Ciência da Computação", "semestres": []},
   {"codigo": "1", "nome": "Licenciatura em Ciências Biológicas", "semestres": []}
  ]},
- {"id": "toledo", "nome": "Toledo", "coletado": false, "cursos": [
+ {"id": "toledo", "nome": "Toledo", "semestres": [], "cursos": [
   {"codigo": "43", "nome": "Bacharelado em Ciência de Dados e Inteligência Artificial", "semestres": []},
   {"codigo": "9", "nome": "Engenharia Civil", "semestres": []},
   {"codigo": "19", "nome": "Engenharia de Bioprocessos e Biotecnologia", "semestres": []},

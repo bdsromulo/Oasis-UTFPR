@@ -16,7 +16,9 @@ Regras:
   - num câmpus já coletado, curso sem turma em nenhum semestre fica fora e é listado na
     saída. Não há o que mostrar dele;
   - num câmpus ainda não coletado, todos os cursos entram com ``semestres`` vazio e o
-    câmpus sai com ``coletado`` falso. O site mostra isso com todas as letras;
+    câmpus sai sem nenhum semestre. O site mostra isso com todas as letras;
+  - ``semestres`` do câmpus são os já coletados, e os do curso, os que têm turma dele. A
+    diferença importa na previsão, porque curso sem turma em 2026/1 é informação;
   - curso coletado sem nome por extenso precisa de uma linha em ``NOMES``. Sem ela o
     script para, para o nome abreviado do Portal não chegar à tela sem ninguém ver.
 
@@ -89,12 +91,12 @@ def montar_campus(
 ) -> tuple[dict, list[str]]:
     """Entrada do câmpus no catálogo e os cursos deixados de fora por falta de turma."""
     nomes = {codigo: nome_do_curso(nome) for codigo, nome in publicos}
-    coletado = bool(contagem)
+    coletados = sorted({s for semestres in contagem.values() for s in semestres})
     cursos, vazios = [], []
     for codigo in sorted({*nomes, *contagem}, key=int):
         semestres = sorted(s for s, n in contagem.get(codigo, {}).items() if n > 0)
         nome = NOMES.get((campus.id, codigo), nomes.get(codigo))
-        if coletado and not semestres:
+        if coletados and not semestres:
             vazios.append(f"{campus.sigla} {codigo} {nome or '(sem nome)'}")
             continue
         if not nome:
@@ -104,7 +106,7 @@ def montar_campus(
             )
         cursos.append({"codigo": codigo, "nome": nome, "semestres": semestres})
     cursos.sort(key=lambda c: (_chave_nome(c["nome"]), int(c["codigo"])))
-    return {"id": campus.id, "nome": campus.nome, "coletado": coletado, "cursos": cursos}, vazios
+    return {"id": campus.id, "nome": campus.nome, "semestres": coletados, "cursos": cursos}, vazios
 
 
 def _chave_nome(nome: str) -> str:

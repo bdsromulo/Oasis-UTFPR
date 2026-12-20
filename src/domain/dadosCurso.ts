@@ -14,6 +14,7 @@ import matriz973Json from "../../data/eng-mecatronica/matriz-973.json";
 import matriz823Json from "../../data/eng-mecatronica/matriz-823.json";
 import matriz976Json from "../../data/design/matriz-976.json";
 import { corrigirOferta } from "./motor/aulasOferta";
+import { carregarSoOferta, cursoSoOferta, ofertasSoOfertaProntas } from "./cursosSoOferta";
 
 /**
  * Reúne, por curso, a matriz e as ofertas de turma que a interface consome.
@@ -32,6 +33,11 @@ export interface DadosCurso {
   id: string;
   rotulo: string;
   rotuloCurto: string;
+  /**
+   * Curso da Tier 3 (TASK-96), que só tem a oferta de turmas. A matriz vem vazia, e a
+   * tela não desenha nada que dependa dela.
+   */
+  soOferta?: boolean;
   matriz: Matriz;
   /** ofertas por semestre, da mais recente para a mais antiga */
   ofertas: Record<string, OfertaSemestre>;
@@ -263,12 +269,14 @@ function carregarGrupo(grupo: GrupoOferta): Promise<void> {
 
 /** Baixa as ofertas do curso (e das outras matrizes do mesmo curso). */
 export function carregarOfertasDoCurso(c: DadosCurso): Promise<void> {
+  if (c.soOferta) return carregarSoOferta(c);
   const grupo = grupoDoCurso.get(c.id);
   return grupo ? carregarGrupo(grupo) : Promise.resolve();
 }
 
 /** As ofertas reais do curso já chegaram? Antes disso todas estão vazias. */
 export function ofertasProntas(c: DadosCurso): boolean {
+  if (c.soOferta) return ofertasSoOfertaProntas(c);
   const grupo = grupoDoCurso.get(c.id);
   return grupo ? prontos.has(grupo) : true;
 }
@@ -312,9 +320,12 @@ export function semestresComOfertaDoCurso(c: DadosCurso): string[] {
   return grupo ? SEMESTRES_DO_GRUPO[grupo] : SEMESTRES_COM_OFERTA;
 }
 
-/** Dados do curso escolhido no check-in, com a BSI como padrão. */
+/**
+ * Dados do curso escolhido no check-in, com a BSI como padrão. Os cursos da Tier 3
+ * ficam fora de `CURSOS`, que é a lista dos que têm matriz.
+ */
 export function dadosDoCurso(id: string | undefined | null): DadosCurso {
-  return CURSOS.find((c) => c.id === id) ?? BSI;
+  return CURSOS.find((c) => c.id === id) ?? cursoSoOferta(id) ?? BSI;
 }
 
 /** Curso coberto correspondente à matriz detectada no histórico. */
