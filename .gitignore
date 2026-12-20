@@ -3,10 +3,11 @@
 # `*.pdf` sozinho deixaria passar `Histórico do Aluno - X.PDF` em Linux e macOS.
 *.[pP][dD][fF]
 # Páginas salvas do Portal e do Grade na Hora (`Histórico do Aluno.html`) trazem os
-# mesmos dados do PDF. A única página HTML do repositório é a de entrada do app.
+# mesmos dados do PDF. As únicas páginas do site são a de entrada e a política de privacidade.
 *.[hH][tT][mM][lL]
 *.[hH][tT][mM]
 !/index.html
+!/public/privacidade/index.html
 # exceção: fixture SINTÉTICA de teste (aluno fictício, sem dados pessoais)
 !tests/fixtures/historico-sintetico.pdf
 # exceção: recorte de Turmas Abertas 2026/2 para o leitor de HTML (TASK-80). Só dado

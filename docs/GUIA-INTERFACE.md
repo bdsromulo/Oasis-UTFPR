@@ -141,6 +141,8 @@ Regras de composição:
 - Métrica é o GoatCounter, sem cookies. Rastreador novo não entra sem decisão do dono.
 - Nunca commitar PDF de histórico, nem nome de aluno em teste. Use o histórico sintético dos testes.
 
+- A política de privacidade fica em `public/privacidade/index.html`, com texto aprovado pelo dono em 20/12/2026. Feature que mude o que sai do navegador atualiza a página e a data, e o texto novo passa por ele.
+
 ## 13. Checklist de PR de interface
 
 Marque tudo antes de pedir merge no sandbox.
@@ -171,4 +173,4 @@ Assim o vício não volta por copiar e colar.
 
 ## 15. Decisões que ficam com o dono
 
-Não implemente sem pedido explícito: trocar a fonte do corpo (a sugestão é a Atkinson Hyperlegible Next, ver plano §3 item 10), páginas de privacidade e termos de uso, capturas reais em "Como usar", momento de conclusão, cantos contínuos (`corner-shape`), service worker e arrastar para fechar gavetas.
+Não implemente sem pedido explícito: trocar a fonte do corpo (a sugestão é a Atkinson Hyperlegible Next, ver plano §3 item 10), página de termos de uso, capturas reais em "Como usar", momento de conclusão, cantos contínuos (`corner-shape`), service worker e arrastar para fechar gavetas.

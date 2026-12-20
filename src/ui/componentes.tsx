@@ -434,6 +434,20 @@ export function BotaoIconeComDica(props: {
   );
 }
 
+/** Página estática em public/privacidade. Abre em outra aba para não perder o que está na tela. */
+export function LinkPrivacidade(props: { classe?: string }) {
+  return (
+    <a
+      href={`${import.meta.env.BASE_URL}privacidade/`}
+      target="_blank"
+      rel="noopener"
+      className={`underline underline-offset-2 ${props.classe ?? ""}`}
+    >
+      Política de privacidade
+    </a>
+  );
+}
+
 export function Botao(props: {
   children: ReactNode;
   onClick?: (e?: any) => void;
