@@ -35,11 +35,12 @@ describe("conteúdo das novidades", () => {
     expect(html).toContain("Ver grade");
   });
 
-  it("avisa que as avaliações saíram do ar temporariamente", () => {
+  it("anuncia a volta das avaliações e tira o aviso de pausa", () => {
     const html = renderizar();
 
-    expect(html).toContain('data-novidade="avaliacoes-em-ajuste"');
-    expect(html).toContain("removido temporariamente");
+    expect(html).toContain('data-novidade="avaliar-professor"');
+    expect(html).not.toContain("avaliacoes-em-ajuste");
+    expect(html).not.toContain("removido temporariamente");
   });
 
   it("não anuncia o que ficou de fora do lançamento", () => {
@@ -77,6 +78,7 @@ describe("a versão dispara o modal de novo", () => {
     // foi lida por ninguém, e o destaque volta para toda a base
     expect(VERSAO_NOVIDADES).not.toBe("cursos_matrizes_2026_08_v1");
     expect(VERSAO_NOVIDADES).not.toBe("redesign_design_2026_12_v1");
+    expect(VERSAO_NOVIDADES).not.toBe("reviews_pausa_2026_12_v1");
   });
 
   it("a chave do App interpola a versão, em vez de repetir o slug à mão", () => {

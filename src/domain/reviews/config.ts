@@ -1,7 +1,7 @@
 // Superfície da camada de avaliações na interface.
 //
-// A coleta em si mora em `forms.ts`: quem responde vai para um Google Forms do
-// domínio UTFPR, e não há endpoint próprio nem segredo a guardar deste lado.
+// A coleta é o formulário da ficha da matéria, com login Google da UTFPR. O envio vai
+// para o Apps Script do dono (`tools/apps-script/`), e não há segredo deste lado.
 
 /**
  * Matrizes cujo curso expõe a camada de avaliações na interface.
@@ -18,15 +18,9 @@
  */
 export const MATRIZES_COM_REVIEWS: number[] = [981, 806, 823, 844, 962, 968, 973, 978];
 
-declare const __OASIS_BETA__: boolean;
-
-/**
- * Formulário nativo e leitura na ficha, por enquanto só no beta (TASK-65, fase 2). Abrir no site
- * oficial depende dos passos do dono no Google e no Apps Script, então a promoção do código não
- * abre a avaliação sozinha.
- */
+/** Formulário nativo e leitura das avaliações na ficha da matéria (TASK-65, fase 2). */
 export function avaliacaoAberta(matriz: number | null | undefined): boolean {
-  return __OASIS_BETA__ && reviewsHabilitadasPara(matriz);
+  return reviewsHabilitadasPara(matriz);
 }
 
 /** A interface de avaliações aparece para esta matriz? */

@@ -223,13 +223,6 @@ const ROADMAP: Marco[] = [
   },
   {
     data: "Ideia",
-    titulo: "Avaliações direto no site",
-    descricao:
-      "Avaliar disciplinas e professores dentro do Oásis, com login, sem depender de formulário externo.",
-    estado: "aberto",
-  },
-  {
-    data: "Ideia",
     titulo: "Vocabulário da formação explicado",
     descricao:
       "Páginas curtas sobre os termos que o aluno encontra no histórico e na matrícula, como estrato, trilha, consignação, enriquecimento e extensão.",

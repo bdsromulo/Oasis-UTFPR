@@ -24,9 +24,22 @@ export interface ItemNovidade {
  * Trocar isto re-dispara o modal para toda a base — `App.tsx` monta a chave do
  * `localStorage` a partir daqui, e uma chave nova nunca foi lida por ninguém.
  */
-export const VERSAO_NOVIDADES = "reviews_pausa_2026_12_v1";
+export const VERSAO_NOVIDADES = "avaliar_professor_2026_12_v1";
 
 export const NOVIDADES: ItemNovidade[] = [
+  {
+    id: "avaliar-professor",
+    titulo: "Avaliações de professores de volta, agora dentro do site",
+    icone: "estrela",
+    destaque: true,
+    resumo:
+      "Abra a ficha de uma matéria que você concluiu e use Avaliar professor. Entre com a conta Google da UTFPR.",
+    detalhes: [
+      "O nome que você escolher para assinar aparece com a avaliação. O seu e-mail não é publicado.",
+      "Toda avaliação passa por moderação antes de aparecer. As antigas voltaram e estão na ficha da matéria.",
+      "Para o curso de Design, as avaliações ainda não estão abertas.",
+    ],
+  },
   {
     id: "ficha-da-materia",
     titulo: "Ficha da matéria e reporte de erro",
@@ -38,13 +51,6 @@ export const NOVIDADES: ItemNovidade[] = [
       "O nome da matéria abre a ficha no Catálogo, em Minha Situação e no Simulador. No Fluxograma, em Matérias abertas e na Grade, use Ver ficha. A busca Ctrl+K também encontra a matéria.",
       "Achou algo errado? Use Reportar um problema na própria ficha. Não precisa de login.",
     ],
-  },
-  {
-    id: "avaliacoes-em-ajuste",
-    titulo: "Avaliações de professores fora do ar por enquanto",
-    icone: "aviso",
-    resumo:
-      "O sistema de avaliações está em processo de ajuste e melhoria e foi removido temporariamente do site. As avaliações já enviadas continuam guardadas.",
   },
   {
     id: "curso-design",
