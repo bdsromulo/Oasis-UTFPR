@@ -6,6 +6,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { noAcervo, pdfsDoAcervo } from "./material";
 import { extrairLinhas } from "../src/domain/historico/extrair-linhas";
 import { parseHistorico } from "../src/domain/historico/parser";
+import { motivoDaRecusa } from "../src/domain/historico/recusa";
 import { montarPainel } from "../src/domain/motor/situacao";
 import { listarElegiveis, cumpre } from "../src/domain/motor/elegiveis";
 import { criarMapaIdentidade } from "../src/domain/motor/identidade";
@@ -33,12 +34,16 @@ const CASOS = [
   { arquivo: arq("historico2026-1.pdf"), nomeContem: "YAGO" },
 ];
 
-async function carregar(arquivo: string) {
+async function lerTextos(arquivo: string) {
   const buf = readFileSync(arquivo);
   const linhas = await extrairLinhas(
     buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer,
   );
-  return parseHistorico(linhas.map((l) => l.texto));
+  return linhas.map((l) => l.texto);
+}
+
+async function carregar(arquivo: string) {
+  return parseHistorico(await lerTextos(arquivo));
 }
 
 for (const caso of CASOS) {
@@ -297,7 +302,15 @@ const HISTORICOS_LOCAIS = pdfsDoAcervo().filter(ehHistorico).sort();
 
 describe.skipIf(HISTORICOS_LOCAIS.length === 0)("históricos locais de referência", () => {
   it.each(HISTORICOS_LOCAIS)("%s é aceito e fecha com o próprio histórico", async (arquivo) => {
-    const perfil = await carregar(arquivo);
+    const textos = await lerTextos(arquivo);
+    const perfil = parseHistorico(textos);
+
+    // PDF sem camada de texto (BUG-01) não tem o que conferir além da recusa.
+    if (textos.length === 0) {
+      expect(motivoDaRecusa(textos, perfil)).toMatch(/não tem texto/);
+      return;
+    }
+    expect(motivoDaRecusa(textos, perfil)).toBeNull();
 
     expect(perfil.nome, "nome do aluno — a UI recusa o PDF sem ele").not.toBe("");
     expect(perfil.cursadas.length, "disciplinas cursadas").toBeGreaterThan(0);

@@ -4,6 +4,7 @@ import { useContarJanela } from "./hooks/useContarJanela";
 import { caminhoDaTela, medidasDeEntrada, telemetria } from "./telemetria";
 import type { OfertaSemestre, PerfilAluno } from "../domain/tipos";
 import { parseHistorico } from "../domain/historico/parser";
+import { motivoDaRecusa } from "../domain/historico/recusa";
 import { carregarCargasDoCampus, codigosForaDaMatriz, type CargasDoCampus } from "../domain/cargasDoCampus";
 import { matriculadasPresumiveis, perfilComPresuncao } from "../domain/motor/presuncao";
 import { PainelAprovacaoPresumida } from "./telas/PainelAprovacaoPresumida";
@@ -742,13 +743,10 @@ function Aplicacao() {
     // custo de abrir o Oásis, sobretudo em redes móveis.
     const { extrairLinhas } = await import("../domain/historico/extrair-pdf-browser");
     const linhas = await extrairLinhas(await arq.arrayBuffer());
-    const p = parseHistorico(linhas.map((l) => l.texto));
-    if (!p.nome || p.cursadas.length === 0) {
-      throw new Error(
-        "Não reconheci este PDF como um Histórico Escolar válido do Portal do Aluno" +
-          (p.avisos.length ? ` (${p.avisos[0]})` : ""),
-      );
-    }
+    const textos = linhas.map((l) => l.texto);
+    const p = parseHistorico(textos);
+    const recusa = motivoDaRecusa(textos, p);
+    if (recusa) throw new Error(recusa);
     return p;
   }
 

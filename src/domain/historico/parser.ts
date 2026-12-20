@@ -284,8 +284,12 @@ export function parseHistorico(linhasIn: string[]): PerfilAluno {
         // da linha: em alguns PDFs ela é renderizada com um deslocamento vertical
         // e o agrupamento por Y a manda para uma linha própria. Sem tolerar isso,
         // um histórico de Eng. Comp. inteiro sai com zero conjuntos.
+        //
+        // O nome também pode faltar: na 973 o da subárea sai na linha de cima. Ele
+        // nunca começa por dígito, e sem essa trava "1135 4 5 2 30 0 30 0" lia o
+        // período como nome e deslocava todas as horas uma coluna.
         const m = l.match(
-          /^(\d{3,4})\s+(?:\(\*\)\s+)?(.+?)\s+(\d{1,2})\s+(\d{1,2})\s+([\d,]+)\s+(\d+)\s+(\d+)\s+(Faltantes|\d+)(?:\s+(\d+))?$/,
+          /^(\d{3,4})\s+(?:\(\*\)\s+)?(?:(\D.*?)\s+)?(\d{1,2})\s+(\d{1,2})\s+([\d,]+)\s+(\d+)\s+(\d+)\s+(Faltantes|\d+)(?:\s+(\d+))?$/,
         );
         if (m) {
           const chObrigatoria = parseInt(m[6]);
@@ -299,7 +303,7 @@ export function parseHistorico(linhasIn: string[]): PerfilAluno {
                 : 0;
           perfil.resumoConjuntos.push({
             conjunto: m[1],
-            nome: m[2].trim(),
+            nome: m[2]?.trim() ?? "",
             chObrigatoria,
             chCursadaAprovada: parseInt(m[7]),
             chFaltante,

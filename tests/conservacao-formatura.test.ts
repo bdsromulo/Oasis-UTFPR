@@ -196,10 +196,17 @@ describe.skipIf(HISTORICOS.length === 0)("fidelidade ao Quadro Resumo (acervo lo
       (total, id) => total + (req[id]?.cumprido ?? 0),
       0,
     );
-    const referencia = resumo!.optativas.aprovadaTotal ?? resumo!.optativas.aprovada;
+    // A coluna E também soma os conjuntos que a matriz não exige (0h), como as
+    // extensionistas da 973. Essas horas contam em extensão, e o próprio Quadro
+    // Resumo não as desconta do que falta em optativas.
+    const semExigencia = perfil.resumoConjuntos
+      .filter((r) => curso.matriz.conjuntos[r.conjunto]?.ch === 0)
+      .reduce((total, r) => total + r.chCursadaAprovada, 0);
+    const referencia =
+      (resumo!.optativas.aprovadaTotal ?? resumo!.optativas.aprovada) - semExigencia;
     expect(
       cumpridoOptativo,
-      `matriz ${perfil.matriz}: soma das categorias optativas x coluna E do Quadro Resumo`,
+      `matriz ${perfil.matriz}: soma das categorias optativas x coluna E do Quadro Resumo, sem os conjuntos de 0h`,
     ).toBe(referencia);
     expect(
       req.obrigatorias.cumprido,
