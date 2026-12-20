@@ -72,6 +72,20 @@
   contain-intrinsic-size: auto 160px;
 }
 
+/* Turma que só abre na inclusão (TASK-77). Hachura e borda tracejada sobre a cor
+   da matéria dizem "esta vaga não é garantida". É informação, e por isso a regra
+   do degradê no guia de interface abre exceção só para ela. A borda segura o
+   sinal onde a hachura fica sutil, e o texto "Só na inclusão" vem sempre junto. */
+.hachura-inclusao {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, currentColor 18%, transparent) 0 2px,
+    transparent 2px 7px
+  );
+  outline: 1.5px dashed color-mix(in oklab, currentColor 70%, transparent);
+  outline-offset: -1.5px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-toast-entra,
   .animate-toast-sai {

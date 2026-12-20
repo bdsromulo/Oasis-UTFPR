@@ -22,7 +22,8 @@ import { turmaViolaJanela, turmaViolaTurnos } from "../../domain/motor/grade-mag
 import type { SelecaoTurma } from "../App";
 import { itensDaSelecao, type PreviewTurma } from "../MiniGrade";
 import { EXIGE_HISTORICO } from "../SidebarNavegacao";
-import { Badge, Botao, Card, EtiquetaOnline, EtiquetaSemHorario, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
+import { Badge, Botao, Card, EtiquetaOnline, EtiquetaSemHorario, MenuOrdenacao, BalaoProgressoHover, SeloSoInclusao, useIsMobile } from "../componentes";
+import { explicacaoInclusao, faseDoCodigo } from "../../domain/motor/faseDaTurma";
 import { tipoSemHorario } from "../../domain/motor/semHorario";
 import { obterCargaHoraria } from "../../domain/motor/progressoGrade";
 import {
@@ -172,6 +173,10 @@ function CardDisciplinaPossoCursar({
     return { turmasBSI: todas };
   }, [e.oferta, filtrarConflitos, selecao, itensSelecao, codIdentificador, turmaNoHorario]);
 
+  // As turmas da linha vêm todas do mesmo código, então a fase vale para ela toda (TASK-77)
+  const soInclusao =
+    !!matriz && !!e.oferta && e.oferta.turmas.length > 0 && faseDoCodigo(matriz, codIdentificador) === "inclusao";
+
   return (
     <>
     <Card classe="item-lista-longa flex flex-col justify-start !p-0 overflow-hidden">
@@ -233,6 +238,7 @@ function CardDisciplinaPossoCursar({
               matriculada
             </Badge>
           )}
+          {soInclusao && <SeloSoInclusao />}
           {e.motivoBloqueio && (
             <span title={e.motivoBloqueio} className="cursor-help">
               <Badge tom="alerta" icon={<IconWarning className="h-3 w-3" />}>pré-requisito pendente</Badge>
@@ -243,6 +249,12 @@ function CardDisciplinaPossoCursar({
 
       {expandido && (
         <div className="p-4 pt-0 border-t border-zinc-100 dark:border-zinc-800/80 space-y-2 mt-1">
+          {soInclusao && (
+            <div className="flex items-start gap-2 rounded-xl border border-zinc-200 bg-white p-2.5 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+              <IconWarning className="text-amber-600 dark:text-amber-400 h-4 w-4 shrink-0" />
+              <span>{explicacaoInclusao(codIdentificador, matriz!)}</span>
+            </div>
+          )}
           {/* Aviso, e não mais bloqueio (TASK-45): a lista de turmas segue logo
               abaixo e a adição está liberada. O vermelho saiu junto com o
               bloqueio — quem lê precisa entender que é pendência a conferir no

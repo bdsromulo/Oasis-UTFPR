@@ -29,8 +29,9 @@ import { avisarChoque } from "../toasts/avisos";
 import { faixaDoSlot } from "../../domain/horarios";
 import type { SelecaoTurma } from "../App";
 import { itensDaSelecao, type PreviewTurma } from "../MiniGrade";
-import { Badge, Botao, EtiquetaSemHorario, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
+import { Badge, Botao, EtiquetaSemHorario, EtiquetaSoInclusao, MenuOrdenacao, BalaoProgressoHover, useIsMobile } from "../componentes";
 import { tipoSemHorario } from "../../domain/motor/semHorario";
+import { faseDoCodigo } from "../../domain/motor/faseDaTurma";
 import { obterCargaHoraria } from "../../domain/motor/progressoGrade";
 import { nomeLegivel } from "../textos";
 import { useAbrirFicha } from "../feedback/abrirFicha";
@@ -132,6 +133,9 @@ function DisciplinaGNHItem({
             )
           ) : (
             <Badge tom="neutro">Eletiva / Outro Curso</Badge>
+          )}
+          {matriz && faseDoCodigo(matriz, d.codigo) === "inclusao" && (
+            <EtiquetaSoInclusao codigo={d.codigo} matriz={matriz} />
           )}
 
           {est.bloqueio ? (
