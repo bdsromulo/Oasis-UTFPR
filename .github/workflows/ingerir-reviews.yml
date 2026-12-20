@@ -8,9 +8,8 @@ name: Ingestão semanal de avaliações
 # A URL do CSV é pública e fica em `vars.URL_CSV_REVIEWS` (variável do
 # repositório, NÃO secret): não há segredo nenhum neste pipeline, e tratá-la como
 # secret só esconderia da revisão uma informação que já é pública.
-# Aceita dois endereços, separados por espaço ou quebra de linha: a planilha do Google
-# Forms e a do formulário nativo. As duas ficam na variável, porque o arquivo é refeito
-# por inteiro e tirar uma tira as avaliações dela do site.
+# As avaliações antigas do Google Forms não vêm de planilha: estão congeladas em
+# data/reviews-forms.json e entram em toda rodada.
 # Configurar em: Settings → Secrets and variables → Actions → Variables.
 #
 # Ingestão com dono único (produção): o mesmo código vive no repositório do

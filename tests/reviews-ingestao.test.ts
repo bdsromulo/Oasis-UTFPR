@@ -9,12 +9,12 @@ import {
   resolverSistemaAvaliativo,
   resolverProfessor,
   epocaDoCarimbo,
-  enderecosDosCsvs,
   COLUNAS_OBRIGATORIAS,
 } from "../scripts/ingerir-reviews";
 import { construirRoster } from "../src/domain/reviews/professores";
 import { CURSOS } from "../src/domain/dadosCurso";
-import { LIMITE_COMENTARIO } from "../src/domain/reviews/tipos";
+import { LIMITE_COMENTARIO, type Review } from "../src/domain/reviews/tipos";
+import congeladas from "../data/reviews-forms.json";
 
 // uma unidade docente e uma disciplina que existem de verdade nas ofertas
 const roster = construirRoster(CURSOS);
@@ -325,60 +325,47 @@ describe("campos da avaliação nativa (TASK-65, fase 2)", () => {
   });
 });
 
-describe("duas planilhas, a do Forms e a do formulário nativo (TASK-65)", () => {
-  // As colunas da planilha nova vêm em outra ordem e têm as etiquetas.
-  const nova = (...extras: Record<string, string>[]) => {
-    const cab = ["tags", ...CABECALHO.filter((c) => c !== "turma")];
-    return [cab, ...extras.map((x) => {
-      const l = linha(x);
-      return cab.map((c) => (c === "tags" ? x.tags ?? "" : l[CABECALHO.indexOf(c)]));
-    })];
+describe("avaliações antigas do Forms, congeladas no projeto (TASK-65)", () => {
+  const antigas = congeladas.reviews as unknown as Review[];
+  const antiga: Review = {
+    id: "antiga", professorId: DOCENTE.id, codigo: CODIGO, semestre: "2025/1", autor: "Alguem Ficticio",
+    personalidade: 3, didatica: 3, dificuldade: 3, cargaTrabalho: 3, comentario: "antiga",
   };
 
-  it("junta as avaliações das duas", () => {
-    const r = validarEConverter(tabela(linha({ autor: "Do Forms" })), nova({ autor: "Do Site", tags: "aula-pratica" }));
+  it("planilha nova só com o cabeçalho mantém todas as antigas", () => {
+    const r = validarEConverter(tabela(), antigas);
     expect(r.erros).toEqual([]);
-    expect(r.reviews.map((x) => x.autor).sort()).toEqual(["Do Forms", "Do Site"]);
-    expect(r.reviews.find((x) => x.autor === "Do Site")?.tags).toEqual(["aula-pratica"]);
+    expect(r.reviews).toEqual([...antigas].sort((a, b) => a.id.localeCompare(b.id)));
   });
 
-  it("a mesma pessoa e matéria nas duas vale uma vez, a mais recente, em qualquer ordem", () => {
-    const forms = tabela(linha({ carimbo: "02/08/2026 10:00:00", comentario: "antiga" }));
-    const site = nova({ carimbo: "2026-12-20T10:00:00.000Z", comentario: "nova" });
-    for (const r of [validarEConverter(forms, site), validarEConverter(site, forms)]) {
-      expect(r.reviews.map((x) => x.comentario)).toEqual(["nova"]);
-      expect(r.ignoradas).toBe(1);
-    }
+  it("soma as novas às antigas", () => {
+    const r = validarEConverter(tabela(linha({ autor: "Outra Pessoa" })), [antiga]);
+    expect(r.reviews.map((x) => x.autor).sort()).toEqual(["Alguem Ficticio", "Outra Pessoa"]);
   });
 
-  it("planilha nova só com o cabeçalho não tira as antigas", () => {
-    const r = validarEConverter(tabela(linha()), nova());
-    expect(r.erros).toEqual([]);
-    expect(r.reviews).toHaveLength(1);
+  it("quem reavalia a mesma matéria troca a antiga", () => {
+    const r = validarEConverter(tabela(linha({ autor: "ALGUEM FICTICIO", comentario: "nova" })), [antiga]);
+    expect(r.reviews.map((x) => x.comentario)).toEqual(["nova"]);
+    expect(r.ignoradas).toBe(1);
   });
 
-  it("uma planilha vazia ou sem coluna derruba a rodada inteira", () => {
-    expect(validarEConverter(tabela(linha()), []).erros.join()).toContain("planilha 2");
-    const quebrada = validarEConverter(tabela(linha()), [["carimbo"]]);
-    expect(quebrada.erros[0]).toContain("planilha 2");
-    expect(quebrada.reviews).toEqual([]);
-  });
-
-  it("o erro diz em qual planilha está a linha", () => {
-    expect(validarEConverter(tabela(linha()), nova({ didatica: "9" })).erros[0]).toContain("planilha 2, linha 2");
-    expect(validarEConverter(tabela(linha({ didatica: "9" }))).erros[0]).toMatch(/^linha 2/);
+  it("planilha com problema não publica nada, nem só as antigas", () => {
+    expect(validarEConverter([], [antiga]).erros).not.toEqual([]);
+    expect(validarEConverter([["carimbo"]], [antiga]).reviews).toEqual([]);
   });
 
   it("recusa a aba privada publicada por engano", () => {
-    const vazando = nova({});
-    vazando[0][0] = "hash";
-    expect(validarEConverter(tabela(linha()), vazando).erros.join()).toContain('"hash"');
+    expect(validarEConverter([[...CABECALHO, "hash"]], [antiga]).erros.join()).toContain('"hash"');
   });
 
-  it("lê um ou dois endereços da mesma variável", () => {
-    expect(enderecosDosCsvs("https://a/pub")).toEqual(["https://a/pub"]);
-    expect(enderecosDosCsvs("  https://a/pub\n https://b/pub ")).toEqual(["https://a/pub", "https://b/pub"]);
-    expect(enderecosDosCsvs(undefined)).toEqual([]);
+  it("o arquivo congelado segue íntegro e só com campos públicos", () => {
+    expect(new Set(antigas.map((r) => r.id)).size).toBe(antigas.length);
+    const publicos = ["id", "professorId", "codigo", "semestre", "autor", "personalidade", "didatica", "dificuldade",
+      "cargaTrabalho", "avaliacao", "qtdProvas", "qtdTrabalhos", "comentario"];
+    for (const r of antigas) {
+      expect(roster.porId(r.professorId!), r.id).toBeTruthy();
+      for (const campo of Object.keys(r)) expect(publicos).toContain(campo);
+    }
   });
 });
 

@@ -9,6 +9,10 @@
 // uma linha na planilha a remove da publicação seguinte. Mesma disciplina dos
 // parsers de `tools/`.
 //
+// As avaliações do Google Forms não dependem mais de planilha. Elas estão congeladas em
+// `data/reviews-forms.json` e entram em toda rodada, somadas às da planilha (TASK-65). Para
+// tirar uma delas do site, apague o bloco dela nesse arquivo.
+//
 // Escrito em TypeScript, e não em Python como o resto de `tools/`, por um motivo
 // de correção: o vocabulário de tags, os limites e o tipo `Review` moram no
 // domínio TS. Reimplementá-los em Python criaria duas fontes da verdade que
@@ -17,10 +21,6 @@
 // Uso:
 //   npx tsx scripts/ingerir-reviews.ts <url-do-csv>
 //   URL_CSV_REVIEWS=<url> npx tsx scripts/ingerir-reviews.ts
-//
-// A variável aceita mais de um endereço, separados por espaço ou quebra de linha. São duas
-// planilhas, a do Google Forms e a do formulário nativo (TASK-65), e as duas precisam estar
-// nela. Como o arquivo é refeito por inteiro, tirar uma tira as avaliações dela do site.
 import { createHash } from "node:crypto";
 import { writeFileSync, readFileSync } from "node:fs";
 import {
@@ -39,6 +39,7 @@ import {
 import { CURSOS, carregarTodasOfertas } from "../src/domain/dadosCurso";
 
 const CAMINHO_SAIDA = "data/reviews.json";
+const CAMINHO_CONGELADAS = "data/reviews-forms.json";
 
 /**
  * Parser de CSV conforme RFC 4180.
@@ -133,6 +134,11 @@ export function resolverProfessor(nome: string, roster: Roster): string | null {
   return id && roster.porId(id) ? id : null;
 }
 
+/** Uma avaliação por pessoa e por matéria. */
+function chaveDaPessoa(r: { autor?: string; codigo?: string }): string {
+  return `${(r.autor ?? "").trim().toLowerCase()}|${r.codigo}`;
+}
+
 /** Avaliação com os campos que só a ingestão usa, retirados antes de publicar. */
 type ReviewEmTriagem = Review & { chavePessoa: string; carimbo: string };
 
@@ -166,9 +172,11 @@ export const COLUNAS_OBRIGATORIAS = [
   "personalidade", "didatica", "dificuldade", "cargaTrabalho", "avaliacao", "comentario",
 ] as const;
 
-function errosDoCabecalho(tabela: string[][]): string[] {
-  if (!tabela.length) return ["CSV vazio ou inacessível."];
+/** `antigas` são as congeladas do Forms. Quem avalia a mesma matéria de novo troca a antiga. */
+export function validarEConverter(tabela: string[][], antigas: readonly Review[] = []): ResultadoIngestao {
   const erros: string[] = [];
+  if (!tabela.length) return { reviews: [], erros: ["CSV vazio ou inacessível."], ignoradas: 0, pendentes: [] };
+
   const cabecalho = tabela[0].map((c) => c.trim());
   for (const col of COLUNAS_OBRIGATORIAS) {
     if (!cabecalho.includes(col)) erros.push(`Coluna obrigatória ausente no CSV: "${col}".`);
@@ -180,24 +188,6 @@ function errosDoCabecalho(tabela: string[][]): string[] {
       erros.push(`Coluna privada "${proibida}" presente no CSV público — corrija a projeção da aba Homologado.`);
     }
   }
-  return erros;
-}
-
-/** Valida e junta as planilhas. Um problema de cabeçalho em qualquer uma derruba a rodada inteira. */
-export function validarEConverter(...tabelas: string[][][]): ResultadoIngestao {
-  const erros: string[] = [];
-  const linhas: { onde: string; campos: Record<string, string> }[] = [];
-  tabelas.forEach((tabela, k) => {
-    const planilha = tabelas.length > 1 ? `planilha ${k + 1}, ` : "";
-    erros.push(...errosDoCabecalho(tabela).map((e) => planilha + e));
-    const cabecalho = (tabela[0] ?? []).map((c) => c.trim());
-    tabela.slice(1).forEach((celulas, i) => {
-      const campos: Record<string, string> = {};
-      cabecalho.forEach((col, j) => (campos[col] = (celulas[j] ?? "").trim()));
-      linhas.push({ onde: `${planilha}linha ${i + 2}`, campos });
-    });
-  });
-  if (!tabelas.length) erros.push("Nenhuma planilha informada.");
   if (erros.length) return { reviews: [], erros, ignoradas: 0, pendentes: [] };
 
   const roster = construirRoster(CURSOS);
@@ -213,7 +203,10 @@ export function validarEConverter(...tabelas: string[][][]): ResultadoIngestao {
   let ignoradas = 0;
   const pendentes: string[] = [];
 
-  for (const { onde, campos } of linhas) {
+  for (let i = 1; i < tabela.length; i++) {
+    const campos: Record<string, string> = {};
+    cabecalho.forEach((col, j) => (campos[col] = (tabela[i][j] ?? "").trim()));
+    const onde = `linha ${i + 1}`;
     const problemas: string[] = [];
 
     // ---- coerência com o dado oficial (o que o Forms não consegue checar)
@@ -292,7 +285,7 @@ export function validarEConverter(...tabelas: string[][][]): ResultadoIngestao {
      * ordem de chegada, mas depender disso deixaria o resultado à mercê de
      * qualquer reordenação da aba.
      */
-    const chavePessoa = `${campos.autor.trim().toLowerCase()}|${campos.codigo}`;
+    const chavePessoa = chaveDaPessoa(campos);
     const anterior = reviews.findIndex((r) => r.chavePessoa === chavePessoa);
     if (anterior >= 0) {
       // epocaDoCarimbo() nunca é null aqui: a validação de forma, acima, já
@@ -325,11 +318,15 @@ export function validarEConverter(...tabelas: string[][][]): ResultadoIngestao {
     });
   }
 
+  const reavaliadas = new Set(reviews.map((r) => r.chavePessoa));
+  const mantidas = antigas.filter((r) => !reavaliadas.has(chaveDaPessoa(r)));
+  ignoradas += antigas.length - mantidas.length;
+
+  // os campos de triagem não pertencem ao acervo publicado
+  const publicaveis = [...mantidas, ...reviews.map(({ chavePessoa: _c, carimbo: _t, ...r }): Review => r)];
   // ordem determinística: sem isso o JSON muda de ordem a cada execução e o Action
   // commita ruído mesmo quando nada mudou de fato
-  reviews.sort((a, b) => a.id.localeCompare(b.id));
-  // os campos de triagem não pertencem ao acervo publicado
-  const publicaveis = reviews.map(({ chavePessoa: _c, carimbo: _t, ...r }) => r);
+  publicaveis.sort((a, b) => a.id.localeCompare(b.id));
   return { reviews: publicaveis, erros, ignoradas, pendentes };
 }
 
@@ -347,13 +344,9 @@ function falhar(mensagem: string): void {
   process.exitCode = 1;
 }
 
-export function enderecosDosCsvs(valor: string | undefined): string[] {
-  return (valor ?? "").split(/\s+/).filter(Boolean);
-}
-
 async function principal() {
-  const urls = enderecosDosCsvs(process.argv.slice(2).join(" ") || process.env.URL_CSV_REVIEWS);
-  if (!urls.length) {
+  const url = process.argv[2] || process.env.URL_CSV_REVIEWS;
+  if (!url) {
     return falhar("uso: npx tsx scripts/ingerir-reviews.ts <url-do-csv-publicado>");
   }
 
@@ -365,23 +358,21 @@ async function principal() {
   // caíam na rota "Professor Não Ofertado" mesmo com o docente visível na UI.
   await carregarTodasOfertas();
 
-  // Qualquer planilha fora do ar para tudo. Seguir com uma só apagaria as avaliações da outra.
-  const tabelas: string[][][] = [];
-  for (const [i, url] of urls.entries()) {
-    const resposta = await fetch(url, { redirect: "follow" });
-    if (!resposta.ok) {
-      return falhar(`falha ao baixar o CSV da planilha ${i + 1}: HTTP ${resposta.status}`);
-    }
-    const csv = await resposta.text();
-    if (/<html/i.test(csv.slice(0, 200))) {
-      return falhar(
-        `a URL da planilha ${i + 1} devolveu HTML, não CSV — a aba provavelmente não está publicada na web.`,
-      );
-    }
-    tabelas.push(parseCsv(csv));
+  // Sem o arquivo das antigas a rodada para aqui, em vez de publicar o site sem elas.
+  const congeladas = JSON.parse(readFileSync(CAMINHO_CONGELADAS, "utf-8")) as { reviews: Review[] };
+
+  const resposta = await fetch(url, { redirect: "follow" });
+  if (!resposta.ok) {
+    return falhar(`falha ao baixar o CSV: HTTP ${resposta.status}`);
+  }
+  const csv = await resposta.text();
+  if (/<html/i.test(csv.slice(0, 200))) {
+    return falhar(
+      "a URL devolveu HTML, não CSV — a aba provavelmente não está publicada na web.",
+    );
   }
 
-  const { reviews, erros, ignoradas, pendentes } = validarEConverter(...tabelas);
+  const { reviews, erros, ignoradas, pendentes } = validarEConverter(parseCsv(csv), congeladas.reviews);
 
   if (erros.length) {
     console.error(`\n${erros.length} erro(s) na ingestão — nada foi publicado:\n`);

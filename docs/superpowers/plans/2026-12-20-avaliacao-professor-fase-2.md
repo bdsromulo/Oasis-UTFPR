@@ -27,6 +27,6 @@
   1. Colar `nucleo.js`, `receptor.js` e `avaliacao.js` no Apps Script, rodar `configurar()` de novo, autorizar o acesso novo e publicar "Nova versão".
   2. Enviar uma avaliação de teste no beta e conferir a planilha.
   3. Publicar o app do Google, com a página inicial e a política de privacidade.
-  4. Publicar a aba `Homologado` como CSV e juntar o endereço ao que já está em `vars.URL_CSV_REVIEWS`, separado por espaço. As duas planilhas ficam de vez, e não só por uma semana como dizia o §10, porque a ingestão refaz o arquivo inteiro. O código que lê as duas precisa estar na produção antes disso.
+  4. Depois que o código estiver na produção, fechar o Forms, publicar a aba `Homologado` da planilha nova como CSV e trocar o valor de `vars.URL_CSV_REVIEWS` por esse endereço. Antes da troca, congelar de novo `data/reviews-forms.json` se o Forms tiver recebido avaliação desde 20/12/2026. Trocar também o endereço no `.env.local` do computador do dono, que o `publicar_reviews.py` lê antes da variável. Feita a troca, a planilha antiga pode ser desativada. Decisão do dono em 20/12/2026, no lugar da leitura dupla do §10.
 
 As tarefas 1 e 2 não aparecem para o aluno. A 4 depende da 1 e da 3. A 5 depende da 4.
