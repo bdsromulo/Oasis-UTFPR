@@ -9,6 +9,7 @@ import {
   RASCUNHO_REVIEW_VAZIO, apagarRascunhoReview, chaveDaReview, guardarRascunhoReview, lerRascunhoReview,
 } from "../src/domain/feedback/rascunhoReview";
 import { esquecerConta, guardarConta } from "../src/domain/feedback/login";
+import { avaliacaoAberta } from "../src/domain/reviews/config";
 import { alvoDaFicha } from "../src/domain/reviews/alvos";
 import type { DisciplinaCursada } from "../src/domain/tipos";
 import { CamposReview } from "../src/ui/feedback/FormularioReview";
@@ -116,9 +117,12 @@ describe("leitura na ficha", () => {
 });
 
 describe("chave de abertura", () => {
-  it("a produção não mostra a avaliação", () => {
+  it("a avaliação abre também no site oficial, nos cursos habilitados", () => {
     const config = readFileSync(new URL("../src/domain/reviews/config.ts", import.meta.url), "utf8");
-    expect(config).toMatch(/avaliacaoAberta[\s\S]*__OASIS_BETA__/);
+    expect(config).not.toContain("__OASIS_BETA__");
+    expect(avaliacaoAberta(981)).toBe(true);
+    expect(avaliacaoAberta(976)).toBe(false);
+    expect(avaliacaoAberta(null)).toBe(false);
     const ficha = readFileSync(new URL("../src/ui/feedback/FichaMateria.tsx", import.meta.url), "utf8");
     expect(ficha).toContain("avaliacaoAberta(");
   });
