@@ -121,10 +121,19 @@ function respostaValida(x: unknown): x is RespostaReceptor {
 }
 
 /** Nunca lança. Toda falha vira `{ ok: false, motivo }`. */
-export async function enviarReporte(
+export function enviarReporte(
   e: EnvioReporte,
   url: string = URL_RECEPTOR,
   fetchImpl: typeof fetch = fetch,
+): Promise<RespostaReceptor> {
+  return postarNoReceptor(e, url, fetchImpl);
+}
+
+/** Transporte comum ao reporte e à avaliação de professor. */
+export async function postarNoReceptor(
+  corpo: object,
+  url: string,
+  fetchImpl: typeof fetch,
 ): Promise<RespostaReceptor> {
   if (!receptorConfigurado(url)) {
     return { ok: false, motivo: "rede", detalhe: "receptor não configurado" };
@@ -135,7 +144,7 @@ export async function enviarReporte(
       method: "POST",
       // text/plain evita a pré-checagem CORS que o Apps Script não responde
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(e),
+      body: JSON.stringify(corpo),
     });
   } catch (erro) {
     return { ok: false, motivo: "rede", detalhe: erro instanceof Error ? erro.message : undefined };

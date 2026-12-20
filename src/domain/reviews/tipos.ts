@@ -4,6 +4,8 @@
 // "Professor X em Estruturas de Dados" vale para BSI e para Eng. Comp., porque é
 // a mesma pessoa dando a mesma matéria (§6.10).
 
+import type { Tag } from "./etiquetas";
+
 /** Nota de 1 a 5. 1 = pouco/fácil, 5 = muito/difícil. */
 export type Estrelas = 1 | 2 | 3 | 4 | 5;
 
@@ -43,13 +45,16 @@ export interface Review {
   didatica: Estrelas;
   dificuldade: Estrelas;
   cargaTrabalho: Estrelas;
-  avaliacao: SistemaAvaliativo;
+  /** Opcional no formulário nativo. Ausência significa "não informado". */
+  avaliacao?: SistemaAvaliativo;
   /**
    * Detalhamento opcional da composição da nota. Ausente quando quem avaliou não
    * abriu a seção — e ausência não é zero: significa "não informado".
    */
   qtdProvas?: number;
   qtdTrabalhos?: number;
+  /** Só nas avaliações do formulário nativo que marcaram alguma. */
+  tags?: Tag[];
   comentario: string;
 }
 
@@ -78,6 +83,8 @@ export interface AgregadoReviews {
   cargaTrabalho: number | null;
   /** Contagem por sistema avaliativo, da mais citada para a menos. */
   avaliacao: { sistema: SistemaAvaliativo; n: number }[];
+  /** Etiquetas, da mais marcada para a menos. */
+  tags: { tag: Tag; n: number }[];
   /** As avaliações que compõem o agregado, mais recentes primeiro. */
   reviews: Review[];
 }
