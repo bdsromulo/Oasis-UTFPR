@@ -30,6 +30,7 @@ import { alvoDaFicha } from "../../domain/reviews/alvos";
 import { avaliacaoAberta } from "../../domain/reviews/config";
 import { construirRoster, idDaUnidade } from "../../domain/reviews/professores";
 import type { AcervoReviews, Review } from "../../domain/reviews/tipos";
+import type { RetornoLogin } from "../../domain/feedback/retornoLogin";
 import type { DisciplinaCursada } from "../../domain/tipos";
 import { BlocoAvaliacoes, contagem, mediasEmLinha } from "./BlocoAvaliacoes";
 import FormularioReporte from "./FormularioReporte";
@@ -46,6 +47,8 @@ export interface PropsFichaMateria {
   identidade: { nome: string; matricula: string | null } | null;
   /** Matérias do histórico, para saber se o aluno concluiu esta. Nunca saem do navegador. */
   cursadas: DisciplinaCursada[] | null;
+  /** Na volta do login do Google, a ficha já abre na avaliação. */
+  retornoLogin: RetornoLogin["resultado"] | null;
   onFechar: () => void;
 }
 
@@ -149,8 +152,10 @@ export default function FichaMateria(props: PropsFichaMateria) {
   // A avaliação é outra camada, com o mesmo caminho de volta do reporte.
   const aberta = avaliacaoAberta(curso.matriz.matriz);
   const leitura = useAvaliacoes(aberta, curso, codigo);
-  const [avaliacaoMontada, setAvaliacaoMontada] = useState(false);
-  const [avaliando, setAvaliando] = useState(false);
+  const alvo = aberta ? alvoDaFicha(props.cursadas, codigo, curso) : null;
+  const voltouDoLogin = props.retornoLogin !== null && alvo !== null;
+  const [avaliacaoMontada, setAvaliacaoMontada] = useState(voltouDoLogin);
+  const [avaliando, setAvaliando] = useState(voltouDoLogin);
   const ehTopoAvaliacao = useCamadaHistorico(avaliando, () => setAvaliando(false), "fichaMateriaReview");
   const reviewRef = useRef<HTMLDivElement>(null);
   const jaAvaliou = useRef(false);
@@ -231,8 +236,6 @@ export default function FichaMateria(props: PropsFichaMateria) {
   const descritor = descritorDoSemestre(semestre, semestresReaisDoCurso(curso));
   const rotuloSemestre = formatarSemestre(semestre);
 
-  const alvo = aberta ? alvoDaFicha(props.cursadas, codigo, curso) : null;
-
   function avaliacoesDaTurma(docentes: string[]): string | null {
     const id = idDaUnidade(docentes);
     const dele = leitura?.reviews.filter((r) => r.professorId === id) ?? [];
@@ -290,6 +293,7 @@ export default function FichaMateria(props: PropsFichaMateria) {
             alvo={alvo}
             matriz={curso.matriz.matriz}
             nomeHistorico={props.identidade?.nome ?? null}
+            retornoLogin={props.retornoLogin}
             onVoltar={() => sairDaAvaliacao(false)}
             onEnviado={() => {
               setAvaliacaoMontada(false);

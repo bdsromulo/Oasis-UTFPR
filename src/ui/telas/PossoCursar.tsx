@@ -273,7 +273,7 @@ function CardDisciplinaPossoCursar({
                         }`}
                       >
                         <div
-                          className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 select-none"
+                          className="flex min-w-0 flex-1 basis-full cursor-pointer items-center gap-3 select-none sm:basis-0"
                           onClick={() => alternarTurma(codIdentificador, t.codigo)}
                         >
                           <input
@@ -332,7 +332,7 @@ function CardDisciplinaPossoCursar({
                           </div>
                         </div>
 
-                        <div className="flex shrink-0 items-center gap-1.5">
+                        <div className="ml-auto flex max-w-full shrink-0 flex-wrap items-center justify-end gap-1.5">
                           {isMobile && (
                             <button
                               type="button"

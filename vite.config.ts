@@ -49,15 +49,14 @@ function csp(): Plugin {
       const connectExtra = BETA ? "" : ` ${GC_ENDPOINT}`;
       const politica = [
         "default-src 'self'",
-        // accounts.google.com: Google Identity Services (login do formulário de reporte)
-        `script-src 'self'${scriptExtra} https://accounts.google.com ${hashes.join(" ")}`.trim(),
+        `script-src 'self'${scriptExtra} ${hashes.join(" ")}`.trim(),
         // React/Tailwind aplicam estilos inline em runtime (baixo risco vs. script)
-        "style-src 'self' 'unsafe-inline' https://accounts.google.com",
+        "style-src 'self' 'unsafe-inline'",
         `img-src 'self' data:${imgExtra}`,
         "font-src 'self'",
         // script.google.com e script.googleusercontent.com: Apps Script que recebe os reportes (redireciona para o segundo)
-        `connect-src 'self'${connectExtra} https://script.google.com https://script.googleusercontent.com https://accounts.google.com`,
-        "frame-src https://accounts.google.com",
+        `connect-src 'self'${connectExtra} https://script.google.com https://script.googleusercontent.com`,
+        "frame-src 'none'",
         // worker do pdf.js: mesma origem (bundle) e, em alguns navegadores, via blob:
         "worker-src 'self' blob:",
         "object-src 'none'",
