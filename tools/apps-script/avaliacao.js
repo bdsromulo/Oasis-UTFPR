@@ -253,7 +253,8 @@ function formulaHomologado(nome) {
     var l = letraDaColuna(coluna);
     return ABA_REVIEWS + "!" + l + "2:" + l;
   }
-  return "=IFERROR(FILTER(" + faixa(nome) + "," + faixa("aprovado") + '="sim",' + faixa("ambiente") + '="producao"),"")';
+  // O separador é ponto e vírgula porque a planilha em português não aceita vírgula.
+  return "=IFERROR(FILTER(" + faixa(nome) + ";" + faixa("aprovado") + '="sim";' + faixa("ambiente") + '="producao");"")';
 }
 
 /** Parte de configurar() que cuida das avaliações. Pode rodar quantas vezes precisar. */
