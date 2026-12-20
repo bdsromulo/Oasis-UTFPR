@@ -107,7 +107,7 @@ function metadadosPublicos(): Plugin {
 }
 
 /**
- * No beta, pede para os buscadores não indexarem e desliga a analytics.
+ * No beta, pede para os buscadores não indexarem e desliga a analytics, e troca o título da aba.
  *
  * O noindex importa porque o beta serve as mesmas avaliações, com nome completo
  * de gente real. Sem ele, o buscador indexa essas pessoas duas vezes, e o
@@ -130,6 +130,8 @@ function beta(): Plugin {
     transformIndexHtml(html) {
       if (!BETA) return html;
       return html
+        // Distingue as abas de quem deixa o sandbox e o site oficial abertos juntos.
+        .replace(/<title>[^<]*<\/title>/, "<title>Sandbox Oásis UTFPR</title>")
         .replace(/\s*<script data-goatcounter[\s\S]*?<\/script>\n?/, "\n")
         .replace(
           "</head>",
