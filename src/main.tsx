@@ -13,8 +13,17 @@ import "@fontsource/plus-jakarta-sans/700.css";
 import "./index.css";
 import { App } from "./ui/App";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+declare const __OASIS_BETA__: boolean;
+
+const raiz = createRoot(document.getElementById("root")!);
+
+if (__OASIS_BETA__ && new URLSearchParams(location.search).has("teste-login")) {
+  // Teste descartável do login Google (TASK-65, fase 0). O build da produção não o leva.
+  void import("./ui/feedback/TesteLogin").then(({ default: TesteLogin }) => raiz.render(<TesteLogin />));
+} else {
+  raiz.render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+}
