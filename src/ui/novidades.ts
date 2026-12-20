@@ -16,13 +16,15 @@ export interface ItemNovidade {
   /** bullets; a lista some quando vazia */
   detalhes?: string[];
   icone: IconeNovidade;
+  /** mostra o botão que abre o tutorial da ficha */
+  tutorial?: boolean;
   /** o item ganha o amarelo UTFPR em vez do cinza neutro */
   destaque?: boolean;
 }
 
 /**
- * Trocar isto re-dispara o modal para toda a base — `App.tsx` monta a chave do
- * `localStorage` a partir daqui, e uma chave nova nunca foi lida por ninguém.
+ * Trocar isto reacende o ponto de novidade no sino para toda a base. `App.tsx` monta a chave
+ * do `localStorage` a partir daqui, e uma chave nova nunca foi lida por ninguém.
  */
 export const VERSAO_NOVIDADES = "avaliar_professor_2026_12_v1";
 
@@ -32,6 +34,7 @@ export const NOVIDADES: ItemNovidade[] = [
     titulo: "Avaliações de professores de volta, agora dentro do site",
     icone: "estrela",
     destaque: true,
+    tutorial: true,
     resumo:
       "Abra a ficha de uma matéria que você concluiu e use Avaliar professor. Entre com a conta Google da UTFPR.",
     detalhes: [

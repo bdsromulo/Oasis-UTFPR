@@ -44,6 +44,7 @@ import { SidebarNavegacao, type AbaPrincipal } from "./SidebarNavegacao";
  * bundle inicial fazia todo mundo pagar por ele já no primeiro carregamento,
  * inclusive quem só quer olhar as turmas abertas do celular.
  */
+const TutorialFicha = lazy(() => import("./telas/TutorialFicha").then((m) => ({ default: m.TutorialFicha })));
 const TelaSimuladorFormatura = lazy(() =>
   import("./telas/TelaSimuladorFormatura").then((m) => ({ default: m.TelaSimuladorFormatura })),
 );
@@ -54,6 +55,7 @@ const TelaSimuladorFormatura = lazy(() =>
  */
 const carregarFicha = () => import("./feedback/FichaMateria");
 import type { RetornoLogin } from "../domain/feedback/retornoLogin";
+import { avaliacaoAberta } from "../domain/reviews/config";
 import { FichaSobDemanda, ProvedorFicha } from "./feedback/abrirFicha";
 import { montarContextoReporte, type ContextoReporte, type TelaOrigem } from "../domain/feedback/contexto";
 import { telaDoReporte } from "./feedback/abrirReporte";
@@ -150,6 +152,7 @@ const CHAVE_VIRADA = `oasis.virada.${SEMESTRE_PLANEJAMENTO}.v1`;
 const CHAVE_NOVIDADES = `oasis.novidades_lidas.${VERSAO_NOVIDADES}.${
   __OASIS_BETA__ ? "beta" : "release"
 }`;
+const CHAVE_TUTORIAL = "oasis.tutorial_ficha_lido.v1";
 
 /**
  * Ponto amarelo de "há novidade". Parado de propósito: o anel pulsante antigo
@@ -290,6 +293,17 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       setNovidadesLidas(true);
     }
   };
+  const [tutorialAberto, setTutorialAberto] = useState(false);
+  const [tutorialVisto, setTutorialVisto] = useState(() => localStorage.getItem(CHAVE_TUTORIAL) === "true");
+  const abrirTutorial = useCallback(() => {
+    setModalNovidadesAberto(false);
+    setTutorialAberto(true);
+  }, []);
+  const fecharTutorial = useCallback(() => {
+    setTutorialAberto(false);
+    localStorage.setItem(CHAVE_TUTORIAL, "true");
+    setTutorialVisto(true);
+  }, []);
   const [menuMobileAberto, setMenuMobileAberto] = useState(false);
   const [giAberta, setGiAberta] = useState(false);
   const [sobreAberta, setSobreAberta] = useState(false);
@@ -719,12 +733,12 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     localStorage.setItem(CHAVE_LAYOUT, preferencias.layout);
   }, [preferencias]);
 
-  // A cada lançamento a chave é versionada. Assim, o aviso abre uma vez para
-  // quem já usa o site e também logo após concluir o primeiro cadastro; fechar
-  // é o gesto que confirma a leitura neste navegador.
+  // O tutorial abre uma vez, para quem já usa o site e logo após o primeiro cadastro, e fechar
+  // confirma a leitura neste navegador. As Novidades ficam só com o ponto no sino. Quem volta
+  // do login do Google cai direto na avaliação.
   useEffect(() => {
-    if (checkinConcluido && !novidadesLidas) setModalNovidadesAberto(true);
-  }, [checkinConcluido, novidadesLidas]);
+    if (checkinConcluido && !tutorialVisto && !retornoLogin) setTutorialAberto(true);
+  }, [checkinConcluido, tutorialVisto, retornoLogin]);
 
   async function processarArquivo(arq: File, dados?: DadosCheckin) {
     setCarregando(true);
@@ -1125,6 +1139,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           executar: () => setPreferencias({ ...preferencias, tema: temaEscuroAtivo ? "claro" : "escuro" }),
         },
         { id: "acao:novidades", grupo: "Ações", rotulo: "Novidades", termos: ["o que mudou"], executar: abrirNovidades },
+        { id: "acao:tutorial", grupo: "Ações", rotulo: "Tutorial da ficha da matéria", termos: ["passo a passo", "avaliar professor", "avaliações"], executar: abrirTutorial },
       );
     }
     lista.push(
@@ -1414,7 +1429,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
             <Chevron aberto={false} classe="rotate-90" />
             <span>Voltar</span>
           </Botao>
-          <TelaComoUsar />
+          <TelaComoUsar onVerTutorial={abrirTutorial} />
         </div>
       ) : sobreAberta ? (
         <div className="space-y-5">
@@ -1822,7 +1837,17 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       <ModalNovidades
         aberto={modalNovidadesAberto}
         onFechar={fecharNovidades}
+        onVerTutorial={() => {
+          fecharNovidades();
+          abrirTutorial();
+        }}
       />
+
+      {tutorialAberto && (
+        <Suspense fallback={null}>
+          <TutorialFicha comAvaliacao={avaliacaoAberta(dadosCurso.matriz.matriz)} onFechar={fecharTutorial} />
+        </Suspense>
+      )}
 
       {/* Modal de Configurações Centralizadas (TASK-01) */}
       <TelaConfiguracoes

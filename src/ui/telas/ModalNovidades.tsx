@@ -25,7 +25,7 @@ const ICONES: Record<IconeNovidade, (p: { className?: string }) => ReactNode> = 
   arquivo: IconFileText,
 };
 
-export function ModalNovidades(props: { aberto: boolean; onFechar: () => void }) {
+export function ModalNovidades(props: { aberto: boolean; onFechar: () => void; onVerTutorial?: () => void }) {
   const { aberto, onFechar } = props;
 
   useEffect(() => {
@@ -87,6 +87,11 @@ export function ModalNovidades(props: { aberto: boolean; onFechar: () => void })
                       <li key={d}>{d}</li>
                     ))}
                   </ul>
+                )}
+                {item.tutorial && props.onVerTutorial && (
+                  <Botao variante="sutil" onClick={props.onVerTutorial} classe="mt-3 min-h-11">
+                    Ver passo a passo
+                  </Botao>
                 )}
               </section>
             );
