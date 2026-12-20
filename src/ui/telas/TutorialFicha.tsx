@@ -4,10 +4,21 @@
 // Os desenhos repetem as peças do site em HTML, em vez de captura de tela. Assim seguem o tema
 // e não envelhecem como imagem. Nomes e comentários são inventados.
 import { useEffect, useRef, useState, type KeyboardEvent as EventoTeclado, type ReactNode } from "react";
-import { Botao, Chevron } from "../componentes";
+import { Badge, Botao, Chevron } from "../componentes";
 import { focaveis } from "../feedback/abrirFicha";
 import { escDaCamada, useCamadaHistorico } from "../hooks/useCamadaHistorico";
-import { IconSearch, IconStar, IconWarning } from "../icons";
+import {
+  IconBell,
+  IconHelp,
+  IconMenu,
+  IconMoon,
+  IconPlus,
+  IconSearch,
+  IconSettings,
+  IconStar,
+  IconWarning,
+  LogoUTFPR,
+} from "../icons";
 
 interface TelaTutorial {
   id: "capa" | "ficha" | "ler" | "avaliar" | "reportar";
@@ -45,6 +56,85 @@ function Materia() {
   );
 }
 
+const CLASSE_PECA =
+  "w-full rounded-xl border border-zinc-200 bg-white text-left shadow-sm dark:border-zinc-700 dark:bg-zinc-900";
+const CLASSE_ALVO = "outline-3 outline-utfpr-500";
+const CLASSE_CHIP = "flex h-9 items-center gap-2 rounded-lg border border-zinc-200 px-2.5 text-xs dark:border-zinc-700";
+
+/** Cópia do cabeçalho do site (App.tsx), na versão do celular e na do computador. */
+function BarraDoTopo() {
+  return (
+    <div className={`${CLASSE_PECA} flex items-center justify-between gap-2 p-3`}>
+      <div className="flex min-w-0 items-center gap-2">
+        <LogoUTFPR className="h-8 w-8 shrink-0" />
+        <p className="font-display text-base leading-none font-bold tracking-tight whitespace-nowrap text-zinc-950 dark:text-zinc-100">
+          <span className="text-utfpr-600 dark:text-utfpr-500">Oásis</span> UTFPR
+        </p>
+      </div>
+      <div className="flex shrink-0 items-center gap-1 text-zinc-600 sm:hidden dark:text-zinc-300">
+        <span className={`flex h-10 w-10 items-center justify-center rounded-lg text-zinc-950 dark:text-white ${CLASSE_ALVO}`}>
+          <IconSearch className="h-5 w-5" />
+        </span>
+        <span className="flex h-10 w-9 items-center justify-center">
+          <IconBell className="h-5 w-5" />
+        </span>
+        <span className="flex h-10 w-9 items-center justify-center">
+          <IconMenu className="h-5 w-5" />
+        </span>
+      </div>
+      <div className="hidden shrink-0 items-center gap-3 text-zinc-600 sm:flex dark:text-zinc-300">
+        <span className={`${CLASSE_CHIP} text-zinc-950 dark:text-white ${CLASSE_ALVO}`}>
+          <IconSearch className="h-4 w-4" />
+          Buscar
+          <span className="rounded border border-zinc-300 px-1 text-[11px] dark:border-zinc-600">Ctrl K</span>
+        </span>
+        <span className={CLASSE_CHIP}>
+          4º período
+          <IconSettings className="h-4 w-4" />
+        </span>
+        <IconMoon className="h-4 w-4" />
+        <IconBell className="h-4 w-4" />
+        <IconHelp className="h-4 w-4" />
+      </div>
+    </div>
+  );
+}
+
+/** Cópia do cartão aberto de Matérias abertas (PossoCursar.tsx). */
+function CartaoDaMateria() {
+  return (
+    <div className={`${CLASSE_PECA} p-3`}>
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">
+          <span className="mr-1.5 font-mono text-xs font-semibold text-zinc-500 underline decoration-dotted dark:text-zinc-400">
+            ICSF20
+          </span>
+          Estruturas de Dados 1
+        </p>
+        <Chevron aberto classe="text-zinc-500 dark:text-zinc-400" />
+      </div>
+      <div className="mt-2 flex gap-1.5">
+        <Badge tom="acento">obrigatória</Badge>
+        <Badge>2º período</Badge>
+        <Badge>60h</Badge>
+      </div>
+      <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-zinc-200 px-2.5 py-2 dark:border-zinc-700">
+        <p className="min-w-0 truncate text-xs text-zinc-600 dark:text-zinc-300">
+          <span className="mr-1.5 font-mono font-bold text-zinc-900 dark:text-zinc-100">S71</span>
+          Professora Exemplo
+        </p>
+        <span className="flex shrink-0 items-center gap-1 text-xs text-zinc-700 dark:text-zinc-200">
+          <IconPlus className="h-3.5 w-3.5" />
+          adicionar
+        </span>
+      </div>
+      <div className="mt-3 flex justify-end">
+        <BotaoDesenhado alvo>Ver ficha</BotaoDesenhado>
+      </div>
+    </div>
+  );
+}
+
 const TELAS: TelaTutorial[] = [
   {
     id: "capa",
@@ -69,30 +159,15 @@ const TELAS: TelaTutorial[] = [
     titulo: "Abra a ficha da matéria",
     texto: (
       <>
-        Toque no botão Ver ficha ou no nome da matéria. Pela busca, na lupa{" "}
-        <IconSearch aria-hidden="true" className="inline h-5 w-5 align-[-0.2em] text-zinc-950 dark:text-white" /> do topo
-        ou com Ctrl+K, você abre a ficha de qualquer matéria do curso.
+        Procure qualquer matéria do curso pela lupa{" "}
+        <IconSearch aria-hidden="true" className="inline h-5 w-5 align-[-0.2em] text-zinc-950 dark:text-white" /> do topo.
+        Ou abra o cartão da matéria e toque em Ver ficha.
       </>
     ),
     desenho: (
-      <div className={CLASSE_PAPEL}>
-        <div className="mb-4 flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-700">
-          <p className="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">Oásis UTFPR</p>
-          <span className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-950 outline-3 outline-utfpr-500 dark:text-white">
-            <IconSearch className="h-6 w-6" />
-          </span>
-        </div>
-        <Materia />
-        <div className="mt-2 flex gap-1.5">
-          {["obrigatória", "60h"].map((t) => (
-            <span key={t} className="rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-xs text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-              {t}
-            </span>
-          ))}
-        </div>
-        <div className="mt-4 flex justify-end">
-          <BotaoDesenhado alvo>Ver ficha</BotaoDesenhado>
-        </div>
+      <div className="w-full space-y-3">
+        <BarraDoTopo />
+        <CartaoDaMateria />
       </div>
     ),
   },
@@ -270,12 +345,12 @@ export function TutorialFicha(props: { comAvaliacao: boolean; onFechar: () => vo
           andar(passoDoGesto(fim.clientX - toque.current.x, fim.clientY - toque.current.y));
           toque.current = null;
         }}
-        className="flex max-h-[94dvh] w-full touch-pan-y flex-col overflow-y-auto overscroll-contain rounded-t-3xl bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:max-w-lg sm:rounded-2xl sm:border sm:border-zinc-200 dark:bg-zinc-900 dark:sm:border-zinc-700"
+        className="flex max-h-[94dvh] w-full touch-pan-y flex-col overflow-y-auto overscroll-contain rounded-t-3xl bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:max-w-xl sm:rounded-2xl sm:border sm:border-zinc-200 dark:bg-zinc-900 dark:sm:border-zinc-700"
       >
         <div
           aria-hidden="true"
           data-desenho="true"
-          className="relative flex min-h-72 shrink-0 items-center justify-center border-b border-zinc-200 bg-zinc-100 px-6 py-10 dark:border-zinc-800 dark:bg-zinc-950"
+          className="relative flex min-h-72 shrink-0 items-center justify-center border-b border-zinc-200 bg-zinc-100 px-5 pt-10 pb-6 sm:px-6 sm:pb-10 dark:border-zinc-800 dark:bg-zinc-950"
         >
           <span className="absolute top-4 left-5 text-xs text-zinc-600 dark:text-zinc-400">Exemplo</span>
           {tela.desenho}
