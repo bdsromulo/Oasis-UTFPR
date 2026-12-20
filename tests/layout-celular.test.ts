@@ -5,7 +5,7 @@ import { expect, it } from "vitest";
 const ler = (c: string) => readFileSync(new URL(`../src/ui/${c}`, import.meta.url), "utf8");
 
 it("no celular, os botões da turma ficam embaixo do texto", () => {
-  expect(ler("telas/PossoCursar.tsx")).toContain("min-w-0 flex-1 basis-full cursor-pointer items-center gap-3 select-none sm:basis-0");
+  expect(ler("telas/LinhaTurma.tsx")).toContain("min-w-0 flex-1 basis-full cursor-pointer items-center gap-3 select-none sm:basis-0");
 });
 
 it("as opções de layout ficam uma por linha no celular", () => {
