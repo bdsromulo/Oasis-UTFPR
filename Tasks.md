@@ -183,6 +183,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Conferido em 19/12/2026.** Toque emulado em 390px em Matérias abertas, na Minha grade e na prévia expandida, com ICSE20 S01, EST70A e GEE74F S73. A dica abre, fecha ao tocar fora, não marca a turma e não sai da tela. Mouse e teclado conferidos em Matérias abertas. Testes em `tests/origem-classificacao.test.ts`.
   - **Pendência.** Conferir num celular físico. O modal da grade projetada do Simulador e a etiqueta "Online" do layout Grade na Hora (TASK-95) ainda não mostram a origem.
 
+- **TASK-100 — Tutorial da ficha e das avaliações:**
+  - **Registrado em 20/12/2026.** O dono achou que a volta das avaliações merecia um pop-up próprio, com setas e telas curtas, porque pouca gente lê as Novidades. Ele aprovou a proposta de cinco telas no mesmo dia.
+  - **Entregue (branch `task-100-tutorial-da-ficha`).** `src/ui/telas/TutorialFicha.tsx` abre uma vez, no lugar das Novidades, que ficam só com o ponto no sino. Anda pelas setas da tela e do teclado e pelo gesto de deslizar. Dá para rever pelas Novidades, por Como usar e pelo Ctrl+K. Os desenhos são feitos em HTML e seguem o tema. Curso sem avaliação aberta vê só a ficha e o reporte.
+  - **Conferido (20/12/2026).** 360, 390 e 1366 px, nos dois temas, no Edge com toque simulado. Falta num celular real.
+  - **Pendência.** Promover à produção junto da abertura da avaliação (TASK-65).
+
 - **TASK-99 — Mostrar matérias já cursadas em Matérias abertas:**
   - **Pedido do dono (20/12/2026).** A lista escondia a matéria já cursada ou convalidada e não havia como exibi-la. Sem isso, também era difícil chegar na ficha para avaliar o professor.
   - **O que mudou (branch `task-99-mostrar-cursadas`).** O filtro ganhou "Mostrar já cursadas ou convalidadas", desligado por padrão e só para quem tem histórico. As matérias entram com a etiqueta "já cursada", ou "contada como aprovada" quando estão em curso e o aluno as presumiu. Eletiva cursada fora da matriz também entra. A caixa "Com turma aberta" continua valendo para elas.
