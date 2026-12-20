@@ -28,28 +28,28 @@ resultado. Nada é salvo.
 
 ### 1. Regra
 
-- [ ] `tests/fase-da-turma.test.ts` com os casos de referência do desenho, sobre as matrizes reais.
-- [ ] `src/domain/motor/faseDaTurma.ts`
+- [x] `tests/fase-da-turma.test.ts` com os casos de referência do desenho, sobre as matrizes reais.
+- [x] `src/domain/motor/faseDaTurma.ts`
   - `faseDoCodigo(matriz: Matriz, codigo: string): FaseDaTurma` com `"matricula" | "inclusao"`
   - `soNaInclusao(item: { disciplina; turma }, matriz?: Matriz | null): boolean`
   - `resumoDeFase(itens: ItemGrade[], matriz?): { matricula: number; inclusao: number; cargaSemInclusao: number }`
   - `explicacaoInclusao(codigo: string, matriz: Matriz): string`
-- [ ] `buscarOfertaParaPlanejamento` prefere o código de matrícula quando há mais de um com turma.
-- [ ] `relatorioTexto(itens, matriz?)` separa as turmas de inclusão no texto copiado.
+- [x] `buscarOfertaParaPlanejamento` prefere o código de matrícula quando há mais de um com turma.
+- [x] `relatorioTexto(itens, matriz?)` separa as turmas de inclusão no texto copiado.
 
 ### 2. Lista
 
-- [ ] `EtiquetaSoInclusao` em `componentes.tsx`, sobre `EtiquetaComOrigem`.
-- [ ] `PossoCursar.tsx` com etiqueta no cabeçalho e explicação na área aberta.
-- [ ] `LayoutGNH.tsx` com a etiqueta no cabeçalho do cartão.
+- [x] `EtiquetaSoInclusao` em `componentes.tsx`, sobre `EtiquetaComOrigem`.
+- [x] `PossoCursar.tsx` com etiqueta no cabeçalho e explicação na área aberta.
+- [x] `LayoutGNH.tsx` com a etiqueta no cabeçalho do cartão.
 
 ### 3. Grade
 
-- [ ] Classe `hachura-inclusao` em `src/index.css`.
-- [ ] `MiniGrade.tsx` na casa, na prévia sob o mouse, na lista, na contagem e na grade ampliada.
-- [ ] `Grade.tsx` na célula, na legenda que sai na imagem, no cartão e no resumo.
+- [x] Classe `hachura-inclusao` em `src/index.css`.
+- [x] `MiniGrade.tsx` na casa, na prévia sob o mouse, na lista, na contagem e na grade ampliada.
+- [x] `Grade.tsx` na célula, na legenda que sai na imagem, no cartão e no resumo.
 
 ### 4. Fechamento
 
-- [ ] Corrigir a seção 10.3 da revisão, o item A1 das perguntas, o guia de interface e o `Tasks.md`.
-- [ ] `npm test -- --run`, `npm run build` e conferência nos dois temas, em 1366px e 390px.
+- [x] Corrigir a seção 10.3 da revisão, o item A1 das perguntas, o guia de interface e o `Tasks.md`.
+- [x] `npm test -- --run`, `npm run build` e conferência nos dois temas, em 1366px e 390px.

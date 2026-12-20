@@ -30,5 +30,5 @@ Ficam anotadas para uma conversa futura, se surgir a ocasião.
 
 | Achado | Curso | Por que pode valer perguntar um dia |
 |---|---|---|
-| A1. EST70B (30h, assíncrona) declarada como equivalente de EST70C (60h) | BSI 981 | o app segue a matriz e aceita a EST70B. A dúvida é só se a carga declarada está certa |
+| A1. EST70B (30h, assíncrona) tratada como equivalente de EST70C (60h) | BSI 981 | a equivalência é da nossa curadoria, o PDF da 981 só declara EST70A (corrigido em 20/12/2026). O app marca a EST70B como só na inclusão e a conta como EST70C. A dúvida é se ela convalida mesmo, tendo metade da carga |
 | A2. Trilha de Linguagens de Programação (ICSL40 e ICSL41) sem turma em três semestres | BSI 981 e Eng Comp 962 | afeta quem planeja essa trilha, mas é questão de oferta e não de equivalência |
