@@ -969,7 +969,8 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Sintoma.** No teste do beta em 20/12/2026, o dono enviou `=100000*100000` e a planilha mostrou `10000000000`. Qualquer pessoa poderia mandar uma fórmula para a planilha.
   - **Causa.** O formato texto da célula não impede que o `setValues` do Apps Script calcule a fórmula.
   - **Correção (20/12/2026, branch `bug-13-formula-na-planilha`).** `celulaDeTexto` (`tools/apps-script/nucleo.js`) põe um apóstrofo antes de todo texto gravado, e a planilha não o mostra. Vale para todos os campos, porque o envio pode ser forjado fora do site. Testes em `tests/apps-script-formula.test.ts`, com a planilha simulada.
-  - **Pendência.** Colar `nucleo.js` e `receptor.js` no Apps Script, publicar uma nova versão e repetir o envio de `=100000*100000`. O teste simulado não prova o comportamento da planilha real. Precisa estar valendo antes de o formulário ir à produção.
+  - **Conferido na planilha real (20/12/2026).** O dono colou os dois arquivos, publicou a nova versão e repetiu o envio. O comentário chegou como texto.
+  - **Pendência.** Integrar a branch à `main` do sandbox. O código que roda no Apps Script já é o corrigido.
 
 - **BUG-01 — PDF de histórico sem texto era recusado sem explicação:**
   - **Sintoma.** O app dizia que não reconheceu o histórico e que o nome do aluno não foi encontrado.
