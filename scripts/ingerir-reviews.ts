@@ -1,4 +1,4 @@
-// Ingestão semanal das avaliações da comunidade (Estrategia.md §6.6).
+// Ingestão diária das avaliações da comunidade (Estrategia.md §6.6).
 //
 // Lê o CSV da aba `Homologado` — que já contém SÓ linhas aprovadas e SÓ colunas
 // públicas —, valida cada linha contra a matriz, a oferta e o vocabulário, e

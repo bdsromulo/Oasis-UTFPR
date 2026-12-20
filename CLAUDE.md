@@ -59,7 +59,7 @@ cada uma pode escrever e quais marcos só o dono aprova.
 - `tools/parse_gnh.py` / `tools/parse_gnh_html.py` → leitor secundário (backup do
   Grade na Hora).
 - `scripts/ingerir-reviews.ts` → `data/reviews.json`, avaliações da comunidade
-  (Estrategia.md §6). Roda semanal via `.github/workflows/ingerir-reviews.yml`, só
+  (Estrategia.md §6). Roda às 10h e às 22h via `.github/workflows/ingerir-reviews.yml`, só
   no repositório de produção — nunca editar `data/reviews.json` à mão.
 
 Toda importação exige suíte de validação com 0 erros. Os parsers leem por posição

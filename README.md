@@ -75,7 +75,7 @@ Camada de dados (M1) pronta:
 | `data/eng-mecatronica/turmas/*.json` | Ofertas de Mecatrônica de 2025.2, 2026.1 e 2026.2, compartilhadas pelas duas matrizes | Turmas Abertas e backups do Grade na Hora |
 | `data/design/matriz-976.json` | Matriz de Design, com Optativas Gerais e de Projeto e extensão feita em atividades | Consulta Curso e Matriz Curricular (Portal do Aluno) |
 | `data/design/turmas/*.json` | Ofertas de Design de 2026.1 e 2026.2 | Turmas Abertas e Grade na Hora |
-| `data/reviews.json` | Avaliações de disciplinas e professores da comunidade, únicas e globais entre cursos | Google Forms → ingestão semanal (`scripts/ingerir-reviews.ts`) |
+| `data/reviews.json` | Avaliações de disciplinas e professores da comunidade, únicas e globais entre cursos | Google Forms → ingestão diária (`scripts/ingerir-reviews.ts`) |
 
 ## Pipeline de dados (1× por semestre)
 
