@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Badge, Botao, Card } from "../componentes";
+import { Badge, Botao, Card, LinkPrivacidade } from "../componentes";
 import { MenuSecoes, type ItemSecao } from "./NavegacaoSecoes";
 import { BotaoFaleConosco, EMAIL_CONTATO } from "./Contato";
 import {
@@ -403,6 +403,9 @@ export function TelaSobre(props: { onAbrirGestaoInformacao: () => void }) {
                 entrada foi com histórico ou no Modo Livre, sem cookies e
                 sem identificar quem acessou. O histórico, as notas e as grades não fazem parte
                 dessa contagem.
+              </p>
+              <p>
+                <LinkPrivacidade classe="inline-flex min-h-11 items-center" />
               </p>
             </div>
           </div>

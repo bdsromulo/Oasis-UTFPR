@@ -35,7 +35,7 @@ import { TelaCheckin, type DadosCheckin } from "./telas/Checkin";
 import { TelaConfiguracoes, type Preferencias } from "./telas/Configuracoes";
 import { MiniGrade, type PreviewTurma } from "./MiniGrade";
 import { ModalGradeMagica } from "./telas/ModalGradeMagica";
-import { AbasSegmentadas, Botao, BotaoIconeComDica, CarregadorPontos, Chevron } from "./componentes";
+import { AbasSegmentadas, Botao, BotaoIconeComDica, CarregadorPontos, Chevron, LinkPrivacidade } from "./componentes";
 import { SidebarNavegacao, type AbaPrincipal } from "./SidebarNavegacao";
 /**
  * O Simulador de Formatura entra sob demanda. Ele carrega a tela, os controles
@@ -1939,6 +1939,9 @@ function Aplicacao() {
 
       <footer className="mt-20 border-t border-zinc-200/80 pt-6 pb-24 text-center text-xs text-zinc-400 dark:border-zinc-800/80 dark:text-zinc-500">
         Projeto acadêmico independente, feito por e para estudantes da UTFPR. Não é um site oficial, então confira seus dados no Portal do Aluno.
+        <div className="mt-1">
+          <LinkPrivacidade classe="inline-flex min-h-11 items-center px-2 text-zinc-600 dark:text-zinc-300" />
+        </div>
       </footer>
 
       {/* contato sempre à mão, em qualquer tela da plataforma */}

@@ -28,7 +28,7 @@ import {
   type Estrelas,
   type SistemaAvaliativo,
 } from "../../domain/reviews/tipos";
-import { Botao, BotaoIconeComDica, CarregadorPontos, Chevron } from "../componentes";
+import { Botao, BotaoIconeComDica, CarregadorPontos, Chevron, LinkPrivacidade } from "../componentes";
 import { IconWarning, IconX } from "../icons";
 import { EMAIL_CONTATO, LINK_MAILTO } from "../telas/Contato";
 import { nomeLegivel } from "../textos";
@@ -553,6 +553,7 @@ export default function FormularioReview(props: PropsFormularioReview) {
             nunca é publicado, e o Oásis não vê sua senha.
           </p>
           <BotaoGoogle onEntrar={aoEntrar} />
+          <LinkPrivacidade classe="inline-flex min-h-11 items-center" />
         </div>
       ) : opcoes ? (
         <CamposReview
