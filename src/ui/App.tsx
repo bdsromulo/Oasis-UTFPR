@@ -56,6 +56,7 @@ const carregarFicha = () => import("./feedback/FichaMateria");
 import { FichaSobDemanda, ProvedorFicha } from "./feedback/abrirFicha";
 import { montarContextoReporte, type ContextoReporte, type TelaOrigem } from "../domain/feedback/contexto";
 import { telaDoReporte } from "./feedback/abrirReporte";
+import { apagarRascunhos } from "../domain/feedback/rascunho";
 import { TelaAmigosMatch } from "./telas/TelaAmigosMatch";
 import { TelaGestaoInformacao } from "./telas/TelaGestaoInformacao";
 import { TelaFluxograma } from "./telas/TelaFluxograma";
@@ -945,6 +946,7 @@ function Aplicacao() {
   }
 
   function handleLimparDados() {
+    apagarRascunhos();
     localStorage.clear();
     sessionStorage.removeItem(CHAVE_PERFIL);
     setPerfil(null);
@@ -966,6 +968,7 @@ function Aplicacao() {
   }
 
   function handleTrocarUsuario() {
+    apagarRascunhos();
     localStorage.removeItem(CHAVE_PERFIL);
     sessionStorage.removeItem(CHAVE_PERFIL);
     localStorage.removeItem(CHAVE_CHECKIN);

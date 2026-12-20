@@ -20,7 +20,6 @@ Branch `task-65-formulario-nativo`. Plano em `docs/superpowers/plans/2026-12-17-
 - `FormularioReporte.tsx`. O `setAnexos` pode passar de 3 com o Desfazer. A validação mostra o erro.
 - `ModalGradeProjetada.tsx`, `MenuMobile.tsx`, `ModalNovidades.tsx` e `ModalComoGerarHistorico.tsx` tratam o Esc sem conferir se a camada está no topo. Se a ficha abrir por cima deles pelo Ctrl+K, o Esc fecha as duas. Usar `escDaCamada` de `useCamadaHistorico.ts`.
 - Com a ficha aberta pelo Ctrl+K, o foco volta para o campo do menu, que já saiu da tela, e cai no body ao fechar.
-- Ctrl+K com o formulário da ficha aberto troca a matéria e perde o texto digitado sem aviso.
 - `min-h-11` sem prefixo em `LayoutGNH`, `PossoCursar` e `Grade` aumenta a altura também no computador.
 - `-my-3 py-3` no nome que virou botão no Catálogo pode sobrepor as linhas vizinhas.
 - O formulário recebe `gerarSavefile` com identidade nova a cada render do App.
@@ -46,5 +45,5 @@ Branch `task-65-formulario-nativo`. Plano em `docs/superpowers/plans/2026-12-17-
 
 ## Decisões do dono, sem mudança
 
-- Fechar o reporte geral descarta o texto.
+- Mudou em 20/12/2026. Fechar o formulário guarda o rascunho, um por matéria e um do reporte geral, até o envio.
 - Resolvido em 19/12/2026. "Recebido" continuava na tela ao reabrir o formulário. Agora o painel fecha e a confirmação vem num toast.
