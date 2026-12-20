@@ -218,10 +218,15 @@ function CardDisciplinaPossoCursar({
           <Badge tom={e.categoria === "obrigatória" ? "acento" : "neutro"}>
             {e.categoria}
           </Badge>
-          <Badge>{e.disciplina.periodo}º período</Badge>
+          {e.disciplina.periodo > 0 && <Badge>{e.disciplina.periodo}º período</Badge>}
           <Badge>{e.disciplina.horas.total}h</Badge>
           {creditaExtensao(matriz, e.disciplina) && (
             <Badge>extensionista</Badge>
+          )}
+          {e.conclusao && (
+            <Badge tom="ok" icon={<IconCheck className="h-3 w-3" />}>
+              {e.conclusao === "presumida" ? "contada como aprovada" : "já cursada"}
+            </Badge>
           )}
           {e.jaMatriculada && (
             <Badge tom="acento" icon={<IconCheck className="h-3 w-3" />}>
@@ -449,6 +454,7 @@ export function TelaPossoCursar(props: {
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [soOfertadas, setSoOfertadas] = useState(true);
   const [soLiberadas, setSoLiberadas] = useState(true);
+  const [mostrarConcluidas, setMostrarConcluidas] = useState(false);
   const [grupo, setGrupo] = useState<Grupo>("todas");
   const [trilha, setTrilha] = useState<string>("todas");
   // Turno e janela de aulas (TASK-49), as mesmas travas da Sugestão de Grade.
@@ -469,8 +475,8 @@ export function TelaPossoCursar(props: {
   ], [curso]);
 
   const elegiveis = useMemo(
-    () => listarElegiveis(perfil, matriz, oferta),
-    [perfil, matriz, oferta],
+    () => listarElegiveis(perfil, matriz, oferta, { incluirConcluidas: mostrarConcluidas }),
+    [perfil, matriz, oferta, mostrarConcluidas],
   );
 
   const itensSelecao = useMemo(() => itensDaSelecao(oferta, selecao), [oferta, selecao]);
@@ -629,7 +635,7 @@ export function TelaPossoCursar(props: {
             onClick={() => setFiltrosAbertos(!filtrosAbertos)}
             aria-expanded={filtrosAbertos}
             className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-4 text-sm font-medium transition-colors ${
-              filtrosAbertos || grupo !== "todas" || !soOfertadas || !soLiberadas || horarioFiltrado
+              filtrosAbertos || grupo !== "todas" || !soOfertadas || !soLiberadas || (perfil && mostrarConcluidas) || horarioFiltrado
                 ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
                 : "border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
             }`}
@@ -744,6 +750,17 @@ export function TelaPossoCursar(props: {
               />
               <span>Liberadas (pré-requisitos cumpridos)</span>
             </label>
+            {perfil && (
+              <label className="flex cursor-pointer items-center gap-2 text-zinc-700 select-none dark:text-zinc-300">
+                <input
+                  type="checkbox"
+                  checked={mostrarConcluidas}
+                  onChange={(e) => setMostrarConcluidas(e.target.checked)}
+                  className="h-4 w-4 rounded border-zinc-300 accent-utfpr-500 transition-colors dark:border-zinc-700"
+                />
+                <span>Mostrar já cursadas ou convalidadas</span>
+              </label>
+            )}
           </div>
 
           {/* Turnos e janela de aulas, as mesmas travas da Sugestão de Grade.

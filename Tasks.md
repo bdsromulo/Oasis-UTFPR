@@ -183,6 +183,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Conferido em 19/12/2026.** Toque emulado em 390px em Matérias abertas, na Minha grade e na prévia expandida, com ICSE20 S01, EST70A e GEE74F S73. A dica abre, fecha ao tocar fora, não marca a turma e não sai da tela. Mouse e teclado conferidos em Matérias abertas. Testes em `tests/origem-classificacao.test.ts`.
   - **Pendência.** Conferir num celular físico. O modal da grade projetada do Simulador e a etiqueta "Online" do layout Grade na Hora (TASK-95) ainda não mostram a origem.
 
+- **TASK-99 — Mostrar matérias já cursadas em Matérias abertas:**
+  - **Pedido do dono (20/12/2026).** A lista escondia a matéria já cursada ou convalidada e não havia como exibi-la. Sem isso, também era difícil chegar na ficha para avaliar o professor.
+  - **O que mudou (branch `task-99-mostrar-cursadas`).** O filtro ganhou "Mostrar já cursadas ou convalidadas", desligado por padrão e só para quem tem histórico. As matérias entram com a etiqueta "já cursada", ou "contada como aprovada" quando estão em curso e o aluno as presumiu. Eletiva cursada fora da matriz também entra. A caixa "Com turma aberta" continua valendo para elas.
+  - **Motor.** `listarElegiveis` recebe `incluirConcluidas` e marca `conclusao`. A Sugestão de Grade e o layout Grade na Hora não usam a opção. Testes em `tests/mostrar-cursadas.test.ts`.
+  - **Pendência.** Promover à produção.
+
 - **TASK-92 — Medição de telas e cursos no GoatCounter:**
   - **Registrado em 18/12/2026.** O painel do GoatCounter só mostrava o carregamento do site em "/". A troca de tela muda apenas o estado do React e o endereço nunca muda, então não dava para saber quais telas eram abertas nem de quais cursos eram os alunos.
   - **Entregue.** Cada tela vai como caminho virtual (`/checkin`, `/situacao/painel`, `/situacao/catalogo`, `/situacao/trilhas`, `/planejamento/cursar`, `/planejamento/grade`, `/simulador`, `/match`, `/sobre`, `/como-usar`, `/gestao-informacao`). O curso vai como evento `curso/<id>` e a forma de entrada como `entrada/historico` ou `entrada/modo-livre`, uma vez por visita e de novo se mudar. Antes do check-in nada disso é enviado. Configurações, Novidades, Grade mágica e Grade projetada contam como `janela/<nome>` ao abrir. O endereço do navegador continua igual. O texto do Sobre passou a dizer o que é contado. O módulo fica em `src/ui/telemetria.ts`, com testes em `tests/telemetria.test.ts`. Desenho em `docs/superpowers/specs/2026-12-18-medicao-telas-design.md`.
