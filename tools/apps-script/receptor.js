@@ -87,9 +87,9 @@ function receberReporte(corpo) {
     var linha = linhaDoReporte(corpo, links, linkSavefile, agora);
     if (ultima + 1 > aba.getMaxRows()) aba.insertRowsAfter(aba.getMaxRows(), 500);
     var destino = aba.getRange(ultima + 1, 1, 1, COLUNAS_REPORTES.length);
-    // Formato texto evita que um comentário começando com "=" vire fórmula na planilha.
+    // O formato texto sozinho não impede fórmula. Quem impede é o apóstrofo de celulaDeTexto.
     destino.setNumberFormat("@");
-    destino.setValues([linha]);
+    destino.setValues([linha.map(celulaDeTexto)]);
 
     return { ok: true, id: corpo.id };
   } finally {
