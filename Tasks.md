@@ -187,7 +187,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Pedido do dono (20/12/2026).** A lista escondia a matéria já cursada ou convalidada e não havia como exibi-la. Sem isso, também era difícil chegar na ficha para avaliar o professor.
   - **O que mudou (branch `task-99-mostrar-cursadas`).** O filtro ganhou "Mostrar já cursadas ou convalidadas", desligado por padrão e só para quem tem histórico. As matérias entram com a etiqueta "já cursada", ou "contada como aprovada" quando estão em curso e o aluno as presumiu. Eletiva cursada fora da matriz também entra. A caixa "Com turma aberta" continua valendo para elas.
   - **Motor.** `listarElegiveis` recebe `incluirConcluidas` e marca `conclusao`. A Sugestão de Grade e o layout Grade na Hora não usam a opção. Testes em `tests/mostrar-cursadas.test.ts`.
-  - **Pendência.** Promover à produção.
+  - **Promovida à produção em 20/12/2026.**
 
 - **TASK-92 — Medição de telas e cursos no GoatCounter:**
   - **Registrado em 18/12/2026.** O painel do GoatCounter só mostrava o carregamento do site em "/". A troca de tela muda apenas o estado do React e o endereço nunca muda, então não dava para saber quais telas eram abertas nem de quais cursos eram os alunos.
@@ -626,7 +626,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
     - Quando a base não tem a carga, o painel Matérias em curso avisa que a matéria soma 0h.
     - Nas matrizes 962, 968, 973, 976 e 978 a exigência de eletiva é zero, então a matéria aparece como cursada e não muda o progresso.
     - Conferido no navegador com perfil fictício da 981, em 1366px claro e 390px escuro. Dos históricos locais, só um da 844 tem matérias em curso de fora (GEE72D e ICSG10), e as duas cargas foram achadas. As eletivas dele já estavam completas, e o progresso não mudou.
-  - **Falta.** Promover à produção. A segunda etapa foi integrada ao sandbox em 19/12/2026.
+  - **Promovida à produção em 20/12/2026.**
   - **O que a fonte ensinou.** O HTML traz o que o PDF perdia, como o segundo professor e a sala de cada um quando a turma é dividida (ICSX10 S73 e S74 e ELT76F S21 em 2026/2). `validate_turmas_estrutura.py` passou a aceitar duas salas no mesmo horário como aviso quando a turma tem a lista de professores e um professor por sala. Sem a lista, a regra antiga continua, e a saída sobre os 17 JSON versionados ficou idêntica. A própria fonte repete horário às vezes (ELT7DG S01, 3N2 duas vezes) e o leitor preserva. Curso sem turma no semestre vira lista vazia.
   - **Relação.** A base publicada pela Task 6 também alimenta o Tier 3 (TASK-96), a camada sem histórico e sem matriz. O que o Tier 3 vai pedir dela são todos os cursos do câmpus por semestre, com busca por professor, horário, sede e vagas. Os JSON por curso já trazem esses campos por turma (`professores`, `horarios` com sala e sede, `vagas_total`, `vagas_calouros`), e o `indice.json` traz só disciplina, cursos e turmas. Semestres passados continuam vindo do JSON do Grade na Hora.
   - **O que fazer.** Captar a relação de Turmas Abertas de todos os cursos de Curitiba pelo caminho escolhido na TASK-74, com o parser de turmas generalizado e `validate_turmas_estrutura.py` com 0 erros. Ofertas de cursos sem matriz no Oásis entram só como oferta. Absorve a TASK-55 se o crawler for o caminho escolhido.
@@ -952,18 +952,18 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Causa.** `CORES_GRADE` (`src/ui/MiniGrade.tsx`) trocava só o fundo no tema escuro. A paleta da Minha grade já trocava o texto.
   - **Correção (19/12/2026, branch `bug-08-contraste-grade-escura`).** As oito cores ganharam texto claro no tema escuro. O código da turma e a sede perderam a transparência, que baixava o contraste. `tests/contraste-grade.test.ts` mede as duas paletas nos dois temas e reprova abaixo de 4,5.
   - **Conferido.** Grade expandida em 1366px, nos dois temas, com cinco matérias.
-  - **Pendência.** Promover à produção.
+  - **Promovida à produção em 20/12/2026.**
 
 - **BUG-09 — Grade expandida mostrava o semestre errado e chamava matéria de aula:**
   - **Sintoma.** O título dizia "2026-1" para quem planejava 2027.1, porque lia o semestre da oferta usada como base. O rodapé dizia "5 aulas semanais selecionadas" com cinco matérias na grade.
   - **Correção (19/12/2026, branch `bug-09-textos-grade-expandida`).** O título usa o semestre planejado, e o rodapé mostra as duas contagens, como "5 matérias · 18 aulas semanais". Testes em `tests/textos-grade-expandida.test.ts`.
-  - **Pendência.** Promover à produção.
+  - **Promovida à produção em 20/12/2026.**
 
 - **BUG-10 — Nome do curso com prioridade saía cortado na oferta de 2026/2:**
   - **Sintoma.** "Lic Fisica 9" virava "Lic Fisica", "Lic Letras Inglês" virava "Lic Letras" e "Educação Física" virava "Educação". Eram 10 turmas na BSI, 10 em Engenharia de Computação, 10 em Eletrônica e 15 em Mecatrônica. Em MAT7GA S81 da BSI o "9" entrou na sala, e CE-208 virou CE-9208. Achado na TASK-80.
   - **Causa.** O perfil `COLS_ENG_COMP` de `tools/parse_turmas_pdf.py` encerrava a Prioridade em x=360. A última palavra da coluna começa até x≈366, e o horário só começa em x≈389.
   - **Correção (19/12/2026).** A fronteira passou para 378 e as quatro ofertas saíram de novo dos mesmos PDFs de agosto. Só mudaram os nomes, a sala e o campo `_hor_lixo`. Controle e Automação e Design usam outro perfil, que está certo em 360. A regra R11 de `validate_turmas.py` e `tests/prioridade-oferta.test.ts` impedem a volta.
-  - **Pendência.** Promover à produção. Está na `main` do sandbox desde 19/12/2026, no merge `e258f0e`.
+  - **Promovida à produção em 20/12/2026.**
 
 - **BUG-11 — Carga errada em disciplina com aula assíncrona e lacunas no validador da coleta:**
   - **Sintoma.** Disciplina fora da matriz com aula assíncrona saía com carga a menos. ELN8CB aparecia com 45h e vale 60h. Na sugestão de grade, as assíncronas nem entravam na conta.
@@ -971,27 +971,27 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Correção (19/12/2026, branch `bug-carga-e-validador-turmas`).** `corrigirAulas` (`src/domain/motor/aulasOferta.ts`) também corrige quando a turma tem tantos horários quanto a soma publicada. As 46 disciplinas da 978 com assíncrona em 2026/2 fecham com a matriz, e antes eram 10. `cargaPelasAulas` virou a conta única da carga fora da matriz. O `indice.json` dos quatro semestres ganhou `carga_horaria`, pela mesma regra.
   - **Medido na base do câmpus.** A regra acerta 161 de 168 disciplinas com carga conhecida, e a antiga acertava 27. Erram GEE73F nos quatro semestres, GEE74F em 2025/1 e ELT75E em 2025/2 e 2026/1. No app a carga dessas vem da matriz. `carga_horaria` fica nula em 11 a 13 disciplinas por semestre, que vêm sem aulas no cabeçalho.
   - **Validador.** Linha com classe desconhecida agora é erro de leitura, e a cobertura conta a linha de turma sem depender da classe. Página com nome de curso diferente do combo bloqueia a rodada. As divergências entre cursos aparecem no resumo da publicação. As quatro rodadas foram refeitas com 0 erros e saíram iguais ao publicado, fora o campo novo.
-  - **Pendência.** Promover à produção. Está na `main` do sandbox desde 19/12/2026.
+  - **Promovida à produção em 20/12/2026.**
 
 - **BUG-14 — Login do Google e cartões quebrados no celular:**
   - **Sintoma.** No teste do beta em 20/12/2026, o dono recebeu o erro 400 do Google ao entrar pelo Chrome do iPhone. Os botões da turma cobriam o texto em Matérias abertas, e a etiqueta "Ativo" saía do cartão em Configurações.
   - **Causa.** O Google não aceita o login em janela no iPhone e exige redirecionamento (https://developers.google.com/identity/siwg/supported-browsers). O erro não foi reproduzido fora do iPhone. Nos cartões, o texto encolhia até zero e os botões nunca iam para a linha de baixo.
   - **Correção (20/12/2026, branch `bug-14-login-e-layout-no-celular`).** O login abre a página do Google na mesma aba e volta para a avaliação (`src/domain/feedback/retornoLogin.ts`), em todos os aparelhos. A escolha de conta pede só contas institucionais. O site não carrega mais nenhum script do Google. O receptor não muda. Os cartões quebram a linha nos dois layouts.
-  - **Pendência.** O dono cadastra os endereços de volta no Google Cloud, em URIs de redirecionamento autorizados, e repete o login no iPhone.
+  - **Conferido (20/12/2026).** Endereços de volta cadastrados, e o login funcionou no iPhone do dono. Promovida à produção no mesmo dia. A avaliação segue aberta só no sandbox.
 
 - **BUG-13 — Comentário com fórmula era calculado na planilha de reportes:**
   - **Sintoma.** No teste do beta em 20/12/2026, o dono enviou `=100000*100000` e a planilha mostrou `10000000000`. Qualquer pessoa poderia mandar uma fórmula para a planilha.
   - **Causa.** O formato texto da célula não impede que o `setValues` do Apps Script calcule a fórmula.
   - **Correção (20/12/2026, branch `bug-13-formula-na-planilha`).** `celulaDeTexto` (`tools/apps-script/nucleo.js`) põe um apóstrofo antes de todo texto gravado, e a planilha não o mostra. Vale para todos os campos, porque o envio pode ser forjado fora do site. Testes em `tests/apps-script-formula.test.ts`, com a planilha simulada.
   - **Conferido na planilha real (20/12/2026).** O dono colou os dois arquivos, publicou a nova versão e repetiu o envio. O comentário chegou como texto.
-  - **Pendência.** Integrar a branch à `main` do sandbox. O código que roda no Apps Script já é o corrigido.
+  - **Promovida à produção em 20/12/2026.**
 
 - **BUG-01 — PDF de histórico sem texto era recusado sem explicação:**
   - **Sintoma.** O app dizia que não reconheceu o histórico e que o nome do aluno não foi encontrado.
   - **Causa.** O Microsoft Print to PDF grava a página como desenho, sem camada de texto. O `pdf.js` e o `pdfminer.six` devolvem zero caracteres no espécime da 978. Ler esse arquivo exigiria OCR, que não cabe no site estático.
   - **Correção (19/12/2026, branch `bug-12-leitura-pdf-espacado`).** `motivoDaRecusa` (`src/domain/historico/recusa.ts`) reconhece o PDF sem texto, explica o motivo e orienta a usar Salvar como PDF. A varredura do acervo passou a esperar essa recusa.
   - **Não confirmado.** Três relatos antigos, de PDFs gerados no Opera, no Edge e no Chrome do Windows, não têm arquivo guardado. Podem ter sido este caso ou o BUG-02.
-  - **Pendência.** Promover à produção. Está na `main` do sandbox desde 19/12/2026.
+  - **Promovida à produção em 20/12/2026.**
 
 - **BUG-02 — Histórico com as letras espaçadas não era lido:**
   - **Sintoma.** Um histórico da 962 salvo pelo Chrome no Windows era recusado, porque nenhuma disciplina cursada era encontrada.
@@ -1001,7 +1001,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Medido no acervo.** Dos 20 históricos, 18 saíram idênticos, no texto e no perfil. O da 962 passou a trazer as 10 cursadas, com 330h aprovadas, igual ao Quadro Resumo. No da 973 só mudou o conjunto 1135.
   - **Testes.** `tests/pdf-historico.test.ts` monta PDFs sintéticos e roda no CI. Com o acervo, as quatro falhas antigas acabaram. A da 973 era do teste, que cobrava em optativas as horas de um conjunto extensionista de 0h.
   - **Conferido no navegador.** Importação dos dois espécimes no build (1366px claro e 390px escuro) e no servidor de dev.
-  - **Pendência.** Promover à produção. Está na `main` do sandbox desde 19/12/2026.
+  - **Promovida à produção em 20/12/2026.**
 
 ### Em Andamento
 *(nenhuma no momento)*
