@@ -4,7 +4,8 @@
 // é o script que recebe a review. Nada daqui vale como prova de identidade.
 
 /** Identificador de cliente criado pelo dono no Google Cloud (passo D1). É público. */
-export const ID_CLIENTE_GOOGLE = "";
+export const ID_CLIENTE_GOOGLE =
+  "828400947701-kbi3jndgffnovvqrrqpi8aoe1nsik44c.apps.googleusercontent.com";
 
 export interface CargaDoToken {
   email?: string;
