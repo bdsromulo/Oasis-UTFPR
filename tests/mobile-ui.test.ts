@@ -13,7 +13,7 @@ describe("contratos da interface móvel", () => {
 
     expect(main).not.toContain("pdfjs-dist");
     expect(app).toContain('await import("../domain/historico/extrair-pdf-browser")');
-    expect(adaptador).toContain('pdf.worker.min.mjs?url');
+    expect(adaptador).toContain('virtual:worker-pdf');
   });
 
   it("protege as barras e gavetas fixas da área segura do aparelho", () => {

@@ -3,6 +3,9 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { createHash } from "node:crypto";
 import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { ajustarToleranciaDeEspaco } from "./scripts/worker-pdf";
 
 // Hash curto do commit, mostrado no reporte para o dono saber qual versão do site
 // gerou o problema. Sem git (ou fora de repositório) cai em "dev".
@@ -137,9 +140,46 @@ function beta(): Plugin {
   };
 }
 
+/**
+ * Serve o worker do pdf.js com a tolerância de espaço ajustada (scripts/worker-pdf.ts).
+ *
+ * `virtual:worker-pdf` exporta o endereço do arquivo. No build ele vira um asset
+ * com hash, e no servidor de dev sai de um caminho fixo. Se uma atualização do
+ * pdf.js mudar o trecho ajustado, o build falha.
+ */
+function workerPdf(): Plugin {
+  const ID = "virtual:worker-pdf";
+  const CAMINHO_DEV = "@worker-pdf.mjs";
+  const codigo = () =>
+    ajustarToleranciaDeEspaco(
+      readFileSync(fileURLToPath(new URL("node_modules/pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url)), "utf8"),
+    );
+  let emBuild = false;
+  return {
+    name: "oasis-worker-pdf",
+    configResolved(config) {
+      emBuild = config.command === "build";
+    },
+    resolveId: (id) => (id === ID ? `\0${ID}` : null),
+    load(id) {
+      if (id !== `\0${ID}`) return null;
+      if (!emBuild) return `export default ${JSON.stringify(BASE + CAMINHO_DEV)};`;
+      const ref = this.emitFile({ type: "asset", name: "pdf.worker.min.mjs", source: codigo() });
+      return `export default import.meta.ROLLUP_FILE_URL_${ref};`;
+    },
+    configureServer(servidor) {
+      servidor.middlewares.use((req, res, next) => {
+        if (!req.url?.split("?")[0].endsWith(`/${CAMINHO_DEV}`)) return next();
+        res.setHeader("Content-Type", "text/javascript");
+        res.end(codigo());
+      });
+    },
+  };
+}
+
 export default defineConfig({
   base: BASE,
-  plugins: [react(), tailwindcss(), metadadosPublicos(), csp(), beta()],
+  plugins: [react(), tailwindcss(), metadadosPublicos(), csp(), beta(), workerPdf()],
   // A interface precisa saber que está no beta para exibir o aviso de ambiente.
   // Constante trocada no build, e não variável de runtime: na produção o valor
   // vira `false` literal e o bloco inteiro sai do bundle.
@@ -152,8 +192,10 @@ export default defineConfig({
     include: ["tests/**/*.test.ts"],
     // ofertas de turma são carregadas sob demanda no site; nos testes, antes de tudo
     setupFiles: ["tests/setup-ofertas.ts"],
-    // em Node, o pdf.js precisa do build legacy (fake worker)
-    alias: { "pdfjs-dist": "pdfjs-dist/legacy/build/pdf.mjs" },
+    // em Node, o pdf.js precisa do build legacy (fake worker), com o worker ajustado
+    alias: [
+      { find: /^pdfjs-dist$/, replacement: fileURLToPath(new URL("tests/pdfjs-node.ts", import.meta.url)) },
+    ],
     // As suítes de histórico real abrem PDFs de centenas de páginas pelo pdf.js.
     // Isoladas levam ~2s, mas com a suíte inteira rodando em paralelo passavam
     // dos 5s padrão e falhavam por tempo — vermelho intermitente que não é

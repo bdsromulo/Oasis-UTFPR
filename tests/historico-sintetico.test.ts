@@ -270,3 +270,21 @@ describe("observação de consignação da disciplina vizinha", () => {
     expect(situacao("ICSB30")).toBe("consignado");
   });
 });
+
+describe("conjunto optativo sem nome na linha", () => {
+  // Na 973 o nome da subárea ("Ciências Humanas") sai na linha de cima.
+  it("lê as horas nas colunas certas", () => {
+    const perfil = parseHistorico([
+      "Resumo Optativas (Carga horária total)",
+      "1222 Ciclo De Humanidades 4 5 2 30 0 30 0",
+      "Ciências Humanas",
+      "1135 4 5 2 30 0 30 0",
+      "1136 (*) 4 5 2 60 15 Faltantes",
+    ]);
+    expect(perfil.resumoConjuntos).toEqual([
+      { conjunto: "1222", nome: "Ciclo De Humanidades", chObrigatoria: 30, chCursadaAprovada: 0, chFaltante: 30, chValidada: 0 },
+      { conjunto: "1135", nome: "", chObrigatoria: 30, chCursadaAprovada: 0, chFaltante: 30, chValidada: 0 },
+      { conjunto: "1136", nome: "", chObrigatoria: 60, chCursadaAprovada: 15, chFaltante: "faltantes", chValidada: 0 },
+    ]);
+  });
+});
