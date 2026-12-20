@@ -22,7 +22,7 @@
 - [x] **3. Login reaproveitável.** Componente do botão do Google a partir de `TesteLogin.tsx`, sem a moldura branca do tema escuro. A tela de teste sai do código.
 - [x] **4. Formulário da avaliação.** `src/ui/feedback/FormularioReview.tsx`, com professor do histórico ou do roster, "Não está na lista", quatro notas, "Mais detalhes" fechado, "Assinar como" vazio com "Usar nome do histórico" e consentimento. Rascunho pelo mesmo mecanismo do reporte, com chave própria.
 - [x] **5. Ficha da matéria.** Botão "Avaliar professor" só para quem concluiu a matéria, resumo por turma e lista por professor.
-- [ ] **6. Política de privacidade.** Página pública do site, exigida pelo Google para abrir o login a todos. O texto precisa da aprovação do dono.
+- [ ] **6. Política de privacidade (rascunho em `docs/politica-de-privacidade-rascunho.md`).** Página pública do site, exigida pelo Google para abrir o login a todos. O texto precisa da aprovação do dono.
 - [ ] **7. Publicação.** Passos do dono, na ordem.
   1. Colar `nucleo.js`, `receptor.js` e `avaliacao.js` no Apps Script, rodar `configurar()` de novo, autorizar o acesso novo e publicar "Nova versão".
   2. Enviar uma avaliação de teste no beta e conferir a planilha.
