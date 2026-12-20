@@ -53,6 +53,7 @@ const TelaSimuladorFormatura = lazy(() =>
  * a cada renderização.
  */
 const carregarFicha = () => import("./feedback/FichaMateria");
+import type { RetornoLogin } from "../domain/feedback/retornoLogin";
 import { FichaSobDemanda, ProvedorFicha } from "./feedback/abrirFicha";
 import { montarContextoReporte, type ContextoReporte, type TelaOrigem } from "../domain/feedback/contexto";
 import { telaDoReporte } from "./feedback/abrirReporte";
@@ -232,7 +233,7 @@ function lerPerfil(): PerfilAluno | null {
   }
 }
 
-function Aplicacao() {
+function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const toasts = useToasts();
   const [perfil, setPerfil] = useState<PerfilAluno | null>(lerPerfil);
   const [checkinConcluido, setCheckinConcluido] = useState<boolean>(
@@ -618,7 +619,16 @@ function Aplicacao() {
   const [modalGradeMagica, setModalGradeMagica] = useState(false);
 
   // Ficha da matéria (TASK-65). As camadas do voltar do Android ficam dentro dela.
-  const [fichaAberta, setFichaAberta] = useState<{ codigo: string; origem: TelaOrigem } | null>(null);
+  // Na volta do login do Google, reabre a avaliação de onde o aluno saiu.
+  const [fichaAberta, setFichaAberta] = useState<{
+    codigo: string;
+    origem: TelaOrigem;
+    retornoLogin?: RetornoLogin["resultado"];
+  } | null>(() =>
+    retornoLogin && perfil
+      ? { codigo: retornoLogin.codigo, origem: "outra", retornoLogin: retornoLogin.resultado }
+      : null,
+  );
   const abrirFicha = useCallback(
     (codigo: string, origem: TelaOrigem) => setFichaAberta({ codigo, origem }),
     [],
@@ -1838,7 +1848,7 @@ function Aplicacao() {
       {barraGradeMobileVisivel && (
         <>
           <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-3 right-3 z-40 lg:hidden">
-            <div className="flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-zinc-900/90 p-3.5 px-5 shadow-2xl dark:border-zinc-700 dark:bg-zinc-950/90 text-white">
+            <div className="flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-zinc-900 p-3.5 px-5 shadow-2xl dark:border-zinc-700 dark:bg-zinc-950 text-white">
               <div className="flex flex-col min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="font-display text-sm font-bold">Grade {gradeAtiva}</span>
@@ -1982,6 +1992,7 @@ function Aplicacao() {
           gerarSavefile={montarSavefileAtual}
           identidade={identidadeReporte}
           cursadas={perfil?.cursadas ?? null}
+          retornoLogin={fichaAberta.retornoLogin ?? null}
           onFechar={fecharFicha}
         />
       )}
@@ -1999,10 +2010,10 @@ function Aplicacao() {
  * choque de turma nasce no Planejamento, mas os avisos da projeção nascem no
  * Simulador, e ambos publicam na mesma pilha.
  */
-export function App() {
+export function App(props: { retornoLogin?: RetornoLogin | null }) {
   return (
     <ProvedorToasts>
-      <Aplicacao />
+      <Aplicacao retornoLogin={props.retornoLogin ?? null} />
     </ProvedorToasts>
   );
 }

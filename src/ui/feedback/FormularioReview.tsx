@@ -1,6 +1,6 @@
 // Avaliação de professor (TASK-65, desenho §7). Abre por cima da ficha da matéria, no mesmo
 // contêiner do reporte. O login vem antes dos campos.
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { CURSOS, carregarTodasOfertas } from "../../domain/dadosCurso";
 import { ambienteAtual, receptorConfigurado } from "../../domain/feedback/envio";
 import {
@@ -10,6 +10,7 @@ import {
   type RespostaReview,
 } from "../../domain/feedback/envioReview";
 import { contaAtual, esquecerConta, type ContaGoogle } from "../../domain/feedback/login";
+import type { RetornoLogin } from "../../domain/feedback/retornoLogin";
 import {
   apagarRascunhoReview,
   chaveDaReview,
@@ -482,6 +483,7 @@ export function CamposReview(props: PropsCamposReview) {
 }
 
 export interface PropsFormularioReview {
+  retornoLogin: RetornoLogin["resultado"] | null;
   alvo: AlvoAvaliacao;
   matriz: number;
   /** Nome do histórico, que traz o nome social de quem tem um. */
@@ -508,11 +510,6 @@ export default function FormularioReview(props: PropsFormularioReview) {
       ativo = false;
     };
   }, [tentativa]);
-
-  const aoEntrar = useCallback(() => {
-    setVenceu(false);
-    setConta(contaAtual());
-  }, []);
 
   function aoVencer() {
     esquecerConta();
@@ -552,7 +549,7 @@ export default function FormularioReview(props: PropsFormularioReview) {
             O login só confirma que você é da universidade. Seu <span className="whitespace-nowrap">e-mail</span>{" "}
             nunca é publicado, e o Oásis não vê sua senha.
           </p>
-          <BotaoGoogle onEntrar={aoEntrar} />
+          <BotaoGoogle codigo={props.alvo.codigo} retorno={venceu ? null : props.retornoLogin} />
           <LinkPrivacidade classe="inline-flex min-h-11 items-center" />
         </div>
       ) : opcoes ? (

@@ -126,7 +126,7 @@ export function TelaConfiguracoes(props: {
             <p className="text-xs text-zinc-500 dark:text-zinc-400 -mt-1 leading-relaxed">
               Escolha como deseja visualizar a lista de ofertas na aba <strong>Matérias Abertas</strong> no Planejamento de Matrícula:
             </p>
-            <div className="grid grid-cols-2 gap-3 pt-1">
+            <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
               {[
                 {
                   id: "oasis" as const,
@@ -150,7 +150,7 @@ export function TelaConfiguracoes(props: {
                         : "border-zinc-200/80 bg-zinc-50/60 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-800/40 dark:hover:bg-zinc-800"
                     }`}
                   >
-                    <div className="flex items-center justify-between w-full">
+                    <div className="flex w-full flex-wrap items-center justify-between gap-2">
                       <span className="font-display text-xs font-bold text-zinc-900 dark:text-zinc-100">
                         {op.rotulo}
                       </span>
@@ -168,7 +168,7 @@ export function TelaConfiguracoes(props: {
           {/* Seção 2.1: Filtro de Conflitos em Tempo Real */}
           <div className="flex items-center justify-between rounded-xl border border-zinc-200/80 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-800/30">
             <div>
-              <span className="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              <span className="block font-display text-sm leading-snug font-bold text-zinc-900 dark:text-zinc-100">
                 Filtrar horários que não encaixam na grade
               </span>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">

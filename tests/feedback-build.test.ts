@@ -14,7 +14,6 @@ function diretiva(config: string, nome: string) {
 
 describe("versão do site e política de segurança", () => {
   const config = fonte("vite.config.ts");
-  const google = "https://accounts.google.com";
 
   it("injeta a versão do site no build", () => {
     expect(config).toContain("__OASIS_VERSAO__");
@@ -27,12 +26,11 @@ describe("versão do site e política de segurança", () => {
     const linha = diretiva(config, "connect-src");
     expect(linha).toContain("https://script.google.com");
     expect(linha).toContain("https://script.googleusercontent.com");
-    expect(linha).toContain(google);
   });
 
-  it("libera o Google Identity Services nas demais diretivas", () => {
-    expect(diretiva(config, "script-src")).toContain(google);
-    expect(diretiva(config, "style-src")).toContain(google);
-    expect(diretiva(config, "frame-src")).toContain(google);
+  it("não carrega nada do login do Google dentro do site, porque ele abre na página do Google", () => {
+    for (const d of ["script-src", "style-src", "connect-src", "frame-src"]) {
+      expect(diretiva(config, d)).not.toContain("accounts.google.com");
+    }
   });
 });

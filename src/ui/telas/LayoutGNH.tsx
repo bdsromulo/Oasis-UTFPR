@@ -171,7 +171,7 @@ function DisciplinaGNHItem({
             return (
               <label
                 key={t.codigo}
-                className={`flex items-center gap-3 px-3.5 py-2.5 text-xs transition-colors cursor-pointer select-none ${
+                className={`flex flex-wrap items-center gap-3 px-3.5 py-2.5 text-xs transition-colors cursor-pointer select-none sm:flex-nowrap ${
                   sel
                     ? "bg-utfpr-500/15 font-semibold text-utfpr-950 dark:bg-utfpr-500/20 dark:text-utfpr-200"
                     : "hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
@@ -187,10 +187,10 @@ function DisciplinaGNHItem({
                 />
                 <span className="font-mono font-bold">{t.codigo}</span>
                 <span className="text-zinc-500">—</span>
-                <span className="truncate text-zinc-700 dark:text-zinc-300">
+                <span className="min-w-0 flex-1 truncate text-zinc-700 sm:flex-initial dark:text-zinc-300">
                   {t.professores_raw || "professor a definir"}
                 </span>
-                <div className="ml-auto flex flex-wrap items-center gap-1.5 justify-end">
+                <div className="ml-auto flex basis-full flex-wrap items-center gap-1.5 justify-end sm:basis-auto">
                   {isMobile && (
                     <button
                       type="button"

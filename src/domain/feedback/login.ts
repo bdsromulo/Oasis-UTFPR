@@ -13,6 +13,7 @@ export interface CargaDoToken {
   email_verified?: boolean;
   name?: string;
   aud?: string;
+  nonce?: string;
   /** Vencimento, em segundos. */
   exp?: number;
 }

@@ -973,6 +973,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Validador.** Linha com classe desconhecida agora é erro de leitura, e a cobertura conta a linha de turma sem depender da classe. Página com nome de curso diferente do combo bloqueia a rodada. As divergências entre cursos aparecem no resumo da publicação. As quatro rodadas foram refeitas com 0 erros e saíram iguais ao publicado, fora o campo novo.
   - **Pendência.** Promover à produção. Está na `main` do sandbox desde 19/12/2026.
 
+- **BUG-14 — Login do Google e cartões quebrados no celular:**
+  - **Sintoma.** No teste do beta em 20/12/2026, o dono recebeu o erro 400 do Google ao entrar pelo Chrome do iPhone. Os botões da turma cobriam o texto em Matérias abertas, e a etiqueta "Ativo" saía do cartão em Configurações.
+  - **Causa.** O Google não aceita o login em janela no iPhone e exige redirecionamento (https://developers.google.com/identity/siwg/supported-browsers). O erro não foi reproduzido fora do iPhone. Nos cartões, o texto encolhia até zero e os botões nunca iam para a linha de baixo.
+  - **Correção (20/12/2026, branch `bug-14-login-e-layout-no-celular`).** O login abre a página do Google na mesma aba e volta para a avaliação (`src/domain/feedback/retornoLogin.ts`), em todos os aparelhos. A escolha de conta pede só contas institucionais. O site não carrega mais nenhum script do Google. O receptor não muda. Os cartões quebram a linha nos dois layouts.
+  - **Pendência.** O dono cadastra os endereços de volta no Google Cloud, em URIs de redirecionamento autorizados, e repete o login no iPhone.
+
 - **BUG-13 — Comentário com fórmula era calculado na planilha de reportes:**
   - **Sintoma.** No teste do beta em 20/12/2026, o dono enviou `=100000*100000` e a planilha mostrou `10000000000`. Qualquer pessoa poderia mandar uma fórmula para a planilha.
   - **Causa.** O formato texto da célula não impede que o `setValues` do Apps Script calcule a fórmula.
