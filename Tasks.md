@@ -501,6 +501,28 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Andamento
 
+- **TASK-22 e TASK-64 — Estágio e extensão como pendência, e o que aguarda registro:**
+  - **Registrado em 21/12/2026.** Branch `task-22-64-estagio-extensao`, a partir do sandbox. Plano em `docs/superpowers/plans/2026-12-21-task-22-64-estagio-extensao.md`. As duas descrições originais seguem abaixo.
+  - **Zona de arquivos.** `src/domain/motor/componentesRegistro.ts` (novo), `src/domain/motor/presuncao.ts`, `src/domain/motor/simuladorFormatura.ts`, `src/domain/savefile.ts`, o campo `declarada` e `extensao.chDeclarada` em `src/domain/tipos.ts`, `src/ui/telas/PainelRegistrosPendentes.tsx` (novo), `src/ui/telas/Situacao.tsx`, `src/ui/telas/TelaSimuladorFormatura.tsx`, `src/ui/telas/Catalogo.tsx`, a ligação em `src/ui/App.tsx` e os testes novos.
+  - **TASK-22 — Corrigir cálculo e exibição de Extensão e Estágio (1 e 2) no motor de formatura:**
+    - Extensão Universitária e Estágio (1 e 2) não devem entrar no cálculo de horas/tempo do motor de formatura como as demais categorias — hoje são tratadas como carga horária computável, o que distorce a projeção.
+    - Devem aparecer como **avisos** do motor (pendência a cumprir), sinalizando a necessidade de realizar a atividade, sem representar horas ou tempo calculado.
+    - Regra específica de Estágio: **Estágio 1 e Estágio 2 devem ser alocados um em cada semestre** (não os dois no mesmo semestre, nem exigência de carga horária somada).
+  - **TASK-64 — Marcar Estágio, Atividades Complementares, ENADE e Extensão como "concluídos, ainda não registrados no histórico":**
+    - **Registrado em 2026-11-09.** Esses quatro componentes só aparecem no histórico depois que a coordenação lança o registro, e o lançamento chega semanas ou meses depois de o aluno ter cumprido a atividade: o relatório de estágio aprovado, as horas complementares entregues, o certificado de extensão protocolado, a prova do ENADE feita ou a dispensa emitida. Nesse intervalo o Oásis trata tudo como pendente, e o Simulador empurra a formatura para um semestre em que o aluno não tem mais nada a fazer.
+    - **Componentes na BSI 981, para referência:** `ICSX50` Atividades Complementares, `ICSX51` Estágio 1, `ICSX52` Estágio 2, `ENADEI` e `ENADEC` (ingressante e concluinte) e as 330h de extensão (`cargas.extensao`), que no Simulador são a linha sintética `EXTENSAO`, não disciplina. Os outros cursos têm equivalentes com código próprio (ex.: `CSX50` na 806). A identificação sai da matriz de cada curso, nunca de lista de códigos fixa no código; `src/domain/reviews/forms.ts` já reconhece estes componentes para tirá-los da coleta de avaliações e é o ponto de partida.
+    - **Mesmo padrão da TASK-58:** a marcação é aplicada uma vez, na borda da interface (`motor/presuncao.ts`), num perfil derivado. Todo o motor lê desse perfil (Situação, Simulador, Fluxograma, Posso Cursar) e nenhum módulo precisa saber que a marcação existe. Persistem só as marcações, nunca o perfil derivado, e elas viajam no savefile em campo opcional, sem bump de versão.
+    - **Cada componente tem uma forma de marcação diferente:**
+      - **Estágio:** um marcador por estágio. Estágio 1 e Estágio 2 são independentes, porque o aluno pode ter concluído só o primeiro.
+      - **Atividades Complementares:** marcador único, porque o histórico registra o componente inteiro ou nada.
+      - **Extensão:** horas, não marcador. O aluno informa quantas horas cumpriu e ainda não foram lançadas, e o número soma ao registrado até o teto da exigência do curso. Extensão costuma ser concluída em vários projetos ao longo do curso, então "tudo ou nada" não serve.
+      - **ENADE:** marcador por prova (ingressante e concluinte). Não tem carga horária; tira só a pendência, que importa para a colação de grau.
+    - **Desligado por padrão**, ao contrário da TASK-58: lá a presunção é sobre matérias em curso que o histórico mostra; aqui é declaração do aluno sobre algo que o histórico ainda não confirma.
+    - **Sempre visível como declaração:** o componente marcado aparece com selo próprio ("Concluído, aguardando registro") e nunca se mistura ao que o Portal validou. É a mesma preocupação do BUG-05 de não mostrar dois números para a mesma pergunta sem rótulo.
+    - **Fim natural da marcação:** quando um histórico novo já traz o registro, a marcação ficou redundante. Retirá-la sem ação do aluno e avisar uma vez ("o Portal registrou o seu Estágio 1"). Se o histórico novo trouxer menos horas de extensão do que o aluno declarou, manter a diferença e mostrar as duas contas.
+    - **Relações:** TASK-22 (estágio e extensão como aviso do motor, e não como hora de grade; a marcação é o que desliga esse aviso, e convém implementar as duas juntas ou a 22 antes), TASK-23 (o guia explica como conseguir o registro; a marcação cobre o tempo de espera por ele), TASK-58 (padrão de implementação) e BUG-06 (quem marca tudo pode chegar ao estado "curso integralizado", que hoje mostra um traço no Simulador).
+    - **Fluxo:** nasce em branch no sandbox e só chega à produção depois de validada (`REPOSITORIO.md` §7).
+
 - **TASK-91 — Regras de leitura e de classificação da oferta:**
   - **Registrado em 15/12/2026.** Branch `task-91-regras-oferta`. Reúne as regras de leitura de Turmas Abertas e de classificação das matérias levantadas em `docs/pesquisa/revisao-classificacao-materias.md`, revisão que parte da BSI. Prepara a TASK-77 e a retomada da inclusão.
   - **Regras do dono.** (1) A turma só pode ser pedida na matrícula quando o código dela está na matriz do aluno, como disciplina própria ou como equivalente explícita. Fora disso, só na inclusão. O caso de origem é IF69D S11. (2) A sala D-PTO é aula online, avaliada por horário. Uma turma pode ter um dia em sala física e outro em D-PTO. (3) Na inclusão não há regra de reserva. Entram as turmas com vaga sobrando, por ordem de chegada, e tipo de reserva, prioridade de curso e coeficiente deixam de valer.
@@ -719,21 +741,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Ética de pesquisa:** se dados de terceiros forem usados no TCC, ver a TASK-62 (CEP e consentimento) antes da primeira coleta.
   - **Dependências:** TASK-55 (base técnica e política de acesso), TASK-62 (decisão sobre uso em pesquisa).
 
-- **TASK-64 — Marcar Estágio, Atividades Complementares, ENADE e Extensão como "concluídos, ainda não registrados no histórico":**
-  - **Registrado em 2026-11-09.** Esses quatro componentes só aparecem no histórico depois que a coordenação lança o registro, e o lançamento chega semanas ou meses depois de o aluno ter cumprido a atividade: o relatório de estágio aprovado, as horas complementares entregues, o certificado de extensão protocolado, a prova do ENADE feita ou a dispensa emitida. Nesse intervalo o Oásis trata tudo como pendente, e o Simulador empurra a formatura para um semestre em que o aluno não tem mais nada a fazer.
-  - **Componentes na BSI 981, para referência:** `ICSX50` Atividades Complementares, `ICSX51` Estágio 1, `ICSX52` Estágio 2, `ENADEI` e `ENADEC` (ingressante e concluinte) e as 330h de extensão (`cargas.extensao`), que no Simulador são a linha sintética `EXTENSAO`, não disciplina. Os outros cursos têm equivalentes com código próprio (ex.: `CSX50` na 806). A identificação sai da matriz de cada curso, nunca de lista de códigos fixa no código; `src/domain/reviews/forms.ts` já reconhece estes componentes para tirá-los da coleta de avaliações e é o ponto de partida.
-  - **Mesmo padrão da TASK-58:** a marcação é aplicada uma vez, na borda da interface (`motor/presuncao.ts`), num perfil derivado. Todo o motor lê desse perfil (Situação, Simulador, Fluxograma, Posso Cursar) e nenhum módulo precisa saber que a marcação existe. Persistem só as marcações, nunca o perfil derivado, e elas viajam no savefile em campo opcional, sem bump de versão.
-  - **Cada componente tem uma forma de marcação diferente:**
-    - **Estágio:** um marcador por estágio. Estágio 1 e Estágio 2 são independentes, porque o aluno pode ter concluído só o primeiro.
-    - **Atividades Complementares:** marcador único, porque o histórico registra o componente inteiro ou nada.
-    - **Extensão:** horas, não marcador. O aluno informa quantas horas cumpriu e ainda não foram lançadas, e o número soma ao registrado até o teto da exigência do curso. Extensão costuma ser concluída em vários projetos ao longo do curso, então "tudo ou nada" não serve.
-    - **ENADE:** marcador por prova (ingressante e concluinte). Não tem carga horária; tira só a pendência, que importa para a colação de grau.
-  - **Desligado por padrão**, ao contrário da TASK-58: lá a presunção é sobre matérias em curso que o histórico mostra; aqui é declaração do aluno sobre algo que o histórico ainda não confirma.
-  - **Sempre visível como declaração:** o componente marcado aparece com selo próprio ("Concluído, aguardando registro") e nunca se mistura ao que o Portal validou. É a mesma preocupação do BUG-05 de não mostrar dois números para a mesma pergunta sem rótulo.
-  - **Fim natural da marcação:** quando um histórico novo já traz o registro, a marcação ficou redundante. Retirá-la sem ação do aluno e avisar uma vez ("o Portal registrou o seu Estágio 1"). Se o histórico novo trouxer menos horas de extensão do que o aluno declarou, manter a diferença e mostrar as duas contas.
-  - **Relações:** TASK-22 (estágio e extensão como aviso do motor, e não como hora de grade; a marcação é o que desliga esse aviso, e convém implementar as duas juntas ou a 22 antes), TASK-23 (o guia explica como conseguir o registro; a marcação cobre o tempo de espera por ele), TASK-58 (padrão de implementação) e BUG-06 (quem marca tudo pode chegar ao estado "curso integralizado", que hoje mostra um traço no Simulador).
-  - **Fluxo:** nasce em branch no sandbox e só chega à produção depois de validada (`REPOSITORIO.md` §7).
-
 - **TASK-65 — Sistema de avaliações nativo no Oásis, com autenticação:**
   - **Abertura no site oficial (20/12/2026, branch `task-65-abrir-avaliacao`).** O dono publicou o app do Google para todas as contas. O login segue restrito à UTFPR pelo site e pelo receptor. A branch abre a avaliação e a leitura das antigas em todos os cursos habilitados, troca o aviso de pausa nas Novidades e sai do roadmap do Sobre. Falta promover, fechar o Forms e trocar o endereço da planilha.
   - **Registrado em 2026-11-09.** Esta task reabriu uma decisão já homologada. **Atualização (2026-12-17):** o dono escolheu o caminho do Apps Script para o reporte e para a review. A fase 1 (reporte) está implementada no branch `task-65-formulario-nativo` e aguarda o passo D2. A fase 0 (teste do login Google) aguarda o D1. A fase 2 (review de professor) ganha plano próprio depois da fase 0.
@@ -851,11 +858,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 - **TASK-21 — Exibir a grade completa do colega ao inserir o código de match:**
   - Hoje a tela de Amigos/Match calcula e mostra o percentual de compatibilidade a partir do código informado, mas não exibe a grade do colega.
   - Ao inserir o código, exibir também a grade inteira montada pelo colega (não só o número do match), permitindo comparação visual lado a lado.
-
-- **TASK-22 — Corrigir cálculo e exibição de Extensão e Estágio (1 e 2) no motor de formatura:**
-  - Extensão Universitária e Estágio (1 e 2) não devem entrar no cálculo de horas/tempo do motor de formatura como as demais categorias — hoje são tratadas como carga horária computável, o que distorce a projeção.
-  - Devem aparecer como **avisos** do motor (pendência a cumprir), sinalizando a necessidade de realizar a atividade, sem representar horas ou tempo calculado.
-  - Regra específica de Estágio: **Estágio 1 e Estágio 2 devem ser alocados um em cada semestre** (não os dois no mesmo semestre, nem exigência de carga horária somada).
 
 - **TASK-23 — Seções de Apoio (BSI, extensível a outros cursos):**
   - Criar seções explicativas de apoio ao aluno, iniciando por BSI e com estrutura pensada para reaproveitar em outros cursos no futuro, cobrindo:
