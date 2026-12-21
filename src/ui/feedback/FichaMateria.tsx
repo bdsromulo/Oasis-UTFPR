@@ -26,6 +26,7 @@ import { IconWarning, IconX } from "../icons";
 import { listarSemestres, nomeLegivel } from "../textos";
 import { criarMapaIdentidade } from "../../domain/motor/identidade";
 import { agregar, criarConsulta } from "../../domain/reviews/acervo";
+import { registrarEnviada } from "../../domain/reviews/enviadas";
 import { alvoDaFicha } from "../../domain/reviews/alvos";
 import { avaliacaoAberta } from "../../domain/reviews/config";
 import { construirRoster, idDaUnidade } from "../../domain/reviews/professores";
@@ -49,7 +50,14 @@ export interface PropsFichaMateria {
   cursadas: DisciplinaCursada[] | null;
   /** Na volta do login do Google, a ficha já abre na avaliação. */
   retornoLogin: RetornoLogin["resultado"] | null;
+  /** A ficha abre direto no formulário de avaliação, quando a matéria tem alvo. */
+  abrirNaAvaliacao: boolean;
   onFechar: () => void;
+}
+
+/** Valor inicial do formulário de avaliação: volta do login ou pedido de abrir nele, sempre com alvo. */
+export function comecaAvaliando(voltouDoLogin: boolean, abrirNaAvaliacao: boolean, temAlvo: boolean): boolean {
+  return temAlvo && (voltouDoLogin || abrirNaAvaliacao);
 }
 
 const CLASSE_ROTULO = "text-zinc-500 dark:text-zinc-400";
@@ -161,8 +169,9 @@ export default function FichaMateria(props: PropsFichaMateria) {
   const leitura = useAvaliacoes(aberta, curso, codigo);
   const alvo = aberta ? alvoDaFicha(props.cursadas, codigo, curso) : null;
   const voltouDoLogin = props.retornoLogin !== null && alvo !== null;
-  const [avaliacaoMontada, setAvaliacaoMontada] = useState(voltouDoLogin);
-  const [avaliando, setAvaliando] = useState(voltouDoLogin);
+  const inicioAvaliando = comecaAvaliando(voltouDoLogin, props.abrirNaAvaliacao, alvo !== null);
+  const [avaliacaoMontada, setAvaliacaoMontada] = useState(inicioAvaliando);
+  const [avaliando, setAvaliando] = useState(inicioAvaliando);
   const ehTopoAvaliacao = useCamadaHistorico(avaliando, () => setAvaliando(false), "fichaMateriaReview");
   const reviewRef = useRef<HTMLDivElement>(null);
   const jaAvaliou = useRef(false);
@@ -303,6 +312,7 @@ export default function FichaMateria(props: PropsFichaMateria) {
             retornoLogin={props.retornoLogin}
             onVoltar={() => sairDaAvaliacao(false)}
             onEnviado={() => {
+              registrarEnviada(alvo.codigo, alvo.semestre);
               setAvaliacaoMontada(false);
               setAvaliando(false);
             }}

@@ -57,6 +57,7 @@ const TelaSimuladorFormatura = lazy(() =>
 const carregarFicha = () => import("./feedback/FichaMateria");
 import type { RetornoLogin } from "../domain/feedback/retornoLogin";
 import { avaliacaoAberta } from "../domain/reviews/config";
+import { cursadasParaAvaliacao } from "../domain/reviews/semestre";
 import { FichaSobDemanda, ProvedorFicha } from "./feedback/abrirFicha";
 import { montarContextoReporte, type ContextoReporte, type TelaOrigem } from "../domain/feedback/contexto";
 import { telaDoReporte } from "./feedback/abrirReporte";
@@ -687,14 +688,20 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     codigo: string;
     origem: TelaOrigem;
     retornoLogin?: RetornoLogin["resultado"];
+    avaliar?: boolean;
   } | null>(() =>
     retornoLogin && perfil
       ? { codigo: retornoLogin.codigo, origem: "outra", retornoLogin: retornoLogin.resultado }
       : null,
   );
   const abrirFicha = useCallback(
-    (codigo: string, origem: TelaOrigem) => setFichaAberta({ codigo, origem }),
+    (codigo: string, origem: TelaOrigem, opcoes?: { avaliar?: boolean }) =>
+      setFichaAberta({ codigo, origem, avaliar: opcoes?.avaliar === true }),
     [],
+  );
+  const cursadasDaFicha = useMemo(
+    () => (perfil ? cursadasParaAvaliacao(perfil, matriz) : null),
+    [perfil, matriz],
   );
   const fecharFicha = useCallback(() => setFichaAberta(null), []);
   // Identidade original, só para a guarda da cópia limpa no reporte.
@@ -2139,8 +2146,9 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           semestre={semestreAtivo}
           gerarSavefile={montarSavefileAtual}
           identidade={identidadeReporte}
-          cursadas={perfil?.cursadas ?? null}
+          cursadas={cursadasDaFicha}
           retornoLogin={fichaAberta.retornoLogin ?? null}
+          abrirNaAvaliacao={fichaAberta.avaliar === true}
           onFechar={fecharFicha}
         />
       )}
