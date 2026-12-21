@@ -34,13 +34,23 @@ export function useCopiarEmail() {
   return { copiado, copiar };
 }
 
-type PosicaoPilula = { barraGradeMobileAtiva?: boolean; navMobileAtiva?: boolean };
+type PosicaoPilula = {
+  barraGradeMobileAtiva?: boolean;
+  navMobileAtiva?: boolean;
+  /**
+   * Tira a pílula do canto e a põe no fluxo do texto, com o mesmo visual e o
+   * mesmo formulário. É assim que ela aparece na faixa do sandbox (AvisoBeta.tsx).
+   */
+  emLinha?: boolean;
+};
 
 /**
  * Fica acima da barra de grade do mobile (que ocupa o rodapé abaixo de `lg`),
  * senão as duas se sobrepõem na aba de Planejamento.
  */
 function classePosicao(props: PosicaoPilula) {
+  // shrink-0: ao lado do texto da faixa, o rótulo quebrava em duas linhas.
+  if (props.emLinha) return "flex shrink-0 flex-col items-start gap-2";
   return `fixed right-4 z-30 flex flex-col items-end gap-2 lg:bottom-4 ${
     props.barraGradeMobileAtiva
       ? "bottom-[calc(9rem+env(safe-area-inset-bottom))]"
@@ -60,29 +70,23 @@ const CLASSE_BOTAO_PILULA =
  * Com ele preenchido, vira "Reportar ou sugerir" e abre o formulário do reporte
  * geral (desenho §6.1).
  */
-export function PilulaFaleConosco(
-  props: PosicaoPilula & {
-    /** Monta o contexto da tela visível. Só é chamado quando o formulário abre. */
-    contextoDaTela: () => ContextoReporte;
-    /** Gera o savefile atual. Nulo esconde a opção da cópia do Oásis. */
-    gerarSavefile: (() => SavefileOasis) | null;
-    /** Nome e RA originais, só para a guarda da cópia limpa. Nunca vão no contexto. */
-    identidade: { nome: string; matricula: string | null } | null;
-    /** Por padrão segue o endereço do Apps Script. Os testes passam o valor direto. */
-    receptorAtivo?: boolean;
-  },
-) {
+export interface PropsReporteDaTela {
+  /** Monta o contexto da tela visível. Só é chamado quando o formulário abre. */
+  contextoDaTela: () => ContextoReporte;
+  /** Gera o savefile atual. Nulo esconde a opção da cópia do Oásis. */
+  gerarSavefile: (() => SavefileOasis) | null;
+  /** Nome e RA originais, só para a guarda da cópia limpa. Nunca vão no contexto. */
+  identidade: { nome: string; matricula: string | null } | null;
+  /** Por padrão segue o endereço do Apps Script. Os testes passam o valor direto. */
+  receptorAtivo?: boolean;
+}
+
+export function PilulaFaleConosco(props: PosicaoPilula & PropsReporteDaTela) {
   const receptorAtivo = props.receptorAtivo ?? receptorConfigurado();
   return receptorAtivo ? <PilulaReporte {...props} /> : <PilulaContato {...props} />;
 }
 
-function PilulaReporte(props: {
-  barraGradeMobileAtiva?: boolean;
-  navMobileAtiva?: boolean;
-  contextoDaTela: () => ContextoReporte;
-  gerarSavefile: (() => SavefileOasis) | null;
-  identidade: { nome: string; matricula: string | null } | null;
-}) {
+function PilulaReporte(props: PosicaoPilula & PropsReporteDaTela) {
   // O contexto é montado no toque, com a tela daquele momento.
   const [contexto, setContexto] = useState<ContextoReporte | null>(null);
   const fechar = useCallback(() => setContexto(null), []);

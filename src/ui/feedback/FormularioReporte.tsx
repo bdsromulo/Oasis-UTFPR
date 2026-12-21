@@ -19,6 +19,7 @@ import {
   CATEGORIAS_MATERIA,
   LIMITES,
   ambienteAtual,
+  contextoComAmbiente,
   enviarReporte,
   receptorConfigurado,
   validarReporte,
@@ -210,7 +211,8 @@ export interface PropsFormularioReporte {
 }
 
 export default function FormularioReporte(props: PropsFormularioReporte) {
-  const { contexto } = props;
+  // No sandbox o reporte sai com a marca do ambiente de testes. Na produção, igual.
+  const contexto = useMemo(() => contextoComAmbiente(props.contexto, ambienteAtual()), [props.contexto]);
   const toasts = useToasts();
   const ids = useId();
 

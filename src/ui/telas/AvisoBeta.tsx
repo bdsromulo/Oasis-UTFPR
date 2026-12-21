@@ -1,25 +1,31 @@
 // Faixa de ambiente do beta aberto.
 //
-// Só existe no build do sandbox: `__OASIS_BETA__` é constante trocada no build,
-// então na produção o componente inteiro sai do bundle.
+// Só existe no build do sandbox: `__OASIS_BETA__` é constante trocada no build.
+// O App só monta a faixa com ela ligada, então na produção o componente
+// inteiro sai do bundle.
 //
 // É grande de propósito. O beta serve o MESMO código do site, com os mesmos
 // dados e a mesma cara — quem chega por um link não tem como saber que está numa
 // cópia de teste, e um erro visto aqui vira relato de bug do produto. A faixa é
 // a única coisa que separa os dois na tela.
 //
-// O telefone do dono do projeto NÃO entra aqui. O aviso é público e fica no ar;
-// o número circula pelo grupo dos dois cursos, que é onde a pessoa já é
-// conhecida por alguém.
+// O reporte do sandbox é um canal próprio. A faixa traz a mesma pílula do canto
+// (Contato.tsx), que abre o mesmo formulário, e o envio sai com a marca do
+// ambiente de testes (contextoComAmbiente, em domain/feedback/envio.ts).
 import { IconWarning } from "../icons";
+import { PilulaFaleConosco, type PropsReporteDaTela } from "./Contato";
 
 declare const __OASIS_BETA__: boolean;
 
-const EMAIL = "oasisutfpr@gmail.com";
 const SITE_ESTAVEL = "https://oasisutfpr.com.br";
 
-export function AvisoBeta() {
-  if (!__OASIS_BETA__) return null;
+export function AvisoBeta(
+  props: PropsReporteDaTela & {
+    /** Por padrão segue o build. Os testes passam o valor direto. */
+    beta?: boolean;
+  },
+) {
+  if (!(props.beta ?? __OASIS_BETA__)) return null;
 
   return (
     <div className="mx-auto mb-6 max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -49,20 +55,22 @@ export function AvisoBeta() {
             .
           </p>
 
-          <div className="rounded-xl border border-amber-500/40 bg-white/70 p-4 dark:bg-zinc-950/40">
-            <p className="font-bold">Achou um erro aqui? Me avise.</p>
-            <p className="mt-1.5">
-              Por e-mail, em{" "}
-              <a
-                href={`mailto:${EMAIL}`}
-                className="font-bold underline decoration-2 underline-offset-2 hover:text-amber-700 dark:hover:text-amber-300"
-              >
-                {EMAIL}
-              </a>
-              . Ou pelo telefone pessoal do Rômulo, que não fica público: qualquer pessoa de
-              Engenharia de Computação ou Sistemas de Informação que esteja no grupo com gente
-              dos dois cursos consegue passar o contato.
-            </p>
+          <div className="flex flex-col gap-3 rounded-xl border border-amber-500/40 bg-white/70 p-4 sm:flex-row sm:items-center sm:justify-between dark:bg-zinc-950/40">
+            <div>
+              <p className="font-bold">Achou um erro aqui? Use o botão Reportar ou sugerir.</p>
+              <p className="mt-1.5">
+                Ele fica aqui na faixa e no canto de baixo da tela. No celular aparece só o
+                envelope. O que você enviar daqui chega marcado como achado no ambiente de
+                testes, antes de ir para o site oficial.
+              </p>
+            </div>
+            <PilulaFaleConosco
+              emLinha
+              contextoDaTela={props.contextoDaTela}
+              gerarSavefile={props.gerarSavefile}
+              identidade={props.identidade}
+              receptorAtivo={props.receptorAtivo}
+            />
           </div>
         </div>
       </div>
