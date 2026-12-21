@@ -1,3 +1,4 @@
+import "./comOfertas";
 // Conservação da exigência de formatura, curso a curso.
 //
 // A pergunta que este arquivo responde: **o Oásis cobra tudo que a matriz

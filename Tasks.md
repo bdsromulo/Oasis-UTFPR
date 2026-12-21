@@ -169,6 +169,29 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-102 — Matrizes sob demanda, fora do JavaScript inicial:**
+  - **Registrado em 21/12/2026, a pedido do dono,** depois da análise dos limites de infraestrutura para a expansão a todos os cursos e câmpus. Branch `task-102-104-infra-expansao`.
+  - **Problema.** Cada matriz entrava no JavaScript inicial, uns 6 KiB comprimidos por curso, porque o check-in usava todas para reconhecer o curso do histórico. Com as 9 matrizes de hoje o arquivo inicial estava em 252,5 KiB, perto do teto de 300 KiB de `scripts/verificar-bundle.mjs`. Com matriz para os 185 cursos do catálogo seriam cerca de 1,1 MB, baixados por todo aluno.
+  - **Feito.** Cada matriz virou um chunk próprio, baixado por `carregarMatrizDoCurso` em `src/domain/dadosCurso.ts`. Até ele chegar, o curso tem uma matriz vazia que já traz o número, e isso basta para o check-in. O App espera a matriz do curso com o `use()` do React 19, sob um `Suspense` em `src/main.tsx`, e a falha de rede mostra "Tentar de novo" (`src/ui/EsperaDoCurso.tsx`). A prévia do histórico já baixa a matriz do curso detectado, para a troca não esperar. `src/domain/cursos.ts` deixou de importar quatro matrizes só para montar a hierarquia de conjuntos. O mapa ficou escrito no arquivo, e um teste compara com a matriz. Os testes e `scripts/ingerir-reviews.ts` carregam tudo antes de começar.
+  - **Resultado.** O arquivo inicial caiu de 252,5 KiB para 205,9 KiB comprimidos, e não cresce mais com curso novo. Testes em `tests/matrizes-sob-demanda.test.ts`.
+  - **Curso novo com matriz.** Entra em `CARREGADORES_MATRIZ` e em `CURSOS`, em `dadosCurso.ts`.
+  - **Zona de arquivos.** `src/domain/dadosCurso.ts`, `src/domain/cursos.ts`, `src/main.tsx`, `src/ui/EsperaDoCurso.tsx`, o trecho do App que escolhe o curso, `tests/setup-ofertas.ts`.
+
+- **TASK-103 — Índice global das avaliações no lugar do download de todas as ofertas:**
+  - **Registrado em 21/12/2026, a pedido do dono,** na mesma análise da TASK-102. Branch `task-102-104-infra-expansao`.
+  - **Problema.** Depois de abrir o curso, o App baixava em segundo plano as ofertas e as matrizes de todos os cursos com matriz, uns 287 KiB comprimidos por visita. O roster de docentes das avaliações é global (§6.10), e o nome de uma matéria avaliada pode estar só em outro curso (`src/domain/reviews/alvos.ts`). Com matriz para todos os cursos, isso passaria de alguns megabytes por aluno.
+  - **Feito.** `data/indice-global.json` guarda as unidades docentes, o nome de cada código e os códigos com professor, gerado por `npm run indice-global` (`scripts/gerar-indice-global.ts`). Tem 117 KB, ou 27 KiB comprimido. O roster passou a sair de `rosterDeUnidades`, com a mesma ordem e os mesmos ids de antes. A ficha e o formulário usam `carregarRosterGlobal`, e os alvos de avaliação usam `fonteGlobal()`, que responde pelo índice quando ele chega. O App baixa só o índice em segundo plano. A ingestão continua montando o roster das ofertas completas.
+  - **Proteção.** `tests/indice-global.test.ts` reprova o deploy quando o índice versionado difere do que as ofertas e matrizes geram, confere que roster e nomes são os mesmos da busca antiga e que nenhuma tela volta a baixar tudo. Mudou oferta ou matriz, rode `npm run indice-global`.
+  - **Zona de arquivos.** `src/domain/reviews/indiceGlobal.ts`, `professores.ts`, `alvos.ts`, `semestre.ts`, o ponto de carga do roster em `FichaMateria.tsx` e `FormularioReview.tsx`, o carregamento ocioso do App.
+
+- **TASK-104 — Testes e validações por câmpus e semestre:**
+  - **Registrado em 21/12/2026, a pedido do dono,** na mesma análise da TASK-102. Branch `task-102-104-infra-expansao`.
+  - **O que a medição mostrou.** A suposição era que build e testes cresceriam com os 103 MB de ofertas. Não é bem assim. A publicação dos câmpus já valida por câmpus e semestre (`tools/publicar_campus.py --campus --semestre`), e `tools/validate_optativa.py` roda em menos de 1 segundo. O único teste que abre ofertas de câmpus inteiro se limita a Curitiba. Os arquivos de teste mais lentos (`simulador-formatura`, `tier3-dominio`, `sugestao-grade`) são lentos pela lógica, não pelo volume de dados. O que crescia com os dados era o setup, que carregava as ofertas de todos os cursos com matriz antes de cada um dos 100 arquivos de teste.
+  - **Feito.** O setup (`tests/setup-ofertas.ts`) carrega só as matrizes. As ofertas vêm de `import "./comOfertas"`, presente nos 21 arquivos que as leem. `tests/testes-com-ofertas.test.ts` falha quando um teste lê ofertas sem esse import, com a mensagem do que fazer. A regra revelou dois testes que liam ofertas e continuavam passando com elas vazias (`conservacao-formatura` e `mostrar-cursadas`). Agora eles testam de verdade.
+  - **Resultado.** O setup somado caiu de 31 s para 13 s. O tempo total da suíte quase não mudou hoje (de 9,0 s para 8,7 s), porque ele é dominado pelos testes lentos. O ganho aparece com a TASK-84, quando cada curso com matriz somaria as próprias ofertas ao setup de todos os arquivos.
+  - **Próximo passo, quando houver dezenas de matrizes.** As matrizes também passam a ser carregadas por todos os arquivos de teste. Com matriz para os 185 cursos, isso daria uns 16 MB de JSON por arquivo. Aí vale a mesma divisão, com as matrizes pedidas por quem usa.
+  - **Zona de arquivos.** `tests/setup-ofertas.ts`, `tests/comOfertas.ts`, `tests/testes-com-ofertas.test.ts` e a primeira linha dos testes que leem ofertas.
+
 - **TASK-21 — Exibir a grade completa do colega ao inserir o código de match:**
   - Hoje a tela de Amigos/Match calcula e mostra o percentual de compatibilidade a partir do código informado, mas não exibe a grade do colega.
   - Ao inserir o código, exibir também a grade inteira montada pelo colega (não só o número do match), permitindo comparação visual lado a lado.
@@ -541,14 +564,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
     - **Relações:** TASK-22 (estágio e extensão como aviso do motor, e não como hora de grade; a marcação é o que desliga esse aviso, e convém implementar as duas juntas ou a 22 antes), TASK-23 (o guia explica como conseguir o registro; a marcação cobre o tempo de espera por ele), TASK-58 (padrão de implementação) e BUG-06 (quem marca tudo pode chegar ao estado "curso integralizado", que hoje mostra um traço no Simulador).
     - **Fluxo:** nasce em branch no sandbox e só chega à produção depois de validada (`REPOSITORIO.md` §7).
 
-- **TASK-102 — Matrizes sob demanda, fora do JavaScript inicial:**
-  - **Registrado em 21/12/2026, a pedido do dono,** depois da análise dos limites de infraestrutura para a expansão a todos os cursos e câmpus. Branch `task-102-104-infra-expansao`.
-  - **Problema.** Cada matriz entrava no JavaScript inicial, uns 6 KiB comprimidos por curso, porque o check-in usava todas para reconhecer o curso do histórico. Com as 9 matrizes de hoje o arquivo inicial estava em 252,5 KiB, perto do teto de 300 KiB de `scripts/verificar-bundle.mjs`. Com matriz para os 185 cursos do catálogo seriam cerca de 1,1 MB, baixados por todo aluno.
-  - **Feito.** Cada matriz virou um chunk próprio, baixado por `carregarMatrizDoCurso` em `src/domain/dadosCurso.ts`. Até ele chegar, o curso tem uma matriz vazia que já traz o número, e isso basta para o check-in. O App espera a matriz do curso com o `use()` do React 19, sob um `Suspense` em `src/main.tsx`, e a falha de rede mostra "Tentar de novo" (`src/ui/EsperaDoCurso.tsx`). A prévia do histórico já baixa a matriz do curso detectado, para a troca não esperar. `src/domain/cursos.ts` deixou de importar quatro matrizes só para montar a hierarquia de conjuntos. O mapa ficou escrito no arquivo, e um teste compara com a matriz. Os testes e `scripts/ingerir-reviews.ts` carregam tudo antes de começar.
-  - **Resultado.** O arquivo inicial caiu de 252,5 KiB para 205,9 KiB comprimidos, e não cresce mais com curso novo. Testes em `tests/matrizes-sob-demanda.test.ts`.
-  - **Curso novo com matriz.** Entra em `CARREGADORES_MATRIZ` e em `CURSOS`, em `dadosCurso.ts`.
-  - **Zona de arquivos.** `src/domain/dadosCurso.ts`, `src/domain/cursos.ts`, `src/main.tsx`, `src/ui/EsperaDoCurso.tsx`, o trecho do App que escolhe o curso, `tests/setup-ofertas.ts`.
-
 - **TASK-101 — Matérias pendentes, avaliação do semestre e notas na ficha:**
   - **Pedido do dono (21/12/2026).** As notas de 2026.2 fecharam e o histórico reimportado mistura matérias finalizadas e pendentes. O dono pediu um quadro só com as pendentes, um menu de destaque para avaliar os professores do semestre, um atalho no tutorial da TASK-100 e notas visíveis na ficha da matéria, com o X9 Acadêmico como referência de exibição.
   - **Desenho aprovado em 21/12/2026.** Especificação em `docs/superpowers/specs/2026-12-21-materias-pendentes-e-avaliacao-do-semestre-design.md` e plano em `docs/superpowers/plans/2026-12-21-materias-pendentes-e-avaliacao-do-semestre.md`. Branch `task-101-pendentes-e-avaliacao`.
@@ -570,19 +585,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Telas com turma online conferidas (18/12/2026).** Com ICSE20 S01 (toda em D-PTO) e GEE74F S73 (dois horários no CC-205 e dois em D-PTO) na grade de 2027.1, no modo livre da 981. Nos dois temas, no desktop (1366px) e no celular (390px), a lista de turmas dos layouts Oásis e Grade na Hora mostra "Online" com o ícone de monitor, e a híbrida mostra Centro e Online. A grade semanal e a prévia trazem "Online" nos horários em D-PTO e a sala física nos demais. A grade projetada do Simulador e o Oásis Match não foram abertos, porque pedem histórico e outra pessoa.
   - **Zona de arquivos.** `src/domain/motor/modalidade.ts`, `src/domain/motor/grade.ts`, `src/domain/motor/grade-magica.ts`, as telas que mostram sede ou sala, `tools/validate_turmas.py`, `tools/validate_optativa.py`, `tools/aplicar_anotacoes.py`, o campo `origem` em `src/domain/tipos.ts`, `data/anotacoes-981.json`, `data/matriz-981.json` e o relatório da revisão.
 
-- **TASK-103 — Índice global das avaliações no lugar do download de todas as ofertas:**
-  - **Registrado em 21/12/2026, a pedido do dono,** na mesma análise da TASK-102. Branch `task-102-104-infra-expansao`.
-  - **Problema.** Depois de abrir o curso, o App baixava em segundo plano as ofertas e as matrizes de todos os cursos com matriz, uns 287 KiB comprimidos por visita. O roster de docentes das avaliações é global (§6.10), e o nome de uma matéria avaliada pode estar só em outro curso (`src/domain/reviews/alvos.ts`). Com matriz para todos os cursos, isso passaria de alguns megabytes por aluno.
-  - **Feito.** `data/indice-global.json` guarda as unidades docentes, o nome de cada código e os códigos com professor, gerado por `npm run indice-global` (`scripts/gerar-indice-global.ts`). Tem 117 KB, ou 27 KiB comprimido. O roster passou a sair de `rosterDeUnidades`, com a mesma ordem e os mesmos ids de antes. A ficha e o formulário usam `carregarRosterGlobal`, e os alvos de avaliação usam `fonteGlobal()`, que responde pelo índice quando ele chega. O App baixa só o índice em segundo plano. A ingestão continua montando o roster das ofertas completas.
-  - **Proteção.** `tests/indice-global.test.ts` reprova o deploy quando o índice versionado difere do que as ofertas e matrizes geram, confere que roster e nomes são os mesmos da busca antiga e que nenhuma tela volta a baixar tudo. Mudou oferta ou matriz, rode `npm run indice-global`.
-  - **Zona de arquivos.** `src/domain/reviews/indiceGlobal.ts`, `professores.ts`, `alvos.ts`, `semestre.ts`, o ponto de carga do roster em `FichaMateria.tsx` e `FormularioReview.tsx`, o carregamento ocioso do App.
-
 ### Pendente
-
-- **TASK-104 — Testes e validações por câmpus e semestre:**
-  - **Registrado em 21/12/2026, a pedido do dono.** Mesma análise da TASK-102.
-  - **Problema.** O build processa os 103 MB de JSON de ofertas, e vários testes carregam todas as ofertas. Cada semestre novo dos 13 câmpus soma uns 25 MB. O tempo de build e de testes cresce junto.
-  - **Proposta.** Medir o tempo de hoje. Deixar a varredura completa no CI e permitir rodar só o câmpus e o semestre que mudaram, nos validadores Python e nos testes de dados. O teste de bundle continua igual, porque depois da TASK-102 o arquivo inicial não cresce com curso novo.
 
 - **TASK-94 — Validar o reporte de verdade antes de integrar o formulário nativo:**
   - **Registrado em 18/12/2026.** O receptor do Apps Script foi publicado no passo D2 e o endereço entrou em `src/domain/feedback/receptor.ts` na branch `task-65-formulario-nativo`. Em 19/12/2026, depois do primeiro envio real, o dono autorizou a integração na `main` do sandbox (merge `def8336`). A produção ainda não tem o formulário.

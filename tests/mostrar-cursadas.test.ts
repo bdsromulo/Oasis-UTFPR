@@ -1,3 +1,4 @@
+import "./comOfertas";
 // Matérias já cursadas ou convalidadas em Matérias abertas (TASK-99). Escondidas por padrão.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";

@@ -1,3 +1,4 @@
+import "./comOfertas";
 // Valida o parser de histórico contra PDFs REAIS que ficam FORA do repositório
 // (dados pessoais). Quando os arquivos não existem (CI, outra máquina), os testes
 // são pulados — a fixture sintética em historico-sintetico.test.ts roda sempre.

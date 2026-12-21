@@ -151,6 +151,8 @@ python -m pytest tools/tests -q
 npm run dev
 
 # Rodar suíte completa de testes automatizados (Obrigatório antes de qualquer push)
+# O setup carrega só as matrizes. Teste que lê ofertas de curso começa com
+# import "./comOfertas"; e tests/testes-com-ofertas.test.ts cobra isso (TASK-104).
 npm test -- --run
 
 # Gerar build de produção para checagem de tipos e bundle

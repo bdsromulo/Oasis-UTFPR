@@ -1,4 +1,5 @@
 // TASK-21: o Oásis Match mostra a grade inteira do colega junto da sua.
+import "./comOfertas";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
