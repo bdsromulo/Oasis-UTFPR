@@ -81,7 +81,7 @@ function LinhaItem(props: { item: ItemAvaliacao; avaliada: boolean }) {
         <button
           type="button"
           onClick={() => abrirFicha(item.codigo, "situacao", { avaliar: true })}
-          className="shrink-0 rounded-lg bg-utfpr-500 px-3 py-1.5 text-sm font-semibold text-black transition-colors hover:bg-utfpr-400"
+          className="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-utfpr-500 px-3 py-1.5 text-sm font-semibold text-black transition-colors hover:bg-utfpr-400"
         >
           Avaliar
         </button>
@@ -145,7 +145,7 @@ export function MenuAvaliacaoSemestre(props: {
                 type="button"
                 aria-expanded={outrosAbertos}
                 onClick={() => setOutrosAbertos((v) => !v)}
-                className="flex w-full items-center justify-between gap-2 py-1.5 text-left text-sm font-semibold text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100"
+                className="flex min-h-11 w-full items-center justify-between gap-2 py-1.5 text-left text-sm font-semibold text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100"
               >
                 Avaliar matérias de outros semestres
                 <Chevron aberto={outrosAbertos} />
