@@ -2,14 +2,12 @@ import { useMemo, type ReactNode } from "react";
 import type { Matriz, PerfilAluno } from "../../domain/tipos";
 import { montarPainel, progressoGlobalDoCurso } from "../../domain/motor/situacao";
 import { nomeDeEletiva } from "../../domain/eletivas";
-import { Badge, Barra, Card, EtiquetaComOrigem, Rosca, ROTULO_COM_DICA } from "../componentes";
+import { Badge, Barra, Card, EtiquetaComOrigem, Rosca } from "../componentes";
 import {
-  EXPLICACAO_CR_ABSOLUTO,
-  EXPLICACAO_CR_NORMALIZADO,
+  DICA_CR_NORMALIZADO,
   formatarCoeficiente,
-  ROTULO_CR_DA_MATRICULA,
 } from "../../domain/coeficientes";
-import { IconCheck, IconWarning } from "../icons";
+import { IconCheck, IconHelp, IconWarning } from "../icons";
 import type { CategoriaCatalogo } from "./Catalogo";
 import {
   contaNoBlocoOptativo,
@@ -250,12 +248,11 @@ export function TelaSituacao(props: {
 
           <div className="col-span-2 flex flex-row items-start justify-around gap-4 sm:gap-6 rounded-xl border border-zinc-200/80 bg-zinc-50/50 px-4 py-2 dark:border-zinc-800/80 dark:bg-zinc-800/30 sm:col-span-1 sm:justify-start flex-nowrap whitespace-nowrap overflow-hidden">
             {/* Os dois com o mesmo peso: nenhum é mais importante na tela. O valor é o
-                do Portal, com vírgula. A dica abre no mouse, no toque e no teclado, e o
-                rótulo tem 44px de alvo de toque pelo padding com margem negativa. */}
+                do Portal, com vírgula. Só o normalizado tem dica, a de que vale na
+                matrícula. Ela abre no mouse, no toque e no teclado, e o rótulo tem 44px
+                de alvo de toque pelo padding com margem negativa. */}
             <div>
-              <EtiquetaComOrigem dica={EXPLICACAO_CR_ABSOLUTO} classe="-my-3.5 flex py-3.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                <span className={ROTULO_COM_DICA}>CR Absoluto</span>
-              </EtiquetaComOrigem>
+              <span className="flex text-xs font-medium text-zinc-500 dark:text-zinc-400">CR Absoluto</span>
               <div className="mt-0.5 font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">
                 {formatarCoeficiente(perfil.coefAbsoluto)}
               </div>
@@ -264,15 +261,13 @@ export function TelaSituacao(props: {
             <div className="h-8 w-px self-center bg-zinc-200 dark:bg-zinc-700" />
 
             <div>
-              <EtiquetaComOrigem dica={EXPLICACAO_CR_NORMALIZADO} classe="-my-3.5 flex py-3.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                <span className={ROTULO_COM_DICA}>CR Normalizado</span>
+              <EtiquetaComOrigem dica={DICA_CR_NORMALIZADO} classe="-my-3.5 flex items-center gap-1 py-3.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                CR Normalizado
+                <IconHelp className="h-3.5 w-3.5 shrink-0" />
               </EtiquetaComOrigem>
               <div className="mt-0.5 font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">
                 {formatarCoeficiente(perfil.coefNormalizado)}
               </div>
-              <span className="block whitespace-normal text-[11px] leading-tight text-zinc-500 dark:text-zinc-400">
-                {ROTULO_CR_DA_MATRICULA}
-              </span>
             </div>
           </div>
         </div>

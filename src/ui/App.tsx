@@ -14,6 +14,7 @@ import {
   reconciliarMarcacoes,
   type MarcacoesRegistro,
 } from "../domain/motor/componentesRegistro";
+import { CHAVE_LAYOUT, lerPreferencias, salvarPreferencias } from "./preferenciasIniciais";
 import { PainelAprovacaoPresumida } from "./telas/PainelAprovacaoPresumida";
 import { PainelRegistrosPendentes } from "./telas/PainelRegistrosPendentes";
 import { ID_MENU_AVALIACAO, MenuAvaliacaoSemestre } from "./feedback/MenuAvaliacaoSemestre";
@@ -144,8 +145,6 @@ const CHAVE_PERFIL = "oasis.perfil.v1";
 const CHAVE_GRADE = "oasis.grade.v1";
 const CHAVE_CESTA = "oasis.cesta_grades.v1";
 const CHAVE_GRADE_ATIVA = "oasis.grade_ativa.v1";
-const CHAVE_LAYOUT = "oasis.layout.v1";
-const CHAVE_PREFS = "oasis.preferencias.v1";
 const CHAVE_CHECKIN = "oasis.checkin.v1";
 const CHAVE_CESTA_EXCLUSOES = "oasis.cesta_exclusoes.v1";
 const CHAVE_CESTAS_POR_SEMESTRE = "oasis.cestas_por_semestre.v2";
@@ -163,10 +162,6 @@ const CHAVE_PRESUMIDAS = "oasis.materias_presumidas.v1";
 // declarou como concluídos e ainda não registrados (TASK-64). Mesmo cuidado da
 // presunção: só as marcações, nunca o perfil derivado.
 const CHAVE_MARCACOES_REGISTRO = "oasis.marcacoes_registro.v1";
-// Marca que a virada para o semestre de planejamento já foi aplicada às
-// preferências guardadas. Sem ela, quem já usava o site continuaria abrindo no
-// semestre que era o padrão quando entrou — 2026.2, cuja matrícula já passou.
-const CHAVE_VIRADA = `oasis.virada.${SEMESTRE_PLANEJAMENTO}.v1`;
 // Marca que o aviso de novidades já foi lido. Versionada no nome: a próxima
 // novidade troca o sufixo e o destaque volta a aparecer para todo mundo, sem
 // precisar de lógica de comparação de datas.
@@ -304,31 +299,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const [layout, setLayout] = useState<Layout>(
     () => (localStorage.getItem(CHAVE_LAYOUT) as Layout) ?? "oasis",
   );
-  const [preferencias, setPreferencias] = useState<Preferencias>(() => {
-    const padrao: Preferencias = {
-      tema: "sistema",
-      layout: (localStorage.getItem(CHAVE_LAYOUT) as Layout) ?? "oasis",
-      semestreAtivo: SEMESTRE_PLANEJAMENTO,
-    };
-    try {
-      const salvo: Preferencias | null = JSON.parse(localStorage.getItem(CHAVE_PREFS) ?? "null");
-      if (!salvo) return padrao;
-
-      // Virada de semestre, uma vez só. Quem estava no semestre que era o padrão
-      // antes da virada não o escolheu — foi colocado nele —, então acompanha a
-      // mudança. Quem escolheu um período mais antigo de propósito fica onde
-      // está, e quem trocar depois disso também: a marca já terá sido gravada.
-      if (!localStorage.getItem(CHAVE_VIRADA)) {
-        localStorage.setItem(CHAVE_VIRADA, "true");
-        if (!salvo.semestreAtivo || salvo.semestreAtivo === SEMESTRE_CORRENTE) {
-          return { ...salvo, semestreAtivo: SEMESTRE_PLANEJAMENTO };
-        }
-      }
-      return salvo;
-    } catch {
-      return { ...padrao, layout: "oasis" };
-    }
-  });
+  const [preferencias, setPreferencias] = useState<Preferencias>(() => lerPreferencias(localStorage));
   const [modalConfigAberto, setModalConfigAberto] = useState(false);
   const [menuComandosAberto, setMenuComandosAberto] = useState(false);
   // termo levado do menu de comandos ao Catálogo; muda a chave e remonta a tela
@@ -875,7 +846,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
 
   // Sincronizar layout na preferência
   useEffect(() => {
-    localStorage.setItem(CHAVE_PREFS, JSON.stringify(preferencias));
+    salvarPreferencias(localStorage, preferencias);
     setLayout(preferencias.layout);
     localStorage.setItem(CHAVE_LAYOUT, preferencias.layout);
   }, [preferencias]);

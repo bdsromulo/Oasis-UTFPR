@@ -183,6 +183,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Conferido em 21/12/2026.** Os 19 históricos de referência do acervo local que trazem coeficiente (9 matrizes) dão na tela os mesmos quatro dígitos do PDF. Só o separador mudava, ponto na tela e vírgula no Portal. Um PDF sem coeficiente mostra a célula vazia. A conferência rodou fora do repositório, sem copiar dado pessoal.
   - **Entregue em 21/12/2026**, na branch `task-15-cr-situacao`. Os dois valores têm agora o mesmo peso e a mesma cor nos dois temas, e o amarelo do absoluto no tema escuro saiu. O valor aparece com vírgula, como no Portal, também na prévia de Configurações. Sob o normalizado, a frase "Vale na prioridade de vagas da matrícula". Cada rótulo abre uma dica no mouse, no toque e no teclado, com alvo de 44px, reaproveitando a `EtiquetaComOrigem` da TASK-98. Textos e formatador em `src/domain/coeficientes.ts` e teste em `tests/coeficientes.test.ts`. Conferido nos dois temas, em 1366px e 390px.
   - **Fontes das dicas.** As fórmulas vêm do "Detalhamento do Cálculo do Coeficiente" que o Portal imprime no histórico, conferido em históricos de 962, 973 e 981. O absoluto é a soma de nota final × carga dividida por 10 × a carga total. O normalizado é 0,5 + 0,125 × (CR − média do curso) ÷ desvio-padrão, com média e desvio dos estudantes ativos por semestre. A regra de que o normalizado ordena as vagas dentro de cada grupo de prioridade é o Art. 24 do RODP, já registrado em `docs/superpowers/plans/2026-12-10-roadmap-expansao.md` §2.1.
+  - **Ajuste do dono em 21/12/2026,** na branch `ajustes-semestre-cr-registro`. A frase fixa sob o normalizado saiu da tela e virou a dica de um ponto de interrogação ao lado dele, curta e sem fórmula. O absoluto ficou sem dica.
   - **Achado para o dono.** Num histórico de referência da 981, o normalizado do cabeçalho fica 0,0010 abaixo do que o detalhamento do mesmo PDF calcula. A tela segue o cabeçalho, que é o valor oficial informado.
 
 - **TASK-102 — Matrizes sob demanda, fora do JavaScript inicial:**
@@ -1051,6 +1052,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Medido na base do câmpus.** A regra acerta 161 de 168 disciplinas com carga conhecida, e a antiga acertava 27. Erram GEE73F nos quatro semestres, GEE74F em 2025/1 e ELT75E em 2025/2 e 2026/1. No app a carga dessas vem da matriz. `carga_horaria` fica nula em 11 a 13 disciplinas por semestre, que vêm sem aulas no cabeçalho.
   - **Validador.** Linha com classe desconhecida agora é erro de leitura, e a cobertura conta a linha de turma sem depender da classe. Página com nome de curso diferente do combo bloqueia a rodada. As divergências entre cursos aparecem no resumo da publicação. As quatro rodadas foram refeitas com 0 erros e saíram iguais ao publicado, fora o campo novo.
   - **Promovida à produção em 20/12/2026.**
+
+- **BUG-15 — Quem voltava ao site abria em 2026.2, e não em 2027.1:**
+  - **Sintoma.** Na revisão de 21/12/2026, quem tinha 2026.2 guardado de antes da virada continuava nele. Só no sandbox. A produção não tem a TASK-102 e abre certo.
+  - **Causa.** O App espera a matriz com `use()` (TASK-102), e o React descarta a primeira montagem. A leitura das preferências gravava a marca da virada nessa passada, e a segunda leitura achava a virada feita.
+  - **Correção (21/12/2026, branch `ajustes-semestre-cr-registro`).** `src/ui/preferenciasIniciais.ts` só lê. A marca é gravada junto com as preferências, com a tela já aberta. A TASK-102 não muda. Quem escolhe 2026.2 depois disso continua nele. Testes em `tests/preferencias-iniciais.test.ts`, e um deles reprova gravação no estado inicial do App.
+  - **Conferido no navegador.** Cinco aberturas com 2026.2 guardado foram para 2027.1. A primeira visita também abre em 2027.1.
 
 - **BUG-14 — Login do Google e cartões quebrados no celular:**
   - **Sintoma.** No teste do beta em 20/12/2026, o dono recebeu o erro 400 do Google ao entrar pelo Chrome do iPhone. Os botões da turma cobriam o texto em Matérias abertas, e a etiqueta "Ativo" saía do cartão em Configurações.
