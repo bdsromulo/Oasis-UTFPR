@@ -30,6 +30,7 @@ import { AbasSegmentadas, Badge, Botao, CarregadorPontos, Chevron, EtiquetaSoInc
 import { IconX } from "../icons";
 import { nomeLegivel } from "../textos";
 import { resumoHorarios } from "./ModalGradeProjetada";
+import { FiltroHorario, useFiltroHorario } from "./FiltroHorario";
 
 const POR_VEZ = 30;
 
@@ -125,6 +126,11 @@ export function InclusaoOutroCurso(props: {
   const [busca, setBusca] = useState("");
   const [soCabe, setSoCabe] = useState(true);
   const [soMatricula, setSoMatricula] = useState(false);
+  // Turno e janela de aulas, o mesmo filtro da lista de matérias abertas. Serve a
+  // quem quer preencher um horário livre com eletivas.
+  const filtroHorario = useFiltroHorario();
+  const { ativo: horarioFiltrado, turmaNoHorario } = filtroHorario;
+  const [mostrarHorario, setMostrarHorario] = useState(false);
   const [limite, setLimite] = useState(POR_VEZ);
   const fecharRef = useRef<HTMLButtonElement>(null);
 
@@ -158,7 +164,7 @@ export function InclusaoOutroCurso(props: {
     };
   }, [aberto, campus, base, tentativa]);
 
-  useEffect(() => setLimite(POR_VEZ), [busca, soCabe, soMatricula, campus]);
+  useEffect(() => setLimite(POR_VEZ), [busca, soCabe, soMatricula, campus, horarioFiltrado, turmaNoHorario]);
 
   const itens = useMemo(() => (aberto ? itensDaSelecao(oferta, selecao) : []), [aberto, oferta, selecao]);
   const escolhidas = useMemo(() => new Set(selecao.map((s) => `${s.codDisciplina}/${s.codTurma}`)), [selecao]);
@@ -205,9 +211,18 @@ export function InclusaoOutroCurso(props: {
           (!termo || normalizarBusca(`${m.d.codigo} ${m.d.nome}`).includes(termo)) &&
           (!soMatricula || !m.inclusao),
       )
-      .map((m) => (soCabe ? { ...m, turmas: m.turmas.filter((t) => !t.conflito) } : m))
+      .map((m) =>
+        soCabe || horarioFiltrado
+          ? {
+              ...m,
+              turmas: m.turmas.filter(
+                (t) => (!soCabe || !t.conflito) && (!horarioFiltrado || turmaNoHorario(turmaDaOferta(t.t))),
+              ),
+            }
+          : m,
+      )
       .filter((m) => m.turmas.length > 0);
-  }, [materias, busca, soMatricula, soCabe]);
+  }, [materias, busca, soMatricula, soCabe, horarioFiltrado, turmaNoHorario]);
 
   const adicionar = (d: DisciplinaDoCampus, t: TurmaDoCampus) => {
     if (!dados) return;
@@ -298,6 +313,19 @@ export function InclusaoOutroCurso(props: {
                 <Filtro ativo={soMatricula} onMudar={setSoMatricula}>
                   Só de matrícula
                 </Filtro>
+                <button
+                  type="button"
+                  aria-expanded={mostrarHorario}
+                  onClick={() => setMostrarHorario(!mostrarHorario)}
+                  className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors max-sm:min-h-11 ${
+                    horarioFiltrado
+                      ? "border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900"
+                      : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                  }`}
+                >
+                  Turno e horário
+                  <Chevron aberto={mostrarHorario} />
+                </button>
                 <span className="text-xs text-zinc-500 dark:text-zinc-400">
                   {lista.length} {lista.length === 1 ? "matéria" : "matérias"} em{" "}
                   {parte === "outros" ? `${nomeCampus}, ` : ""}
@@ -305,6 +333,11 @@ export function InclusaoOutroCurso(props: {
                   {projetado ? `, base para ${formatarSemestre(props.semestre)}` : ""}
                 </span>
               </div>
+              {mostrarHorario && (
+                <div className="mt-3">
+                  <FiltroHorario filtro={filtroHorario} />
+                </div>
+              )}
             </>
           )}
         </div>
