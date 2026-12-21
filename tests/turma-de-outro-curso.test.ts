@@ -44,7 +44,13 @@ describe("base de turmas do câmpus", () => {
     expect(semestreDaBase("curitiba", "2026-2")).toBe("2026-2");
     expect(semestreDaBase("curitiba", "2027-1")).toBe("2026-1");
     expect(semestreDaBase("curitiba", "2027-2")).toBe("2026-2");
-    expect(semestreDaBase("apucarana", "2026-2")).toBeNull();
+    expect(semestreDaBase("apucarana", "2027-1")).toBe("2026-1");
+    expect(semestreDaBase("atlantida", "2026-2")).toBeNull();
+  });
+
+  it("os 13 câmpus coletados da Tier 3 têm turmas para o modal", () => {
+    expect(CAMPI_COM_TURMAS).toHaveLength(13);
+    for (const c of CAMPI_COM_TURMAS) expect(c.semestres).toEqual(["2026-2", "2026-1", "2025-2", "2025-1"]);
   });
 
   it("a turma vem uma vez, com os cursos em que aparece", async () => {
