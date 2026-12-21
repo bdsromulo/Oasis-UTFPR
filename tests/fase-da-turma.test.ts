@@ -38,9 +38,9 @@ describe("fase pelo código", () => {
     ["ICSV30", ENG_COMP_962, "matricula"],
     ["EST70A", BSI, "matricula"],
     ["EST70B", BSI, "inclusao"],
-    // TCC 2 não passa por matrícula nem inclusão, e o TCC 1 tem aula e segue a regra
-    ["CSX41", BSI, "sem-pedido"],
-    ["ICSX41", BSI, "sem-pedido"],
+    // TCC não tem aula nem vaga para sobrar, e fica sempre na matrícula
+    ["CSX41", BSI, "matricula"],
+    ["ICSX41", BSI, "matricula"],
     ["ICSX40", BSI, "matricula"],
     ["DIN83A", BSI, "inclusao"],
     ["MAT7C2", ENG_COMP_962, "matricula"],

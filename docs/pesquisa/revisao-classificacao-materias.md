@@ -1002,9 +1002,9 @@ a regra 1 diz que código listado vale. Essas declarações parecem servir à mi
 cursou a versão antiga.
 
 Os três casos da 981 seguem outra regra. Pela decisão do dono de 20/12/2026, a curadoria diz
-como a matéria conta e não abre a matrícula. O CSX41 é exceção. O dono informou em 20/12/2026 que o
-TCC 2 não passa pela matrícula nem pela inclusão, e o app não marca a turma de CSX41 como de
-inclusão. Se cursada, ela conta como ICSX41.
+como a matéria conta e não abre a matrícula. O CSX41 é exceção. Para o dono, em 20/12/2026, TCC é
+sempre de matrícula, porque não tem aula nem vaga que sobre para a inclusão. O app trata a turma
+de CSX41 como de matrícula para o aluno da 981. Se cursada, ela conta como ICSX41.
 
 ### 10.4 Achados que viram pergunta
 
