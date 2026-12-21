@@ -169,6 +169,13 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-20 — Exibir títulos das disciplinas na Grade, não só códigos:**
+  - Hoje a Grade exibida (minigrade/tela Grade) mostra apenas os códigos das disciplinas nos blocos, com uma legenda separada abaixo relacionando código → nome — pouco intuitivo e difícil de compartilhar (quem recebe um print precisa da legenda junto para entender).
+  - Adotar abordagem similar ao preview de grade do Grade na Hora (GNH): exibir o título/nome da disciplina diretamente no bloco da grade, dispensando a legenda separada.
+  - **Conferido em 21/12/2026.** O pedido ainda valia. Na tela Minha grade cada bloco mostrava só o código e a sala, e a imagem baixada leva apenas a tabela, sem os cartões de baixo.
+  - **Entregue em 21/12/2026**, na branch `task-20-titulos-na-grade`. O bloco de `src/ui/telas/Grade.tsx` mostra o código e a sala na primeira linha e o nome legível embaixo, inteiro e quebrando linha. O nome não é cortado porque a exportação em PNG não desenha reticências, e um nome cortado pareceria completo. As linhas com aula crescem até uns 75px no desktop e 90px no celular. Os cartões abaixo da grade continuam, porque trazem turma, categoria e ações. Teste em `tests/grade-titulos.test.ts`. Conferido nos dois temas, em 1366px e 390px, e na imagem baixada.
+  - **Fora do escopo.** A MiniGrade da lateral tem células de 14px, sem espaço para texto, e a lista dela já mostra código e nome. A grade projetada do Simulador (`ModalGradeProjetada.tsx`) segue só com o código, porque o Simulador está com outra frente de trabalho. Pode virar tarefa própria.
+
 - **TASK-98 — Mostrar de onde veio cada classificação feita por regra:**
   - **Registrado em 19/12/2026, a pedido do dono.**
   - **O que é.** Quando o Oásis classifica uma turma por regra, a etiqueta ganha um tooltip que diz a origem. O caso que motivou é o "Online" da TASK-91, deduzido da sala D-PTO.
@@ -869,10 +876,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - No cabeçalho de *Minha Situação*, CR Absoluto e CR Normalizado aparecem lado a lado sem explicar a diferença entre eles nem por que divergem tanto (ex.: `0.7583` contra `0.5653` no mesmo histórico), e com pesos visuais diferentes — o CR Absoluto vem destacado em amarelo e o Normalizado em cor neutra, sugerindo hierarquia que não existe.
   - Padronizar o tratamento visual dos dois, deixar explícito qual é usado na **priorização de vagas na matrícula**, e explicar em tooltip como cada um é calculado.
   - Conferir os dois números contra o Histórico Escolar oficial antes de qualquer ajuste de layout: a retificação é de **exibição**, e o valor exibido tem de continuar sendo exatamente o que o Portal informa.
-
-- **TASK-20 — Exibir títulos das disciplinas na Grade, não só códigos:**
-  - Hoje a Grade exibida (minigrade/tela Grade) mostra apenas os códigos das disciplinas nos blocos, com uma legenda separada abaixo relacionando código → nome — pouco intuitivo e difícil de compartilhar (quem recebe um print precisa da legenda junto para entender).
-  - Adotar abordagem similar ao preview de grade do Grade na Hora (GNH): exibir o título/nome da disciplina diretamente no bloco da grade, dispensando a legenda separada.
 
 - **TASK-21 — Exibir a grade completa do colega ao inserir o código de match:**
   - Hoje a tela de Amigos/Match calcula e mostra o percentual de compatibilidade a partir do código informado, mas não exibe a grade do colega.
