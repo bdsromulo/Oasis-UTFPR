@@ -164,6 +164,11 @@ export function relatorioTexto(itens: ItemGrade[], matriz?: Matriz | null): stri
 export function itensDaSelecao(oferta: OfertaSemestre, selecao: SelecaoTurma[]): ItemGrade[] {
   const out: ItemGrade[] = [];
   for (const s of selecao) {
+    // Turma de outro curso traz os próprios dados (TASK-79).
+    if (s.externa) {
+      out.push({ disciplina: s.externa.disciplina, turma: s.externa.turma, selecaoOriginal: s });
+      continue;
+    }
     const d = oferta.disciplinas.find((x) => x.codigo === s.codDisciplina);
     const t = d?.turmas.find((x) => x.codigo === s.codTurma);
     if (d && t) {

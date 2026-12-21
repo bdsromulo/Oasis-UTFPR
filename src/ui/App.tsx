@@ -112,10 +112,8 @@ import {
 
 declare const __OASIS_BETA__: boolean;
 
-export interface SelecaoTurma {
-  codDisciplina: string;
-  codTurma: string;
-}
+import type { SelecaoTurma } from "../domain/tipos";
+export type { SelecaoTurma };
 
 type AbaSituacao = "painel" | "catalogo" | "trilhas";
 type AbaPlanejamento = "cursar" | "grade";

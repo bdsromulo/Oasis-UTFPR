@@ -54,6 +54,8 @@ function codigosDaMatriz(matriz: Matriz): CodigosDaMatriz {
 }
 
 export function faseDoCodigo(matriz: Matriz, codigo: string): FaseDaTurma {
+  // Curso sem matriz mapeada (Tier 3): não há código para comparar.
+  if (matriz.disciplinas.length === 0) return "matricula";
   const c = codigosDaMatriz(matriz);
   return c.tcc.has(codigo) || c.declarados.has(codigo) ? "matricula" : "inclusao";
 }
