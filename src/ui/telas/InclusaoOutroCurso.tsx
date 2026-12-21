@@ -197,12 +197,16 @@ export function InclusaoOutroCurso(props: {
 
   const lista = useMemo(() => {
     const termo = normalizarBusca(busca);
-    return materias.filter(
-      (m) =>
-        (!termo || normalizarBusca(`${m.d.codigo} ${m.d.nome}`).includes(termo)) &&
-        (!soMatricula || !m.inclusao) &&
-        (!soCabe || m.turmas.some((t) => !t.conflito)),
-    );
+    // "Cabe na minha grade" esconde a turma que choca, e não só a matéria em que
+    // nenhuma turma cabe.
+    return materias
+      .filter(
+        (m) =>
+          (!termo || normalizarBusca(`${m.d.codigo} ${m.d.nome}`).includes(termo)) &&
+          (!soMatricula || !m.inclusao),
+      )
+      .map((m) => (soCabe ? { ...m, turmas: m.turmas.filter((t) => !t.conflito) } : m))
+      .filter((m) => m.turmas.length > 0);
   }, [materias, busca, soMatricula, soCabe]);
 
   const adicionar = (d: DisciplinaDoCampus, t: TurmaDoCampus) => {
