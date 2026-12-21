@@ -71,7 +71,7 @@ describe("exibição das avaliações", () => {
     guardarConta(`c.${Buffer.from(JSON.stringify(carga)).toString("base64url")}.a`);
     const html = renderToStaticMarkup(createElement(CamposReview, {
       alvo: { codigo: "ICSE20", codigoCanonico: "ICSE20", nome: "Técnicas De Programação", semestre: "2025/2" },
-      matriz: 981, nomeHistorico: null, professores: ["Fulano De Tal"], professorInicial: "Fulano De Tal",
+      matriz: 981, nomeHistorico: "NOME DO HISTORICO", professores: ["Fulano De Tal"], professorInicial: "Fulano De Tal",
       conta: { credencial: "c", email: carga.email }, onLoginVencido: () => {}, onEnviado: () => {},
     }));
     esquecerConta();

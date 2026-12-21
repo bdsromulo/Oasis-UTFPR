@@ -65,7 +65,7 @@ export function validarReview(e: EnvioReview): string[] {
   const pessoal = dadoPessoalEm(e.comentario);
   if (pessoal) erros.push(`O comentário parece ter ${pessoal}. Apague, porque ele será público.`);
 
-  if (e.autor.trim().length < 3) erros.push("Escreva o nome que assina a avaliação.");
+  if (e.autor.trim().length < 3) erros.push("O histórico não trouxe o nome que assina a avaliação.");
   if (!e.consentimento) erros.push("Marque a confirmação para enviar.");
   return erros;
 }

@@ -12,7 +12,7 @@ import { esquecerConta, guardarConta } from "../src/domain/feedback/login";
 import { avaliacaoAberta } from "../src/domain/reviews/config";
 import { alvoDaFicha } from "../src/domain/reviews/alvos";
 import type { DisciplinaCursada } from "../src/domain/tipos";
-import { CamposReview } from "../src/ui/feedback/FormularioReview";
+import FormularioReview, { CamposReview } from "../src/ui/feedback/FormularioReview";
 import { BlocoAvaliacoes } from "../src/ui/feedback/BlocoAvaliacoes";
 
 const cursada = (extra: Partial<DisciplinaCursada> = {}): DisciplinaCursada => ({
@@ -86,11 +86,30 @@ describe("campos do formulário", () => {
     esquecerConta();
     return html;
   };
-  it("começa com o nome em branco e oferece o do histórico, nunca o da conta Google", () => {
+  it("assina com o nome do histórico, sem campo para trocar, e nunca com o da conta Google (TASK-105)", () => {
     const html = desenhar();
-    expect(html).toContain("Usar nome do histórico");
-    expect(html).not.toContain("NOME SOCIAL");
+    expect(html).toContain("Assinado como");
+    expect(html).toContain(">NOME SOCIAL</p>");
+    expect(html).not.toContain("Usar nome do histórico");
+    expect(html).not.toMatch(/id="[^"]*-autor"/);
+    expect(html).not.toMatch(/<input[^>]*value="NOME SOCIAL"/);
     expect(html).not.toContain("Nome Civil");
+    expect(html).toContain("assinada com o meu nome, como está no histórico");
+  });
+  it("envia como autor o nome do histórico, marcado como conferido", () => {
+    const fonte = readFileSync(new URL("../src/ui/feedback/FormularioReview.tsx", import.meta.url), "utf8");
+    expect(fonte).toContain("autor: props.nomeHistorico.trim(),");
+    expect(fonte).toContain("nomeConfere: true,");
+  });
+  it("sem nome no histórico, explica e não abre o formulário", () => {
+    const html = renderToStaticMarkup(createElement(FormularioReview, {
+      retornoLogin: null,
+      alvo: { codigo: "ICSE20", codigoCanonico: "ICSE20", nome: "Técnicas De Programação", semestre: "2025/2" },
+      matriz: 981, nomeHistorico: "  ", onVoltar: () => {}, onEnviado: () => {}, onFechar: () => {},
+    }));
+    expect(html).toContain("O seu histórico não trouxe o seu nome.");
+    expect(html).not.toContain("Entre com a conta Google");
+    expect(html).not.toContain("Assinado como");
   });
   it("traz o professor do histórico, as quatro notas sem escolha e os detalhes fechados", () => {
     const html = desenhar();

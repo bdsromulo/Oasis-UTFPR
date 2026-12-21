@@ -17,7 +17,6 @@ import {
   lerRascunhoReview,
   type RascunhoReview,
 } from "../../domain/feedback/rascunhoReview";
-import { normalizarNomeDeAutor } from "../../domain/reviews/acervo";
 import type { AlvoAvaliacao } from "../../domain/reviews/forms";
 import { CATEGORIAS_TAG, DESCRICAO_TAG, alternarEtiqueta } from "../../domain/reviews/etiquetas";
 import { idDaUnidade, type Roster } from "../../domain/reviews/professores";
@@ -112,7 +111,11 @@ function LinhaDeNota(props: { regua: Regua; valor: Estrelas | null; onMudar: (v:
 export interface PropsCamposReview {
   alvo: AlvoAvaliacao;
   matriz: number;
-  nomeHistorico: string | null;
+  /**
+   * Nome como está no histórico, que já traz o nome social de quem tem um. A avaliação
+   * é assinada sempre com ele, sem edição (decisão do dono, 21/12/2026, TASK-105).
+   */
+  nomeHistorico: string;
   professores: string[];
   professorInicial: string;
   conta: ContaGoogle;
@@ -170,9 +173,10 @@ export function CamposReview(props: PropsCamposReview) {
       matriz: props.matriz,
       professor: r.professor.trim(),
       professorNaLista: !r.foraDaLista,
-      autor: r.autor.trim(),
-      nomeConfere:
-        !!props.nomeHistorico && normalizarNomeDeAutor(r.autor) === normalizarNomeDeAutor(props.nomeHistorico),
+      autor: props.nomeHistorico.trim(),
+      // Sempre igual, porque o nome vem do próprio histórico. O campo segue no envio
+      // porque o receptor e a planilha já têm a coluna.
+      nomeConfere: true,
       personalidade: r.personalidade,
       didatica: r.didatica,
       cargaTrabalho: r.cargaTrabalho,
@@ -376,31 +380,15 @@ export function CamposReview(props: PropsCamposReview) {
           </div>
 
           <div>
-            <label htmlFor={`${ids}-autor`} className={CLASSE_TITULO}>
-              Assinar como
-            </label>
-            <input
-              id={`${ids}-autor`}
-              type="text"
-              value={r.autor}
-              onChange={(e) => mudar({ autor: e.target.value })}
-              maxLength={120}
-              autoComplete="off"
-              aria-describedby={`${ids}-dica-autor`}
-              className={CLASSE_CAMPO}
-            />
-            <p id={`${ids}-dica-autor`} className={`mt-1 ${CLASSE_DICA}`}>
-              Este nome aparece ao lado da avaliação.
+            <p className={CLASSE_TITULO}>
+              Assinado como
             </p>
-            {props.nomeHistorico && (
-              <Botao
-                variante="sutil"
-                onClick={() => mudar({ autor: props.nomeHistorico ?? "" })}
-                classe="mt-2 min-h-11"
-              >
-                Usar nome do histórico
-              </Botao>
-            )}
+            <p className="mt-1 break-words text-sm font-medium text-zinc-900 dark:text-zinc-100">
+              {props.nomeHistorico}
+            </p>
+            <p className={`mt-1 ${CLASSE_DICA}`}>
+              É o seu nome como está no histórico, com o nome social de quem tem um. Ele aparece ao lado da avaliação.
+            </p>
           </div>
 
           <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-sm">
@@ -411,7 +399,7 @@ export function CamposReview(props: PropsCamposReview) {
               className="mt-0.5 h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-100"
             />
             <span>
-              Concordo que esta avaliação seja pública e assinada com o nome acima. Meu e-mail institucional serve
+              Concordo que esta avaliação seja pública e assinada com o meu nome, como está no histórico. Meu e-mail institucional serve
               só para conferir o vínculo com a UTFPR e é guardado embaralhado. Posso pedir a remoção quando quiser,
               pelo e-mail{" "}
               <a href={LINK_MAILTO} className="break-all font-medium underline underline-offset-2">
@@ -530,7 +518,17 @@ export default function FormularioReview(props: PropsFormularioReview) {
         </BotaoIconeComDica>
       </header>
 
-      {!conta ? (
+      {!props.nomeHistorico?.trim() ? (
+        <div className="space-y-3 px-4 py-5 text-sm text-zinc-700 dark:text-zinc-300">
+          <p role="alert" className="font-medium text-zinc-900 dark:text-zinc-100">
+            O seu histórico não trouxe o seu nome.
+          </p>
+          <p>
+            A avaliação é assinada com o nome que está no histórico. Importe o PDF do histórico de novo nas
+            Configurações e tente outra vez.
+          </p>
+        </div>
+      ) : !conta ? (
         <div className="space-y-4 px-4 py-5 text-sm text-zinc-700 dark:text-zinc-300">
           {venceu && (
             <p role="alert" className="flex gap-2 font-medium text-zinc-900 dark:text-zinc-100">
@@ -550,7 +548,7 @@ export default function FormularioReview(props: PropsFormularioReview) {
         <CamposReview
           alvo={props.alvo}
           matriz={props.matriz}
-          nomeHistorico={props.nomeHistorico}
+          nomeHistorico={props.nomeHistorico.trim()}
           professores={opcoes.nomes}
           professorInicial={opcoes.inicial}
           conta={conta}

@@ -169,6 +169,13 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-105 — Avaliação assinada com o nome do histórico, sem edição:**
+  - **Decisão do dono (21/12/2026).** A avaliação não depende mais de a pessoa digitar o nome. Ao concordar, ela concorda em enviar o próprio nome, que já vem preenchido como está no histórico. Branch `task-105-nome-do-historico`.
+  - **Feito.** O campo livre "Assinar como" e o botão "Usar nome do histórico" saíram de `src/ui/feedback/FormularioReview.tsx`. No lugar aparece "Assinado como" com o nome do histórico, sem edição. O histórico já traz o nome social de quem tem um. O consentimento diz "assinada com o meu nome, como está no histórico". Se o perfil não trouxer o nome, o formulário explica e pede para importar o PDF de novo, sem abrir o login. O envio manda `autor` igual ao nome do histórico e `nomeConfere` sempre verdadeiro, porque o receptor e a planilha já têm a coluna.
+  - **Política de privacidade e Novidades.** A política passou a dizer que é publicado o nome como está no histórico, e saiu a menção à conferência do nome assinado. Data atualizada para 21/12/2026. O texto de Novidades sobre a assinatura mudou junto, sem reacender o aviso.
+  - **Limite conhecido.** O nome sai do PDF lido no navegador, então alguém com conhecimento técnico ainda conseguiria trocá-lo. A proteção continua sendo o login da conta Google da UTFPR. As avaliações antigas ficam como estão.
+  - **Testes.** `tests/review-formulario.test.ts` confere o nome fixo, a ausência do campo de edição, o envio e o bloqueio sem nome. Conferido nos dois temas, em 1366px e 390px.
+
 - **TASK-15 — Alinhar e Retificar a Exibição de CR Absoluto e CR Normalizado:**
   - No cabeçalho de *Minha Situação*, CR Absoluto e CR Normalizado aparecem lado a lado sem explicar a diferença entre eles nem por que divergem tanto (ex.: `0.7583` contra `0.5653` no mesmo histórico), e com pesos visuais diferentes — o CR Absoluto vem destacado em amarelo e o Normalizado em cor neutra, sugerindo hierarquia que não existe.
   - Padronizar o tratamento visual dos dois, deixar explícito qual é usado na **priorização de vagas na matrícula**, e explicar em tooltip como cada um é calculado.

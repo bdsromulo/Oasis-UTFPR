@@ -38,7 +38,7 @@ export const NOVIDADES: ItemNovidade[] = [
     resumo:
       "Abra a ficha de uma matéria que você concluiu e use Avaliar professor. Entre com a conta Google da UTFPR.",
     detalhes: [
-      "O nome que você escolher para assinar aparece com a avaliação. O seu e-mail não é publicado.",
+      "A avaliação é assinada com o seu nome como está no histórico. O seu e-mail não é publicado.",
       "Toda avaliação passa por moderação antes de aparecer. As antigas voltaram e estão na ficha da matéria.",
       "Para o curso de Design, as avaliações ainda não estão abertas.",
     ],
