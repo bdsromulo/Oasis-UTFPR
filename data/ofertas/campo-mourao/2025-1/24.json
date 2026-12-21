@@ -1,0 +1,184 @@
+{
+ "curso": "INGLES",
+ "codigo_curso": "24",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T07:50:14",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "ING1",
+   "nome": "Inglês 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NE1",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 25,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ingles"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "D102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Denize Ricardi",
+     "professores": [
+      "Denize Ricardi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ING3",
+   "nome": "Inglês 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NE3",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ingles"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "D102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marli Aparecida Pedro",
+     "professores": [
+      "Marli Aparecida Pedro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ING4",
+   "nome": "Inglês 4",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NE4",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ingles"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "D104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Denize Ricardi",
+     "professores": [
+      "Denize Ricardi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

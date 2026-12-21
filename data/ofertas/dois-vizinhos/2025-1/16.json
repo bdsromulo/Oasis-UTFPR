@@ -1,0 +1,157 @@
+{
+ "curso": "INGLÊS - 1",
+ "codigo_curso": "16",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T07:58:16",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "IN111",
+   "nome": "Ingles 1 - Modalidade 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ING1",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B3-S4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B3-S4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Siderlene Muniz Oliveira",
+     "professores": [
+      "Siderlene Muniz Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ING2",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 25,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B3-S4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B3-S4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Francieli Motter Ludovico",
+     "professores": [
+      "Francieli Motter Ludovico"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "IN131",
+   "nome": "Inglês 3 - Modalidade 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ING3",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "B3-S4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "B3-S4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Siderlene Muniz Oliveira",
+     "professores": [
+      "Siderlene Muniz Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "IN161",
+   "nome": "Inglês 6 - Modalidade 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ING6",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "B3-S4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "B3-S4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Francieli Motter Ludovico",
+     "professores": [
+      "Francieli Motter Ludovico"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "curso": "ALEMÃO",
+ "codigo_curso": "235",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:13:15",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "CL21A",
+   "nome": "Alemâo 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ALE1",
+     "enquadramento": "Presencial",
+     "vagas_total": 35,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "M104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "M104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Aparecido De Lima",
+     "professores": [
+      "Vanderlei Aparecido De Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ALE1E",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "M102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "M102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Aparecido De Lima",
+     "professores": [
+      "Vanderlei Aparecido De Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

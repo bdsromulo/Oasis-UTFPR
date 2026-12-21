@@ -1,0 +1,169 @@
+{
+ "curso": "INGLÊS",
+ "codigo_curso": "12",
+ "semestre": "2026-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:03:27",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "ING03",
+   "nome": "Inglês 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ING",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 25,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G102B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G102B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G102B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G102B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Meggie Rosar Fornazari",
+     "professores": [
+      "Meggie Rosar Fornazari"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ING04",
+   "nome": "Inglês 4",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ING04",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G102B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G102B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G102B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G102B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Meggie Rosar Fornazari",
+     "professores": [
+      "Meggie Rosar Fornazari"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ING06",
+   "nome": "Inglês 6",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ING06",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "G102B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G102B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "G102B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G102B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fatima Aparecida Cezarin Dos Santos",
+     "professores": [
+      "Fatima Aparecida Cezarin Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9778 @@
+{
+ "curso": "ENG AMB/SANITÁRIA",
+ "codigo_curso": "60",
+ "semestre": "2026-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T07:52:31",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "EA38F",
+   "nome": "Auditoria Ambiental",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Ambiental"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanessa Medeiros Corneli",
+     "professores": [
+      "Vanessa Medeiros Corneli"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS7005",
+   "nome": "Avaliação De Impactos E Riscos Ambientais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "B106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "B106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Aparecida De Oliveira",
+     "professores": [
+      "Marcia Aparecida De Oliveira"
+     ],
+     "optativa_matrizes": [
+      "89",
+      "86"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EA39B",
+   "nome": "Bioprocessos E Biotecnologia Aplicada",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF9A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Ambiental"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "B107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Hilton Bernardino De Araujo",
+     "professores": [
+      "Jose Hilton Bernardino De Araujo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM027",
+   "nome": "Biologia Química",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sara Tatiana Moreira",
+     "professores": [
+      "Sara Tatiana Moreira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS2001",
+   "nome": "Botânica Aplicada",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "F106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Galeazzi Caxambu",
+     "professores": [
+      "Marcelo Galeazzi Caxambu"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS4001",
+   "nome": "Cartografia Digital E Geoprocessamento",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 18,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F008",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Hilario Delconte Ferreira",
+     "professores": [
+      "Jose Hilario Delconte Ferreira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAL3002",
+   "nome": "Cinética Aplicada",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Evandro Bona",
+     "professores": [
+      "Evandro Bona"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQM3001",
+   "nome": "Cinética Aplicada",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Evandro Bona",
+     "professores": [
+      "Evandro Bona"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "NCM028",
+   "nome": "Ciência Dos Materiais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jessica De Lara Andrade",
+     "professores": [
+      "Jessica De Lara Andrade"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jessica De Lara Andrade",
+     "professores": [
+      "Jessica De Lara Andrade"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECV4001",
+   "nome": "Ciências Do Ambiente",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Paulo Agenor Alves Bueno",
+     "professores": [
+      "Paulo Agenor Alves Bueno"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAS5004",
+   "nome": "Climatologia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "F105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciano Fleischfresser",
+     "professores": [
+      "Luciano Fleischfresser"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM001",
+   "nome": "Comunicação Linguística",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IC1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciênc Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alex Sandro De Medeiros",
+     "professores": [
+      "Alex Sandro De Medeiros"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ID1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "F101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mauricio Cesar Menon",
+     "professores": [
+      "Mauricio Cesar Menon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ID1B",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mauricio Cesar Menon",
+     "professores": [
+      "Mauricio Cesar Menon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Ambiental"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "F101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mauricio Cesar Menon",
+     "professores": [
+      "Mauricio Cesar Menon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS7002",
+   "nome": "Controle Da Poluição Atmosférica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "D105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Hilton Bernardino De Araujo",
+     "professores": [
+      "Jose Hilton Bernardino De Araujo"
+     ],
+     "optativa_matrizes": [
+      "89"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "NCM004",
+   "nome": "Cálculo Diferencial E Integral 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IC2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciênc Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raquel Polizeli",
+     "professores": [
+      "Raquel Polizeli"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ID2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Angela Mognon",
+     "professores": [
+      "Angela Mognon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Angela Mognon",
+     "professores": [
+      "Angela Mognon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IG2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "G104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Angela Mognon",
+     "professores": [
+      "Angela Mognon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IL2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "B107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Priscila Amara Patricio De Melo",
+     "professores": [
+      "Priscila Amara Patricio De Melo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "G104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Angela Mognon",
+     "professores": [
+      "Angela Mognon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM005",
+   "nome": "Cálculo Diferencial E Integral 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Viviane Colucci Boromelo",
+     "professores": [
+      "Viviane Colucci Boromelo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "D106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Viviane Colucci Boromelo",
+     "professores": [
+      "Viviane Colucci Boromelo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IG3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Luiz Bernin De Almeida",
+     "professores": [
+      "Thiago Luiz Bernin De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IL3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "B106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "B106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "B105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Luiz Bernin De Almeida",
+     "professores": [
+      "Thiago Luiz Bernin De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Luiz Bernin De Almeida",
+     "professores": [
+      "Thiago Luiz Bernin De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM003",
+   "nome": "Cálculo Numérico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wellington Jose Correa",
+     "professores": [
+      "Wellington Jose Correa"
+     ],
+     "optativa_matrizes": [
+      "84"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IF4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "B105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adilandri Mercio Lobeiro",
+     "professores": [
+      "Adilandri Mercio Lobeiro"
+     ],
+     "optativa_matrizes": [
+      "84"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IG4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wellington Jose Correa",
+     "professores": [
+      "Wellington Jose Correa"
+     ],
+     "optativa_matrizes": [
+      "84"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IQ4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wellington Jose Correa",
+     "professores": [
+      "Wellington Jose Correa"
+     ],
+     "optativa_matrizes": [
+      "84"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EQM6006",
+   "nome": "Cálculo De Reatores 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Miguel Angel Aparicio Rodriguez",
+     "professores": [
+      "Miguel Angel Aparicio Rodriguez"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "NCM016",
+   "nome": "Desenho Técnico",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 26,
+     "vagas_calouros": 22,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jucelia Kuchla Vieira Wesley Szpak",
+     "professores": [
+      "Jucelia Kuchla Vieira",
+      "Wesley Szpak"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 27,
+     "vagas_calouros": 27,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jucelia Kuchla Vieira Wesley Szpak",
+     "professores": [
+      "Jucelia Kuchla Vieira",
+      "Wesley Szpak"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS5003",
+   "nome": "Direito E Legislação Ambiental",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "D103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "D103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "D103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Aparecida De Oliveira",
+     "professores": [
+      "Marcia Aparecida De Oliveira"
+     ],
+     "optativa_matrizes": [
+      "89"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAS8005",
+   "nome": "Disposição Final De Resíduos Sólidos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Ambiental"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "F109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Morais De Castro",
+     "professores": [
+      "Thiago Morais De Castro"
+     ],
+     "optativa_matrizes": [
+      "89"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAS1003",
+   "nome": "Ecossistemas",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 49,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Ambiental"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "D106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raquel De Oliveira Bueno",
+     "professores": [
+      "Raquel De Oliveira Bueno"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM018",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IC4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 18,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciênc Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tanatiana Ferreira Guelbert",
+     "professores": [
+      "Tanatiana Ferreira Guelbert"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IC4B",
+     "enquadramento": "Presencial",
+     "vagas_total": 16,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciênc Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tanatiana Ferreira Guelbert",
+     "professores": [
+      "Tanatiana Ferreira Guelbert"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ID5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Genilson Valotto Patuzzo",
+     "professores": [
+      "Genilson Valotto Patuzzo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Genilson Valotto Patuzzo",
+     "professores": [
+      "Genilson Valotto Patuzzo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IL7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 35,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "B103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Guelbert",
+     "professores": [
+      "Marcelo Guelbert"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS5005",
+   "nome": "Energia E Eficiência Energética",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "F105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Evandro Luis Volpato",
+     "professores": [
+      "Evandro Luis Volpato"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAL8002",
+   "nome": "Engenharia Bioquímica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mirela Vanin Dos Santos Lima",
+     "professores": [
+      "Mirela Vanin Dos Santos Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "TSPO",
+     "enquadramento": "Presencial",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "Mirela Vanin Dos Santos Lima",
+     "professores": [
+      "Mirela Vanin Dos Santos Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQM8002",
+   "nome": "Engenharia Bioquímica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mirela Vanin Dos Santos Lima",
+     "professores": [
+      "Mirela Vanin Dos Santos Lima"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAS4002",
+   "nome": "Fenômenos De Transporte",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "H002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciano Fleischfresser",
+     "professores": [
+      "Luciano Fleischfresser"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM001",
+   "nome": "Filosofia Da Ciência E Da Tecnologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "F101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frederico Lopes De Oliveira Diehl",
+     "professores": [
+      "Frederico Lopes De Oliveira Diehl"
+     ],
+     "optativa_matrizes": [
+      "94",
+      "93",
+      "84",
+      "91",
+      "89",
+      "85",
+      "87",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HUM002",
+   "nome": "Fundamentos Da Ética",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frederico Lopes De Oliveira Diehl",
+     "professores": [
+      "Frederico Lopes De Oliveira Diehl"
+     ],
+     "optativa_matrizes": [
+      "94",
+      "93",
+      "84",
+      "91",
+      "85",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAS6002",
+   "nome": "Fundamentos De Mecânica Dos Solos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodrigo Cesar Pierozan",
+     "professores": [
+      "Rodrigo Cesar Pierozan"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM015",
+   "nome": "Fundamentos De Programação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 26,
+     "vagas_calouros": 24,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "E007",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "E007",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Vitor Souza Rocha",
+     "professores": [
+      "Joao Vitor Souza Rocha"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ID1B",
+     "enquadramento": "Presencial",
+     "vagas_total": 23,
+     "vagas_calouros": 22,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E007",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E007",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diego Bertolini Goncalves",
+     "professores": [
+      "Diego Bertolini Goncalves"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ID1C",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 20,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "E007",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "E007",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Vitor Souza Rocha",
+     "professores": [
+      "Joao Vitor Souza Rocha"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 24,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Ambiental"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "E007",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "E007",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Vitor Souza Rocha",
+     "professores": [
+      "Joao Vitor Souza Rocha"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF1B",
+     "enquadramento": "Presencial",
+     "vagas_total": 23,
+     "vagas_calouros": 22,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Vitor Souza Rocha",
+     "professores": [
+      "Joao Vitor Souza Rocha"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IG1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 22,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Vitor Souza Rocha",
+     "professores": [
+      "Joao Vitor Souza Rocha"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 29,
+     "vagas_calouros": 27,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joao Vitor Souza Rocha",
+     "professores": [
+      "Joao Vitor Souza Rocha"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM024",
+   "nome": "Fundamentos De Química",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 43,
+     "vagas_calouros": 35,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Danielle Cristina Da Silva De Oliveira",
+     "professores": [
+      "Danielle Cristina Da Silva De Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IG1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 19,
+     "vagas_calouros": 16,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Eliane Sloboda Rigobello",
+     "professores": [
+      "Eliane Sloboda Rigobello"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 28,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Eliane Sloboda Rigobello",
+     "professores": [
+      "Eliane Sloboda Rigobello"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM012",
+   "nome": "Física 1",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "H004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ivan Marcelo Laczkowski",
+     "professores": [
+      "Ivan Marcelo Laczkowski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IDE",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Debora Ferreira Da Silva",
+     "professores": [
+      "Debora Ferreira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "H003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "H003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sergio Henrique Fernandes",
+     "professores": [
+      "Sergio Henrique Fernandes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IG2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "H004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ivan Marcelo Laczkowski",
+     "professores": [
+      "Ivan Marcelo Laczkowski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IL1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 26,
+     "vagas_calouros": 23,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sergio Henrique Fernandes",
+     "professores": [
+      "Sergio Henrique Fernandes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IL1B",
+     "enquadramento": "Presencial",
+     "vagas_total": 26,
+     "vagas_calouros": 25,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sergio Henrique Fernandes",
+     "professores": [
+      "Sergio Henrique Fernandes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ILE",
+     "enquadramento": "Presencial",
+     "vagas_total": 28,
+     "vagas_calouros": 22,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "B103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Paulo Willian Carvalho Sarvezuk",
+     "professores": [
+      "Paulo Willian Carvalho Sarvezuk"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "H004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ivan Marcelo Laczkowski",
+     "professores": [
+      "Ivan Marcelo Laczkowski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM013",
+   "nome": "Física 2",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Paulo Willian Carvalho Sarvezuk",
+     "professores": [
+      "Paulo Willian Carvalho Sarvezuk"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "H005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Artur Jose Dos Santos Pires",
+     "professores": [
+      "Artur Jose Dos Santos Pires"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IL2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "B107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Artur Jose Dos Santos Pires",
+     "professores": [
+      "Artur Jose Dos Santos Pires"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H005",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Debora Ferreira Da Silva",
+     "professores": [
+      "Debora Ferreira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM014",
+   "nome": "Física 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "H003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "H003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ivan Marcelo Laczkowski Wladimir Sergio Braga",
+     "professores": [
+      "Ivan Marcelo Laczkowski",
+      "Wladimir Sergio Braga"
+     ],
+     "optativa_matrizes": [
+      "84"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IG4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cesar Vanderlei Deimling",
+     "professores": [
+      "Cesar Vanderlei Deimling"
+     ],
+     "optativa_matrizes": [
+      "84"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IL3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "B106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "B106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wladimir Sergio Braga",
+     "professores": [
+      "Wladimir Sergio Braga"
+     ],
+     "optativa_matrizes": [
+      "84"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IL3B",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "B106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "B106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wladimir Sergio Braga",
+     "professores": [
+      "Wladimir Sergio Braga"
+     ],
+     "optativa_matrizes": [
+      "84"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IQ4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cesar Vanderlei Deimling",
+     "professores": [
+      "Cesar Vanderlei Deimling"
+     ],
+     "optativa_matrizes": [
+      "84"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ALM35A",
+   "nome": "Gestão Da Produção",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 14,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Guelbert",
+     "professores": [
+      "Marcelo Guelbert"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM33F",
+   "nome": "Gestão De Pessoas",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tanatiana Ferreira Guelbert",
+     "professores": [
+      "Tanatiana Ferreira Guelbert"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS3001",
+   "nome": "Geologia E Pedologia",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "F110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "F110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "F110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Cleide Baldo",
+     "professores": [
+      "Maria Cleide Baldo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM008",
+   "nome": "Geometria Analítica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 24,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Erika Patricia Dantas De Oliveira Guazzi",
+     "professores": [
+      "Erika Patricia Dantas De Oliveira Guazzi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ID1B",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 48,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raquel Polizeli",
+     "professores": [
+      "Raquel Polizeli"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 24,
+     "vagas_calouros": 24,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Erika Patricia Dantas De Oliveira Guazzi",
+     "professores": [
+      "Erika Patricia Dantas De Oliveira Guazzi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF1C",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wellington Jose Correa",
+     "professores": [
+      "Wellington Jose Correa"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IG1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 24,
+     "vagas_calouros": 16,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raquel Polizeli",
+     "professores": [
+      "Raquel Polizeli"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IL1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 52,
+     "vagas_calouros": 48,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "B102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Erika Patricia Dantas De Oliveira Guazzi",
+     "professores": [
+      "Erika Patricia Dantas De Oliveira Guazzi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ILE",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 22,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "G105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "G105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "G105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Priscila Amara Patricio De Melo",
+     "professores": [
+      "Priscila Amara Patricio De Melo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 29,
+     "vagas_calouros": 27,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raquel Polizeli",
+     "professores": [
+      "Raquel Polizeli"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "NQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 15,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "G105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "G105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "G105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Priscila Amara Patricio De Melo",
+     "professores": [
+      "Priscila Amara Patricio De Melo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS5001",
+   "nome": "Geomorfologia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "B103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maristela Denise Moresco Mezzomo",
+     "professores": [
+      "Maristela Denise Moresco Mezzomo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS8003",
+   "nome": "Gestão Ambiental",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Ambiental"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanessa Medeiros Corneli",
+     "professores": [
+      "Vanessa Medeiros Corneli"
+     ],
+     "optativa_matrizes": [
+      "89"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "NCM021",
+   "nome": "Gestão Da Produção",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Guelbert",
+     "professores": [
+      "Marcelo Guelbert"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93",
+      "88"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IQ5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Guelbert",
+     "professores": [
+      "Marcelo Guelbert"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "NCM019",
+   "nome": "Gestão De Pessoas",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 16,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "G102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "G102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tanatiana Ferreira Guelbert",
+     "professores": [
+      "Tanatiana Ferreira Guelbert"
+     ],
+     "optativa_matrizes": [
+      "88",
+      "84"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IF4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "G102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "G102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tanatiana Ferreira Guelbert",
+     "professores": [
+      "Tanatiana Ferreira Guelbert"
+     ],
+     "optativa_matrizes": [
+      "88",
+      "84"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IG4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tanatiana Ferreira Guelbert",
+     "professores": [
+      "Tanatiana Ferreira Guelbert"
+     ],
+     "optativa_matrizes": [
+      "88",
+      "84"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IQ4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tanatiana Ferreira Guelbert",
+     "professores": [
+      "Tanatiana Ferreira Guelbert"
+     ],
+     "optativa_matrizes": [
+      "88",
+      "84"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAS7004",
+   "nome": "Gestão De Resíduos Sólidos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "D107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Morais De Castro",
+     "professores": [
+      "Thiago Morais De Castro"
+     ],
+     "optativa_matrizes": [
+      "89",
+      "86"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ALM33D",
+   "nome": "Higiene Industrial",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "B102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alberto Cavalcanti Vitorio",
+     "professores": [
+      "Alberto Cavalcanti Vitorio"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS6004",
+   "nome": "Hidrologia Aplicada",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Helton Rogerio Mazzer",
+     "professores": [
+      "Helton Rogerio Mazzer"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECV7001",
+   "nome": "Hidrologia Aplicada",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Helton Rogerio Mazzer",
+     "professores": [
+      "Helton Rogerio Mazzer"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS5002",
+   "nome": "Hidráulica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Eudes Jose Arantes",
+     "professores": [
+      "Eudes Jose Arantes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECV6001",
+   "nome": "Hidráulica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "H001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Helton Rogerio Mazzer",
+     "professores": [
+      "Helton Rogerio Mazzer"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAL7003",
+   "nome": "Higiene E Segurança Alimentar",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "B106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alberto Cavalcanti Vitorio",
+     "professores": [
+      "Alberto Cavalcanti Vitorio"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EQM6005",
+   "nome": "Indústrias Químicas 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Erika Tomie Koroishi Blini",
+     "professores": [
+      "Erika Tomie Koroishi Blini"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ECV6006",
+   "nome": "Instalações Elétricas Prediais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H101A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "H101A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H101A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "H101A",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Evandro Luis Volpato",
+     "professores": [
+      "Evandro Luis Volpato"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAL6006",
+   "nome": "Instalações Em Sistemas Industriais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raphael Menechini Neto",
+     "professores": [
+      "Raphael Menechini Neto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQM6004",
+   "nome": "Instalações Em Sistemas Industriais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raphael Menechini Neto",
+     "professores": [
+      "Raphael Menechini Neto"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAL7005",
+   "nome": "Instrumentação Industrial E Controle De Processos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Erika Tomie Koroishi Blini",
+     "professores": [
+      "Erika Tomie Koroishi Blini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQM7002",
+   "nome": "Instrumentação Industrial E Controle De Processos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Erika Tomie Koroishi Blini",
+     "professores": [
+      "Erika Tomie Koroishi Blini"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAS6001",
+   "nome": "Introdução A Operações Unitárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Flavia Vieira Da Silva",
+     "professores": [
+      "Flavia Vieira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS1002",
+   "nome": "Introdução À Engenharia Ambiental E Sanitária",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 49,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Ambiental"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raphael Correa Medeiros",
+     "professores": [
+      "Raphael Correa Medeiros"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQM9002",
+   "nome": "Introdução À Engenharia Energética",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ9A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "H104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "H104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "H104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "H104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karla Silva",
+     "professores": [
+      "Karla Silva"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAL9001",
+   "nome": "Laboratório De Fenômenos De Transporte E Operações Unitárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG9A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "H002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "H002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "H002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "H002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabio Henrique Poliseli Scopel",
+     "professores": [
+      "Fabio Henrique Poliseli Scopel"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQM9001",
+   "nome": "Laboratório De Fenômenos De Transporte E Operações Unitárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ9A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "H002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "H002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "H002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "H002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabio Henrique Poliseli Scopel",
+     "professores": [
+      "Fabio Henrique Poliseli Scopel"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HUM005",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EAD",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Debora Michela Prediger",
+     "professores": [
+      "Debora Michela Prediger"
+     ],
+     "optativa_matrizes": [
+      "93",
+      "84",
+      "89",
+      "85",
+      "87",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HUM006",
+   "nome": "Libras 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EAD",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Debora Michela Prediger",
+     "professores": [
+      "Debora Michela Prediger"
+     ],
+     "optativa_matrizes": [
+      "93",
+      "84",
+      "89",
+      "85",
+      "87",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HUM007",
+   "nome": "Liderança E Relações Interpessoais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Edson Hirata",
+     "professores": [
+      "Edson Hirata"
+     ],
+     "optativa_matrizes": [
+      "94",
+      "93",
+      "84",
+      "91",
+      "89",
+      "85",
+      "87",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ALM32F",
+   "nome": "Microbiologia Geral",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C006",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Regina Ferreira Geraldo Perdoncini",
+     "professores": [
+      "Marcia Regina Ferreira Geraldo Perdoncini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECV3002",
+   "nome": "Materiais De Construção Civil 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 23,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabiana Goia Rosa De Oliveira",
+     "professores": [
+      "Fabiana Goia Rosa De Oliveira"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "NCM022",
+   "nome": "Mecânica Geral",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "B107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wesley Szpak",
+     "professores": [
+      "Wesley Szpak"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "D101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jorge Luis Nunes De Goes",
+     "professores": [
+      "Jorge Luis Nunes De Goes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IG3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wesley Szpak",
+     "professores": [
+      "Wesley Szpak"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wesley Szpak",
+     "professores": [
+      "Wesley Szpak"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM009",
+   "nome": "Mercosul, Fronteira E Desenvolvimento Regional",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Emilio Gonzalez",
+     "professores": [
+      "Emilio Gonzalez"
+     ],
+     "optativa_matrizes": [
+      "94",
+      "93",
+      "84",
+      "89",
+      "85",
+      "87",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "NCM023",
+   "nome": "Metodologia De Pesquisa",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raquel De Oliveira Bueno",
+     "professores": [
+      "Raquel De Oliveira Bueno"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "D107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sara Tatiana Moreira",
+     "professores": [
+      "Sara Tatiana Moreira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 27,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "D101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sara Tatiana Moreira",
+     "professores": [
+      "Sara Tatiana Moreira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS6005",
+   "nome": "Microbiologia Ambiental",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C006",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fernanda Peres Ramos",
+     "professores": [
+      "Fernanda Peres Ramos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAL4002",
+   "nome": "Microbiologia Geral",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C006",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Regina Ferreira Geraldo Perdoncini",
+     "professores": [
+      "Marcia Regina Ferreira Geraldo Perdoncini"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAL8003",
+   "nome": "Modelagem E Simulação De Processos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Osvaldo Valarini Junior",
+     "professores": [
+      "Osvaldo Valarini Junior"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQM8003",
+   "nome": "Modelagem E Simulação De Processos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Osvaldo Valarini Junior",
+     "professores": [
+      "Osvaldo Valarini Junior"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EQM5003",
+   "nome": "Métodos Instrumentais De Análise",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Paulo Henrique Marco",
+     "professores": [
+      "Paulo Henrique Marco"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93",
+      "87"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAL7004",
+   "nome": "Operações Unitárias 2",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Stephani Caroline Beneti",
+     "professores": [
+      "Stephani Caroline Beneti"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQM7001",
+   "nome": "Operações Unitárias 2",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Stephani Caroline Beneti",
+     "professores": [
+      "Stephani Caroline Beneti"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAL8001",
+   "nome": "Operações Unitárias 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Stephani Caroline Beneti",
+     "professores": [
+      "Stephani Caroline Beneti"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQM8001",
+   "nome": "Operações Unitárias 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Stephani Caroline Beneti",
+     "professores": [
+      "Stephani Caroline Beneti"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "OPT089",
+   "nome": "Perícia Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IFO",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Ambiental"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "D108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanessa Medeiros Corneli",
+     "professores": [
+      "Vanessa Medeiros Corneli"
+     ],
+     "optativa_matrizes": [
+      "93",
+      "85"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAS6003",
+   "nome": "Poluição Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raphael Correa Medeiros",
+     "professores": [
+      "Raphael Correa Medeiros"
+     ],
+     "optativa_matrizes": [
+      "86"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "NCM029",
+   "nome": "Princípios De Resistência Dos Materiais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IDE",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "B107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Rodrigo Carreira",
+     "professores": [
+      "Marcelo Rodrigo Carreira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Rodrigo Carreira",
+     "professores": [
+      "Marcelo Rodrigo Carreira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IG5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Rodrigo Carreira",
+     "professores": [
+      "Marcelo Rodrigo Carreira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Rodrigo Carreira",
+     "professores": [
+      "Marcelo Rodrigo Carreira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM011",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IC3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciênc Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Magda Cardoso",
+     "professores": [
+      "Magda Cardoso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ID3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "F110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wyrllen Everson De Souza",
+     "professores": [
+      "Wyrllen Everson De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diogo Heron Macowski",
+     "professores": [
+      "Diogo Heron Macowski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IG4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diogo Heron Macowski",
+     "professores": [
+      "Diogo Heron Macowski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diogo Heron Macowski",
+     "professores": [
+      "Diogo Heron Macowski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS7003",
+   "nome": "Projetos Hidráulicos Urbanos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Paula Cristina De Souza",
+     "professores": [
+      "Paula Cristina De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM010",
+   "nome": "Pré-Cálculo",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IC1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciênc Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lilian Caroline Xavier Candido Schiavini",
+     "professores": [
+      "Lilian Caroline Xavier Candido Schiavini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ID1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 24,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Helio Vinicius Moreno Tozatti",
+     "professores": [
+      "Helio Vinicius Moreno Tozatti"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ID1B",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 48,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "B105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "B105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Helio Vinicius Moreno Tozatti",
+     "professores": [
+      "Helio Vinicius Moreno Tozatti"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 24,
+     "vagas_calouros": 24,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Helio Vinicius Moreno Tozatti",
+     "professores": [
+      "Helio Vinicius Moreno Tozatti"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF1C",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "F110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Luiz Bernin De Almeida",
+     "professores": [
+      "Thiago Luiz Bernin De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IG1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 24,
+     "vagas_calouros": 16,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "G102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "G102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thelma Pretel Brandao Vecchi",
+     "professores": [
+      "Thelma Pretel Brandao Vecchi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IL1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 52,
+     "vagas_calouros": 48,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "B102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "B102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thelma Pretel Brandao Vecchi",
+     "professores": [
+      "Thelma Pretel Brandao Vecchi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ILE",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 22,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "G105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "G105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "G105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Helio Vinicius Moreno Tozatti",
+     "professores": [
+      "Helio Vinicius Moreno Tozatti"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 29,
+     "vagas_calouros": 27,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "G102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "G102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thelma Pretel Brandao Vecchi",
+     "professores": [
+      "Thelma Pretel Brandao Vecchi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM31F",
+   "nome": "Química Geral",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 26,
+     "vagas_calouros": 22,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Paulo Henrique Marco",
+     "professores": [
+      "Paulo Henrique Marco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM026",
+   "nome": "Química Analítica Quantitativa",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Danielle Cristina Da Silva De Oliveira",
+     "professores": [
+      "Danielle Cristina Da Silva De Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 21,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Augusto Tanamati",
+     "professores": [
+      "Augusto Tanamati"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS1001",
+   "nome": "Química Geral Experimental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 45,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Ambiental"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Danielle Cristina Da Silva De Oliveira",
+     "professores": [
+      "Danielle Cristina Da Silva De Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF1C",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 25,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leila Cottet",
+     "professores": [
+      "Leila Cottet"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM025",
+   "nome": "Química Orgânica 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Manuel Salvador Vicente Plata Oviedo",
+     "professores": [
+      "Manuel Salvador Vicente Plata Oviedo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "G104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daniela Aline Barancelli",
+     "professores": [
+      "Daniela Aline Barancelli"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CV38B",
+   "nome": "Sistemas Hidraulicos Urbanos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Paula Cristina De Souza",
+     "professores": [
+      "Paula Cristina De Souza"
+     ],
+     "optativa_matrizes": [
+      "30"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ECV7002",
+   "nome": "Saneamento",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Flavia Vieira Da Silva",
+     "professores": [
+      "Flavia Vieira Da Silva"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAS7001",
+   "nome": "Saúde Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raphael Correa Medeiros",
+     "professores": [
+      "Raphael Correa Medeiros"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM030",
+   "nome": "Segurança Do Trabalho",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 32,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Bogdan Demczuk Junior",
+     "professores": [
+      "Bogdan Demczuk Junior"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TC39A",
+   "nome": "Trabalho De Conclusão De Curso I",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF9A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Ambiental"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Cleide Baldo",
+     "professores": [
+      "Maria Cleide Baldo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM012",
+   "nome": "Tecnologia E Sociedade",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frederico Lopes De Oliveira Diehl",
+     "professores": [
+      "Frederico Lopes De Oliveira Diehl"
+     ],
+     "optativa_matrizes": [
+      "94",
+      "93",
+      "84",
+      "91",
+      "89",
+      "85",
+      "86",
+      "88",
+      "87"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EQM5002",
+   "nome": "Termodinâmica 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Bogdan Demczuk Junior",
+     "professores": [
+      "Bogdan Demczuk Junior"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAL5002",
+   "nome": "Termodinâmica 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Bogdan Demczuk Junior",
+     "professores": [
+      "Bogdan Demczuk Junior"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS3003",
+   "nome": "Topografia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "F101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sergio Roberto Oberhauser Quintanilha Braga",
+     "professores": [
+      "Sergio Roberto Oberhauser Quintanilha Braga"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS8008",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF10A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "",
+     "professores": [],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAL6001",
+   "nome": "Transferência De Calor",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "D105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Angela Maria Gozzo",
+     "professores": [
+      "Angela Maria Gozzo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQM6001",
+   "nome": "Transferência De Calor",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "D105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Angela Maria Gozzo",
+     "professores": [
+      "Angela Maria Gozzo"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAL7006",
+   "nome": "Transferência De Massa",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mirela Vanin Dos Santos Lima",
+     "professores": [
+      "Mirela Vanin Dos Santos Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQM7003",
+   "nome": "Transferência De Massa",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "B103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "B103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mirela Vanin Dos Santos Lima",
+     "professores": [
+      "Mirela Vanin Dos Santos Lima"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EAL8005",
+   "nome": "Tratamento De Água E Resíduos Industriais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raphael Menechini Neto",
+     "professores": [
+      "Raphael Menechini Neto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQM8006",
+   "nome": "Tratamento De Água E Resíduos Industriais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IQ8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raphael Menechini Neto",
+     "professores": [
+      "Raphael Menechini Neto"
+     ],
+     "optativa_matrizes": [
+      "85",
+      "93"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EA36G",
+   "nome": "Uso E Conservação Do Solo",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IFE",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Ambiental"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "F105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Cleide Baldo",
+     "professores": [
+      "Maria Cleide Baldo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM020",
+   "nome": "Viabilidade Econômica E Financeira De Projetos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ID5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "G104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Genilson Valotto Patuzzo",
+     "professores": [
+      "Genilson Valotto Patuzzo"
+     ],
+     "optativa_matrizes": [
+      "84"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IF7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Genilson Valotto Patuzzo",
+     "professores": [
+      "Genilson Valotto Patuzzo"
+     ],
+     "optativa_matrizes": [
+      "84"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 37,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "G103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Genilson Valotto Patuzzo",
+     "professores": [
+      "Genilson Valotto Patuzzo"
+     ],
+     "optativa_matrizes": [
+      "84"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EA35E",
+   "nome": "Zoologia Aplicada",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raquel De Oliveira Bueno",
+     "professores": [
+      "Raquel De Oliveira Bueno"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EAS3002",
+   "nome": "Zoologia Aplicada",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raquel De Oliveira Bueno",
+     "professores": [
+      "Raquel De Oliveira Bueno"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM002",
+   "nome": "Álgebra Linear",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IC3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 45,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciênc Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "G104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sara Coelho Da Silva",
+     "professores": [
+      "Sara Coelho Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ID2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lilian Caroline Xavier Candido Schiavini",
+     "professores": [
+      "Lilian Caroline Xavier Candido Schiavini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IF2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lilian Caroline Xavier Candido Schiavini",
+     "professores": [
+      "Lilian Caroline Xavier Candido Schiavini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IG2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Erika Patricia Dantas De Oliveira Guazzi",
+     "professores": [
+      "Erika Patricia Dantas De Oliveira Guazzi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IL2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "B107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "B107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lilian Caroline Xavier Candido Schiavini",
+     "professores": [
+      "Lilian Caroline Xavier Candido Schiavini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Erika Patricia Dantas De Oliveira Guazzi",
+     "professores": [
+      "Erika Patricia Dantas De Oliveira Guazzi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM017",
+   "nome": "Ética, Profissão E Cidadania",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IG2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabio Henrique Poliseli Scopel",
+     "professores": [
+      "Fabio Henrique Poliseli Scopel"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "G103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "G103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabio Henrique Poliseli Scopel",
+     "professores": [
+      "Fabio Henrique Poliseli Scopel"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

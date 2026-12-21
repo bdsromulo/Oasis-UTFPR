@@ -1,0 +1,659 @@
+{
+ "curso": "LIC MATEMATICA (ANUAL)",
+ "codigo_curso": "139",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:12:19",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "CG23M",
+   "nome": "Construções Geométricas E Geometria Euclidiana Espacial",
+   "aulas_semanais_presenciais": 2.8666666666666667,
+   "aulas_semanais_assincronas": 1.1333333333333333,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "3ZZ",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Matemática (Sem)"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "S001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carlos Alexandre Ribeiro Martins",
+     "professores": [
+      "Carlos Alexandre Ribeiro Martins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CD23M",
+   "nome": "Cálculo Diferencial",
+   "aulas_semanais_presenciais": 2.8666666666666667,
+   "aulas_semanais_assincronas": 1.1333333333333333,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "3ZZ",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Matemática (Sem)"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "S001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gilberto Souto",
+     "professores": [
+      "Gilberto Souto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CV25M",
+   "nome": "Cálculo Em Várias Variáveis",
+   "aulas_semanais_presenciais": 2.8666666666666667,
+   "aulas_semanais_assincronas": 1.1333333333333333,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "5ZZ",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Matemática (Sem)"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "S001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "N109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Romel Da Rosa Da Silva",
+     "professores": [
+      "Romel Da Rosa Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "DG23M",
+   "nome": "Didática Geral",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "3ZZ",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Matemática (Sem)"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Franciele Clara Peloso",
+     "professores": [
+      "Franciele Clara Peloso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FE21M",
+   "nome": "Filosofia Da Educação",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "1ZZ",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Matemática (Sem)"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Glademir Alves Trindade",
+     "professores": [
+      "Glademir Alves Trindade"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FG21M",
+   "nome": "Fundamentos Da Matemática Elementar: Geometria",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "1ZZ",
+     "enquadramento": "Presencial",
+     "vagas_total": 32,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Matemática (Sem)"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ivan Italo Gonzales Gargate",
+     "professores": [
+      "Ivan Italo Gonzales Gargate"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EE25M",
+   "nome": "História Da Matemática",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "5ZZ",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Matemática (Sem)"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "N109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Elida Maiara Velozo De Castro",
+     "professores": [
+      "Elida Maiara Velozo De Castro"
+     ],
+     "optativa_matrizes": [
+      "652",
+      "620"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "LB25M",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "5ZZ",
+     "enquadramento": "Presencial",
+     "vagas_total": 35,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Matemática (Sem)"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "N109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mirelia Flausino Vogel Aline Brancalione",
+     "professores": [
+      "Mirelia Flausino Vogel",
+      "Aline Brancalione"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MF27M",
+   "nome": "Matemática Financeira",
+   "aulas_semanais_presenciais": 2.8666666666666667,
+   "aulas_semanais_assincronas": 1.1333333333333333,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "7ZZ",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Matemática (Sem)"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "S001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "N110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luiz Carlos Scheitt",
+     "professores": [
+      "Luiz Carlos Scheitt"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TD21M",
+   "nome": "Tecnologias Digitais No Ensino De Matemática",
+   "aulas_semanais_presenciais": 2.8666666666666667,
+   "aulas_semanais_assincronas": 1.1333333333333333,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "1ZZB",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 29,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Matemática (Sem)"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "S002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "S002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "S001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "S002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "S002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Bennemann",
+     "professores": [
+      "Marcio Bennemann"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TI25M",
+   "nome": "Tratamento Da Informação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "5ZZ",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Matemática (Sem)"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andre Guerino Castoldi",
+     "professores": [
+      "Andre Guerino Castoldi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

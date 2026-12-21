@@ -1,0 +1,358 @@
+{
+ "curso": "SISTEMAS DE INFORMAÇÃO",
+ "codigo_curso": "44",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:06:13",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "EEC008",
+   "nome": "Algoritmos E Lógica De Programação",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SI13",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 40,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sistemas De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "K109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "K109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "K109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "K109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "K109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "K109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mauricio Correia Lemes Neto",
+     "professores": [
+      "Mauricio Correia Lemes Neto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EEC010",
+   "nome": "Engenharia De Software",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SI13",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 40,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sistemas De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "K109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "K109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "K109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "K109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adriana Herden",
+     "professores": [
+      "Adriana Herden"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CHS11P",
+   "nome": "Estudos Políticos E Sociais Contemporâneos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SH23",
+     "enquadramento": "Presencial",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "Fernanda Di Flora Garcia",
+     "professores": [
+      "Fernanda Di Flora Garcia"
+     ],
+     "optativa_matrizes": [
+      "61"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EEC009",
+   "nome": "Fundamentos De Sistemas De Informação",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SI13",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 40,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sistemas De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "K109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "K109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fernando Henrique Campos",
+     "professores": [
+      "Fernando Henrique Campos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CHS031",
+   "nome": "Inglês Instrumental",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SI13",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 40,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sistemas De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "K303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "K303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "K303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "K303",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mirian Ruffini",
+     "professores": [
+      "Mirian Ruffini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CHS032",
+   "nome": "Interpretação E Produção De Textos Científicos E Profissionais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SI13",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 40,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sistemas De Informação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "K303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "K303",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Givan Jose Ferreira Dos Santos",
+     "professores": [
+      "Givan Jose Ferreira Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CHS05T",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EM21",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Materiais"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "K307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "K307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberto Antonio Alves",
+     "professores": [
+      "Roberto Antonio Alves"
+     ],
+     "optativa_matrizes": [
+      "64"
+     ],
+     "optativa": true
+    }
+   ]
+  }
+ ]
+}

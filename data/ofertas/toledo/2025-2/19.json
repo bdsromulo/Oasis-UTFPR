@@ -1,0 +1,6766 @@
+{
+ "curso": "ENG. DE BIOPROCESSOS",
+ "codigo_curso": "19",
+ "semestre": "2025-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:27:53",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "EBP43D",
+   "nome": "Análise Instrumental Aplicada A Bioprocessos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Viviane Da Silva Lobo",
+     "professores": [
+      "Viviane Da Silva Lobo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP41A",
+   "nome": "Biologia Celular",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP14A",
+     "enquadramento": "Presencial",
+     "vagas_total": 17,
+     "vagas_calouros": 15,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "K03 LAMIC",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Cintra Maniglia Cleverson Busso",
+     "professores": [
+      "Thiago Cintra Maniglia",
+      "Cleverson Busso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "BP14B",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 22,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "K03 LAMIC",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Cintra Maniglia Cleverson Busso",
+     "professores": [
+      "Thiago Cintra Maniglia",
+      "Cleverson Busso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP44A",
+   "nome": "Biologia Molecular",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Cintra Maniglia",
+     "professores": [
+      "Thiago Cintra Maniglia"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP48G",
+   "nome": "Bioprocessos Aplicados A Indústria De Alimentos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP84",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karina Graziella Fiametti Colombo",
+     "professores": [
+      "Karina Graziella Fiametti Colombo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP49D",
+   "nome": "Bioprocessos Aplicados A Indústria De Bioenergia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP94",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristiano Luiz Diel",
+     "professores": [
+      "Cristiano Luiz Diel"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP49F",
+   "nome": "Bioprocessos Na Indústria Farmacêutica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP94",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luis Felipe Minozzo Figueiredo",
+     "professores": [
+      "Luis Felipe Minozzo Figueiredo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP43C",
+   "nome": "Bioquímica 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Patricia Dayane Carvalho Schaker",
+     "professores": [
+      "Patricia Dayane Carvalho Schaker"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP44B",
+   "nome": "Bioquímica 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luis Felipe Minozzo Figueiredo",
+     "professores": [
+      "Luis Felipe Minozzo Figueiredo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "SP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 3,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Luis Felipe Minozzo Figueiredo",
+     "professores": [
+      "Luis Felipe Minozzo Figueiredo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP47A",
+   "nome": "Biotecnologia De Micro-Organismos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP74",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Patricia Dayane Carvalho Schaker",
+     "professores": [
+      "Patricia Dayane Carvalho Schaker"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP46A",
+   "nome": "Biotecnologia Vegetal",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "BP64",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C306",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Patricia Dayane Carvalho Schaker",
+     "professores": [
+      "Patricia Dayane Carvalho Schaker"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP46D",
+   "nome": "Bioética E Biossegurança",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP64",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cleverson Busso",
+     "professores": [
+      "Cleverson Busso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP44D",
+   "nome": "Ciência Dos Materiais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Renato Eising",
+     "professores": [
+      "Renato Eising"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP41B",
+   "nome": "Computação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E306 LINF6",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E306 LINF6",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E306 LINF6",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E306 LINF6",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jones Erni Schmitz",
+     "professores": [
+      "Jones Erni Schmitz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP47E",
+   "nome": "Controle E Instrumentação De Bioprocessos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP74",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jones Erni Schmitz",
+     "professores": [
+      "Jones Erni Schmitz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA4D",
+   "nome": "Cálculo De Funções De Várias Variáveis",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adriano Gomes De Santana",
+     "professores": [
+      "Adriano Gomes De Santana"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA2D",
+   "nome": "Cálculo Diferencial",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT23",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Regiane Slongo Fagundes",
+     "professores": [
+      "Regiane Slongo Fagundes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT001",
+   "nome": "Cálculo Diferencial E Integral 1",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Regina Piovesan",
+     "professores": [
+      "Marcia Regina Piovesan"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 58,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Regina Piovesan",
+     "professores": [
+      "Marcia Regina Piovesan"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CV14",
+     "enquadramento": "Presencial",
+     "vagas_total": 64,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tatiany Mottin Dartora",
+     "professores": [
+      "Tatiany Mottin Dartora"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EL14",
+     "enquadramento": "Presencial",
+     "vagas_total": 59,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Araceli Ciotti De Marins",
+     "professores": [
+      "Araceli Ciotti De Marins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT003",
+   "nome": "Cálculo Diferencial E Integral 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sergio Flavio Schmitz",
+     "professores": [
+      "Sergio Flavio Schmitz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CP24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Galina",
+     "professores": [
+      "Vanderlei Galina"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CV24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sergio Flavio Schmitz",
+     "professores": [
+      "Sergio Flavio Schmitz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EL24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 6,
+       "sala": "E106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sergio Flavio Schmitz",
+     "professores": [
+      "Sergio Flavio Schmitz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA6D",
+   "nome": "Cálculo Numérico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT63",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Galina",
+     "professores": [
+      "Vanderlei Galina"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT006",
+   "nome": "Cálculo Numérico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP54",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C305",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Galina",
+     "professores": [
+      "Vanderlei Galina"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gustavo Henrique Dalposso",
+     "professores": [
+      "Gustavo Henrique Dalposso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CV44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gustavo Henrique Dalposso",
+     "professores": [
+      "Gustavo Henrique Dalposso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EL34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gustavo Henrique Dalposso",
+     "professores": [
+      "Gustavo Henrique Dalposso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECV41B",
+   "nome": "Desenho Arquitetônico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CV14A",
+     "enquadramento": "Presencial",
+     "vagas_total": 28,
+     "vagas_calouros": 20,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C108 DESEN",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C108 DESEN",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C108 DESEN",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C108 DESEN",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fulvio Natercio Feiber",
+     "professores": [
+      "Fulvio Natercio Feiber"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP44G",
+   "nome": "Desenho Técnico",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BPES",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C108 DESEN",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C108 DESEN",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C108 DESEN",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gerson Filippini",
+     "professores": [
+      "Gerson Filippini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TPQ51H",
+   "nome": "Desenho Técnico",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "PQ13",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 36,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tec. Proc. Quím."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gilberto Da Cunha Goncalves",
+     "professores": [
+      "Gilberto Da Cunha Goncalves"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ET47G",
+   "nome": "Economia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EL84",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diane Aparecida Ostroski Weber",
+     "professores": [
+      "Diane Aparecida Ostroski Weber"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TSI36G",
+   "nome": "Economia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SIES",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist. Para Internet"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diane Aparecida Ostroski Weber",
+     "professores": [
+      "Diane Aparecida Ostroski Weber"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP46A",
+   "nome": "Economia E Organização Industrial",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP84",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diane Aparecida Ostroski Weber",
+     "professores": [
+      "Diane Aparecida Ostroski Weber"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM003",
+   "nome": "Economia Política",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPCP",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diane Aparecida Ostroski Weber",
+     "professores": [
+      "Diane Aparecida Ostroski Weber"
+     ],
+     "optativa_matrizes": [
+      "60",
+      "61",
+      "57",
+      "52",
+      "55",
+      "56",
+      "33",
+      "41",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "CP48A",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC84",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sandra Regina Da Silva Pinela",
+     "professores": [
+      "Sandra Regina Da Silva Pinela"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ET47A",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EL74",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sandra Regina Da Silva Pinela",
+     "professores": [
+      "Sandra Regina Da Silva Pinela"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TSIN35G",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SI53",
+     "enquadramento": "Presencial",
+     "vagas_total": 34,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist. Para Internet"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sandra Regina Da Silva Pinela",
+     "professores": [
+      "Sandra Regina Da Silva Pinela"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP47D",
+   "nome": "Empreendedorismo E Inovação",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP74",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sandra Regina Da Silva Pinela",
+     "professores": [
+      "Sandra Regina Da Silva Pinela"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP49E",
+   "nome": "Engenharia Ambiental",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP74",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Robson Luciano De Almeida",
+     "professores": [
+      "Robson Luciano De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "SH74",
+     "enquadramento": "Presencial",
+     "vagas_total": 1,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Robson Luciano De Almeida",
+     "professores": [
+      "Robson Luciano De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP48D",
+   "nome": "Engenharia Enzimática",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP84",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karina Graziella Fiametti Colombo",
+     "professores": [
+      "Karina Graziella Fiametti Colombo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT005",
+   "nome": "Equações Diferenciais Ordinárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jocelaine Cargnelutti",
+     "professores": [
+      "Jocelaine Cargnelutti"
+     ],
+     "optativa_matrizes": [
+      "49"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "CP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jocelaine Cargnelutti",
+     "professores": [
+      "Jocelaine Cargnelutti"
+     ],
+     "optativa_matrizes": [
+      "49"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "CV34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jocelaine Cargnelutti",
+     "professores": [
+      "Jocelaine Cargnelutti"
+     ],
+     "optativa_matrizes": [
+      "49"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EL34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karen Carrilho Da Silva Lira",
+     "professores": [
+      "Karen Carrilho Da Silva Lira"
+     ],
+     "optativa_matrizes": [
+      "49"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EBP46I",
+   "nome": "Esterilização Em Bioprocessos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP64",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C305",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C305",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luis Felipe Minozzo Figueiredo",
+     "professores": [
+      "Luis Felipe Minozzo Figueiredo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM006",
+   "nome": "Estudos Culturais E Relações Étnico-Raciais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 3,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daiane Da Silva Lourenco",
+     "professores": [
+      "Daiane Da Silva Lourenco"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "61",
+      "57",
+      "55",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EBP45D",
+   "nome": "Fenômenos De Transporte 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP54",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C306",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabiano Bisinella Scheufele",
+     "professores": [
+      "Fabiano Bisinella Scheufele"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP46E",
+   "nome": "Fenômenos De Transporte 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP64",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C306",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabiano Bisinella Scheufele",
+     "professores": [
+      "Fabiano Bisinella Scheufele"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM007",
+   "nome": "Filosofia Da Tecnologia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CV44",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C306",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luiz Adriano Goncalves Borges",
+     "professores": [
+      "Luiz Adriano Goncalves Borges"
+     ],
+     "optativa_matrizes": [
+      "60",
+      "61",
+      "57",
+      "52",
+      "55",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "OPPQ",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tec. Proc. Quím."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luiz Adriano Goncalves Borges",
+     "professores": [
+      "Luiz Adriano Goncalves Borges"
+     ],
+     "optativa_matrizes": [
+      "60",
+      "61",
+      "57",
+      "52",
+      "55",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ECV42A",
+   "nome": "Fundamentos De Programação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CV24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rosane Fatima Passarini",
+     "professores": [
+      "Rosane Fatima Passarini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EET42B",
+   "nome": "Fundamentos De Programação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EL24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C201 LINF3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C201 LINF3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C201 LINF3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C201 LINF3",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jefferson Gustavo Martins",
+     "professores": [
+      "Jefferson Gustavo Martins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECP41C",
+   "nome": "Fundamentos De Programação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 58,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E307LREDES",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E307LREDES",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E307LREDES",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E307LREDES",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daniel Cavalcanti Jeronymo",
+     "professores": [
+      "Daniel Cavalcanti Jeronymo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CPES",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E303 LINF2",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E303 LINF2",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E303 LINF2",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E303 LINF2",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leonardo Medeiros",
+     "professores": [
+      "Leonardo Medeiros"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TSIN31A",
+   "nome": "Fundamentos De Programação",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SI13A",
+     "enquadramento": "Presencial",
+     "vagas_total": 45,
+     "vagas_calouros": 22,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist. Para Internet"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rosane Fatima Passarini",
+     "professores": [
+      "Rosane Fatima Passarini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS001",
+   "nome": "Física 1",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcello Antonio Alves Talarico",
+     "professores": [
+      "Marcello Antonio Alves Talarico"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "CP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 58,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcello Antonio Alves Talarico",
+     "professores": [
+      "Marcello Antonio Alves Talarico"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "CV24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 6,
+       "sala": "E105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcello Antonio Alves Talarico",
+     "professores": [
+      "Marcello Antonio Alves Talarico"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EL14",
+     "enquadramento": "Presencial",
+     "vagas_total": 59,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Danuce Marcele Dudek",
+     "professores": [
+      "Danuce Marcele Dudek"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS002",
+   "nome": "Física 2",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Douglas Jose Coutinho",
+     "professores": [
+      "Douglas Jose Coutinho"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "CP24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leonardo De Lima",
+     "professores": [
+      "Leonardo De Lima"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "CV34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Danuce Marcele Dudek",
+     "professores": [
+      "Danuce Marcele Dudek"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EL24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Douglas Jose Coutinho",
+     "professores": [
+      "Douglas Jose Coutinho"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS003",
+   "nome": "Física 3",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ernesto Osvaldo Wrasse",
+     "professores": [
+      "Ernesto Osvaldo Wrasse"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "CV44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael Bertolini Frigori",
+     "professores": [
+      "Rafael Bertolini Frigori"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EL34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael Bertolini Frigori",
+     "professores": [
+      "Rafael Bertolini Frigori"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EBP44E",
+   "nome": "Físico-Química",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 1,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcos Herrerias De Oliveira",
+     "professores": [
+      "Marcos Herrerias De Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP43A",
+   "nome": "Genética Básica E De Microrganismos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP34A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "K03 LAMIC",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Cintra Maniglia",
+     "professores": [
+      "Thiago Cintra Maniglia"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECP41A",
+   "nome": "Geometria Analítica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 58,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Robson Willians Vinciguerra",
+     "professores": [
+      "Robson Willians Vinciguerra"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT002",
+   "nome": "Geometria Analítica E Álgebra Linear",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 54,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jahina Fagundes De Assis Hattori",
+     "professores": [
+      "Jahina Fagundes De Assis Hattori"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CV14",
+     "enquadramento": "Presencial",
+     "vagas_total": 64,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Paulo De Oliveira",
+     "professores": [
+      "Marcio Paulo De Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EL14",
+     "enquadramento": "Presencial",
+     "vagas_total": 59,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Robson Willians Vinciguerra",
+     "professores": [
+      "Robson Willians Vinciguerra"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP46J",
+   "nome": "Gestão Da Qualidade",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP64",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Robson Luciano De Almeida",
+     "professores": [
+      "Robson Luciano De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ET46A",
+   "nome": "Gestão De Projetos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ELES",
+     "enquadramento": "Presencial",
+     "vagas_total": 10,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sandra Regina Da Silva Pinela",
+     "professores": [
+      "Sandra Regina Da Silva Pinela"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP46G",
+   "nome": "Higiene E Segurança Do Trabalho",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 30,
+   "turmas": [
+    {
+     "codigo": "BP64",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C306",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karina Graziella Fiametti Colombo",
+     "professores": [
+      "Karina Graziella Fiametti Colombo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM016",
+   "nome": "Historia Da Tecnologia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E306 LINF6",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E306 LINF6",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luiz Adriano Goncalves Borges",
+     "professores": [
+      "Luiz Adriano Goncalves Borges"
+     ],
+     "optativa_matrizes": [
+      "60",
+      "52",
+      "56",
+      "55",
+      "33",
+      "41",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "TSIN33G",
+   "nome": "História Da Tecnologia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SI33",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist. Para Internet"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 5,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luiz Adriano Goncalves Borges",
+     "professores": [
+      "Luiz Adriano Goncalves Borges"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP46B",
+   "nome": "Imunologia Geral",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP64",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cleverson Busso",
+     "professores": [
+      "Cleverson Busso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM009",
+   "nome": "Inglês 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CV44",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C306",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lucielen Porfirio",
+     "professores": [
+      "Lucielen Porfirio"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "61",
+      "57",
+      "52",
+      "55",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HUM010",
+   "nome": "Inglês 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPBP",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C306",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lucielen Porfirio",
+     "professores": [
+      "Lucielen Porfirio"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "61",
+      "57",
+      "52",
+      "55",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EBP44C",
+   "nome": "Introdução Aos Cálculos De Processos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jones Erni Schmitz",
+     "professores": [
+      "Jones Erni Schmitz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP41C",
+   "nome": "Introdução À Engenharia De Bioprocessos E Biotecnologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luis Felipe Minozzo Figueiredo",
+     "professores": [
+      "Luis Felipe Minozzo Figueiredo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "OPEBP010",
+   "nome": "Introdução À Nanotecnologia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPEB",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C309",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C309",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C309",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C309",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ernesto Osvaldo Wrasse",
+     "professores": [
+      "Ernesto Osvaldo Wrasse"
+     ],
+     "optativa_matrizes": [
+      "60"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "BP48E",
+   "nome": "Laboratório De Engenharia De Bioprocessos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP84",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "K04 LABIO",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "K04 LABIO",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "K04 LABIO",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luis Felipe Minozzo Figueiredo Cristiano Luiz Diel",
+     "professores": [
+      "Luis Felipe Minozzo Figueiredo",
+      "Cristiano Luiz Diel"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM001",
+   "nome": "Leitura E Escrita Acadêmica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPPQA",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tec. Proc. Quím."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daiane Da Silva Lourenco",
+     "professores": [
+      "Daiane Da Silva Lourenco"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "52",
+      "55",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "TSIN34G",
+   "nome": "Leitura E Escrita Acadêmica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SI43",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist. Para Internet"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daiane Da Silva Lourenco",
+     "professores": [
+      "Daiane Da Silva Lourenco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM014",
+   "nome": "Libras",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Aline Keryn Pin",
+     "professores": [
+      "Aline Keryn Pin"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "61",
+      "57",
+      "52",
+      "55",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EBP41E",
+   "nome": "Metodologia Da Pesquisa",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 52,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Osni Hoss",
+     "professores": [
+      "Osni Hoss"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECV44D",
+   "nome": "Metodologia Da Pesquisa",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CV44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silmara Dias Feiber",
+     "professores": [
+      "Silmara Dias Feiber"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECP45F",
+   "nome": "Metodologia De Pesquisa",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CP54",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Osni Hoss",
+     "professores": [
+      "Osni Hoss"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EET48D",
+   "nome": "Metodologia De Pesquisa",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ET84",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 1,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mario Elias Carvalho Do Nascimento",
+     "professores": [
+      "Mario Elias Carvalho Do Nascimento"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP42A",
+   "nome": "Microbiologia Geral",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "BP24A",
+     "enquadramento": "Presencial",
+     "vagas_total": 21,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "K03 LAMIC",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "K03 LAMIC",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cleverson Busso",
+     "professores": [
+      "Cleverson Busso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP49A",
+   "nome": "Modelagem E Simulação De Processos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EB94",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristiano Luiz Diel",
+     "professores": [
+      "Cristiano Luiz Diel"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP45B",
+   "nome": "Métodos Cromatográficos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP54",
+     "enquadramento": "Presencial",
+     "vagas_total": 16,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Michael Jackson Vieira Da Silva",
+     "professores": [
+      "Michael Jackson Vieira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM031",
+   "nome": "Noções Básicas De Primeiros Socorros",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPCP",
+     "enquadramento": "Presencial",
+     "vagas_total": 16,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Josiane Bernart Da Silva Ferla",
+     "professores": [
+      "Josiane Bernart Da Silva Ferla"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "61",
+      "54",
+      "49",
+      "44",
+      "55",
+      "57",
+      "56",
+      "41",
+      "33"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "OPTI",
+     "enquadramento": "Presencial",
+     "vagas_total": 16,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist. Para Internet"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Josiane Bernart Da Silva Ferla",
+     "professores": [
+      "Josiane Bernart Da Silva Ferla"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "61",
+      "54",
+      "49",
+      "44",
+      "55",
+      "57",
+      "56",
+      "41",
+      "33"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "BP47H",
+   "nome": "Operações Unitárias Aplicadas A Bioprocessos 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP74",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karina Graziella Fiametti Colombo",
+     "professores": [
+      "Karina Graziella Fiametti Colombo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP48J",
+   "nome": "Operações Unitárias Aplicadas A Bioprocessos 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP84",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabiano Bisinella Scheufele",
+     "professores": [
+      "Fabiano Bisinella Scheufele"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "SP84",
+     "enquadramento": "Presencial",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Fabiano Bisinella Scheufele",
+     "professores": [
+      "Fabiano Bisinella Scheufele"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP46D",
+   "nome": "Planejamento De Experimentos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BPES",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E305 LINF5",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E305 LINF5",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E305 LINF5",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jones Erni Schmitz",
+     "professores": [
+      "Jones Erni Schmitz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP42D",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daniela Trentin Nava",
+     "professores": [
+      "Daniela Trentin Nava"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECP43A",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E307LREDES",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E307LREDES",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rosangela Aparecida Botinha Assumpcao",
+     "professores": [
+      "Rosangela Aparecida Botinha Assumpcao"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECV43C",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CV34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daniela Trentin Nava",
+     "professores": [
+      "Daniela Trentin Nava"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EET42A",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EL24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E306 LINF6",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E306 LINF6",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rosangela Aparecida Botinha Assumpcao",
+     "professores": [
+      "Rosangela Aparecida Botinha Assumpcao"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA6F",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT63",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Regiane Slongo Fagundes",
+     "professores": [
+      "Regiane Slongo Fagundes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP49B",
+   "nome": "Projetos Da Indústria De Bioprocessos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP94",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Robson Luciano De Almeida",
+     "professores": [
+      "Robson Luciano De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP42B",
+   "nome": "Química Analítica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristiano Luiz Diel",
+     "professores": [
+      "Cristiano Luiz Diel"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP41F",
+   "nome": "Química Básica Experimental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP14A",
+     "enquadramento": "Presencial",
+     "vagas_total": 16,
+     "vagas_calouros": 4,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "K01 LABQ1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "K01 LABQ1",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Michael Jackson Vieira Da Silva",
+     "professores": [
+      "Michael Jackson Vieira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "BP14B",
+     "enquadramento": "Presencial",
+     "vagas_total": 17,
+     "vagas_calouros": 15,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "K01 LABQ1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "K01 LABQ1",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcos Herrerias De Oliveira",
+     "professores": [
+      "Marcos Herrerias De Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECV42B",
+   "nome": "Química Básica Experimental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CV24A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "K01 LABQ1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "K01 LABQ1",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Solange Maria Cottica",
+     "professores": [
+      "Solange Maria Cottica"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EET42C",
+   "nome": "Química Básica Experimental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EL24",
+     "enquadramento": "Presencial",
+     "vagas_total": 23,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "K01 LABQ1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "K01 LABQ1",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo Schneider",
+     "professores": [
+      "Ricardo Schneider"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP41D",
+   "nome": "Química Básica Teórica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 64,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Michael Jackson Vieira Da Silva",
+     "professores": [
+      "Michael Jackson Vieira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP42C",
+   "nome": "Química Orgânica Aplicada A Bioprocessos",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP24",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Renato Eising",
+     "professores": [
+      "Renato Eising"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP43B",
+   "nome": "Química Orgânica Experimental Aplicada A Bioprocessos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "K02 LABQ2",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "K02 LABQ2",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "K02 LABQ2",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Renato Eising",
+     "professores": [
+      "Renato Eising"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM041",
+   "nome": "Soft Skills",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPBP",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mariana Sbaraini Cordeiro",
+     "professores": [
+      "Mariana Sbaraini Cordeiro"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "58"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "SI33",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist. Para Internet"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mariana Sbaraini Cordeiro",
+     "professores": [
+      "Mariana Sbaraini Cordeiro"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EBP45C",
+   "nome": "Termodinâmica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP54",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristiano Luiz Diel",
+     "professores": [
+      "Cristiano Luiz Diel"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP48H",
+   "nome": "Trabalho De Conclusão De Curso 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP84",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C308",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C308",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Cintra Maniglia",
+     "professores": [
+      "Thiago Cintra Maniglia"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "BP40A",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP04",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Robson Luciano De Almeida",
+     "professores": [
+      "Robson Luciano De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TPQ51C",
+   "nome": "Técnicas Laboratoriais Básicas",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "PQ13",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 12,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tec. Proc. Quím."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "E103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Solange Maria Cottica",
+     "professores": [
+      "Solange Maria Cottica"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "PQ13A",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 12,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tec. Proc. Quím."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "E103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Keiti Lopes Maestre",
+     "professores": [
+      "Keiti Lopes Maestre"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECP42A",
+   "nome": "Álgebra Linear",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CP24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Suellen Ribeiro Pardo Garcia",
+     "professores": [
+      "Suellen Ribeiro Pardo Garcia"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9702 @@
+{
+ "curso": "ENGENHARIA QUÍMICA",
+ "codigo_curso": "16",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T07:47:52",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "AEEC3A",
+   "nome": "Análise Estatística De Dados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ESTAT1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M002A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M002A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M002A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M002A",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo De Almeida Simon",
+     "professores": [
+      "Ricardo De Almeida Simon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AI66A",
+   "nome": "Análise Instrumental",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "M004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Elton Guntendorfer Bonafe",
+     "professores": [
+      "Elton Guntendorfer Bonafe"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS69A",
+   "nome": "Análise E Simulação De Processos",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ9A",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M006",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael Oliveira Defendi",
+     "professores": [
+      "Rafael Oliveira Defendi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AFHU2O",
+   "nome": "Aptidão Física",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPEG2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "QUADRA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "QUADRA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cynthia Correa Lopes Barbosa",
+     "professores": [
+      "Cynthia Correa Lopes Barbosa"
+     ],
+     "optativa_matrizes": [
+      "39",
+      "35",
+      "37",
+      "34",
+      "36"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ASHU2O",
+   "nome": "Atividade Física E Saúde",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPEG2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "QUADRA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "QUADRA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cynthia Correa Lopes Barbosa",
+     "professores": [
+      "Cynthia Correa Lopes Barbosa"
+     ],
+     "optativa_matrizes": [
+      "35",
+      "39",
+      "37",
+      "34",
+      "36"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "LICO1A",
+   "nome": "Comunicação Linguística",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 55,
+     "vagas_calouros": 55,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ana Cristina Fernandes Pereira Wolff",
+     "professores": [
+      "Ana Cristina Fernandes Pereira Wolff"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CR67A",
+   "nome": "Cinética Química E Reatores 1",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "N008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N008",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gustavo Nogueira Da Silva",
+     "professores": [
+      "Gustavo Nogueira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EQ7C",
+     "enquadramento": "Presencial",
+     "vagas_total": 10,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Camilla Daniela Moura Nickel",
+     "professores": [
+      "Camilla Daniela Moura Nickel"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CR68B",
+   "nome": "Cinética Química E Reatores 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fernando Alves Da Silva",
+     "professores": [
+      "Fernando Alves Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CMEQ3A",
+   "nome": "Ciência Dos Materiais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M002B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Eduardo Berezuk",
+     "professores": [
+      "Marcio Eduardo Berezuk"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CPEQ2A",
+   "nome": "Computação 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M009",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wagner Endo",
+     "professores": [
+      "Wagner Endo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CLEQ1A",
+   "nome": "Comunicação Linguística",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Oscar Fussato Nakasato",
+     "professores": [
+      "Oscar Fussato Nakasato"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CP68A",
+   "nome": "Controle De Processos E Instrumentação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 26,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciana De Souza Moraes",
+     "professores": [
+      "Luciana De Souza Moraes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CGCO1A",
+   "nome": "Cálculo Diferencial E Integral 1",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 55,
+     "vagas_calouros": 55,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Têxtil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Hiran Simoes",
+     "professores": [
+      "Marcio Hiran Simoes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CGCO2B",
+   "nome": "Cálculo Diferencial E Integral 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leandro Da Silva Pereira",
+     "professores": [
+      "Leandro Da Silva Pereira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CGCO3C",
+   "nome": "Cálculo Diferencial E Integral 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo De Almeida Simon",
+     "professores": [
+      "Ricardo De Almeida Simon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CLCO5A",
+   "nome": "Cálculo Numérico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "N101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Viviane Cristhyne Bini Conte",
+     "professores": [
+      "Viviane Cristhyne Bini Conte"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CAEQ1A",
+   "nome": "Cálculo 1",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Hiran Simoes",
+     "professores": [
+      "Marcio Hiran Simoes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CAEQ2B",
+   "nome": "Cálculo 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "M002B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adriana Camila Braga",
+     "professores": [
+      "Adriana Camila Braga"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CAEQ3C",
+   "nome": "Cálculo 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L004B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 6,
+       "sala": "L004B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Angelo Aliano Filho",
+     "professores": [
+      "Angelo Aliano Filho"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CAEQ5D",
+   "nome": "Cálculo 4",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "M003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Viviane Cristhyne Bini Conte",
+     "professores": [
+      "Viviane Cristhyne Bini Conte"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CDEL1A",
+   "nome": "Cálculo Diferencial E Integral 1",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "DPEL1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Bruna Thais Silva Sozzo",
+     "professores": [
+      "Bruna Thais Silva Sozzo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EE1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 48,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adriana Camila Braga",
+     "professores": [
+      "Adriana Camila Braga"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CDEL2B",
+   "nome": "Cálculo Diferencial E Integral 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodrigo Dos Santos Veloso Martins",
+     "professores": [
+      "Rodrigo Dos Santos Veloso Martins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CDEL3C",
+   "nome": "Cálculo Diferencial E Integral 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adriana Camila Braga",
+     "professores": [
+      "Adriana Camila Braga"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CAEC3C",
+   "nome": "Cálculo Multivariado E Vetorial",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M002B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodrigo Dos Santos Veloso Martins",
+     "professores": [
+      "Rodrigo Dos Santos Veloso Martins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CMET3C",
+   "nome": "Cálculo Multivariado E Vetorial",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ET3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N009",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodrigo Dos Santos Veloso Martins",
+     "professores": [
+      "Rodrigo Dos Santos Veloso Martins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CNEC4A",
+   "nome": "Cálculo Numérico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 1,
+       "sala": "N111",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N111",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Angelo Aliano Filho",
+     "professores": [
+      "Angelo Aliano Filho"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CNEL4A",
+   "nome": "Cálculo Numérico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 23,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leandro Da Silva Pereira",
+     "professores": [
+      "Leandro Da Silva Pereira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CNEQ4A",
+   "nome": "Cálculo Numérico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "M010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Angelo Aliano Filho",
+     "professores": [
+      "Angelo Aliano Filho"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CAEC2B",
+   "nome": "Cálculo Para Funções De Várias Variáveis",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 7,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 1,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo De Almeida Simon",
+     "professores": [
+      "Ricardo De Almeida Simon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CFET2B",
+   "nome": "Cálculo Para Funções De Várias Variáveis",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ET2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L003A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L003A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L003A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "L003A",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo De Almeida Simon",
+     "professores": [
+      "Ricardo De Almeida Simon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CAEC1A",
+   "nome": "Cálculo Para Funções De Uma Variável",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "M001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Simone Alves Da Silva",
+     "professores": [
+      "Simone Alves Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CFET1A",
+   "nome": "Cálculo Para Funções De Uma Variável",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ET1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 53,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodrigo Manoel Dias Andrade",
+     "professores": [
+      "Rodrigo Manoel Dias Andrade"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "DPR01MEIU",
+   "nome": "Design De Soluções Para Problemas Reais",
+   "aulas_semanais_presenciais": -4,
+   "aulas_semanais_assincronas": 6,
+   "horas_semestrais_extensionistas": 120,
+   "turmas": [
+    {
+     "codigo": "OPET7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 68,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "H003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ariana Martins Vieira Fagan Isabel Cristina Moretti",
+     "professores": [
+      "Ariana Martins Vieira Fagan",
+      "Isabel Cristina Moretti"
+     ],
+     "optativa_matrizes": [
+      "34",
+      "32",
+      "18",
+      "17",
+      "36",
+      "35",
+      "39",
+      "38",
+      "19",
+      "37",
+      "7"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ENCO8A",
+   "nome": "Economia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 26,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tiago Ferreira Ribeiro",
+     "professores": [
+      "Tiago Ferreira Ribeiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EM69A",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ET9A",
+     "enquadramento": "Presencial",
+     "vagas_total": 19,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "M006",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tiago Ferreira Ribeiro",
+     "professores": [
+      "Tiago Ferreira Ribeiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EOCO7A",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "M006",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tiago Ferreira Ribeiro",
+     "professores": [
+      "Tiago Ferreira Ribeiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EFCO3A",
+   "nome": "Equações Diferenciais Ordinárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cosmo Damiao Santiago",
+     "professores": [
+      "Cosmo Damiao Santiago"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EM67A",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "M006",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tiago Ferreira Ribeiro",
+     "professores": [
+      "Tiago Ferreira Ribeiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EMEL4A",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "M006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "M006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "M006",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tiago Ferreira Ribeiro",
+     "professores": [
+      "Tiago Ferreira Ribeiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EQ66A",
+   "nome": "Engenharia Bioquímica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 8,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gustavo Nogueira Da Silva",
+     "professores": [
+      "Gustavo Nogueira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EE66A",
+   "nome": "Engenharia Econômica E Finanças",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 21,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "M009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "M009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M009",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fernanda Cavicchioli Zola",
+     "professores": [
+      "Fernanda Cavicchioli Zola"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EF68A",
+   "nome": "Engenharia Econômica E Finanças",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M009",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fernanda Cavicchioli Zola",
+     "professores": [
+      "Fernanda Cavicchioli Zola"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EDEC4A",
+   "nome": "Equações Diferenciais Ordinárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N111",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "N111",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "M002A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M002A",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cosmo Damiao Santiago",
+     "professores": [
+      "Cosmo Damiao Santiago"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EDEL3A",
+   "nome": "Equações Diferenciais Ordinárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Bruno Luiz Santana Vicentin",
+     "professores": [
+      "Bruno Luiz Santana Vicentin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EDEQ4A",
+   "nome": "Equações Diferenciais Ordinárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "I002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "I002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cosmo Damiao Santiago",
+     "professores": [
+      "Cosmo Damiao Santiago"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EGEQ1A",
+   "nome": "Expressão Gráfica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 22,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "K003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "K003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maraisa Lopes De Menezes Rubiane Ganascim Marques",
+     "professores": [
+      "Maraisa Lopes De Menezes",
+      "Rubiane Ganascim Marques"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EQ1B",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 22,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "K003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "K003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maraisa Lopes De Menezes Rubiane Ganascim Marques",
+     "professores": [
+      "Maraisa Lopes De Menezes",
+      "Rubiane Ganascim Marques"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FCEQ4A",
+   "nome": "Fundamentos De Cálculo Em Processos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "I002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "I002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciana De Souza Moraes",
+     "professores": [
+      "Luciana De Souza Moraes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FSEQ5A",
+   "nome": "Fundamentos De Engenharia De Segurança No Trabalho",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andrea Sartori Jabur Ana Claudia Ueda",
+     "professores": [
+      "Andrea Sartori Jabur",
+      "Ana Claudia Ueda"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FECO3A",
+   "nome": "Física Experimental 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberto Rossato",
+     "professores": [
+      "Roberto Rossato"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "COM3B",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 6,
+       "sala": "M101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberto Rossato",
+     "professores": [
+      "Roberto Rossato"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "DPCOM3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberta Rarumy Ribeiro De Almeida",
+     "professores": [
+      "Roberta Rarumy Ribeiro De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FECO4B",
+   "nome": "Física Experimental 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 12,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N201",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo Alexandre Amaral",
+     "professores": [
+      "Ricardo Alexandre Amaral"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "COM4B",
+     "enquadramento": "Presencial",
+     "vagas_total": 12,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "N201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "N201",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo Alexandre Amaral",
+     "professores": [
+      "Ricardo Alexandre Amaral"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FTCO2A",
+   "nome": "Física Teórica 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Jose Alba",
+     "professores": [
+      "Marcelo Jose Alba"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FTCO3B",
+   "nome": "Física Teórica 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leonardo Dias De Souza",
+     "professores": [
+      "Leonardo Dias De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FTCO4C",
+   "nome": "Física Teórica 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jesus Maria Herazo Warnes",
+     "professores": [
+      "Jesus Maria Herazo Warnes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FEEC3A",
+   "nome": "Física Experimental 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberta Rarumy Ribeiro De Almeida",
+     "professores": [
+      "Roberta Rarumy Ribeiro De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FEEL3A",
+   "nome": "Física Experimental 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 14,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "M101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "M101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Jose Alba",
+     "professores": [
+      "Marcelo Jose Alba"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FSEQ3A",
+   "nome": "Física Experimental 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leonardo Dias De Souza",
+     "professores": [
+      "Leonardo Dias De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FEEC4B",
+   "nome": "Física Experimental 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N201",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodolfo Teixeira De Souza",
+     "professores": [
+      "Rodolfo Teixeira De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FEEL4B",
+   "nome": "Física Experimental 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "N201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N201",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ricardo Alexandre Amaral",
+     "professores": [
+      "Ricardo Alexandre Amaral"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FSEQ4B",
+   "nome": "Física Experimental 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 12,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N201",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberta Rarumy Ribeiro De Almeida",
+     "professores": [
+      "Roberta Rarumy Ribeiro De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EQ4B",
+     "enquadramento": "Presencial",
+     "vagas_total": 12,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N201",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N201",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberta Rarumy Ribeiro De Almeida",
+     "professores": [
+      "Roberta Rarumy Ribeiro De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FTEC2A",
+   "nome": "Física Teórica 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "N107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Jose Alba",
+     "professores": [
+      "Marcelo Jose Alba"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FTEL2A",
+   "nome": "Física Teórica 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N008",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberto Rossato",
+     "professores": [
+      "Roberto Rossato"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FTEQ2A",
+   "nome": "Física Teórica 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodolfo Teixeira De Souza",
+     "professores": [
+      "Rodolfo Teixeira De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FTEC3B",
+   "nome": "Física Teórica 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M002B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodolfo Teixeira De Souza",
+     "professores": [
+      "Rodolfo Teixeira De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FTEL3B",
+   "nome": "Física Teórica 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "N110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Manoel Messias Alvino De Jesus",
+     "professores": [
+      "Manoel Messias Alvino De Jesus"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FTEQ3B",
+   "nome": "Física Teórica 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M002B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leonardo Dias De Souza",
+     "professores": [
+      "Leonardo Dias De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FTEC4C",
+   "nome": "Física Teórica 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N111",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N111",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael Soares Zola",
+     "professores": [
+      "Rafael Soares Zola"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FTEL4C",
+   "nome": "Física Teórica 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N011",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jesus Maria Herazo Warnes",
+     "professores": [
+      "Jesus Maria Herazo Warnes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FTEQ4C",
+   "nome": "Física Teórica 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael Soares Zola",
+     "professores": [
+      "Rafael Soares Zola"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FQEQ4A",
+   "nome": "Físico-Química 2",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andre Luiz Tessaro",
+     "professores": [
+      "Andre Luiz Tessaro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FQEQ5B",
+   "nome": "Físico-Química 3",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "M002B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Augusto Cesar Gracetto",
+     "professores": [
+      "Augusto Cesar Gracetto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GACO1A",
+   "nome": "Geometria Analítica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 55,
+     "vagas_calouros": 55,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Têxtil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodrigo Manoel Dias Andrade",
+     "professores": [
+      "Rodrigo Manoel Dias Andrade"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GAEC1A",
+   "nome": "Geometria Analítica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alisson De Carvalho Reinol",
+     "professores": [
+      "Alisson De Carvalho Reinol"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GAEL1A",
+   "nome": "Geometria Analítica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "DPEL1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 45,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "M001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Bruno Luiz Santana Vicentin",
+     "professores": [
+      "Bruno Luiz Santana Vicentin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EE1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 48,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Pedro Huan Moreira",
+     "professores": [
+      "Pedro Huan Moreira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GAEQ1A",
+   "nome": "Geometria Analítica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "N110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Simone Alves Da Silva",
+     "professores": [
+      "Simone Alves Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GAET1A",
+   "nome": "Geometria Analítica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ET1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 53,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Simone Alves Da Silva",
+     "professores": [
+      "Simone Alves Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GI67O",
+   "nome": "Gestão Da Inovação E Tecnologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPEQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M011",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Murilo Pereira Moises",
+     "professores": [
+      "Murilo Pereira Moises"
+     ],
+     "optativa_matrizes": [
+      "17"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "GP69A",
+   "nome": "Gestão Da Produção",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ9A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Cristina Alves",
+     "professores": [
+      "Marcia Cristina Alves"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HC62O",
+   "nome": "História E Cultura Indígena E Afro-Brasileira",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPH2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M011",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Francisco Dos Santos",
+     "professores": [
+      "Jose Francisco Dos Santos"
+     ],
+     "optativa_matrizes": [
+      "25",
+      "32",
+      "19"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "INCO2A",
+   "nome": "Inglês Instrumental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 23,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Elvira Barbosa Da Silva",
+     "professores": [
+      "Elvira Barbosa Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "COM2B",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Elvira Barbosa Da Silva",
+     "professores": [
+      "Elvira Barbosa Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "IP68A",
+   "nome": "Indústrias De Processos Químicos 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cesar Augusto Canciam",
+     "professores": [
+      "Cesar Augusto Canciam"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "IP69B",
+   "nome": "Indústrias De Processos Químicos 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ9A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L003B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L003B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L003B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L003B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ana Claudia Ueda",
+     "professores": [
+      "Ana Claudia Ueda"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "IAEL2A",
+   "nome": "Inglês Para Fins Acadêmicos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M009",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Elvira Barbosa Da Silva",
+     "professores": [
+      "Elvira Barbosa Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EE2B",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 3,
+       "curso": "Engenharia Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M009",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Elvira Barbosa Da Silva",
+     "professores": [
+      "Elvira Barbosa Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "II67A",
+   "nome": "Instalações Em Sistemas Industriais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N008",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rubiane Ganascim Marques",
+     "professores": [
+      "Rubiane Ganascim Marques"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "IA68A",
+   "nome": "Introdução À Análise De Processos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 29,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael Oliveira Defendi",
+     "professores": [
+      "Rafael Oliveira Defendi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "IEEQ1A",
+   "nome": "Introdução À Engenharia Química",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciana De Souza Moraes",
+     "professores": [
+      "Luciana De Souza Moraes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "IELQ1A",
+   "nome": "Introdução À Estudos De Relações Étnicas, Raciais E Sociais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "LQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 49,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Francisco Dos Santos",
+     "professores": [
+      "Jose Francisco Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LQ67A",
+   "nome": "Laboratório De Engenharia Química A",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gylles Ricardo Stroher Fernanda Lini Seixas",
+     "professores": [
+      "Gylles Ricardo Stroher",
+      "Fernanda Lini Seixas"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EQ7B",
+     "enquadramento": "Presencial",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gylles Ricardo Stroher Fernanda Lini Seixas",
+     "professores": [
+      "Gylles Ricardo Stroher",
+      "Fernanda Lini Seixas"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LQ68B",
+   "nome": "Laboratório De Engenharia Química B",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 14,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maraisa Lopes De Menezes",
+     "professores": [
+      "Maraisa Lopes De Menezes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EQ8B",
+     "enquadramento": "Presencial",
+     "vagas_total": 14,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Debora Federici Dos Santos",
+     "professores": [
+      "Debora Federici Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LQ69C",
+   "nome": "Laboratório De Engenharia Química C",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ9A",
+     "enquadramento": "Presencial",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Carolina Sergi Gomes",
+     "professores": [
+      "Maria Carolina Sergi Gomes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LQEC1A",
+   "nome": "Laboratório De Química Geral",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 22,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ana Claudia Pedrozo Da Silva Gasparetto",
+     "professores": [
+      "Ana Claudia Pedrozo Da Silva Gasparetto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EC1B",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 22,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ana Claudia Pedrozo Da Silva Gasparetto",
+     "professores": [
+      "Ana Claudia Pedrozo Da Silva Gasparetto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LQET1A",
+   "nome": "Laboratório De Química Geral",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ET1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 23,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Johny Paulo Monteiro",
+     "professores": [
+      "Johny Paulo Monteiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LO62A",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPEG2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daniele Miki Fujikawa Bozoli",
+     "professores": [
+      "Daniele Miki Fujikawa Bozoli"
+     ],
+     "optativa_matrizes": [
+      "35",
+      "37",
+      "34",
+      "36",
+      "17",
+      "18"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "OPEG2B",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N112",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N112",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daniele Miki Fujikawa Bozoli",
+     "professores": [
+      "Daniele Miki Fujikawa Bozoli"
+     ],
+     "optativa_matrizes": [
+      "35",
+      "37",
+      "34",
+      "36",
+      "17",
+      "18"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "OPEG2C",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N112",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N112",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daniele Miki Fujikawa Bozoli",
+     "professores": [
+      "Daniele Miki Fujikawa Bozoli"
+     ],
+     "optativa_matrizes": [
+      "35",
+      "37",
+      "34",
+      "36",
+      "17",
+      "18"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "LO62B",
+   "nome": "Libras 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPEG3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N112",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N112",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daniele Miki Fujikawa Bozoli",
+     "professores": [
+      "Daniele Miki Fujikawa Bozoli"
+     ],
+     "optativa_matrizes": [
+      "35",
+      "37",
+      "34",
+      "36",
+      "17",
+      "18"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "PECO2A",
+   "nome": "Metodologia De Pesquisa",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "N110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cynthia Correa Lopes Barbosa",
+     "professores": [
+      "Cynthia Correa Lopes Barbosa"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MFEQ5A",
+   "nome": "Mecânica Dos Fluidos Aplicada",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cesar Augusto Canciam",
+     "professores": [
+      "Cesar Augusto Canciam"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MMEQ3A",
+   "nome": "Mecânica Dos Materiais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M002B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gustavo Nogueira Da Silva",
+     "professores": [
+      "Gustavo Nogueira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EQ3C",
+     "enquadramento": "Presencial",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Gustavo Nogueira Da Silva",
+     "professores": [
+      "Gustavo Nogueira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MA62O",
+   "nome": "Meio Ambiente E Sociedade",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPH2B",
+     "enquadramento": "Presencial",
+     "vagas_total": 17,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N008",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Halison Correia Golias",
+     "professores": [
+      "Halison Correia Golias"
+     ],
+     "optativa_matrizes": [
+      "39",
+      "35",
+      "37",
+      "34",
+      "36",
+      "25",
+      "18",
+      "7",
+      "17",
+      "32",
+      "19"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "MPEL4A",
+   "nome": "Metodologia Da Pesquisa",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "N011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "N011",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Francisco Dos Santos",
+     "professores": [
+      "Jose Francisco Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MPEQ3A",
+   "nome": "Metodologia Da Pesquisa",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M002B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M002B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Francisco Dos Santos",
+     "professores": [
+      "Jose Francisco Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "OU66A",
+   "nome": "Operações Unitárias A",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fernanda Lini Seixas",
+     "professores": [
+      "Fernanda Lini Seixas"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "OU67B",
+   "nome": "Operações Unitárias B",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N008",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fernanda Lini Seixas Gustavo Nogueira Da Silva",
+     "professores": [
+      "Fernanda Lini Seixas",
+      "Gustavo Nogueira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "OU68C",
+   "nome": "Operações Unitárias C",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cesar Augusto Canciam",
+     "professores": [
+      "Cesar Augusto Canciam"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "POCO5A",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 1,
+       "sala": "N101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "N103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Gentil Ramires",
+     "professores": [
+      "Thiago Gentil Ramires"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "PA67O",
+   "nome": "Poluição Atmosférica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPEQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M011",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Patricia Krecl Abad",
+     "professores": [
+      "Patricia Krecl Abad"
+     ],
+     "optativa_matrizes": [
+      "17"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "PBEQ2A",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ESTA2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M002A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M002A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M002A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M002A",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Bruna Thais Silva Sozzo",
+     "professores": [
+      "Bruna Thais Silva Sozzo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "PI69A",
+   "nome": "Projeto De Instalações Químicas",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ9A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "L003B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L003B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L003B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "M008",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fernando Alves Da Silva",
+     "professores": [
+      "Fernando Alves Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QECO4A",
+   "nome": "Química Experimental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "L105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ana Claudia Pedrozo Da Silva Gasparetto",
+     "professores": [
+      "Ana Claudia Pedrozo Da Silva Gasparetto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "COM4B",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ana Claudia Pedrozo Da Silva Gasparetto",
+     "professores": [
+      "Ana Claudia Pedrozo Da Silva Gasparetto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QUCO4A",
+   "nome": "Química Geral",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Helvia Nancy Fuzer Lira",
+     "professores": [
+      "Helvia Nancy Fuzer Lira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QV62O",
+   "nome": "Qualidade De Vida",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPEG2B",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "I001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "I001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cynthia Correa Lopes Barbosa",
+     "professores": [
+      "Cynthia Correa Lopes Barbosa"
+     ],
+     "optativa_matrizes": [
+      "36",
+      "39",
+      "35",
+      "37",
+      "34",
+      "18",
+      "17",
+      "7"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "QAEQ5A",
+   "nome": "Química Analítica 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rubia Michele Suzuki",
+     "professores": [
+      "Rubia Michele Suzuki"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EQ5B",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "M102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rubia Michele Suzuki",
+     "professores": [
+      "Rubia Michele Suzuki"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QGEC1A",
+   "nome": "Química Geral",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Fernandes Montanher",
+     "professores": [
+      "Silvana Fernandes Montanher"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QGEL1A",
+   "nome": "Química Geral",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 48,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "N108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "N108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Fernandes Montanher",
+     "professores": [
+      "Silvana Fernandes Montanher"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QGEQ1A",
+   "nome": "Química Geral",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Fernandes Montanher",
+     "professores": [
+      "Silvana Fernandes Montanher"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QGET1A",
+   "nome": "Química Geral",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ET1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 49,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lilian Tatiani Dusman Tonin",
+     "professores": [
+      "Lilian Tatiani Dusman Tonin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QEEL1A",
+   "nome": "Química Geral Experimental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 26,
+     "vagas_calouros": 24,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Murilo Pereira Moises",
+     "professores": [
+      "Murilo Pereira Moises"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EE1B",
+     "enquadramento": "Presencial",
+     "vagas_total": 24,
+     "vagas_calouros": 24,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Murilo Pereira Moises",
+     "professores": [
+      "Murilo Pereira Moises"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QEEQ1A",
+   "nome": "Química Geral Experimental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 22,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Johny Paulo Monteiro",
+     "professores": [
+      "Johny Paulo Monteiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EQ1B",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 22,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Johny Paulo Monteiro",
+     "professores": [
+      "Johny Paulo Monteiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QIEQ2A",
+   "nome": "Química Inorgânica",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Johny Paulo Monteiro",
+     "professores": [
+      "Johny Paulo Monteiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QOEQ3A",
+   "nome": "Química Orgânica 1",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "L101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L004B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L004B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L004B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lilian Tatiani Dusman Tonin",
+     "professores": [
+      "Lilian Tatiani Dusman Tonin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QOEQ4B",
+   "nome": "Química Orgânica 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alessandra Machado Baron",
+     "professores": [
+      "Alessandra Machado Baron"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EQ4C",
+     "enquadramento": "Presencial",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Alessandra Machado Baron",
+     "professores": [
+      "Alessandra Machado Baron"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QT67O",
+   "nome": "Química Têxtil E Couros",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPEQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 1,
+       "sala": "M011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M011",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Murilo Pereira Moises",
+     "professores": [
+      "Murilo Pereira Moises"
+     ],
+     "optativa_matrizes": [
+      "17"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "RH62O",
+   "nome": "Relações Humanas E Liderança",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPEG2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "L003B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L003B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Cristina Alves",
+     "professores": [
+      "Marcia Cristina Alves"
+     ],
+     "optativa_matrizes": [
+      "36",
+      "39",
+      "37",
+      "17",
+      "32",
+      "18"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "RHLQ1A",
+   "nome": "Relações Humanas E Liderança",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "LQ1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 49,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Cristina Alves",
+     "professores": [
+      "Marcia Cristina Alves"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GAEQ5A",
+   "nome": "Sistema De Gestão Ambiental",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Halison Correia Golias",
+     "professores": [
+      "Halison Correia Golias"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "SG68A",
+   "nome": "Sistema De Gestão Ambiental A",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 19,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Halison Correia Golias",
+     "professores": [
+      "Halison Correia Golias"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TEEQ5A",
+   "nome": "Termodinâmica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "M003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "M003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Debora Federici Dos Santos",
+     "professores": [
+      "Debora Federici Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TN65A",
+   "nome": "Termodinâmica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ5C",
+     "enquadramento": "Presencial",
+     "vagas_total": 10,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Debora Federici Dos Santos",
+     "professores": [
+      "Debora Federici Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TQ66A",
+   "nome": "Termodinâmica Química",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Eduardo Berezuk",
+     "professores": [
+      "Marcio Eduardo Berezuk"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TC69Q",
+   "nome": "Trabalho De Conclusão De Curso 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ8A",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "M001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "M001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciana De Souza Moraes",
+     "professores": [
+      "Luciana De Souza Moraes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TC70B",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ9A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Luciana De Souza Moraes",
+     "professores": [
+      "Luciana De Souza Moraes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TF66A",
+   "nome": "Transferência De Calor",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gylles Ricardo Stroher",
+     "professores": [
+      "Gylles Ricardo Stroher"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EQ6C",
+     "enquadramento": "Presencial",
+     "vagas_total": 10,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Gylles Ricardo Stroher",
+     "professores": [
+      "Gylles Ricardo Stroher"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TM66A",
+   "nome": "Transferência De Massa",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "M004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "M004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Maria Carolina Sergi Gomes",
+     "professores": [
+      "Maria Carolina Sergi Gomes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EQ6C",
+     "enquadramento": "Presencial",
+     "vagas_total": 10,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Maria Carolina Sergi Gomes",
+     "professores": [
+      "Maria Carolina Sergi Gomes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TR67A",
+   "nome": "Tratamento De Resíduos Industriais",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ7A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "N008",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ana Claudia Ueda",
+     "professores": [
+      "Ana Claudia Ueda"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EQ7C",
+     "enquadramento": "Presencial",
+     "vagas_total": 4,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Ana Claudia Ueda",
+     "professores": [
+      "Ana Claudia Ueda"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALCO2A",
+   "nome": "Álgebra Linear",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COM2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alisson De Carvalho Reinol",
+     "professores": [
+      "Alisson De Carvalho Reinol"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALEC2A",
+   "nome": "Álgebra Linear",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EC2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "N107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "N107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alisson De Carvalho Reinol",
+     "professores": [
+      "Alisson De Carvalho Reinol"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALEL2A",
+   "nome": "Álgebra Linear",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "N010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alisson De Carvalho Reinol",
+     "professores": [
+      "Alisson De Carvalho Reinol"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALEQ2A",
+   "nome": "Álgebra Linear",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N009",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Viviane Cristhyne Bini Conte",
+     "professores": [
+      "Viviane Cristhyne Bini Conte"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

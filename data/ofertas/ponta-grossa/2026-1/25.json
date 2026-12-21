@@ -1,0 +1,632 @@
+{
+ "curso": "TECNOL. FAB. MECÂNICA",
+ "codigo_curso": "25",
+ "semestre": "2026-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:22:09",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "PF33D",
+   "nome": "Acabamento E Proteção De Superfícies",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "FMRE",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "K103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "K103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcos Eduardo Soares",
+     "professores": [
+      "Marcos Eduardo Soares"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CL101",
+   "nome": "Comunicação Linguística",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AI11",
+     "enquadramento": "Presencial",
+     "vagas_total": 45,
+     "vagas_calouros": 44,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diego Gomes Do Valle",
+     "professores": [
+      "Diego Gomes Do Valle"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GESAMO00H",
+   "nome": "Gestão Ambiental Organizacional",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ71",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "K102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "K102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabio Neves Puglieri",
+     "professores": [
+      "Fabio Neves Puglieri"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "824",
+      "814",
+      "820"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "FM62",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daniel Poletto Tesser",
+     "professores": [
+      "Daniel Poletto Tesser"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "824",
+      "814",
+      "820"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "GEMA00H",
+   "nome": "Gestão Da Manutenção",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AI61",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "K003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "K104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "K003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "K104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Oscar Regis Junior",
+     "professores": [
+      "Oscar Regis Junior"
+     ],
+     "optativa_matrizes": [
+      "843",
+      "826",
+      "827"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "GEPRD00H",
+   "nome": "Gestão Da Produção",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE81",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecânica"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng Bioproc E Biotec"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "V1-007",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "V1-007",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "V1-007",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juan Carlos Claros Garcia",
+     "professores": [
+      "Juan Carlos Claros Garcia"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "826",
+      "814"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "FM62",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L005",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Shih Yung Chin",
+     "professores": [
+      "Shih Yung Chin"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "826",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "QUALIG00H",
+   "nome": "Gestão Da Qualidade",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE61",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "L103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Shih Yung Chin",
+     "professores": [
+      "Shih Yung Chin"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "INTEECO00H",
+   "nome": "Introdução À Engenharia Econômica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AI61",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "LABOSP2",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "LABOSP2",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fernanda Tavares Treinta",
+     "professores": [
+      "Fernanda Tavares Treinta"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EE61",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "LABOSP2",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "LABOSP2",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabio Jose Ceron Branco",
+     "professores": [
+      "Fabio Jose Ceron Branco"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "PF37A",
+   "nome": "Trabalho De Conclusão De Curso",
+   "aulas_semanais_presenciais": 12,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT631",
+     "enquadramento": "Presencial",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "",
+     "professores": [],
+     "optativa_matrizes": [
+      "807"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "PF33L",
+   "nome": "Tratamentos Térmicos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "FMRE",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "K105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "J1-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "J1-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "K105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "J1-106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "K105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Davi Fusao",
+     "professores": [
+      "Davi Fusao"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

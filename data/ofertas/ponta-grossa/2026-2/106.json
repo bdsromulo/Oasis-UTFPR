@@ -1,0 +1,1329 @@
+{
+ "curso": "ENGENHARIA MECATRÔNICA",
+ "codigo_curso": "106",
+ "semestre": "2026-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:25:48",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "MC03C",
+   "nome": "Ciência De Dados",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC31",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "V1-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "V1-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "V1-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Iara Da Cunha Ribeiro Da Silva",
+     "professores": [
+      "Iara Da Cunha Ribeiro Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MEC62A",
+   "nome": "Ciência Dos Materiais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC21",
+     "enquadramento": "Presencial",
+     "vagas_total": 29,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L011",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabio Edenei Mainginski",
+     "professores": [
+      "Fabio Edenei Mainginski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "INF101",
+   "nome": "Computação 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC21",
+     "enquadramento": "Presencial",
+     "vagas_total": 18,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "V1-102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "V1-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "V1-105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "V1-105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcella Scoczynski Ribeiro Martins",
+     "professores": [
+      "Marcella Scoczynski Ribeiro Martins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "CL101",
+   "nome": "Comunicação Linguística",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC11",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 35,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L-013",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L-013",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diego Gomes Do Valle",
+     "professores": [
+      "Diego Gomes Do Valle"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT131",
+   "nome": "Cálculo 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC21",
+     "enquadramento": "Presencial",
+     "vagas_total": 58,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L006",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luis Henrique De Lima",
+     "professores": [
+      "Luis Henrique De Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT132",
+   "nome": "Cálculo 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AI31",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L-013",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L-013",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L-013",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L-013",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Carlos Alberto De Pontes",
+     "professores": [
+      "Jose Carlos Alberto De Pontes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MC01C",
+   "nome": "Desenho Técnico 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC11",
+     "enquadramento": "Presencial",
+     "vagas_total": 37,
+     "vagas_calouros": 35,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "LABOSP3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "LABOSP3",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tiago Lima De Sousa",
+     "professores": [
+      "Tiago Lima De Sousa"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "DESENHO2",
+   "nome": "Desenho Técnico 2",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC31",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "LABOSP3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "LABOSP3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "LABOSP3",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tiago Lima De Sousa",
+     "professores": [
+      "Tiago Lima De Sousa"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MC03A",
+   "nome": "Eletricidade",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC31",
+     "enquadramento": "Presencial",
+     "vagas_total": 21,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Bruno Knevitz Hammerschmitt",
+     "professores": [
+      "Bruno Knevitz Hammerschmitt"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS101",
+   "nome": "Fundamentos De Física",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC11",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 35,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabiana De Fatima Giacomini",
+     "professores": [
+      "Fabiana De Fatima Giacomini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS121",
+   "nome": "Física 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC21",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Romeu Miqueias Szmoski",
+     "professores": [
+      "Romeu Miqueias Szmoski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FIS131",
+   "nome": "Física Experimental 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC21",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "K110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "K110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Carlos Alves Galvao",
+     "professores": [
+      "Jose Carlos Alves Galvao"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MC01A",
+   "nome": "Introdução À Engenharia Mecatrônica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC11",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 35,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Murilo Oliveira Leme",
+     "professores": [
+      "Murilo Oliveira Leme"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MC04G",
+   "nome": "Manufatura Aditiva De Metais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MCOP",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "K102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "K102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "K102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Anderson Geraldo Marenda Pukasiewicz",
+     "professores": [
+      "Anderson Geraldo Marenda Pukasiewicz"
+     ],
+     "optativa_matrizes": [
+      "843"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "MAT121",
+   "nome": "Matrizes E Vetores",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC21",
+     "enquadramento": "Presencial",
+     "vagas_total": 27,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L-013",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L-013",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L-013",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luis Henrique De Lima",
+     "professores": [
+      "Luis Henrique De Lima"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS143",
+   "nome": "Mecânica Geral 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC31",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L011",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Celso Goncalves De Quadros",
+     "professores": [
+      "Celso Goncalves De Quadros"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MC01B",
+   "nome": "Metrologia Mecânica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC11",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 35,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciano Augusto Lourencato",
+     "professores": [
+      "Luciano Augusto Lourencato"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT101",
+   "nome": "Pré-Cálculo",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC11",
+     "enquadramento": "Presencial",
+     "vagas_total": 38,
+     "vagas_calouros": 35,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L-013",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L-013",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L-013",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L-013",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ednei Felix Reis",
+     "professores": [
+      "Ednei Felix Reis"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "QUI121",
+   "nome": "Química Experimental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC11A",
+     "enquadramento": "Presencial",
+     "vagas_total": 21,
+     "vagas_calouros": 18,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luis Octavio De Araujo",
+     "professores": [
+      "Luis Octavio De Araujo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "MC11B",
+     "enquadramento": "Presencial",
+     "vagas_total": 21,
+     "vagas_calouros": 18,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Aline Coqueiro",
+     "professores": [
+      "Aline Coqueiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "QUI101",
+   "nome": "Química Geral 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC11",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 35,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luis Fernando Quintino Pereira Marchesi",
+     "professores": [
+      "Luis Fernando Quintino Pereira Marchesi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "SESAT00H",
+   "nome": "Segurança E Saúde Do Trabalho",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC21",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L008",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L008",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ariel Orlei Michaloski",
+     "professores": [
+      "Ariel Orlei Michaloski"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "799",
+      "827",
+      "826",
+      "814",
+      "821"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "MC03B",
+   "nome": "Sistemas Digitais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC31",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L011",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Francisco Jose Viglus",
+     "professores": [
+      "Francisco Jose Viglus"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MC04D",
+   "nome": "Soldagem",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MCOP",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C212",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SOLD",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C212",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SOLD",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "SOLD",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roger Navarro Verastegui",
+     "professores": [
+      "Roger Navarro Verastegui"
+     ],
+     "optativa_matrizes": [
+      "843"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "MAT122",
+   "nome": "Álgebra Linear",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MC31",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L012",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L012",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L012",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L012",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Carlos Alberto De Pontes",
+     "professores": [
+      "Jose Carlos Alberto De Pontes"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  }
+ ]
+}

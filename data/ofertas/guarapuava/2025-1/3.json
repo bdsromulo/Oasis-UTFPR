@@ -1,0 +1,56 @@
+{
+ "curso": "INGLÊS",
+ "codigo_curso": "3",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:03:57",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "CL1A",
+   "nome": "Inglês 1",
+   "aulas_semanais_presenciais": 1.5333333333333334,
+   "aulas_semanais_assincronas": 1.4666666666666666,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ING1",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "SALA H303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "SALA H303",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 1,
+       "sala": "SALA H303",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ana Beatriz Matte Braun",
+     "professores": [
+      "Ana Beatriz Matte Braun"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

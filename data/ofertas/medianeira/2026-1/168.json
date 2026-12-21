@@ -1,0 +1,1938 @@
+{
+ "curso": "TECNOL EM GESTÃO AMB",
+ "codigo_curso": "168",
+ "semestre": "2026-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:10:24",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "AMB1003",
+   "nome": "Avaliação De Impacto Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AMB7",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H36",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "H36",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Elias Lira Dos Santos Junior",
+     "professores": [
+      "Elias Lira Dos Santos Junior"
+     ],
+     "optativa_matrizes": [
+      "656"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ALM1003",
+   "nome": "Bioquímica Geral",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ALI3",
+     "enquadramento": "Presencial",
+     "vagas_total": 24,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "H36",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "H36",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "H36",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Valdemar Padilha Feltrin",
+     "professores": [
+      "Valdemar Padilha Feltrin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "TAL2",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Flavio Dias Ferreira",
+     "professores": [
+      "Flavio Dias Ferreira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM1034",
+   "nome": "Biotecnologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "TAL6",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I42",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I42",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ivonei Ottobelli",
+     "professores": [
+      "Ivonei Ottobelli"
+     ],
+     "optativa_matrizes": [
+      "668",
+      "655"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "MAT1008",
+   "nome": "Descrição E Inferência Estatística De Dados",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ALI6",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "L12A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L12A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L12A",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Samuel Bellido Rodrigues",
+     "professores": [
+      "Samuel Bellido Rodrigues"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "AMB5",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "I26",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "I26",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "I26",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tasia Hickmann",
+     "professores": [
+      "Tasia Hickmann"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "BQLQ3",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Licenc.Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Química Industrial"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I25",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I25",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I25",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fausto Pinheiro Da Silva",
+     "professores": [
+      "Fausto Pinheiro Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CC3",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciência Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L18",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L18",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L18",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tasia Hickmann",
+     "professores": [
+      "Tasia Hickmann"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ELE2",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "I26",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "I26",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "I26",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Priscila Pigatto Gasparin",
+     "professores": [
+      "Priscila Pigatto Gasparin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EP4",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 1,
+       "sala": "L12A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L12A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L12A",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Samuel Bellido Rodrigues",
+     "professores": [
+      "Samuel Bellido Rodrigues"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1030",
+   "nome": "Diagnóstico E Caracterização De Águas Residuárias",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AMB6",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I47",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I47",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabio Orssatto",
+     "professores": [
+      "Fabio Orssatto"
+     ],
+     "optativa_matrizes": [
+      "662"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1008",
+   "nome": "Ecologia Básica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AMB1",
+     "enquadramento": "Presencial",
+     "vagas_total": 54,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Ambiental"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristhiane Rohde",
+     "professores": [
+      "Cristhiane Rohde"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1029",
+   "nome": "Educação Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 45,
+   "turmas": [
+    {
+     "codigo": "AMB6",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H35",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H35",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Larissa De Bortolli Chiamolera Sabbi",
+     "professores": [
+      "Larissa De Bortolli Chiamolera Sabbi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "PRO1036",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CC7",
+     "enquadramento": "Presencial",
+     "vagas_total": 34,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciência Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H614",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "H614",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carlos Laercio Wrasse",
+     "professores": [
+      "Carlos Laercio Wrasse"
+     ],
+     "optativa_matrizes": [
+      "660",
+      "655"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "ELE7",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "H614",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "H614",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciano Da Costa Barzotto",
+     "professores": [
+      "Luciano Da Costa Barzotto"
+     ],
+     "optativa_matrizes": [
+      "660",
+      "655"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EP9",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "H610",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "H610",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciano Da Costa Barzotto",
+     "professores": [
+      "Luciano Da Costa Barzotto"
+     ],
+     "optativa_matrizes": [
+      "660",
+      "655"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "PRO1050",
+   "nome": "Empreendedorismo E Inovação",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "BQ3",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Química Industrial"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H614",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H614",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H614",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciano Da Costa Barzotto",
+     "professores": [
+      "Luciano Da Costa Barzotto"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT1010",
+   "nome": "Estatística",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "TMI2",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol.Manut.Indl."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I26",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I26",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I26",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andre Sandmann",
+     "professores": [
+      "Andre Sandmann"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1002",
+   "nome": "Estudos Culturais E Relações Étnico-Raciais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BQ1",
+     "enquadramento": "Presencial",
+     "vagas_total": 38,
+     "vagas_calouros": 20,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Química Industrial"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I12",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I12",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Claudimara Cassoli Bortoloto",
+     "professores": [
+      "Claudimara Cassoli Bortoloto"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "654",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1006",
+   "nome": "Filosofia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CC1",
+     "enquadramento": "Presencial",
+     "vagas_total": 52,
+     "vagas_calouros": 42,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciência Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lairton Moacir Winter",
+     "professores": [
+      "Lairton Moacir Winter"
+     ],
+     "optativa_matrizes": [
+      "669",
+      "668",
+      "665",
+      "655",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "ELE2",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lairton Moacir Winter",
+     "professores": [
+      "Lairton Moacir Winter"
+     ],
+     "optativa_matrizes": [
+      "669",
+      "668",
+      "665",
+      "655",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EP4",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lairton Moacir Winter",
+     "professores": [
+      "Lairton Moacir Winter"
+     ],
+     "optativa_matrizes": [
+      "669",
+      "668",
+      "665",
+      "655",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "LQ1",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 20,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Licenc.Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I12",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I12",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lairton Moacir Winter",
+     "professores": [
+      "Lairton Moacir Winter"
+     ],
+     "optativa_matrizes": [
+      "669",
+      "668",
+      "665",
+      "655",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1007",
+   "nome": "Fundamentos Da Química Dos Minerais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BQLQ5",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I43",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I43",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Suelen Specht Calegaro Milioli",
+     "professores": [
+      "Suelen Specht Calegaro Milioli"
+     ],
+     "optativa_matrizes": [
+      "660"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1015",
+   "nome": "Geologia E Pedologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AMB3",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Ambiental"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I16",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I16",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Leopold Magalhaes",
+     "professores": [
+      "Vanderlei Leopold Magalhaes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1005",
+   "nome": "Gestão De Recursos Hídricos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AMBOPT",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I43",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I43",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I43",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carla Cristina Bem",
+     "professores": [
+      "Carla Cristina Bem"
+     ],
+     "optativa_matrizes": [
+      "656",
+      "660"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1084",
+   "nome": "Interpretação Cartográfica E De Sistemas De Informação",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR3",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Leopold Magalhaes",
+     "professores": [
+      "Vanderlei Leopold Magalhaes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1015",
+   "nome": "Introdução À Língua Brasileira De Sinais",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "LQ4",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Licenc.Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Química Industrial"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H38",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Mendonca Lopes Valentin",
+     "professores": [
+      "Silvana Mendonca Lopes Valentin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1028",
+   "nome": "Legislação Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AMB6",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H610",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H610",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Edilson Chibiaqui",
+     "professores": [
+      "Edilson Chibiaqui"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1001",
+   "nome": "Leitura E Escrita Acadêmica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CC5",
+     "enquadramento": "Presencial",
+     "vagas_total": 24,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciência Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "I11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dayse Grassi Bernardon",
+     "professores": [
+      "Dayse Grassi Bernardon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ELE1",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L41",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jacqueline Lidiane De Souza",
+     "professores": [
+      "Jacqueline Lidiane De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EP1",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L41",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dayse Grassi Bernardon",
+     "professores": [
+      "Dayse Grassi Bernardon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "TAL1",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jacqueline Lidiane De Souza",
+     "professores": [
+      "Jacqueline Lidiane De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "TMI1",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol.Manut.Indl."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I16",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I16",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Mendonca Lopes Valentin",
+     "professores": [
+      "Silvana Mendonca Lopes Valentin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1004",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPTAHUMAN",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "L41",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dayse Grassi Bernardon",
+     "professores": [
+      "Dayse Grassi Bernardon"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "654",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1086",
+   "nome": "Licenciamento Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR3",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H39",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H39",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana Bortoli Rodrigues Mees",
+     "professores": [
+      "Juliana Bortoli Rodrigues Mees"
+     ],
+     "optativa_matrizes": [
+      "660"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ALM1066",
+   "nome": "Planejamento Experimental E Otimização De Processos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "TAL6",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I25",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I25",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Eliane Colla",
+     "professores": [
+      "Eliane Colla"
+     ],
+     "optativa_matrizes": [
+      "669",
+      "668",
+      "658"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1007",
+   "nome": "Psicologia E Desenvolvimento Humano",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EP3",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "H34",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "H34",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Shiderlene Vieira De Almeida Araujo",
+     "professores": [
+      "Shiderlene Vieira De Almeida Araujo"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "657",
+      "654",
+      "659",
+      "658",
+      "662"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "HUMANAS",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "I11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Shiderlene Vieira De Almeida Araujo",
+     "professores": [
+      "Shiderlene Vieira De Almeida Araujo"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "657",
+      "654",
+      "659",
+      "658",
+      "662"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "QUI1002",
+   "nome": "Química Analítica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AMB2",
+     "enquadramento": "Presencial",
+     "vagas_total": 24,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L22",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L22",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L24 A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L24 A",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alex Sanches Torquato",
+     "professores": [
+      "Alex Sanches Torquato"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ELE1043",
+   "nome": "Segurança No Trabalho E Meio Ambiente",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BQ1",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 15,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Química Industrial"
+      },
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I16",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I16",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Yuri Ferruzzi",
+     "professores": [
+      "Yuri Ferruzzi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1036",
+   "nome": "Sistema De Abastecimento De Água",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AMB7",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "I26",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "I26",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "I26",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Eduardo Borges Lied",
+     "professores": [
+      "Eduardo Borges Lied"
+     ],
+     "optativa_matrizes": [
+      "662"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "TGA56F",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 1.8666666666666667,
+   "aulas_semanais_assincronas": 0.13333333333333333,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "TM63",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "Larissa De Bortolli Chiamolera Sabbi",
+     "professores": [
+      "Larissa De Bortolli Chiamolera Sabbi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

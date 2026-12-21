@@ -1,0 +1,98 @@
+{
+ "curso": "LÍNGUA INGLESA",
+ "codigo_curso": "20",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T07:48:02",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "IN11A",
+   "nome": "Inglês 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CALEM1A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 22,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Língua Inglesa"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "N111",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "N111",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Elvira Barbosa Da Silva",
+     "professores": [
+      "Elvira Barbosa Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "IN13C",
+   "nome": "Inglês 3",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CALEM3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Língua Inglesa"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "N111",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "N111",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Elvira Barbosa Da Silva",
+     "professores": [
+      "Elvira Barbosa Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1780 @@
+{
+ "curso": "TECNOL ALIMENTOS",
+ "codigo_curso": "3",
+ "semestre": "2026-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T07:52:40",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "ALM34C",
+   "nome": "Análise Sensorial",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Renata Hernandez Barros Fuchs",
+     "professores": [
+      "Renata Hernandez Barros Fuchs"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM32D",
+   "nome": "Bioquímica Geral",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "D104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Regina Ferreira Geraldo Perdoncini",
+     "professores": [
+      "Marcia Regina Ferreira Geraldo Perdoncini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM34E",
+   "nome": "Controle De Qualidade",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Aline Takaoka Alves Baptista",
+     "professores": [
+      "Aline Takaoka Alves Baptista"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM35E",
+   "nome": "Desenvolvimento De Novos Produtos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "D101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adriana Aparecida Droval Arcain Renata Hernandez Barros Fuchs",
+     "professores": [
+      "Adriana Aparecida Droval Arcain",
+      "Renata Hernandez Barros Fuchs"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM34B",
+   "nome": "Embalagens",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gabrieli Oliveira Folador",
+     "professores": [
+      "Gabrieli Oliveira Folador"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM017",
+   "nome": "Educação Em Direitos Humanos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA",
+     "enquadramento": "Presencial",
+     "vagas_total": 34,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frederico Lopes De Oliveira Diehl",
+     "professores": [
+      "Frederico Lopes De Oliveira Diehl"
+     ],
+     "optativa_matrizes": [
+      "81",
+      "63",
+      "87",
+      "89",
+      "75",
+      "88",
+      "86"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "OPTV",
+     "enquadramento": "Presencial",
+     "vagas_total": 10,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frederico Lopes De Oliveira Diehl",
+     "professores": [
+      "Frederico Lopes De Oliveira Diehl"
+     ],
+     "optativa_matrizes": [
+      "81",
+      "63",
+      "87",
+      "89",
+      "75",
+      "88",
+      "86"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ALM32A",
+   "nome": "Fundamentos Da Ética",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "D103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frederico Lopes De Oliveira Diehl",
+     "professores": [
+      "Frederico Lopes De Oliveira Diehl"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM32E",
+   "nome": "Física Aplicada",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sergio Henrique Fernandes",
+     "professores": [
+      "Sergio Henrique Fernandes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM35A",
+   "nome": "Gestão Da Produção",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA5A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Guelbert",
+     "professores": [
+      "Marcelo Guelbert"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM34A",
+   "nome": "Gestão Da Qualidade",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "D106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Guelbert",
+     "professores": [
+      "Marcelo Guelbert"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM34D",
+   "nome": "Industrialização De Produtos De Origem Animal 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adriana Aparecida Droval Arcain",
+     "professores": [
+      "Adriana Aparecida Droval Arcain"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM004",
+   "nome": "Inglês Como Leitura E Interação",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "D103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "D103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marli Aparecida Pedro",
+     "professores": [
+      "Marli Aparecida Pedro"
+     ],
+     "optativa_matrizes": [
+      "94",
+      "93",
+      "84",
+      "91",
+      "89",
+      "85",
+      "87",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "LBRS31Q",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPTV",
+     "enquadramento": "Presencial",
+     "vagas_total": 10,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "D107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carlos Alberto Franco",
+     "professores": [
+      "Carlos Alberto Franco"
+     ],
+     "optativa_matrizes": [
+      "75",
+      "81",
+      "43",
+      "34",
+      "30",
+      "44",
+      "63",
+      "50"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "LBRS32Q",
+   "nome": "Libras 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPTV",
+     "enquadramento": "Presencial",
+     "vagas_total": 10,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D108",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "D108",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carlos Alberto Franco",
+     "professores": [
+      "Carlos Alberto Franco"
+     ],
+     "optativa_matrizes": [
+      "75",
+      "81",
+      "43",
+      "44",
+      "30",
+      "34",
+      "63",
+      "50"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ALM32B",
+   "nome": "Linguagem, Cultura E Sociedade",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "D104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mauricio Cesar Menon",
+     "professores": [
+      "Mauricio Cesar Menon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM005",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA2",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carlos Alberto Franco",
+     "professores": [
+      "Carlos Alberto Franco"
+     ],
+     "optativa_matrizes": [
+      "93",
+      "84",
+      "89",
+      "85",
+      "87",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "HUMA3",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "D107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carlos Alberto Franco",
+     "professores": [
+      "Carlos Alberto Franco"
+     ],
+     "optativa_matrizes": [
+      "93",
+      "84",
+      "89",
+      "85",
+      "87",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ALM33C",
+   "nome": "Microbiologia De Alimentos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C006",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gabrieli Oliveira Folador",
+     "professores": [
+      "Gabrieli Oliveira Folador"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM32F",
+   "nome": "Microbiologia Geral",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C006",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C006",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Regina Ferreira Geraldo Perdoncini",
+     "professores": [
+      "Marcia Regina Ferreira Geraldo Perdoncini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM34F",
+   "nome": "Operações Unitárias Na Industria De Alimentos 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "D102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "D102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Aline Takaoka Alves Baptista",
+     "professores": [
+      "Aline Takaoka Alves Baptista"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM34G",
+   "nome": "Projeto Integrador 1",
+   "aulas_semanais_presenciais": -2,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 90,
+   "turmas": [
+    {
+     "codigo": "NA4A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberta De Souza Leone",
+     "professores": [
+      "Roberta De Souza Leone"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM36A",
+   "nome": "Projeto Integrador 3",
+   "aulas_semanais_presenciais": -3,
+   "aulas_semanais_assincronas": 5,
+   "horas_semestrais_extensionistas": 105,
+   "turmas": [
+    {
+     "codigo": "NA6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "D104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabio Henrique Poliseli Scopel",
+     "professores": [
+      "Fabio Henrique Poliseli Scopel"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM32G",
+   "nome": "Química Analítica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Augusto Tanamati",
+     "professores": [
+      "Augusto Tanamati"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "NCM026",
+   "nome": "Química Analítica Quantitativa",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IF3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "G002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "G002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Danielle Cristina Da Silva De Oliveira",
+     "professores": [
+      "Danielle Cristina Da Silva De Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IG3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Augusto Tanamati",
+     "professores": [
+      "Augusto Tanamati"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "IQ3A",
+     "enquadramento": "Presencial",
+     "vagas_total": 19,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Augusto Tanamati",
+     "professores": [
+      "Augusto Tanamati"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TAM39O",
+   "nome": "Tecnologia De Amidos E Cereais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPTV",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "F110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F110",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F110",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Manuel Salvador Vicente Plata Oviedo",
+     "professores": [
+      "Manuel Salvador Vicente Plata Oviedo"
+     ],
+     "optativa_matrizes": [
+      "81"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "TGR39O",
+   "nome": "Tecnologia De Grãos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IGO",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alberto Cavalcanti Vitorio",
+     "professores": [
+      "Alberto Cavalcanti Vitorio"
+     ],
+     "optativa_matrizes": [
+      "81"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "TQJ39O",
+   "nome": "Tecnologia De Queijos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IGO",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gabrieli Oliveira Folador",
+     "professores": [
+      "Gabrieli Oliveira Folador"
+     ],
+     "optativa_matrizes": [
+      "81"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IQO",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gabrieli Oliveira Folador",
+     "professores": [
+      "Gabrieli Oliveira Folador"
+     ],
+     "optativa_matrizes": [
+      "81"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "OPTV",
+     "enquadramento": "Presencial",
+     "vagas_total": 10,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gabrieli Oliveira Folador",
+     "professores": [
+      "Gabrieli Oliveira Folador"
+     ],
+     "optativa_matrizes": [
+      "81"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "TOG39O",
+   "nome": "Tecnologia De Óleos, Gorduras E Derivados",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "IGO",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng De Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "F105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Miguel Angel Aparicio Rodriguez",
+     "professores": [
+      "Miguel Angel Aparicio Rodriguez"
+     ],
+     "optativa_matrizes": [
+      "81"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "IQO",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "F105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Miguel Angel Aparicio Rodriguez",
+     "professores": [
+      "Miguel Angel Aparicio Rodriguez"
+     ],
+     "optativa_matrizes": [
+      "81"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "OPTV",
+     "enquadramento": "Presencial",
+     "vagas_total": 10,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "F105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Miguel Angel Aparicio Rodriguez",
+     "professores": [
+      "Miguel Angel Aparicio Rodriguez"
+     ],
+     "optativa_matrizes": [
+      "81"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ALM32C",
+   "nome": "Tratamento De Dados Experimentais",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "NA2A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wyrllen Everson De Souza",
+     "professores": [
+      "Wyrllen Everson De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

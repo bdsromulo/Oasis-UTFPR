@@ -1,0 +1,2543 @@
+{
+ "curso": "TECNOL. ANÁLISE D.SIST",
+ "codigo_curso": "24",
+ "semestre": "2025-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:20:07",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "PF36B",
+   "nome": "Ética",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT631",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Mecânica"
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Pr. Fab. Mec"
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "K104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "K104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael De Araujo E Viana Leite",
+     "professores": [
+      "Rafael De Araujo E Viana Leite"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD31A",
+   "nome": "Algoritmos",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS11",
+     "enquadramento": "Presencial",
+     "vagas_total": 45,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Helyane Bronoski Borges",
+     "professores": [
+      "Helyane Bronoski Borges"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD34C",
+   "nome": "Análise De Sistemas",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS41",
+     "enquadramento": "Presencial",
+     "vagas_total": 21,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Simone Nasser Matos",
+     "professores": [
+      "Simone Nasser Matos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD32B",
+   "nome": "Banco De Dados 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS21",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Simone De Almeida",
+     "professores": [
+      "Simone De Almeida"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD33B",
+   "nome": "Banco De Dados 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS31",
+     "enquadramento": "Presencial",
+     "vagas_total": 41,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tarcizio Alexandre Bini",
+     "professores": [
+      "Tarcizio Alexandre Bini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD00C",
+   "nome": "Computação Gráfica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPS1",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Erikson Freitas De Morais",
+     "professores": [
+      "Erikson Freitas De Morais"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "CL101",
+   "nome": "Comunicação Linguística",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS21",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diego Gomes Do Valle",
+     "professores": [
+      "Diego Gomes Do Valle"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD35B",
+   "nome": "Desenvolvimento De Projeto 1",
+   "aulas_semanais_presenciais": 10,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS51",
+     "enquadramento": "Presencial",
+     "vagas_total": 14,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Augusto Foronda",
+     "professores": [
+      "Augusto Foronda"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD36B",
+   "nome": "Desenvolvimento De Projeto 2",
+   "aulas_semanais_presenciais": 10,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS61",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luiz Rafael Schmitke",
+     "professores": [
+      "Luiz Rafael Schmitke"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD34A",
+   "nome": "Desenvolvimento Web Servidor",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS41",
+     "enquadramento": "Presencial",
+     "vagas_total": 21,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diego Roberto Antunes",
+     "professores": [
+      "Diego Roberto Antunes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD33A",
+   "nome": "Desenvolvimento Web-Cliente",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS31",
+     "enquadramento": "Presencial",
+     "vagas_total": 27,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luiz Rafael Schmitke",
+     "professores": [
+      "Luiz Rafael Schmitke"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD34B",
+   "nome": "Engenharia De Software",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS41",
+     "enquadramento": "Presencial",
+     "vagas_total": 18,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Eliana Claudia Mayumi Ishikawa",
+     "professores": [
+      "Eliana Claudia Mayumi Ishikawa"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EDP",
+   "nome": "Engineering Design Process",
+   "aulas_semanais_presenciais": 8,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 120,
+   "turmas": [
+    {
+     "codigo": "ENRQ",
+     "enquadramento": "Presencial",
+     "vagas_total": 100,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frieda Saicla Barros Heliety Rodrigues Borges Barreto Carlos Henrique Illa Font Rui Tadashi Yoshino Cristhiane Goncalves",
+     "professores": [
+      "Frieda Saicla Barros",
+      "Heliety Rodrigues Borges Barreto",
+      "Carlos Henrique Illa Font",
+      "Rui Tadashi Yoshino",
+      "Cristhiane Goncalves"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "826",
+      "822",
+      "820",
+      "827",
+      "819",
+      "824",
+      "77",
+      "821",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AD32A",
+   "nome": "Estrutura De Dados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS21",
+     "enquadramento": "Presencial",
+     "vagas_total": 32,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Saulo Jorge Beltrao De Queiroz",
+     "professores": [
+      "Saulo Jorge Beltrao De Queiroz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FCT00H",
+   "nome": "Filosofia Da Ciência E Da Tecnologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPS1",
+     "enquadramento": "Presencial",
+     "vagas_total": 45,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael De Araujo E Viana Leite",
+     "professores": [
+      "Rafael De Araujo E Viana Leite"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "826",
+      "827",
+      "821",
+      "814",
+      "820",
+      "822"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AD31D",
+   "nome": "Fundamentos De Computação",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS11",
+     "enquadramento": "Presencial",
+     "vagas_total": 33,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Geraldo Ranthum",
+     "professores": [
+      "Geraldo Ranthum"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EST101",
+   "nome": "Fundamentos De Estatística",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS11",
+     "enquadramento": "Presencial",
+     "vagas_total": 64,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Yara De Souza Tadano",
+     "professores": [
+      "Yara De Souza Tadano"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD31B",
+   "nome": "Fundamentos De Sistemas Operacionais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS11",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rogerio Ranthum",
+     "professores": [
+      "Rogerio Ranthum"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GESAMO00H",
+   "nome": "Gestão Ambiental Organizacional",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP62",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "",
+     "professores": [],
+     "optativa_matrizes": [
+      "844",
+      "824",
+      "814",
+      "820"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "FM62",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daniel Poletto Tesser",
+     "professores": [
+      "Daniel Poletto Tesser"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "824",
+      "814",
+      "820"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "GEPRD00H",
+   "nome": "Gestão Da Produção",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ61",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecânica"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng Bioproc E Biotec"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L107",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "L107",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Shih Yung Chin",
+     "professores": [
+      "Shih Yung Chin"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "826",
+      "814"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "FM62B",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "LABOSP3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "LABOSP3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "LABOSP3",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Everton Luiz De Melo",
+     "professores": [
+      "Everton Luiz De Melo"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "826",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "QUALIG00H",
+   "nome": "Gestão Da Qualidade",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AI61",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "K102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "K102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "K102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "K102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "K102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "K102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Nelson Ari Canabarro De Oliveira Camila Lopes Ferreira",
+     "professores": [
+      "Nelson Ari Canabarro De Oliveira",
+      "Camila Lopes Ferreira"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EQ41",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecânica"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng Bioproc E Biotec"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "L103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joseane Pontes",
+     "professores": [
+      "Joseane Pontes"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "MT631",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "J2-B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "J2-B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "J2-B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "J2-B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "J2-B",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "J2-B",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Nelson Ari Canabarro De Oliveira Camila Lopes Ferreira",
+     "professores": [
+      "Nelson Ari Canabarro De Oliveira",
+      "Camila Lopes Ferreira"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "PROJETOS00H",
+   "nome": "Gestão De Projetos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AI51",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Edilson Giffhorn",
+     "professores": [
+      "Edilson Giffhorn"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "826",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "IND01A",
+   "nome": "Industry 4.0 E 5.0",
+   "aulas_semanais_presenciais": 8,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 120,
+   "turmas": [
+    {
+     "codigo": "ENRQ",
+     "enquadramento": "Presencial",
+     "vagas_total": 100,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mauricio Dos Santos Kaster Marcos Vinicius Barbosa Heliety Rodrigues Borges Barreto Rui Tadashi Yoshino Romel Da Rosa Da Silva Denilson Jose Marcolino De Aguiar Giovanni Bratti",
+     "professores": [
+      "Mauricio Dos Santos Kaster",
+      "Marcos Vinicius Barbosa",
+      "Heliety Rodrigues Borges Barreto",
+      "Rui Tadashi Yoshino",
+      "Romel Da Rosa Da Silva",
+      "Denilson Jose Marcolino De Aguiar",
+      "Giovanni Bratti"
+     ],
+     "optativa_matrizes": [
+      "826",
+      "844",
+      "820",
+      "827",
+      "819",
+      "822",
+      "77",
+      "821",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AD33D",
+   "nome": "Interação Humano-Computador",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS31",
+     "enquadramento": "Presencial",
+     "vagas_total": 26,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Geraldo Ranthum",
+     "professores": [
+      "Geraldo Ranthum"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ASTRO00H",
+   "nome": "Introdução À Astronomia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "OPTH",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia De Produção"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng Bioproc E Biotec"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C212",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C212",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C212",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C212",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Thiago Gilberto Do Prado",
+     "professores": [
+      "Thiago Gilberto Do Prado"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "827",
+      "819",
+      "821",
+      "77",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "INTEECO00H",
+   "nome": "Introdução À Engenharia Econômica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AI61",
+     "enquadramento": "Presencial",
+     "vagas_total": 33,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Fab. Mecânica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "LABOSP2",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "LABOSP2",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fernanda Tavares Treinta",
+     "professores": [
+      "Fernanda Tavares Treinta"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "LIBRAS1",
+   "nome": "Libras1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPTAI",
+     "enquadramento": "Presencial",
+     "vagas_total": 32,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luiz Andre Brito Coelho",
+     "professores": [
+      "Luiz Andre Brito Coelho"
+     ],
+     "optativa_matrizes": [
+      "843",
+      "844",
+      "819",
+      "826",
+      "827",
+      "824",
+      "814",
+      "821",
+      "820",
+      "822"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AD32C",
+   "nome": "Orientação A Objetos 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS21",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vinicius Camargo Andrade",
+     "professores": [
+      "Vinicius Camargo Andrade"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD33C",
+   "nome": "Orientação A Objetos 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS31",
+     "enquadramento": "Presencial",
+     "vagas_total": 34,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vinicius Camargo Andrade",
+     "professores": [
+      "Vinicius Camargo Andrade"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD35C",
+   "nome": "Programação De Dispositivos Móveis",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS51",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diego Roberto Antunes",
+     "professores": [
+      "Diego Roberto Antunes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD31C",
+   "nome": "Redes De Computadores",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS11",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Augusto Foronda",
+     "professores": [
+      "Augusto Foronda"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD00T",
+   "nome": "Segurança E Auditoria De Sistemas",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPS1",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C207",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rogerio Ranthum",
+     "professores": [
+      "Rogerio Ranthum"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "SESAT00H",
+   "nome": "Segurança E Saúde Do Trabalho",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AI51",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ariel Orlei Michaloski",
+     "professores": [
+      "Ariel Orlei Michaloski"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "799",
+      "827",
+      "826",
+      "814",
+      "821"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AD35A",
+   "nome": "Sistemas Distribuídos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS51",
+     "enquadramento": "Presencial",
+     "vagas_total": 28,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Richard Duarte Ribeiro",
+     "professores": [
+      "Richard Duarte Ribeiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TECD00H",
+   "nome": "Tecnologia E Desenvolvimento",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPTH",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Mecânica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Ciência Da Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia De Produção"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Bioproc E Biotec"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L111",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L111",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Katya Cristina De Lima Picanco",
+     "professores": [
+      "Katya Cristina De Lima Picanco"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "819",
+      "826",
+      "814",
+      "821",
+      "820",
+      "822"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AD36A",
+   "nome": "Tecnologias Cliente-Servidor",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS61",
+     "enquadramento": "Presencial",
+     "vagas_total": 26,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Richard Duarte Ribeiro",
+     "professores": [
+      "Richard Duarte Ribeiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AD00Y",
+   "nome": "Tópicos Especiais Em Computação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPS1",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C207",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lourival Aparecido De Gois",
+     "professores": [
+      "Lourival Aparecido De Gois"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ETICAPC00H",
+   "nome": "Ética, Profissão E Cidadania",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPTAI",
+     "enquadramento": "Presencial",
+     "vagas_total": 32,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Análise D.Sist"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael De Araujo E Viana Leite",
+     "professores": [
+      "Rafael De Araujo E Viana Leite"
+     ],
+     "optativa_matrizes": [
+      "843",
+      "844",
+      "820",
+      "824",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  }
+ ]
+}

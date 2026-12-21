@@ -1,0 +1,697 @@
+{
+ "curso": "LIC COMPUTAÇÃO - SCA",
+ "codigo_curso": "94",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:19:13",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "LC01A",
+   "nome": "Appc 1 - Instrumentalização Em Ead",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "RE1",
+     "enquadramento": "EaD",
+     "vagas_total": 10,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Umu"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Tbo"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Rio"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Ppa"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Par"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Pal"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Jac"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Foz"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Iba"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Con"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Cla"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Eliana Claudia Mayumi Ishikawa",
+     "professores": [
+      "Eliana Claudia Mayumi Ishikawa"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LC03A",
+   "nome": "Appc 3  Projeto Interdisciplinar 2",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SCA3",
+     "enquadramento": "EaD",
+     "vagas_total": 18,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Romeu Miqueias Szmoski",
+     "professores": [
+      "Romeu Miqueias Szmoski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LC03E",
+   "nome": "Estrutura De Dados",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SCA3",
+     "enquadramento": "EaD",
+     "vagas_total": 17,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Simone Bello Kaminski Aires",
+     "professores": [
+      "Simone Bello Kaminski Aires"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LC01D",
+   "nome": "Fundamentos Da Computação",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "RE1",
+     "enquadramento": "EaD",
+     "vagas_total": 4,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Umu"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Tbo"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Rio"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Ppa"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Par"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Pal"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Jac"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Foz"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Iba"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Con"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Cla"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Geraldo Ranthum Rogerio Ranthum",
+     "professores": [
+      "Geraldo Ranthum",
+      "Rogerio Ranthum"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LC01B",
+   "nome": "Fundamentos Da Educação",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "RE1",
+     "enquadramento": "EaD",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Umu"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Tbo"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Rio"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Ppa"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Par"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Pal"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Jac"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Foz"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Iba"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Con"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Cla"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Rogerio Ranthum",
+     "professores": [
+      "Rogerio Ranthum"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LC01E",
+   "nome": "Fundamentos De Programação",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 6,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "RE1",
+     "enquadramento": "EaD",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Umu"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Tbo"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Rio"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Ppa"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Par"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Pal"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Jac"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Foz"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Iba"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Con"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Cla"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Joao Paulo Aires",
+     "professores": [
+      "Joao Paulo Aires"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LC04F",
+   "nome": "Interação Humano-Computador",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SCA3",
+     "enquadramento": "EaD",
+     "vagas_total": 16,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Geraldo Ranthum",
+     "professores": [
+      "Geraldo Ranthum"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LC03C",
+   "nome": "Libras 2",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SCA3",
+     "enquadramento": "EaD",
+     "vagas_total": 18,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Talicia Do Carmo Galan Kuhn",
+     "professores": [
+      "Talicia Do Carmo Galan Kuhn"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LC02D",
+   "nome": "Linguagem De Programação 1",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "RE2",
+     "enquadramento": "EaD",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Umu"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Tbo"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Rio"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Ppa"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Par"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Pal"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Jac"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Foz"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Iba"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Con"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Cla"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Simone Bello Kaminski Aires",
+     "professores": [
+      "Simone Bello Kaminski Aires"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LC03D",
+   "nome": "Programação Orientada A Objetos",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SCA3",
+     "enquadramento": "EaD",
+     "vagas_total": 17,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Joao Paulo Aires",
+     "professores": [
+      "Joao Paulo Aires"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LC01C",
+   "nome": "Prática De Leitura, Escrita E Oralidade",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "RE1",
+     "enquadramento": "EaD",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Umu"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Tbo"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Rio"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Ppa"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Par"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Pal"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Jac"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Foz"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Iba"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Con"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Cla"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Rogerio Ranthum Thais Luisa Deschamps Moreira",
+     "professores": [
+      "Rogerio Ranthum",
+      "Thais Luisa Deschamps Moreira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LC03B",
+   "nome": "Psicologia Da Educação",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SCA3",
+     "enquadramento": "EaD",
+     "vagas_total": 12,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Elaine Ferreira Machado",
+     "professores": [
+      "Elaine Ferreira Machado"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LC01F",
+   "nome": "Sistemas Operacionais",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 6,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "RE1",
+     "enquadramento": "EaD",
+     "vagas_total": 2,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Umu"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Sca"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Tbo"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Rio"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Ppa"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Par"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Pal"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Jac"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Foz"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Iba"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Con"
+      },
+      {
+       "ordem": 1,
+       "curso": "Lic Computação - Cla"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Lourival Aparecido De Gois",
+     "professores": [
+      "Lourival Aparecido De Gois"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

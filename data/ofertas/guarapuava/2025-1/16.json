@@ -1,0 +1,262 @@
+{
+ "curso": "ARQUITET E URBANISMO",
+ "codigo_curso": "16",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:04:13",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "HUM1I",
+   "nome": "História E Cultura Afro-Brasileira",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "COMUM",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sistemas Internet"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng. Mecatrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "SALA B2",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "SALA B2",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Priscila Meier De Andrade Tribeck",
+     "professores": [
+      "Priscila Meier De Andrade Tribeck"
+     ],
+     "optativa_matrizes": [
+      "25",
+      "27",
+      "22",
+      "15",
+      "19"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HUM1G",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUCI",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "SALA H306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "SALA H306",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vilmar Fernando Carvalho Ferreira De Almeida",
+     "professores": [
+      "Vilmar Fernando Carvalho Ferreira De Almeida"
+     ],
+     "optativa_matrizes": [
+      "25",
+      "20",
+      "16",
+      "27",
+      "22",
+      "17",
+      "15",
+      "19"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "HUME",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "SALA B11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "SALA B11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vilmar Fernando Carvalho Ferreira De Almeida",
+     "professores": [
+      "Vilmar Fernando Carvalho Ferreira De Almeida"
+     ],
+     "optativa_matrizes": [
+      "25",
+      "20",
+      "16",
+      "27",
+      "22",
+      "17",
+      "15",
+      "19"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HUM1H",
+   "nome": "Libras 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUCI",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "SALA H306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "SALA H306",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vilmar Fernando Carvalho Ferreira De Almeida",
+     "professores": [
+      "Vilmar Fernando Carvalho Ferreira De Almeida"
+     ],
+     "optativa_matrizes": [
+      "25",
+      "20",
+      "16",
+      "27",
+      "22",
+      "17",
+      "15",
+      "19"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "HUME",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "SALA B11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "SALA B11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vilmar Fernando Carvalho Ferreira De Almeida",
+     "professores": [
+      "Vilmar Fernando Carvalho Ferreira De Almeida"
+     ],
+     "optativa_matrizes": [
+      "25",
+      "20",
+      "16",
+      "27",
+      "22",
+      "17",
+      "15",
+      "19"
+     ],
+     "optativa": true
+    }
+   ]
+  }
+ ]
+}

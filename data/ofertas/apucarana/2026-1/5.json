@@ -1,0 +1,74 @@
+{
+ "curso": "PROCESSOS QUÍMICOS",
+ "codigo_curso": "5",
+ "semestre": "2026-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T07:48:54",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "LBLQ6A",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "LQ6A",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Têxtil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Civil"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "M009",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "M009",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daniele Miki Fujikawa Bozoli",
+     "professores": [
+      "Daniele Miki Fujikawa Bozoli"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

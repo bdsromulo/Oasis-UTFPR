@@ -1,0 +1,3150 @@
+{
+ "curso": "ANALISE DE SISTEMAS",
+ "codigo_curso": "29",
+ "semestre": "2026-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T07:56:00",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "AS65S",
+   "nome": "Aprendizagem Profunda",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N15",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Silvio Ricardo Rodrigues Sanches",
+     "professores": [
+      "Silvio Ricardo Rodrigues Sanches"
+     ],
+     "optativa_matrizes": [
+      "171"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ES48M",
+   "nome": "Aprendizagem Profunda",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES81",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Silvio Ricardo Rodrigues Sanches",
+     "professores": [
+      "Silvio Ricardo Rodrigues Sanches"
+     ],
+     "optativa_matrizes": [
+      "175"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AS64B",
+   "nome": "Arquitetura De Software",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N14",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adriano Rivolli Da Silva",
+     "professores": [
+      "Adriano Rivolli Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS62C",
+   "nome": "Banco De Dados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N12",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Claiton De Oliveira",
+     "professores": [
+      "Claiton De Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EC44B",
+   "nome": "Bancos De Dados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C41",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "P205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "P205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "P205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "P205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Giovani Volnei Meinerz",
+     "professores": [
+      "Giovani Volnei Meinerz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS64C",
+   "nome": "Certificadora De Competência Comum",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 8,
+   "horas_semestrais_extensionistas": 120,
+   "turmas": [
+    {
+     "codigo": "N14",
+     "enquadramento": "EaD",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Andre Luis Dos Santos Domingues",
+     "professores": [
+      "Andre Luis Dos Santos Domingues"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS66A",
+   "nome": "Certificadora De Competência Específica",
+   "aulas_semanais_presenciais": -6,
+   "aulas_semanais_assincronas": 20,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N16",
+     "enquadramento": "EaD",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Francisco Pereira Junior",
+     "professores": [
+      "Francisco Pereira Junior"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS65A",
+   "nome": "Certificadora De Competência Identitária",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 8,
+   "horas_semestrais_extensionistas": 120,
+   "turmas": [
+    {
+     "codigo": "N15",
+     "enquadramento": "EaD",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Monique Emidio De Oliveira Fabio Fernandes Da Rocha Vicente",
+     "professores": [
+      "Monique Emidio De Oliveira",
+      "Fabio Fernandes Da Rocha Vicente"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS61F",
+   "nome": "Comunicação Oral E Escrita",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N11A",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 15,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Guadalupe Estrelita Dos Santos Menta",
+     "professores": [
+      "Guadalupe Estrelita Dos Santos Menta"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "N11B",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 15,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana De Andrade Tonhato",
+     "professores": [
+      "Juliana De Andrade Tonhato"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ES41E",
+   "nome": "Comunicação Oral E Escrita",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES11A",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 20,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Guadalupe Estrelita Dos Santos Menta",
+     "professores": [
+      "Guadalupe Estrelita Dos Santos Menta"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ES11B",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 22,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana De Andrade Tonhato",
+     "professores": [
+      "Juliana De Andrade Tonhato"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS65N",
+   "nome": "Desenvolvimento De Jogos",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N15",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Paulo Augusto Nardi",
+     "professores": [
+      "Paulo Augusto Nardi"
+     ],
+     "optativa_matrizes": [
+      "171"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EC48N",
+   "nome": "Desenvolvimento De Jogos",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C81",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Paulo Augusto Nardi",
+     "professores": [
+      "Paulo Augusto Nardi"
+     ],
+     "optativa_matrizes": [
+      "191",
+      "173"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ES48J",
+   "nome": "Desenvolvimento De Jogos",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES81",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Paulo Augusto Nardi",
+     "professores": [
+      "Paulo Augusto Nardi"
+     ],
+     "optativa_matrizes": [
+      "175"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AS61A",
+   "nome": "Desenvolvimento Sem Código",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N11",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "A040",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "A040",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Antonio Carlos Fernandes Da Silva",
+     "professores": [
+      "Antonio Carlos Fernandes Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS63C",
+   "nome": "Desenvolvimento Ágil",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N13",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Erica Ferreira De Souza",
+     "professores": [
+      "Erica Ferreira De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EC46C",
+   "nome": "Desenvolvimento Ágil",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C61",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "P005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "P005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "P005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "P005",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Erica Ferreira De Souza",
+     "professores": [
+      "Erica Ferreira De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GE39A",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "A61",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Controle/Automa"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng. Eletrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "P004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "P004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cleverson Flor Da Rosa",
+     "professores": [
+      "Cleverson Flor Da Rosa"
+     ],
+     "optativa_matrizes": [
+      "86",
+      "85",
+      "88",
+      "67",
+      "137",
+      "34",
+      "31",
+      "66"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AS63E",
+   "nome": "Economia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N13",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luiz Cesar De Oliveira",
+     "professores": [
+      "Luiz Cesar De Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS62B",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N12",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cleverson Flor Da Rosa",
+     "professores": [
+      "Cleverson Flor Da Rosa"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EC47E",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C71",
+     "enquadramento": "EaD",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Josieli Soares Dos Santos",
+     "professores": [
+      "Josieli Soares Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS63F",
+   "nome": "Estratégias De Inovação",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N13",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jair De Oliveira",
+     "professores": [
+      "Jair De Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS64D",
+   "nome": "Estratégias De Programação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N14",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvio Ricardo Rodrigues Sanches",
+     "professores": [
+      "Silvio Ricardo Rodrigues Sanches"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS63B",
+   "nome": "Estrutura De Dados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N13",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Clayton Kossoski",
+     "professores": [
+      "Clayton Kossoski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EC43A",
+   "nome": "Estrutura De Dados 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C31",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "P205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "P205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "P205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "P205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabricio Martins Lopes",
+     "professores": [
+      "Fabricio Martins Lopes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EC44A",
+   "nome": "Estrutura De Dados 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C41",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "P105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rosangela De Fatima Pereira Marquesone",
+     "professores": [
+      "Rosangela De Fatima Pereira Marquesone"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS61B",
+   "nome": "Fundamentos De Programação",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N11",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "A040",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "A040",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "A040",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "A040",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciano Tadeu Esteves Pansanato",
+     "professores": [
+      "Luciano Tadeu Esteves Pansanato"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EC47D",
+   "nome": "Gerenciamento De Projeto De Software",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C71",
+     "enquadramento": "EaD",
+     "vagas_total": 42,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Flavia Belintani Blum Haddad",
+     "professores": [
+      "Flavia Belintani Blum Haddad"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS62D",
+   "nome": "Inglês Instrumental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N12",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fabiano Bernardes De Toledo",
+     "professores": [
+      "Fabiano Bernardes De Toledo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EC47A",
+   "nome": "Inteligência Artificial",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C71",
+     "enquadramento": "EaD",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Danilo Sipoli Sanches",
+     "professores": [
+      "Danilo Sipoli Sanches"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS62E",
+   "nome": "Interação Homem Computador",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N12",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Anderson Paulo Avila Santos",
+     "professores": [
+      "Anderson Paulo Avila Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ES48P",
+   "nome": "Internet Of Things",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES81",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Lucas Dias Hiera Sampaio",
+     "professores": [
+      "Lucas Dias Hiera Sampaio"
+     ],
+     "optativa_matrizes": [
+      "175"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AS65M",
+   "nome": "Internet Das Coisas",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N15",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Lucas Dias Hiera Sampaio",
+     "professores": [
+      "Lucas Dias Hiera Sampaio"
+     ],
+     "optativa_matrizes": [
+      "171"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EC48P",
+   "nome": "Internet Das Coisas",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C81",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Lucas Dias Hiera Sampaio",
+     "professores": [
+      "Lucas Dias Hiera Sampaio"
+     ],
+     "optativa_matrizes": [
+      "191",
+      "173"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AS61D",
+   "nome": "Introdução Aos Sistemas Operacionais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N11A",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P001",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P001",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andre Luiz Przybysz",
+     "professores": [
+      "Andre Luiz Przybysz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS61E",
+   "nome": "Introdução À Análise E Desenvolvimento De Sistemas",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N11",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Clayton Kossoski",
+     "professores": [
+      "Clayton Kossoski"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS61C",
+   "nome": "Lógica E Introdução À Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N11",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P202",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P202",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Henrique Tapparello Moresco",
+     "professores": [
+      "Henrique Tapparello Moresco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS65G",
+   "nome": "Mineração De Dados",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N15",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Giovani Volnei Meinerz",
+     "professores": [
+      "Giovani Volnei Meinerz"
+     ],
+     "optativa_matrizes": [
+      "171"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EC48L",
+   "nome": "Mineração De Dados",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C81",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Giovani Volnei Meinerz",
+     "professores": [
+      "Giovani Volnei Meinerz"
+     ],
+     "optativa_matrizes": [
+      "191",
+      "173"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ES48E",
+   "nome": "Mineração De Dados",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES81",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Giovani Volnei Meinerz",
+     "professores": [
+      "Giovani Volnei Meinerz"
+     ],
+     "optativa_matrizes": [
+      "175"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AS65F",
+   "nome": "Processamento De Imagens",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N15",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Claiton De Oliveira",
+     "professores": [
+      "Claiton De Oliveira"
+     ],
+     "optativa_matrizes": [
+      "171"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EC48K",
+   "nome": "Processamento De Imagens",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C81",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Claiton De Oliveira",
+     "professores": [
+      "Claiton De Oliveira"
+     ],
+     "optativa_matrizes": [
+      "191",
+      "173"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ES48D",
+   "nome": "Processamento De Imagens",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES81",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Claiton De Oliveira",
+     "professores": [
+      "Claiton De Oliveira"
+     ],
+     "optativa_matrizes": [
+      "175"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AS62A",
+   "nome": "Programação Orientada A Objetos",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N12",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jose Antonio Goncalves",
+     "professores": [
+      "Jose Antonio Goncalves"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EC45A",
+   "nome": "Programação Orientada A Objetos 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C51",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "P105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Paulo Augusto Nardi",
+     "professores": [
+      "Paulo Augusto Nardi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EC48B",
+   "nome": "Programação Web Back-End",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C81",
+     "enquadramento": "EaD",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Monique Emidio De Oliveira Willian Massami Watanabe",
+     "professores": [
+      "Monique Emidio De Oliveira",
+      "Willian Massami Watanabe"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS63A",
+   "nome": "Programação Web Back-End",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N13",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "A040",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "A040",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "A040",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "A040",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tatianne Costa Negri Rocha",
+     "professores": [
+      "Tatianne Costa Negri Rocha"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ES45B",
+   "nome": "Programação Web Back-End",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES51",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "A040",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "A040",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "A040",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "A040",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tatianne Costa Negri Rocha",
+     "professores": [
+      "Tatianne Costa Negri Rocha"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EC47C",
+   "nome": "Programação Web Front-End",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C71",
+     "enquadramento": "EaD",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Rosangela De Fatima Pereira Marquesone",
+     "professores": [
+      "Rosangela De Fatima Pereira Marquesone"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS62F",
+   "nome": "Programação Web Front-End",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N12",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gabriel Canhadas Genvigir",
+     "professores": [
+      "Gabriel Canhadas Genvigir"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ES44C",
+   "nome": "Programação Web Front-End",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES41",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P005",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gabriel Canhadas Genvigir",
+     "professores": [
+      "Gabriel Canhadas Genvigir"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS64A",
+   "nome": "Programação Web Fullstack",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N14",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Anderson Paulo Avila Santos",
+     "professores": [
+      "Anderson Paulo Avila Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ES47B",
+   "nome": "Programação Web Fullstack",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES71",
+     "enquadramento": "EaD",
+     "vagas_total": 45,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Willian Massami Watanabe Anderson Paulo Avila Santos",
+     "professores": [
+      "Willian Massami Watanabe",
+      "Anderson Paulo Avila Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS65U",
+   "nome": "Programação De Banco De Dados",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N15",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Eduardo Cotrin Teixeira",
+     "professores": [
+      "Eduardo Cotrin Teixeira"
+     ],
+     "optativa_matrizes": [
+      "171"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ES48H",
+   "nome": "Programação De Banco De Dados",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES81",
+     "enquadramento": "EaD",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Eduardo Cotrin Teixeira",
+     "professores": [
+      "Eduardo Cotrin Teixeira"
+     ],
+     "optativa_matrizes": [
+      "175"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AS65D",
+   "nome": "Programação Para Dispositivos Móveis",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N15",
+     "enquadramento": "EaD",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Eduarda Maganha De Almeida",
+     "professores": [
+      "Eduarda Maganha De Almeida"
+     ],
+     "optativa_matrizes": [
+      "171"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "EC48C",
+   "nome": "Programação Para Dispositivos Móveis",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C81",
+     "enquadramento": "EaD",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Alexandre Romolo Moreira Feitosa",
+     "professores": [
+      "Alexandre Romolo Moreira Feitosa"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ES47A",
+   "nome": "Programação Para Dispositivos Móveis",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES71",
+     "enquadramento": "EaD",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Alexandre Romolo Moreira Feitosa",
+     "professores": [
+      "Alexandre Romolo Moreira Feitosa"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AS65Q",
+   "nome": "Realidade Estendida",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N15",
+     "enquadramento": "EaD",
+     "vagas_total": 13,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Eduardo Filgueiras Damasceno",
+     "professores": [
+      "Eduardo Filgueiras Damasceno"
+     ],
+     "optativa_matrizes": [
+      "171"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ES48L",
+   "nome": "Realidade Estendida",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES81",
+     "enquadramento": "EaD",
+     "vagas_total": 38,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Eduardo Filgueiras Damasceno",
+     "professores": [
+      "Eduardo Filgueiras Damasceno"
+     ],
+     "optativa_matrizes": [
+      "175"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AS63D",
+   "nome": "Redes De Computadores",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "N13",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Robson Parmezan Bonidia",
+     "professores": [
+      "Robson Parmezan Bonidia"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EC47B",
+   "nome": "Redes De Computadores",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C71",
+     "enquadramento": "EaD",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Natassya Barlate Floro Da Silva",
+     "professores": [
+      "Natassya Barlate Floro Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ES43E",
+   "nome": "Redes De Computadores",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ES31",
+     "enquadramento": "Presencial",
+     "vagas_total": 39,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 2,
+       "curso": "Analise De Sistemas"
+      },
+      {
+       "ordem": 3,
+       "curso": "Eng. Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "P003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "P003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "P003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "P003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Robson Parmezan Bonidia",
+     "professores": [
+      "Robson Parmezan Bonidia"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EC48A",
+   "nome": "Sistemas Distribuídos",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "C81",
+     "enquadramento": "EaD",
+     "vagas_total": 45,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Bach Eng De Software"
+      },
+      {
+       "ordem": 3,
+       "curso": "Analise De Sistemas"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Rogerio Santos Pozza",
+     "professores": [
+      "Rogerio Santos Pozza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

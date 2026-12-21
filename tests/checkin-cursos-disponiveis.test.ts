@@ -30,7 +30,9 @@ describe("cursos disponíveis no check-in", () => {
     expect(html.indexOf("Sem histórico")).toBeLessThan(html.indexOf("Entrar sem histórico"));
     expect(html).not.toContain("checked");
     expect(html).toContain("Tecnologia em Radiologia");
-    expect(html).toContain("Ponta Grossa (ainda sem turmas)");
+    // Desde a coleta de 21/12/2026 (TASK-96) os 13 câmpus têm turmas.
+    expect(html).toContain(">Ponta Grossa<");
+    expect(html).not.toContain("ainda sem turmas");
     expect(html.match(/Visão completa</g)).toHaveLength(6);
   });
 
