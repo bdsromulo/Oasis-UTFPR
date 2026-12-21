@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useCamadaHistorico } from "./hooks/useCamadaHistorico";
+import { pilhaDeCamadas } from "./hooks/pilhaCamadas";
 import { useContarJanela } from "./hooks/useContarJanela";
 import { caminhoDaTela, medidasDeEntrada, telemetria } from "./telemetria";
 import type { OfertaSemestre, PerfilAluno } from "../domain/tipos";
@@ -362,10 +363,16 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       setAba("situacao");
       setAbaSituacao("painel");
       setMenuAvaliacaoAberto(true);
-      // Aqui o React já commitou (flushSync na transição ou troca direta), então o menu existe.
+      // O fechamento do tutorial desfaz uma entrada do histórico, e o navegador restaura a rolagem
+      // ao receber esse popstate. Por isso a rolagem espera a pilha assentar. O rAF de fora deixa
+      // o commit e a decisão da pilha acontecerem antes de perguntar se há volta pendente.
       requestAnimationFrame(() => {
-        const reduzir = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-        document.getElementById(ID_MENU_AVALIACAO)?.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
+        pilhaDeCamadas.depoisDoHistorico(() => {
+          requestAnimationFrame(() => {
+            const reduzir = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+            document.getElementById(ID_MENU_AVALIACAO)?.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
+          });
+        });
       });
     });
   }, [fecharTutorial]);

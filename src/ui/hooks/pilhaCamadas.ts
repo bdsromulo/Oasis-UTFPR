@@ -57,6 +57,14 @@ export interface PilhaCamadas {
    * fechar não conta. Serve para o Esc agir só na camada do topo.
    */
   ehTopo(ficha: number): boolean;
+  /**
+   * Roda `acao` quando o histórico já assentou. Sem decisão agendada e sem
+   * volta pendente, roda na hora. Do contrário espera o `popstate` da volta
+   * pedida pela pilha, porque o navegador restaura a rolagem da entrada
+   * anterior ao entregá-lo e desfaria qualquer rolagem feita antes. Serve para
+   * rolar a página logo depois de fechar uma camada.
+   */
+  depoisDoHistorico(acao: () => void): void;
   /** Só para teste e diagnóstico. */
   camadas(): string[];
 }
@@ -75,10 +83,22 @@ export function criarPilhaCamadas(historico: AcoesHistorico): PilhaCamadas {
   let decisaoAgendada = false;
   // Voltas pedidas pela própria pilha cujo `popstate` ainda não chegou.
   let voltasPendentes = 0;
+  // Ações que esperam o histórico assentar (ver `depoisDoHistorico`).
+  let aguardando: Array<() => void> = [];
+
+  const assentado = () => !decisaoAgendada && voltasPendentes === 0;
+
+  function soltarAguardando() {
+    if (!assentado() || aguardando.length === 0) return;
+    const acoes = aguardando;
+    aguardando = [];
+    acoes.forEach((acao) => acao());
+  }
 
   function aoPopstate() {
     if (voltasPendentes > 0) {
       voltasPendentes--;
+      soltarAguardando();
       return;
     }
     const topo = pilha.pop();
@@ -99,6 +119,7 @@ export function criarPilhaCamadas(historico: AcoesHistorico): PilhaCamadas {
       voltasPendentes++;
       historico.voltar(passos);
     }
+    soltarAguardando();
   }
 
   return {
@@ -124,6 +145,10 @@ export function criarPilhaCamadas(historico: AcoesHistorico): PilhaCamadas {
     ehTopo(ficha) {
       const abertas = pilha.filter((c) => !c.fechando);
       return abertas[abertas.length - 1]?.ficha === ficha;
+    },
+    depoisDoHistorico(acao) {
+      aguardando.push(acao);
+      soltarAguardando();
     },
     camadas() {
       return pilha.filter((c) => !c.fechando).map((c) => c.id);
