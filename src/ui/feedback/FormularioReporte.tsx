@@ -421,7 +421,7 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
       <h2 className="min-w-0 flex-1 truncate px-2 font-display text-base font-bold text-zinc-900 dark:text-zinc-100">
         {titulo}
       </h2>
-      <BotaoIconeComDica dica="Fechar" onClick={props.onFechar}>
+      <BotaoIconeComDica dica="Fechar" tom="fechar" onClick={props.onFechar}>
         <IconX className="h-5 w-5" aria-hidden="true" />
       </BotaoIconeComDica>
     </header>

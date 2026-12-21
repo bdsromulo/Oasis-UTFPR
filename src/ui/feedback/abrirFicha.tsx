@@ -54,7 +54,19 @@ export function focaveis(painel: HTMLElement): HTMLElement[] {
  * O painel não rola. Quem rola é o conteúdo, para o rodapé dele ficar preso no
  * fim com `sticky bottom-0`.
  */
-export function PainelFicha(props: { rotulo: string; onFechar: () => void; children: ReactNode }) {
+export function PainelFicha(props: {
+  rotulo: string;
+  onFechar: () => void;
+  children: ReactNode;
+  /** Gaveta mais larga no computador, para formulário. A ficha fica estreita. */
+  largo?: boolean;
+  /**
+   * Clique no fundo escuro fecha o painel. Vale para a ficha, que é consulta.
+   * O reporte desliga, porque um clique errado fechava o formulário no meio do texto.
+   */
+  fechaComCliqueFora?: boolean;
+}) {
+  const fechaComCliqueFora = props.fechaComCliqueFora ?? true;
   const painelRef = useRef<HTMLDivElement>(null);
   // Lido na renderização, antes de qualquer efeito mover o foco para dentro.
   const [origemDoFoco] = useState(() =>
@@ -92,7 +104,7 @@ export function PainelFicha(props: { rotulo: string; onFechar: () => void; child
     <div
       className="fixed inset-0 z-50 flex items-end bg-black/50 lg:items-stretch lg:justify-end"
       onClick={(e) => {
-        if (e.target === e.currentTarget) props.onFechar();
+        if (fechaComCliqueFora && e.target === e.currentTarget) props.onFechar();
       }}
     >
       <div
@@ -101,7 +113,7 @@ export function PainelFicha(props: { rotulo: string; onFechar: () => void; child
         aria-modal="true"
         aria-label={props.rotulo}
         onKeyDown={prenderTab}
-        className="flex h-[calc(100dvh-max(1.5rem,env(safe-area-inset-top)))] w-full flex-col overflow-hidden rounded-t-2xl border-t border-zinc-200 bg-white text-zinc-900 shadow-2xl lg:h-full lg:w-[26rem] lg:rounded-none lg:border-t-0 lg:border-l dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+        className={`flex h-[calc(100dvh-max(1.5rem,env(safe-area-inset-top)))] w-full flex-col overflow-hidden rounded-t-2xl border-t border-zinc-200 bg-white text-zinc-900 shadow-2xl lg:h-full ${props.largo ? "lg:w-[36rem]" : "lg:w-[26rem]"} lg:rounded-none lg:border-t-0 lg:border-l dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100`}
       >
         {props.children}
       </div>
