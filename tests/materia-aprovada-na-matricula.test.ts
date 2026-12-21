@@ -48,7 +48,7 @@ const quadro = (p: PerfilAluno, presumidas: string[], compacto = false) =>
 const linhaDe = (html: string, codigo: string) =>
   html.match(/<li>(?:(?!<\/li>).)*<\/li>/g)!.find((li) => li.includes(codigo))!;
 
-describe("matéria já aprovada no quadro de matérias em curso", () => {
+describe("matéria já aprovada no quadro de matérias pendentes", () => {
   it.each([false, true])("aparece marcada, travada e com a etiqueta (compacto: %s)", (compacto) => {
     // a marcação salva no navegador nunca traz a aprovada: ela não é uma escolha
     const linha = linhaDe(quadro(perfil(), [CURSANDO], compacto), APROVADA);
@@ -60,19 +60,20 @@ describe("matéria já aprovada no quadro de matérias em curso", () => {
     expect(linha).not.toContain("line-through");
   });
 
-  it.each([false, true])("entra na contagem (compacto: %s)", (compacto) => {
+  it.each([false, true])("fica recolhida e só a pendente entra no contador (compacto: %s)", (compacto) => {
     const comTudo = quadro(perfil(), [CURSANDO], compacto);
     const semNada = quadro(perfil(), [], compacto);
 
-    expect(comTudo).toContain(compacto ? "2 de 2 matérias contam como aprovadas" : ">2/2<");
-    expect(semNada).toContain(compacto ? "1 de 2 matérias contam como aprovadas" : ">1/2<");
+    expect(comTudo).toContain("1 de 2 pendentes");
+    expect(semNada).toContain("1 de 2 pendentes");
+    expect(comTudo).toContain("Ver as 1 já aprovadas no histórico");
   });
 
-  it("continua visível quando todas já têm nota", () => {
+  it("quando todas já têm nota, o quadro some", () => {
     const p = perfil();
     p.matriculadas = p.matriculadas.filter((m) => m.codigo === APROVADA);
 
-    expect(quadro(p, [])).toContain("Já aprovada");
+    expect(quadro(p, [])).toBe("");
   });
 
   it("não aparece a etiqueta na que ainda está sendo cursada", () => {

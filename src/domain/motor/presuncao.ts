@@ -24,6 +24,22 @@ export function matriculadasPresumiveis(perfil: PerfilAluno | null): PerfilAluno
 }
 
 /**
+ * Classe da matéria da tabela de matriculadas na matriz do aluno. Fora da matriz
+ * só existe eletiva. A 981 ainda declara a pool dela como conjunto.
+ */
+export function origemDaMatricula(
+  matriz: Matriz,
+  codigo: string,
+  nome: string,
+): DisciplinaCursada["origem"] {
+  const dm = disciplinaCanonicaDaOferta(matriz, codigo, nome);
+  const cjEletivas = descricaoDoCurso(matriz).categorias.find((c) => c.id === "eletivas")?.conjunto ?? null;
+  const conjunto = dm?.conjunto ?? null;
+  if (!dm || (cjEletivas !== null && conjunto === cjEletivas)) return "eletiva";
+  return conjunto === null ? "obrigatoria" : "optativa";
+}
+
+/**
  * Perfil com as matérias escolhidas contadas como aprovadas.
  *
  * Devolve o próprio perfil quando não há nada a presumir, para o `useMemo` da
@@ -60,7 +76,6 @@ export function perfilComPresuncao(
       }
     : null;
   const eletivas = perfil.eletivas ? { ...perfil.eletivas } : null;
-  const cjEletivas = curso.categorias.find((c) => c.id === "eletivas")?.conjunto ?? null;
   const extensao = perfil.extensao ? { ...perfil.extensao } : null;
 
   /** Soma horas numa linha do Resumo Optativas, criando-a se o histórico não a trouxe. */
@@ -113,13 +128,8 @@ export function perfilComPresuncao(
     // imprimem CHEXT que não cumpre exigência nenhuma (ver `chextCreditavel`).
     const chext = chextCreditavel(matriz, dm);
     const conjunto = dm?.conjunto ?? null;
-    // Fora da matriz só existe eletiva. A 981 ainda declara a pool dela como conjunto.
-    const ehEletiva = !dm || (cjEletivas !== null && conjunto === cjEletivas);
-    const origem: DisciplinaCursada["origem"] = ehEletiva
-      ? "eletiva"
-      : conjunto === null
-        ? "obrigatoria"
-        : "optativa";
+    const origem = origemDaMatricula(matriz, m.codigo, m.nome);
+    const ehEletiva = origem === "eletiva";
 
     // Uma cursada sintética para quem lê `perfil.cursadas` em vez de `aprovadas`
     // — o mapa do Catálogo e o fallback de `progressoGlobalDoCurso`.

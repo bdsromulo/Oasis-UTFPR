@@ -73,10 +73,12 @@ export interface AgregadoReviews {
   /** Quantas avaliações compõem o agregado. */
   n: number;
   /**
-   * `false` quando `n` está abaixo do limiar: os comentários podem ser exibidos,
-   * as médias não. Com n baixo o agregado mente — 1 de 1 vira "100%" (§6.6).
+   * `true` quando `n` está abaixo do limiar. As médias existem desde a primeira
+   * avaliação, e a tela avisa "poucas avaliações ainda" ao lado delas.
    */
-  estatisticaExibivel: boolean;
+  poucasAvaliacoes: boolean;
+  /** Média de didática e relação com a turma, ou nulo sem avaliações. */
+  notaGeral: number | null;
   personalidade: number | null;
   didatica: number | null;
   dificuldade: number | null;

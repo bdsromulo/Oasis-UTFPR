@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useCamadaHistorico } from "./hooks/useCamadaHistorico";
+import { pilhaDeCamadas } from "./hooks/pilhaCamadas";
 import { useContarJanela } from "./hooks/useContarJanela";
 import { caminhoDaTela, medidasDeEntrada, telemetria } from "./telemetria";
 import type { OfertaSemestre, PerfilAluno } from "../domain/tipos";
@@ -8,6 +9,7 @@ import { motivoDaRecusa, recusaPorMatrizDesconhecida } from "../domain/historico
 import { carregarCargasDoCampus, codigosForaDaMatriz, type CargasDoCampus } from "../domain/cargasDoCampus";
 import { matriculadasPresumiveis, perfilComPresuncao } from "../domain/motor/presuncao";
 import { PainelAprovacaoPresumida } from "./telas/PainelAprovacaoPresumida";
+import { ID_MENU_AVALIACAO, MenuAvaliacaoSemestre } from "./feedback/MenuAvaliacaoSemestre";
 import { VERSAO_NOVIDADES } from "./novidades";
 import {
   dadosDoCurso,
@@ -61,6 +63,12 @@ const TelaSimuladorFormatura = lazy(() =>
 const carregarFicha = () => import("./feedback/FichaMateria");
 import type { RetornoLogin } from "../domain/feedback/retornoLogin";
 import { avaliacaoAberta } from "../domain/reviews/config";
+import {
+  cursadasParaAvaliacao,
+  itensDeOutrosSemestres,
+  itensDoSemestre,
+  semestreDeReferencia,
+} from "../domain/reviews/semestre";
 import { FichaSobDemanda, ProvedorFicha } from "./feedback/abrirFicha";
 import { montarContextoReporte, type ContextoReporte, type TelaOrigem } from "../domain/feedback/contexto";
 import { telaDoReporte } from "./feedback/abrirReporte";
@@ -277,6 +285,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   );
   const [abaEscolhida, setAba] = useState<AbaPrincipal>(() => (lerPerfil() ? "situacao" : "planejamento"));
   const [abaSituacao, setAbaSituacao] = useState<AbaSituacao>("painel");
+  // Menu "Avalie os professores do semestre" em Minha Situação, recolhido por padrão.
+  const [menuAvaliacaoAberto, setMenuAvaliacaoAberto] = useState(false);
   const [abaPlanejamento, setAbaPlanejamento] = useState<AbaPlanejamento>("cursar");
   const [categoriaCatalogo, setCategoriaCatalogo] = useState<CategoriaCatalogo>("todas");
   const [layout, setLayout] = useState<Layout>(
@@ -347,6 +357,37 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const cursoDoPerfil = dadosDoCursoPorMatriz(perfil?.matriz);
   const cursoAtivo = cursoDoPerfil?.id ?? preferencias.curso ?? "bsi-981";
   const dadosCurso = useMemo(() => dadosDoCurso(cursoAtivo), [cursoAtivo]);
+
+  // Atalho do tutorial para o menu do semestre: só com perfil, avaliação aberta e algo a avaliar.
+  const rotuloAvaliacao = useMemo(() => {
+    if (!tutorialAberto || !perfil) return null;
+    const semestre = semestreDeReferencia(perfil);
+    if (!semestre || !avaliacaoAberta(dadosCurso.matriz.matriz)) return null;
+    // Sem matéria avaliável, no semestre ou nos anteriores, o atalho não aparece.
+    const temAvaliavel =
+      itensDoSemestre(perfil, dadosCurso, semestre).some((i) => i.estado === "avaliavel") ||
+      itensDeOutrosSemestres(perfil, dadosCurso, semestre).length > 0;
+    return temAvaliavel ? formatarSemestre(semestre) : null;
+  }, [tutorialAberto, perfil, dadosCurso]);
+  const avaliarSemestreDoTutorial = useCallback(() => {
+    fecharTutorial();
+    comTransicao(() => {
+      setAba("situacao");
+      setAbaSituacao("painel");
+      setMenuAvaliacaoAberto(true);
+      // O fechamento do tutorial desfaz uma entrada do histórico, e o navegador restaura a rolagem
+      // ao receber esse popstate. Por isso a rolagem espera a pilha assentar. O rAF de fora deixa
+      // o commit e a decisão da pilha acontecerem antes de perguntar se há volta pendente.
+      requestAnimationFrame(() => {
+        pilhaDeCamadas.depoisDoHistorico(() => {
+          requestAnimationFrame(() => {
+            const reduzir = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+            document.getElementById(ID_MENU_AVALIACAO)?.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
+          });
+        });
+      });
+    });
+  }, [fecharTutorial]);
   // Tier 3 (TASK-96): curso que o Oásis conhece só pelas turmas. A tela tem o
   // Planejamento e a página de completar o curso. A aba guardada ou pedida de outro
   // lugar cai no Planejamento, e a de completar não existe nos cursos com matriz.
@@ -691,14 +732,22 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     codigo: string;
     origem: TelaOrigem;
     retornoLogin?: RetornoLogin["resultado"];
+    avaliar?: boolean;
   } | null>(() =>
     retornoLogin && perfil
       ? { codigo: retornoLogin.codigo, origem: "outra", retornoLogin: retornoLogin.resultado }
       : null,
   );
   const abrirFicha = useCallback(
-    (codigo: string, origem: TelaOrigem) => setFichaAberta({ codigo, origem }),
+    (codigo: string, origem: TelaOrigem, opcoes?: { avaliar?: boolean }) =>
+      setFichaAberta({ codigo, origem, avaliar: opcoes?.avaliar === true }),
     [],
+  );
+  // As ofertas mudam o objeto do curso por dentro quando chegam. A versão refaz a
+  // lista para a matriculada aprovada ganhar o professor da turma.
+  const cursadasDaFicha = useMemo(
+    () => (perfil ? cursadasParaAvaliacao(perfil, dadosCurso) : null),
+    [perfil, dadosCurso, versaoOfertas],
   );
   const fecharFicha = useCallback(() => setFichaAberta(null), []);
   // Identidade original, só para a guarda da cópia limpa no reporte.
@@ -1646,6 +1695,15 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                   />
                 )}
 
+                {abaSituacao === "painel" && perfil && (
+                  <MenuAvaliacaoSemestre
+                    perfil={perfil}
+                    curso={dadosCurso}
+                    aberto={menuAvaliacaoAberto}
+                    onAlternar={() => setMenuAvaliacaoAberto((v) => !v)}
+                  />
+                )}
+
                 {abaSituacao === "painel" && (
                   <TelaSituacao
                     perfil={perfilEfetivo}
@@ -1998,7 +2056,12 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
 
       {tutorialAberto && (
         <Suspense fallback={null}>
-          <TutorialFicha comAvaliacao={avaliacaoAberta(dadosCurso.matriz.matriz)} onFechar={fecharTutorial} />
+          <TutorialFicha
+            comAvaliacao={avaliacaoAberta(dadosCurso.matriz.matriz)}
+            onFechar={fecharTutorial}
+            onAvaliarSemestre={rotuloAvaliacao ? avaliarSemestreDoTutorial : undefined}
+            rotuloSemestre={rotuloAvaliacao ?? undefined}
+          />
         </Suspense>
       )}
 
@@ -2171,8 +2234,9 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           semestre={semestreAtivo}
           gerarSavefile={montarSavefileAtual}
           identidade={identidadeReporte}
-          cursadas={perfil?.cursadas ?? null}
+          cursadas={cursadasDaFicha}
           retornoLogin={fichaAberta.retornoLogin ?? null}
+          abrirNaAvaliacao={fichaAberta.avaliar === true}
           onFechar={fecharFicha}
         />
       )}
