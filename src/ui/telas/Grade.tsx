@@ -1038,16 +1038,24 @@ export function TelaGrade(props: {
                                 key={i}
                                 onMouseEnter={() => iniciarHover(codIdentificador)}
                                 onMouseLeave={cancelarHover}
-                                className={`group relative flex items-center justify-between gap-1 rounded-lg px-2 py-1 text-xs transition-colors ${o.cor} ${o.inclusao ? "hachura-inclusao" : ""} ${
+                                className={`group relative flex items-start justify-between gap-1 rounded-lg px-2 py-1 text-xs transition-colors ${o.cor} ${o.inclusao ? "hachura-inclusao" : ""} ${
                                   isHovered
                                     ? "ring-2 ring-zinc-950 dark:ring-white z-40 overflow-visible"
                                     : ""
                                 }`}
                                 title={`${nomeLegivel(o.item.disciplina.nome)} · ${o.item.turma.codigo}${o.sala ? ` (${o.sala})` : ""}${o.sala === ROTULO_ONLINE ? `. ${origemOnline(props.oferta.fonte)}` : ""}${o.inclusao ? " · Só na inclusão" : ""}`}
                               >
-                                <div className="truncate min-w-0">
-                                  <span className="font-mono font-bold">{codigoCurricular}</span>
-                                  {o.sala ? ` · ${o.sala}` : ""}
+                                {/* O nome vai inteiro no bloco para a grade se explicar sozinha,
+                                    também na imagem baixada. Sem corte: a exportação não desenha as
+                                    reticências, e um nome cortado pareceria completo. */}
+                                <div className="min-w-0">
+                                  <div className="truncate">
+                                    <span className="font-mono font-bold">{codigoCurricular}</span>
+                                    {o.sala ? ` · ${o.sala}` : ""}
+                                  </div>
+                                  <div className="break-words text-[11px] leading-tight">
+                                    {nomeLegivel(o.item.disciplina.nome)}
+                                  </div>
                                 </div>
                                 <button
                                   onClick={(e) => {
