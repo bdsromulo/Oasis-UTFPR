@@ -33,7 +33,7 @@ import { construirRoster, idDaUnidade } from "../../domain/reviews/professores";
 import type { AcervoReviews, Review } from "../../domain/reviews/tipos";
 import type { RetornoLogin } from "../../domain/feedback/retornoLogin";
 import type { DisciplinaCursada } from "../../domain/tipos";
-import { BlocoAvaliacoes, contagem, mediasEmLinha } from "./BlocoAvaliacoes";
+import { BlocoAvaliacoes, resumoDaTurma } from "./BlocoAvaliacoes";
 import FormularioReporte from "./FormularioReporte";
 import FormularioReview from "./FormularioReview";
 
@@ -65,6 +65,8 @@ const CLASSE_ROTULO = "text-zinc-500 dark:text-zinc-400";
 interface Leitura {
   reviews: Review[];
   nomes: Map<string, string>;
+  /** Avaliações do professor em todas as matérias, para a alternância da ficha. */
+  doProfessor: (id: string) => Review[];
 }
 
 /**
@@ -78,7 +80,8 @@ function useAvaliacoes(aberta: boolean, curso: DadosCurso, codigo: string): Leit
     let ativo = true;
     void (async () => {
       const acervo = (await import("../../../data/reviews.json")).default as unknown as AcervoReviews;
-      const reviews = criarConsulta(acervo.reviews, criarMapaIdentidade(curso.matriz)).daDisciplina(codigo);
+      const consulta = criarConsulta(acervo.reviews, criarMapaIdentidade(curso.matriz));
+      const reviews = consulta.daDisciplina(codigo);
       const nomes = new Map<string, string>();
       if (reviews.length > 0) {
         await carregarTodasOfertas();
@@ -87,7 +90,7 @@ function useAvaliacoes(aberta: boolean, curso: DadosCurso, codigo: string): Leit
           if (r.professorId) nomes.set(r.professorId, roster.porId(r.professorId)?.nome ?? r.professorId);
         }
       }
-      if (ativo) setLeitura({ reviews, nomes });
+      if (ativo) setLeitura({ reviews, nomes, doProfessor: consulta.doProfessor });
     })().catch(() => {
       // Sem rede, a ficha segue sem o bloco de avaliações.
     });
@@ -256,7 +259,7 @@ export default function FichaMateria(props: PropsFichaMateria) {
     const id = idDaUnidade(docentes);
     const dele = leitura?.reviews.filter((r) => r.professorId === id) ?? [];
     if (dele.length === 0) return null;
-    return [contagem(dele.length), mediasEmLinha(agregar(dele))].filter(Boolean).join(" · ");
+    return resumoDaTurma(agregar(dele));
   }
 
   function abrirReporte() {
@@ -441,7 +444,11 @@ export default function FichaMateria(props: PropsFichaMateria) {
           </section>
 
           {leitura && (
-            <BlocoAvaliacoes reviews={leitura.reviews} nomeDoProfessor={(id) => leitura.nomes.get(id) ?? id} />
+            <BlocoAvaliacoes
+              reviews={leitura.reviews}
+              nomeDoProfessor={(id) => leitura.nomes.get(id) ?? id}
+              todasDoProfessor={leitura.doProfessor}
+            />
           )}
         </div>
 
