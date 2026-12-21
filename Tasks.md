@@ -169,6 +169,14 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-21 — Exibir a grade completa do colega ao inserir o código de match:**
+  - Hoje a tela de Amigos/Match calcula e mostra o percentual de compatibilidade a partir do código informado, mas não exibe a grade do colega.
+  - Ao inserir o código, exibir também a grade inteira montada pelo colega (não só o número do match), permitindo comparação visual lado a lado.
+  - **Conferido em 21/12/2026.** O pedido ainda valia. O código de match já levava os pares matéria e turma do colega, mas a tela só usava isso para o percentual e as listas.
+  - **Entregue em 21/12/2026**, na branch `task-21-grade-do-colega`, sem mudar o formato do código. Os códigos já compartilhados continuam valendo. `src/domain/social/gradeComparada.ts` cruza as duas seleções casa a casa e marca cada aula como sua, do colega ou "Juntos" quando é a mesma turma. `src/ui/telas/GradeComparada.tsx` desenha uma grade só, com cor por pessoa, código, dono e nome em cada bloco. A grade se refaz quando você usa o Unificar.
+  - **Limite conhecido.** O código não leva semestre nem curso, então as turmas do colega são lidas na oferta que você tem aberta, como o percentual sempre fez. A turma que essa oferta não tem aparece num aviso, com o código, e não some calada. A turma sem horário fixo vai numa linha abaixo da grade. Levar o semestre no código exigiria uma versão nova do formato, e fica para decisão do dono.
+  - Teste em `tests/grade-do-colega.test.ts`. Conferido nos dois temas, em 1366px e 390px.
+
 - **TASK-20 — Exibir títulos das disciplinas na Grade, não só códigos:**
   - Hoje a Grade exibida (minigrade/tela Grade) mostra apenas os códigos das disciplinas nos blocos, com uma legenda separada abaixo relacionando código → nome — pouco intuitivo e difícil de compartilhar (quem recebe um print precisa da legenda junto para entender).
   - Adotar abordagem similar ao preview de grade do Grade na Hora (GNH): exibir o título/nome da disciplina diretamente no bloco da grade, dispensando a legenda separada.
@@ -887,10 +895,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - No cabeçalho de *Minha Situação*, CR Absoluto e CR Normalizado aparecem lado a lado sem explicar a diferença entre eles nem por que divergem tanto (ex.: `0.7583` contra `0.5653` no mesmo histórico), e com pesos visuais diferentes — o CR Absoluto vem destacado em amarelo e o Normalizado em cor neutra, sugerindo hierarquia que não existe.
   - Padronizar o tratamento visual dos dois, deixar explícito qual é usado na **priorização de vagas na matrícula**, e explicar em tooltip como cada um é calculado.
   - Conferir os dois números contra o Histórico Escolar oficial antes de qualquer ajuste de layout: a retificação é de **exibição**, e o valor exibido tem de continuar sendo exatamente o que o Portal informa.
-
-- **TASK-21 — Exibir a grade completa do colega ao inserir o código de match:**
-  - Hoje a tela de Amigos/Match calcula e mostra o percentual de compatibilidade a partir do código informado, mas não exibe a grade do colega.
-  - Ao inserir o código, exibir também a grade inteira montada pelo colega (não só o número do match), permitindo comparação visual lado a lado.
 
 - **TASK-23 — Seções de Apoio (BSI, extensível a outros cursos):**
   - Criar seções explicativas de apoio ao aluno, iniciando por BSI e com estrutura pensada para reaproveitar em outros cursos no futuro, cobrindo:
