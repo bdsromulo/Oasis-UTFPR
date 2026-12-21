@@ -23,8 +23,6 @@ import {
   dadosDoCursoPorMatriz,
   carregarMatrizDoCurso,
   carregarOfertasDoCurso,
-  carregarTodasMatrizes,
-  carregarTodasOfertas,
   ofertasProntas,
   ofertaDoSemestre,
   semestresDoCurso,
@@ -72,6 +70,7 @@ const TelaSimuladorFormatura = lazy(() =>
 const carregarFicha = () => import("./feedback/FichaMateria");
 import type { RetornoLogin } from "../domain/feedback/retornoLogin";
 import { avaliacaoAberta } from "../domain/reviews/config";
+import { carregarIndiceGlobal } from "../domain/reviews/indiceGlobal";
 import {
   cursadasParaAvaliacao,
   itensDeOutrosSemestres,
@@ -413,9 +412,9 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const aba: AbaPrincipal = abaExiste ? abaEscolhida : "planejamento";
 
   // As ofertas de turma chegam por curso, fora do JavaScript inicial. Primeiro
-  // as do curso em uso; as dos outros cursos depois, quando o navegador estiver
-  // ocioso, porque o roster de docentes das avaliações é global (§6.10). A
-  // versão só existe para recalcular o que depende das ofertas quando chegam.
+  // as do curso em uso. Depois, com o navegador ocioso, o índice global das
+  // avaliações, porque o roster de docentes é global (§6.10). A versão só existe
+  // para recalcular o que depende desses dados quando chegam.
   const [versaoOfertas, setVersaoOfertas] = useState(0);
   const [falhaOfertas, setFalhaOfertas] = useState(false);
   const [tentativaOfertas, setTentativaOfertas] = useState(0);
@@ -428,10 +427,10 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         setVersaoOfertas((v) => v + 1);
         // O roster das avaliações é dos cursos com matriz. A Tier 3 não usa.
         if (dadosCurso.soOferta) return;
-        // As matrizes dos outros cursos vão junto, porque o nome de uma matéria
-        // avaliada pode estar só na matriz de outro curso (reviews/alvos.ts).
+        // O que a coleta precisa dos outros cursos (docentes e nomes) vem do
+        // índice global, pequeno, e não das ofertas e matrizes de todos (TASK-103).
         const resto = () =>
-          void Promise.all([carregarTodasOfertas(), carregarTodasMatrizes()])
+          void carregarIndiceGlobal()
             .then(() => ativo && setVersaoOfertas((v) => v + 1))
             .catch(() => {});
         if ("requestIdleCallback" in window) window.requestIdleCallback(resto, { timeout: 5000 });

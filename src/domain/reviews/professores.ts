@@ -169,16 +169,22 @@ export interface Roster {
   unidadesCom(slugDocente: string): UnidadeDocente[];
 }
 
+/** Unidade docente como o índice global guarda: sem o rótulo, que sai dos nomes. */
+export interface UnidadeIndexada {
+  id: string;
+  nomes: string[];
+  disciplinas: string[];
+}
+
 /**
- * Constrói o roster a partir das ofertas dos cursos informados.
+ * Unidades docentes tiradas das ofertas dos cursos informados.
  *
  * Quando a mesma unidade aparece com grafias de comprimento diferente entre
  * ofertas, vence a mais longa: nomes truncados na fonte são subconjunto do nome
  * completo, e o slug já os une quando a diferença é só de acento ou caixa.
  */
-export function construirRoster(cursos: DadosCurso[]): Roster {
+export function unidadesDasOfertas(cursos: DadosCurso[]): UnidadeIndexada[] {
   const porUnidade = new Map<string, { nomes: string[]; disciplinas: Set<string> }>();
-  const porDisciplina = new Map<string, Set<string>>();
 
   // Passe 1: vocabulário de docentes individuais, tirado das entradas com vírgula.
   // Passe 2: usa esse vocabulário para partir as entradas em que a fonte perdeu a
@@ -216,30 +222,45 @@ export function construirRoster(cursos: DadosCurso[]): Roster {
             );
             atual.disciplinas.add(disciplina.codigo);
           }
-          if (!porDisciplina.has(disciplina.codigo)) porDisciplina.set(disciplina.codigo, new Set());
-          porDisciplina.get(disciplina.codigo)!.add(id);
         }
       }
     }
   }
 
-  const unidades: UnidadeDocente[] = [...porUnidade]
-    .map(([id, v]) => ({
-      id,
-      nome: v.nomes.join(SEPARADOR_NOME),
-      nomes: v.nomes,
-      disciplinas: [...v.disciplinas].sort(),
+  return [...porUnidade]
+    .map(([id, v]) => ({ id, nomes: v.nomes, disciplinas: [...v.disciplinas].sort() }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/** Monta o roster a partir das unidades, venham elas das ofertas ou do índice global. */
+export function rosterDeUnidades(indexadas: readonly UnidadeIndexada[]): Roster {
+  const unidades: UnidadeDocente[] = indexadas
+    .map((u) => ({
+      id: u.id,
+      nome: u.nomes.join(SEPARADOR_NOME),
+      nomes: u.nomes,
+      disciplinas: u.disciplinas,
     }))
     .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
   const indice = new Map(unidades.map((u) => [u.id, u]));
+  const porDisciplina = new Map<string, UnidadeDocente[]>();
+  for (const u of unidades) {
+    for (const codigo of u.disciplinas) {
+      if (!porDisciplina.has(codigo)) porDisciplina.set(codigo, []);
+      porDisciplina.get(codigo)!.push(u);
+    }
+  }
 
   return {
     unidades,
     porId: (id) => indice.get(id),
-    elencoDaDisciplina: (codigo) =>
-      [...(porDisciplina.get(codigo) ?? [])]
-        .map((id) => indice.get(id)!)
-        .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")),
+    // `unidades` já vem em ordem de nome, então cada elenco também
+    elencoDaDisciplina: (codigo) => [...(porDisciplina.get(codigo) ?? [])],
     unidadesCom: (slugDocente) => unidades.filter((u) => unidadeInclui(u.id, slugDocente)),
   };
+}
+
+/** Constrói o roster a partir das ofertas dos cursos informados. */
+export function construirRoster(cursos: DadosCurso[]): Roster {
+  return rosterDeUnidades(unidadesDasOfertas(cursos));
 }

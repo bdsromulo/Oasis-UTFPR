@@ -7,7 +7,7 @@
 // Como na consignação do histórico, a experiência fica sob o código da turma
 // cursada (ELEC20) e o progresso sob o da matriz (EEC21). Assim a matéria guarda
 // o mesmo código quando o PDF seguinte a traz como cursada.
-import { CURSOS, type DadosCurso } from "../dadosCurso";
+import type { DadosCurso } from "../dadosCurso";
 import { descricaoDoCurso } from "../cursos";
 import { criarMapaIdentidade, disciplinaCanonicaDaOferta } from "../motor/identidade";
 import { matriculasAtivas } from "../motor/matriculas";
@@ -15,6 +15,7 @@ import { matriculadasPresumiveis, origemDaMatricula } from "../motor/presuncao";
 import { chaveSemestre } from "../semestres";
 import type { DisciplinaCursada, PerfilAluno } from "../tipos";
 import { criarAlvoAvaliacao } from "./alvos";
+import { fonteGlobal } from "./indiceGlobal";
 import { docentesDaTurma } from "./professores";
 
 export interface ItemAvaliacao {
@@ -117,7 +118,7 @@ function avaliaveis(perfil: PerfilAluno, curso: DadosCurso): ItemAvaliacao[] {
   const vistos = new Set<string>();
   const itens: ItemAvaliacao[] = [];
   for (const c of cursadasParaAvaliacao(perfil, curso)) {
-    const alvo = criarAlvoAvaliacao(c, curso.matriz, CURSOS, estagios);
+    const alvo = criarAlvoAvaliacao(c, curso.matriz, fonteGlobal(), estagios);
     if (!alvo) continue;
     const semestre = alvo.semestre.replace("/", "-");
     const chave = `${alvo.codigo}@${semestre}`;

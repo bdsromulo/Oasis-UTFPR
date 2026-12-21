@@ -62,6 +62,9 @@ cada uma pode escrever e quais marcos só o dono aprova.
   inicial. Curso sem matriz entra por aí, como Tier 3 (TASK-96).
 - `tools/parse_gnh.py` / `tools/parse_gnh_html.py` → leitor secundário (backup do
   Grade na Hora).
+- `scripts/gerar-indice-global.ts` (`npm run indice-global`) → `data/indice-global.json`,
+  docentes e nomes de todos os cursos com matriz para as avaliações (TASK-103). Mudou
+  oferta ou matriz, regenere. `tests/indice-global.test.ts` reprova o deploy se não.
 - `scripts/ingerir-reviews.ts` → `data/reviews.json`, avaliações da comunidade
   (Estrategia.md §6). Roda às 10h e às 22h via `.github/workflows/ingerir-reviews.yml`, só
   no repositório de produção — nunca editar `data/reviews.json` à mão.

@@ -4,9 +4,7 @@
 // de professor e a leitura dela ficam atrás de avaliacaoAberta().
 import { useEffect, useRef, useState } from "react";
 import {
-  CURSOS,
   carregarOfertasDoCurso,
-  carregarTodasOfertas,
   ofertasProntas,
   semestresReaisDoCurso,
   type DadosCurso,
@@ -29,7 +27,8 @@ import { agregar, criarConsulta } from "../../domain/reviews/acervo";
 import { registrarEnviada } from "../../domain/reviews/enviadas";
 import { alvoDaFicha } from "../../domain/reviews/alvos";
 import { avaliacaoAberta } from "../../domain/reviews/config";
-import { construirRoster, idDaUnidade } from "../../domain/reviews/professores";
+import { idDaUnidade } from "../../domain/reviews/professores";
+import { carregarRosterGlobal } from "../../domain/reviews/indiceGlobal";
 import type { AcervoReviews, Review } from "../../domain/reviews/tipos";
 import type { RetornoLogin } from "../../domain/feedback/retornoLogin";
 import type { DisciplinaCursada } from "../../domain/tipos";
@@ -76,8 +75,8 @@ interface Leitura {
 }
 
 /**
- * Avaliações publicadas desta matéria. Os nomes dos professores vêm das turmas de todos os
- * cursos, baixadas só quando há o que mostrar. Nulo enquanto carrega ou se a rede falhar.
+ * Avaliações publicadas desta matéria. Os nomes dos professores vêm do índice global
+ * (TASK-103), baixado só quando há o que mostrar. Nulo enquanto carrega ou se a rede falhar.
  */
 function useAvaliacoes(aberta: boolean, curso: DadosCurso, codigo: string): Leitura | null {
   const [leitura, setLeitura] = useState<Leitura | null>(null);
@@ -90,8 +89,7 @@ function useAvaliacoes(aberta: boolean, curso: DadosCurso, codigo: string): Leit
       const reviews = consulta.daDisciplina(codigo);
       const nomes = new Map<string, string>();
       if (reviews.length > 0) {
-        await carregarTodasOfertas();
-        const roster = construirRoster(CURSOS);
+        const roster = await carregarRosterGlobal();
         for (const r of reviews) {
           if (r.professorId) nomes.set(r.professorId, roster.porId(r.professorId)?.nome ?? r.professorId);
         }

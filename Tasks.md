@@ -562,13 +562,14 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Telas com turma online conferidas (18/12/2026).** Com ICSE20 S01 (toda em D-PTO) e GEE74F S73 (dois horários no CC-205 e dois em D-PTO) na grade de 2027.1, no modo livre da 981. Nos dois temas, no desktop (1366px) e no celular (390px), a lista de turmas dos layouts Oásis e Grade na Hora mostra "Online" com o ícone de monitor, e a híbrida mostra Centro e Online. A grade semanal e a prévia trazem "Online" nos horários em D-PTO e a sala física nos demais. A grade projetada do Simulador e o Oásis Match não foram abertos, porque pedem histórico e outra pessoa.
   - **Zona de arquivos.** `src/domain/motor/modalidade.ts`, `src/domain/motor/grade.ts`, `src/domain/motor/grade-magica.ts`, as telas que mostram sede ou sala, `tools/validate_turmas.py`, `tools/validate_optativa.py`, `tools/aplicar_anotacoes.py`, o campo `origem` em `src/domain/tipos.ts`, `data/anotacoes-981.json`, `data/matriz-981.json` e o relatório da revisão.
 
-### Pendente
+- **TASK-103 — Índice global das avaliações no lugar do download de todas as ofertas:**
+  - **Registrado em 21/12/2026, a pedido do dono,** na mesma análise da TASK-102. Branch `task-102-104-infra-expansao`.
+  - **Problema.** Depois de abrir o curso, o App baixava em segundo plano as ofertas e as matrizes de todos os cursos com matriz, uns 287 KiB comprimidos por visita. O roster de docentes das avaliações é global (§6.10), e o nome de uma matéria avaliada pode estar só em outro curso (`src/domain/reviews/alvos.ts`). Com matriz para todos os cursos, isso passaria de alguns megabytes por aluno.
+  - **Feito.** `data/indice-global.json` guarda as unidades docentes, o nome de cada código e os códigos com professor, gerado por `npm run indice-global` (`scripts/gerar-indice-global.ts`). Tem 117 KB, ou 27 KiB comprimido. O roster passou a sair de `rosterDeUnidades`, com a mesma ordem e os mesmos ids de antes. A ficha e o formulário usam `carregarRosterGlobal`, e os alvos de avaliação usam `fonteGlobal()`, que responde pelo índice quando ele chega. O App baixa só o índice em segundo plano. A ingestão continua montando o roster das ofertas completas.
+  - **Proteção.** `tests/indice-global.test.ts` reprova o deploy quando o índice versionado difere do que as ofertas e matrizes geram, confere que roster e nomes são os mesmos da busca antiga e que nenhuma tela volta a baixar tudo. Mudou oferta ou matriz, rode `npm run indice-global`.
+  - **Zona de arquivos.** `src/domain/reviews/indiceGlobal.ts`, `professores.ts`, `alvos.ts`, `semestre.ts`, o ponto de carga do roster em `FichaMateria.tsx` e `FormularioReview.tsx`, o carregamento ocioso do App.
 
-- **TASK-103 — Índice pronto de docentes no lugar do download de todas as ofertas:**
-  - **Registrado em 21/12/2026, a pedido do dono.** Mesma análise da TASK-102.
-  - **Problema.** Depois de abrir o curso, o App baixa em segundo plano as ofertas e as matrizes de todos os cursos com matriz, porque o roster de docentes das avaliações é global (§6.10) e o nome de uma matéria avaliada pode estar só em outro curso (`src/domain/reviews/alvos.ts`). Com 6 grupos de oferta isso passa despercebido. Com matriz para todos os cursos, cada aluno baixaria dezenas de megabytes que nunca usa.
-  - **Proposta.** Gerar a partir das ofertas e matrizes versionadas um índice pequeno com as unidades docentes por disciplina e o nome de cada código. O roster, a ficha, o formulário e os alvos de avaliação leem esse índice. Um teste confere que o índice versionado continua igual ao que as ofertas geram, como os validadores fazem com os dados. O App deixa de chamar `carregarTodasOfertas` e `carregarTodasMatrizes`.
-  - **Ordem.** Depois da TASK-101 entrar na `main` do sandbox, porque as duas mexem em `src/domain/reviews` e na ficha.
+### Pendente
 
 - **TASK-104 — Testes e validações por câmpus e semestre:**
   - **Registrado em 21/12/2026, a pedido do dono.** Mesma análise da TASK-102.
