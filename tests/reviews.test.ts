@@ -1,3 +1,4 @@
+import "./comOfertas";
 // Camada de avaliações da comunidade (Estrategia.md §6). Nenhum dado pessoal:
 // os docentes fictícios vêm de ofertas montadas no próprio teste, e o acervo real
 // (data/reviews.json) só é conferido quanto ao formato.

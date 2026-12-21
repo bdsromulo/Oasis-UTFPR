@@ -1,3 +1,4 @@
+import "./comOfertas";
 import { describe, expect, it } from "vitest";
 import {
   BSI,

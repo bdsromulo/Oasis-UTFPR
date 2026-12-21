@@ -1,3 +1,4 @@
+import "./comOfertas";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";

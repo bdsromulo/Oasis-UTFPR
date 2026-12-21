@@ -1,3 +1,4 @@
+import "./comOfertas";
 import { describe, expect, it } from "vitest";
 import matrizJson from "../data/matriz-981.json";
 import turmas20252 from "../data/turmas/2025-2.json";

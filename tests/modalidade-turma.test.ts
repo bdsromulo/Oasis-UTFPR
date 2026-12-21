@@ -1,3 +1,4 @@
+import "./comOfertas";
 import { describe, expect, it } from "vitest";
 import type { DisciplinaOfertada, Horario, Turma } from "../src/domain/tipos";
 import {

@@ -1,3 +1,4 @@
+import "./comOfertas";
 import { describe, expect, it } from "vitest";
 import type { Turma } from "../src/domain/tipos";
 import { CURSOS, ENG_CONTROLE, ofertaDoSemestre } from "../src/domain/dadosCurso";

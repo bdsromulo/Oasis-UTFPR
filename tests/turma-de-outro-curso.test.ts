@@ -1,3 +1,4 @@
+import "./comOfertas";
 import { describe, expect, it } from "vitest";
 import { BSI, ENG_COMP_962, ofertaDoSemestre } from "../src/domain/dadosCurso";
 import { faseDoCodigo, soNaInclusao } from "../src/domain/motor/faseDaTurma";

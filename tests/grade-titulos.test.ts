@@ -1,3 +1,4 @@
+import "./comOfertas";
 // TASK-20: o bloco da grade traz o nome da matéria, não só o código, para a grade
 // (e a imagem baixada dela) se explicar sem a lista de baixo.
 import { createElement } from "react";

@@ -1,3 +1,4 @@
+import "./comOfertas";
 import { describe, expect, it } from "vitest";
 import { parseHistorico } from "../src/domain/historico/parser";
 import { listarElegiveis } from "../src/domain/motor/elegiveis";

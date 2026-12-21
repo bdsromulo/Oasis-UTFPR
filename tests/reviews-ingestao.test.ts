@@ -1,3 +1,4 @@
+import "./comOfertas";
 // Validador de ingestão das avaliações (Estrategia.md §6.6).
 // A regra é a mesma dos parsers de `tools/`: 0 erros ou nada é publicado.
 import { describe, it, expect } from "vitest";
