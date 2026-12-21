@@ -76,6 +76,7 @@ oasis-utfpr/
 │   └── publicar_reviews.py   # Roda o fluxo inteiro de reviews (CSV -> validação -> testes -> push)
 ├── scripts/                  # Automação em TypeScript, fora do pipeline Python de dados
 │   ├── ingerir-reviews.ts    # Ingestão diária do CSV de reviews -> data/reviews.json
+│   ├── gerar-indice-global.ts # Docentes e nomes de todos os cursos -> data/indice-global.json
 │   ├── semear-reviews.ts     # Gera reviews sintéticas para desenvolvimento local
 │   └── verificar-bundle.mjs  # Reprova o build se o bundle inicial passar do teto gzip
 ├── src/                      # Código fonte da aplicação web (Vite + React 19 + TypeScript)
@@ -159,6 +160,11 @@ npm run build
 python tools/validate_turmas.py "Turmas Abertas - Portal do Aluno UTFPR.pdf" data/turmas/2026-1.json
 python tools/validate_turmas_estrutura.py data/eng-comp/turmas/2025-2.json
 python tools/validate_optativa.py   # sem PDF: todas as ofertas × todas as matrizes de data/
+
+# Depois de mudar uma oferta ou uma matriz de curso com matriz: regenerar o índice
+# global das avaliações (docentes e nomes de todos os cursos, TASK-103). O teste
+# tests/indice-global.test.ts reprova o deploy enquanto ele estiver desatualizado.
+npm run indice-global
 python tools/validate_matriz.py
 python tools/validate_matriz_equivalencias.py data/eng-comp/matriz-844.json "matrizengcomp.pdf"
 

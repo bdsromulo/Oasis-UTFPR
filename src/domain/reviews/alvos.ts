@@ -1,9 +1,16 @@
-import { CURSOS, type DadosCurso } from "../dadosCurso";
+import type { DadosCurso } from "../dadosCurso";
 import { descricaoDoCurso } from "../cursos";
 import type { DisciplinaCursada, Matriz } from "../tipos";
 import { criarMapaIdentidade } from "../motor/identidade";
 import { nomeDeEletiva } from "../eletivas";
 import { podeSerAvaliada, type AlvoAvaliacao } from "./forms";
+import { fonteGlobal, type ConsultaGlobal } from "./indiceGlobal";
+
+/**
+ * Onde olhar os outros cursos. A lista de cursos serve aos testes e à ingestão,
+ * que têm tudo carregado. No site vale o índice global (TASK-103), por `fonteGlobal`.
+ */
+export type FonteGlobal = DadosCurso[] | ConsultaGlobal;
 
 /**
  * Uma eletiva só entra na coleta quando existe uma oferta versionada que também
@@ -11,7 +18,9 @@ import { podeSerAvaliada, type AlvoAvaliacao } from "./forms";
  * traz professor; aceitar apenas o nome digitado criaria uma resposta que a
  * ingestão deixaria pendente e que nunca apareceria no acervo público.
  */
-function temDocenteVersionado(codigos: readonly string[], cursos: DadosCurso[]): boolean {
+function temDocenteVersionado(codigos: readonly string[], fonte: FonteGlobal): boolean {
+  if (!Array.isArray(fonte)) return fonte.temDocente(codigos);
+  const cursos = fonte;
   const procurados = new Set(codigos);
   for (const curso of cursos) {
     for (const oferta of Object.values(curso.ofertas)) {
@@ -30,10 +39,12 @@ function temDocenteVersionado(codigos: readonly string[], cursos: DadosCurso[]):
 export function nomeDaDisciplinaParaAvaliacao(
   codigo: string,
   matrizDoAluno: Matriz,
-  cursos: DadosCurso[],
+  fonte: FonteGlobal,
 ): string | undefined {
   const naMatrizDoAluno = matrizDoAluno.disciplinas.find((d) => d.codigo === codigo)?.nome;
   if (naMatrizDoAluno) return naMatrizDoAluno;
+  if (!Array.isArray(fonte)) return fonte.nome(codigo) ?? nomeDeEletiva(codigo) ?? undefined;
+  const cursos = fonte;
 
   for (const curso of cursos) {
     const naMatriz = curso.matriz.disciplinas.find((d) => d.codigo === codigo)?.nome;
@@ -57,7 +68,7 @@ export function nomeDaDisciplinaParaAvaliacao(
 export function criarAlvoAvaliacao(
   cursada: DisciplinaCursada,
   matrizDoAluno: Matriz,
-  cursos: DadosCurso[],
+  cursos: FonteGlobal,
   codigosDeEstagio: readonly string[] = [],
 ): AlvoAvaliacao | null {
   const mapa = criarMapaIdentidade(matrizDoAluno);
@@ -103,7 +114,7 @@ export function alvoDaFicha(
   return (
     cursadas
       .filter((c) => !c.presumida && mapa.resolver(c.codigo) === canonico)
-      .map((c) => criarAlvoAvaliacao(c, curso.matriz, CURSOS, estagios))
+      .map((c) => criarAlvoAvaliacao(c, curso.matriz, fonteGlobal(), estagios))
       .filter((a): a is AlvoAvaliacao => a !== null)
       .sort((a, b) => b.semestre.localeCompare(a.semestre))[0] ?? null
   );

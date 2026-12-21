@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build && node scripts/verificar-bundle.mjs",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "indice-global": "tsx scripts/gerar-indice-global.ts"
   },
   "dependencies": {
     "@fontsource/outfit": "^5.3.0",

@@ -1,7 +1,6 @@
 // Avaliação de professor (TASK-65, desenho §7). Abre por cima da ficha da matéria, no mesmo
 // contêiner do reporte. O login vem antes dos campos.
 import { useEffect, useId, useRef, useState } from "react";
-import { CURSOS, carregarTodasOfertas } from "../../domain/dadosCurso";
 import { ambienteAtual, receptorConfigurado } from "../../domain/feedback/envio";
 import {
   enviarReview,
@@ -21,7 +20,8 @@ import {
 import { normalizarNomeDeAutor } from "../../domain/reviews/acervo";
 import type { AlvoAvaliacao } from "../../domain/reviews/forms";
 import { CATEGORIAS_TAG, DESCRICAO_TAG, alternarEtiqueta } from "../../domain/reviews/etiquetas";
-import { construirRoster, idDaUnidade, type Roster } from "../../domain/reviews/professores";
+import { idDaUnidade, type Roster } from "../../domain/reviews/professores";
+import { carregarRosterGlobal, rosterGlobalPronto } from "../../domain/reviews/indiceGlobal";
 import { REGUAS } from "../../domain/reviews/reguas";
 import {
   LIMITE_COMENTARIO,
@@ -63,15 +63,9 @@ const MENSAGEM_FALHA: Record<MotivoFalha, string> = {
   teto: "Você chegou ao limite de avaliações de hoje. Tente de novo amanhã.",
 };
 
-/** Montado uma vez por visita, porque percorre as turmas de todos os cursos. */
-let rosterPronto: Roster | null = null;
-
-async function carregarRoster(): Promise<Roster> {
-  if (!rosterPronto) {
-    await carregarTodasOfertas();
-    rosterPronto = construirRoster(CURSOS);
-  }
-  return rosterPronto;
+/** Roster de todos os cursos, vindo do índice global (TASK-103). */
+function carregarRoster(): Promise<Roster> {
+  return carregarRosterGlobal();
 }
 
 /** Nomes da lista e o que já vem escolhido, quando o histórico imprime o docente. */
@@ -496,7 +490,7 @@ export interface PropsFormularioReview {
 export default function FormularioReview(props: PropsFormularioReview) {
   const [conta, setConta] = useState<ContaGoogle | null>(() => contaAtual());
   const [venceu, setVenceu] = useState(false);
-  const [roster, setRoster] = useState<Roster | null>(rosterPronto);
+  const [roster, setRoster] = useState<Roster | null>(rosterGlobalPronto);
   const [falhouLista, setFalhouLista] = useState(false);
   const [tentativa, setTentativa] = useState(0);
 
