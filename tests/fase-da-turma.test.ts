@@ -9,6 +9,7 @@ import {
 } from "../src/domain/dadosCurso";
 import { buscarOfertaParaPlanejamento, listarElegiveis } from "../src/domain/motor/elegiveis";
 import {
+  type FaseDaTurma,
   explicacaoInclusao,
   faseDoCodigo,
   resumoDeFase,
@@ -28,7 +29,7 @@ const SEM = "2026-2";
 const oferta = (c: DadosCurso) => ofertaDoSemestre(c, SEM);
 
 describe("fase pelo código", () => {
-  const casos: [string, DadosCurso, "matricula" | "inclusao"][] = [
+  const casos: [string, DadosCurso, FaseDaTurma][] = [
     ["IF69D", BSI_806, "matricula"],
     ["IF69D", ENG_COMP, "matricula"],
     ["IF69D", BSI, "inclusao"],
@@ -37,7 +38,10 @@ describe("fase pelo código", () => {
     ["ICSV30", ENG_COMP_962, "matricula"],
     ["EST70A", BSI, "matricula"],
     ["EST70B", BSI, "inclusao"],
-    ["CSX41", BSI, "inclusao"],
+    // TCC 2 não passa por matrícula nem inclusão, e o TCC 1 tem aula e segue a regra
+    ["CSX41", BSI, "sem-pedido"],
+    ["ICSX41", BSI, "sem-pedido"],
+    ["ICSX40", BSI, "matricula"],
     ["DIN83A", BSI, "inclusao"],
     ["MAT7C2", ENG_COMP_962, "matricula"],
     ["MAT7C2", ENG_COMP, "inclusao"],
@@ -59,6 +63,13 @@ describe("fase pelo código", () => {
       ],
     } as unknown as Matriz;
     expect(faseDoCodigo(m, "B")).toBe("matricula");
+  });
+
+  it("nenhuma turma de TCC 2 da lista da 981 ganha a marca de inclusão", () => {
+    const tcc2 = oferta(BSI).disciplinas.filter((d) => ["ICSX41", "CSX41"].includes(d.codigo));
+    expect(tcc2.length).toBe(2);
+    for (const disciplina of tcc2)
+      for (const turma of disciplina.turmas) expect(soNaInclusao({ disciplina, turma }, BSI.matriz)).toBe(false);
   });
 
   it("a explicação cita o código e a matriz do aluno", () => {

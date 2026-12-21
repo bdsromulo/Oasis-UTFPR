@@ -6,13 +6,21 @@
 // convalidação costumeira, nome igual e presença na lista de turmas do curso não
 // contam.
 //
+// TCC fica de fora (decisão do dono, também em 20/12/2026). Na prática o TCC 2
+// não passa pela matrícula nem pela inclusão, mesmo com turma na lista de Turmas
+// Abertas. Por isso o código ligado a uma disciplina de modelo "Trabalho De
+// Conclusão" não ganha marca, nem quando a ligação vem da curadoria. Caso real
+// na 981, a turma CSX41 S73, que a curadoria liga ao ICSX41.
+//
 // A fase não diz nada sobre crédito. Categoria e carga continuam saindo de
 // `identidade.ts` e `elegiveis.ts`, que aceitam a curadoria de propósito.
 import type { DisciplinaMatriz, DisciplinaOfertada, Matriz, Turma } from "../tipos";
 import type { ItemGrade } from "./grade";
 import { obterCargaHoraria } from "./progressoGrade";
 
-export type FaseDaTurma = "matricula" | "inclusao";
+export type FaseDaTurma = "matricula" | "inclusao" | "sem-pedido";
+
+const MODELO_TCC = "Trabalho De Conclusão";
 
 export const ROTULO_SO_INCLUSAO = "Só na inclusão";
 
@@ -22,15 +30,33 @@ export function codigosDeclarados(d: DisciplinaMatriz): string[] {
   return [...proprio, ...d.equivalentes.filter((e) => e.origem !== "curadoria").map((e) => e.codigo)];
 }
 
-const declaradosPorMatriz = new WeakMap<Matriz, Set<string>>();
+interface CodigosDaMatriz {
+  declarados: Set<string>;
+  tcc: Set<string>;
+}
+
+const codigosPorMatriz = new WeakMap<Matriz, CodigosDaMatriz>();
+
+function codigosDaMatriz(matriz: Matriz): CodigosDaMatriz {
+  let c = codigosPorMatriz.get(matriz);
+  if (!c) {
+    c = {
+      declarados: new Set(matriz.disciplinas.flatMap(codigosDeclarados)),
+      tcc: new Set(
+        matriz.disciplinas
+          .filter((d) => d.modelo === MODELO_TCC)
+          .flatMap((d) => [d.codigo, ...d.equivalentes.map((e) => e.codigo)]),
+      ),
+    };
+    codigosPorMatriz.set(matriz, c);
+  }
+  return c;
+}
 
 export function faseDoCodigo(matriz: Matriz, codigo: string): FaseDaTurma {
-  let declarados = declaradosPorMatriz.get(matriz);
-  if (!declarados) {
-    declarados = new Set(matriz.disciplinas.flatMap(codigosDeclarados));
-    declaradosPorMatriz.set(matriz, declarados);
-  }
-  return declarados.has(codigo) ? "matricula" : "inclusao";
+  const c = codigosDaMatriz(matriz);
+  if (c.tcc.has(codigo)) return "sem-pedido";
+  return c.declarados.has(codigo) ? "matricula" : "inclusao";
 }
 
 interface TurmaDaOferta {

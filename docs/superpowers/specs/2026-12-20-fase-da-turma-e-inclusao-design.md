@@ -60,12 +60,19 @@ convalidação, categoria, progresso nem leitura do histórico.
 | IF69D S11 | 962 | inclusão | ICSV30, pelo nome |
 | ICSV30 S73 | 981, 962 | matrícula | ICSV30 |
 | EST70A | 981 | matrícula | EST70C |
-| EST70B, CSX41 | 981 | inclusão | EST70C, ICSX41 |
+| EST70B | 981 | inclusão | EST70C |
+| CSX41 S73 e ICSX41 S73 | 981 | sem marca, o TCC 2 não passa pela matrícula | ICSX41 |
 | MAT7C2, qualquer turma da lista | 962 | matrícula | MAT7C2 |
 | MAT7C2 | 844 | inclusão | MA72A, pelo nome |
 | DIN83A | 981 | inclusão | eletiva |
 | QBI7CA S71, fora da lista da BSI | 981 | matrícula, a confirmar | QBI7CA |
 | MAT7C1 S41, fora da lista da Computação | 962 | matrícula, a confirmar | MAT7C1 |
+
+O TCC fica de fora da regra. Decisão do dono em 20/12/2026, depois da etapa 1. Na prática o TCC 2
+não passa pela matrícula nem pela inclusão. A lista de Turmas Abertas da 981 traz ICSX41 S73 e
+CSX41 S73, as duas sem horário, mas nenhuma é pedida pelo aluno. Por isso o código ligado a uma
+disciplina de modelo "Trabalho De Conclusão" não recebe hachura nem selo, mesmo quando a ligação
+vem da curadoria. O TCC 1 tem aula semanal e segue a regra comum.
 
 As turmas de Cálculo 2 reservadas para outros cursos aparecem para a 962 como Aberta ou Sem
 Reserva. O código está na matriz, então todas são de matrícula. A reserva muda só a prioridade na
