@@ -594,6 +594,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
     - **Relações:** TASK-22 (estágio e extensão como aviso do motor, e não como hora de grade; a marcação é o que desliga esse aviso, e convém implementar as duas juntas ou a 22 antes), TASK-23 (o guia explica como conseguir o registro; a marcação cobre o tempo de espera por ele), TASK-58 (padrão de implementação) e BUG-06 (quem marca tudo pode chegar ao estado "curso integralizado", que hoje mostra um traço no Simulador).
     - **Fluxo:** nasce em branch no sandbox e só chega à produção depois de validada (`REPOSITORIO.md` §7).
 
+- **TASK-106 — Envio de matriz e histórico coberto pelo próprio site:**
+  - **Pedido do dono (21/12/2026).** O site cobre notas e dados pessoais do histórico no navegador, mostra o resultado para a pessoa revisar e só então envia. O nome é opcional. Desenho em `docs/superpowers/specs/2026-12-21-envio-de-curso-design.md`, branch `task-106-envio-de-curso`.
+  - **Feito (21/12/2026).** `src/domain/historico/cobertura.ts` decide o que cobrir e confere o resultado com o que o parser leu do original. `cobrir-pdf-browser.ts` desenha as páginas e refaz o PDF só com imagens. O formulário fica em "Deixe seu Oásis mais completo". O receptor ganhou `curso.js`, com aba, pasta e teto próprios.
+  - **Medido.** Nos 19 históricos do acervo, de 9 matrizes, a segunda conferência não achou sobra. O maior arquivo coberto tem 2 MB e o mais demorado leva 1,4 s num PC comum. O protótipo deixava naturalidade e ingresso à mostra da segunda página em diante, porque o Portal repete o cabeçalho. Está corrigido e tem teste.
+  - **Limite conhecido.** PDF com desenho vetorial no lugar de letra não tem texto para o Oásis achar. A conferência da pessoa, página por página, cobre esse caso.
+  - **Falta para abrir.** O dono aprovar o texto novo da privacidade, colar os arquivos do Apps Script, publicar nova versão e testar um envio. Até lá o site não transmite arquivo e oferece o e-mail.
 - **TASK-101 — Matérias pendentes, avaliação do semestre e notas na ficha:**
   - **Pedido do dono (21/12/2026).** As notas de 2026.2 fecharam e o histórico reimportado mistura matérias finalizadas e pendentes. O dono pediu um quadro só com as pendentes, um menu de destaque para avaliar os professores do semestre, um atalho no tutorial da TASK-100 e notas visíveis na ficha da matéria, com o X9 Acadêmico como referência de exibição.
   - **Desenho aprovado em 21/12/2026.** Especificação em `docs/superpowers/specs/2026-12-21-materias-pendentes-e-avaliacao-do-semestre-design.md` e plano em `docs/superpowers/plans/2026-12-21-materias-pendentes-e-avaliacao-do-semestre.md`. Branch `task-101-pendentes-e-avaliacao`.
@@ -1093,6 +1099,10 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 *(nenhuma no momento)*
 
 ### Pendente
+
+- **BUG-16 — Matéria com crédito consignado lida como reprovada depois do TCC:**
+  - **Achado em 21/12/2026,** na conferência da TASK-106. Uma linha de TCC pode vir sem média nem frequência, e o parser não a reconhece como linha principal. Se a situação dela for "Reprovado", a palavra passa para a matéria seguinte, que tem "Crédito Consignado" logo acima.
+  - **Efeito.** A matéria consignada fica fora das aprovadas. Corrigir em `src/domain/historico/parser.ts` e reproduzir com histórico sintético.
 - **BUG-05 — Situação e Simulador exibem números diferentes para o mesmo bloco de trilhas (BSI 806):**
   - **Medido (2026-08-16)** com histórico real da 806, na `main` e no sandbox — não é regressão, já está em produção.
   - **O aluno vê três números para a mesma pergunta.** Na tela **Situação**, somando trilha a trilha: **315h** (cada trilha capada no próprio piso de 90h por `prog()`, em `motor/situacao.ts`). No `blocoOptativo` do mesmo painel e no **Simulador**: **450h**, o agregado bruto do conjunto 934. O Portal, por sua vez, valida **345h** das 450h cursadas (`conj 934 exig=345 cursAprov=450 valid=345`).

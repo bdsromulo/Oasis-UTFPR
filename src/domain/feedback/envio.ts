@@ -84,7 +84,7 @@ export function contextoComAmbiente(
 
 const MB = LIMITES.bytesPorAnexo / (1024 * 1024);
 
-function emailValido(email: string): boolean {
+export function emailValido(email: string): boolean {
   const partes = email.split("@");
   return partes.length === 2 && partes[0].trim() !== "" && partes[1].trim() !== "";
 }

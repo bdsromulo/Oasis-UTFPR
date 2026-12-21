@@ -1,5 +1,5 @@
 // Receptor de reportes do Oásis UTFPR. Roda no Apps Script, preso à planilha do dono.
-// Usa as funções de nucleo.js e avaliacao.js, que vivem no mesmo escopo global do projeto.
+// Usa as funções de nucleo.js, avaliacao.js e curso.js, que vivem no mesmo escopo global do projeto.
 // Não tem teste automático. A conferência é o passo D2 descrito no README.
 
 var ABA_REPORTES = "Reportes";
@@ -25,6 +25,7 @@ function doPost(e) {
   try {
     if (corpo && corpo.tipo === "reporte") return responder(receberReporte(corpo));
     if (corpo && corpo.tipo === "review") return responder(receberReview(corpo));
+    if (corpo && corpo.tipo === "curso") return responder(receberCurso(corpo));
     if (corpo && corpo.tipo === "medicao") {
       if (propriedades().getProperty("MEDICAO_ATIVA") !== "sim") {
         return responder({ ok: false, motivo: "invalido", detalhe: "medição desligada" });
@@ -122,8 +123,8 @@ function pastaDaPlanilha() {
   return pais.hasNext() ? pais.next() : DriveApp.getRootFolder();
 }
 
-function pastaDeAnexos() {
-  var id = propriedades().getProperty("PASTA_ID");
+function pastaDoProjeto(propriedade, nome) {
+  var id = propriedades().getProperty(propriedade);
   if (id) {
     try {
       var existente = DriveApp.getFolderById(id);
@@ -133,8 +134,8 @@ function pastaDeAnexos() {
     }
   }
   var pai = pastaDaPlanilha();
-  var achadas = pai.getFoldersByName(NOME_PASTA_ANEXOS);
-  return achadas.hasNext() ? achadas.next() : pai.createFolder(NOME_PASTA_ANEXOS);
+  var achadas = pai.getFoldersByName(nome);
+  return achadas.hasNext() ? achadas.next() : pai.createFolder(nome);
 }
 
 function garantirGatilho(funcao, hora) {
@@ -166,12 +167,13 @@ function configurar() {
   var regra = SpreadsheetApp.newDataValidation().requireValueInList(["novo", "corrigido", "descartado"], true).build();
   aba.getRange(2, colSituacao, aba.getMaxRows() - 1, 1).setDataValidation(regra);
 
-  var pasta = pastaDeAnexos();
+  var pasta = pastaDoProjeto("PASTA_ID", NOME_PASTA_ANEXOS);
   var props = propriedades();
   props.setProperty("PASTA_ID", pasta.getId());
   if (!props.getProperty("EMAIL_DESTINO")) props.setProperty("EMAIL_DESTINO", EMAIL_PADRAO);
 
   configurarAvaliacoes(planilha);
+  configurarCursos(planilha);
 
   garantirGatilho("enviarResumoDiario", 7);
   garantirGatilho("limparAnexosAntigos", 3);
@@ -198,14 +200,17 @@ function enviarResumoDiario() {
   var novas = novasDe(linhasDaAba(), colRecebido);
   var colCarimbo = COLUNAS_REVIEWS.indexOf("carimbo");
   var reviews = novasDe(linhasDeReviews(), colCarimbo);
-  if (novas.length + reviews.length === 0) return;
+  var colCurso = COLUNAS_CURSOS.indexOf("recebidoEm");
+  var cursos = novasDe(linhasDeCursos(), colCurso);
+  if (novas.length + reviews.length + cursos.length === 0) return;
 
   var hoje = Utilities.formatDate(new Date(), FUSO, "yyyy-MM-dd");
-  var resumo = formatarResumo(novas, hoje, reviews, SpreadsheetApp.getActiveSpreadsheet().getUrl());
+  var resumo = formatarResumo(novas, hoje, reviews, SpreadsheetApp.getActiveSpreadsheet().getUrl(), cursos);
   MailApp.sendEmail(props.getProperty("EMAIL_DESTINO") || EMAIL_PADRAO, resumo.assunto, resumo.corpo);
 
   var instantes = novas.map(function (l) { return paraMs(l[colRecebido]); })
-    .concat(reviews.map(function (l) { return paraMs(l[colCarimbo]); }));
+    .concat(reviews.map(function (l) { return paraMs(l[colCarimbo]); }))
+    .concat(cursos.map(function (l) { return paraMs(l[colCurso]); }));
   var maior = Math.max.apply(null, instantes);
   props.setProperty("ULTIMO_RESUMO", new Date(maior).toISOString());
 }
@@ -216,6 +221,7 @@ function idDoArquivo(url) {
 }
 
 function limparAnexosAntigos() {
+  limparHistoricosDeCurso();
   var aba = abaReportes();
   if (!aba) return;
   var agora = new Date();
