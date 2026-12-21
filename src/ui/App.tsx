@@ -8,7 +8,7 @@ import { motivoDaRecusa, recusaPorMatrizDesconhecida } from "../domain/historico
 import { carregarCargasDoCampus, codigosForaDaMatriz, type CargasDoCampus } from "../domain/cargasDoCampus";
 import { matriculadasPresumiveis, perfilComPresuncao } from "../domain/motor/presuncao";
 import { PainelAprovacaoPresumida } from "./telas/PainelAprovacaoPresumida";
-import { MenuAvaliacaoSemestre } from "./feedback/MenuAvaliacaoSemestre";
+import { ID_MENU_AVALIACAO, MenuAvaliacaoSemestre } from "./feedback/MenuAvaliacaoSemestre";
 import { VERSAO_NOVIDADES } from "./novidades";
 import {
   dadosDoCurso,
@@ -350,22 +350,23 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const dadosCurso = useMemo(() => dadosDoCurso(cursoAtivo), [cursoAtivo]);
 
   // Atalho do tutorial para o menu do semestre: só com perfil, avaliação aberta e algo a avaliar.
-  const semestreAvaliacao = perfil ? semestreDeReferencia(perfil) : null;
-  const rotuloAvaliacao =
-    perfil && semestreAvaliacao && avaliacaoAberta(dadosCurso.matriz.matriz) &&
-    itensDoSemestre(perfil, dadosCurso, semestreAvaliacao).length > 0
-      ? formatarSemestre(semestreAvaliacao)
-      : null;
+  const rotuloAvaliacao = useMemo(() => {
+    if (!tutorialAberto || !perfil) return null;
+    const semestre = semestreDeReferencia(perfil);
+    if (!semestre || !avaliacaoAberta(dadosCurso.matriz.matriz)) return null;
+    return itensDoSemestre(perfil, dadosCurso, semestre).length > 0 ? formatarSemestre(semestre) : null;
+  }, [tutorialAberto, perfil, dadosCurso]);
   const avaliarSemestreDoTutorial = useCallback(() => {
     fecharTutorial();
     comTransicao(() => {
       setAba("situacao");
       setAbaSituacao("painel");
       setMenuAvaliacaoAberto(true);
-    });
-    requestAnimationFrame(() => {
-      const reduzir = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      document.getElementById("menu-avaliacao-semestre")?.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
+      // Aqui o React já commitou (flushSync na transição ou troca direta), então o menu existe.
+      requestAnimationFrame(() => {
+        const reduzir = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById(ID_MENU_AVALIACAO)?.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
+      });
     });
   }, [fecharTutorial]);
   // Tier 3 (TASK-96): curso que o Oásis conhece só pelas turmas. A tela tem o

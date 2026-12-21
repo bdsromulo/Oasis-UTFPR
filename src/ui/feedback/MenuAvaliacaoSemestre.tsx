@@ -21,6 +21,9 @@ import { IconStar } from "../icons";
 import { nomeLegivel } from "../textos";
 import { useAbrirFicha } from "./abrirFicha";
 
+/** Âncora do menu, usada pelo tutorial para rolar até ele. */
+export const ID_MENU_AVALIACAO = "menu-avaliacao-semestre";
+
 /** Visual do cabeçalho, compartilhado com o botão do tutorial. */
 export const CLASSE_BOTAO_AVALIACAO =
   "flex w-full items-center gap-3 rounded-xl border-2 border-utfpr-600 bg-white px-4 py-3 text-left text-zinc-900 transition-colors hover:bg-zinc-50 dark:border-utfpr-500 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800";
@@ -116,7 +119,7 @@ export function MenuAvaliacaoSemestre(props: {
   const avaliada = (i: ItemAvaliacao) => enviadas.has(chaveEnviada(i)) || jaAvaliadas.has(i.codigo);
 
   return (
-    <section id="menu-avaliacao-semestre" aria-label="Avaliação dos professores">
+    <section id={ID_MENU_AVALIACAO} aria-label="Avaliação dos professores">
       <button
         type="button"
         aria-expanded={aberto}
