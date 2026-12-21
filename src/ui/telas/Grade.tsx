@@ -13,7 +13,7 @@ import {
   relatorioTexto,
   type ItemGrade,
 } from "../../domain/motor/grade";
-import type { Matriz, PerfilAluno, SelecaoTurma } from "../../domain/tipos";
+import type { Matriz, PerfilAluno, SelecaoTurma, TurmaExterna } from "../../domain/tipos";
 import { faixaDoSlot } from "../../domain/horarios";
 import { categoriaDe } from "../../domain/motor/elegiveis";
 import { disciplinaCanonicaDaOferta } from "../../domain/motor/identidade";
@@ -215,6 +215,15 @@ function SecaoResumoImpactoGrade(props: {
       </ul>
     </section>
   );
+}
+
+/** Origem da turma de outro curso, no cartão da Minha grade. */
+function textoDaTurmaExterna(externa: TurmaExterna, campusDoAluno: string | undefined, soInclusao: boolean): string {
+  const nomes = externa.relacoes.map(nomeLegivel);
+  const lista = `${nomes.slice(0, 2).join(", ")}${nomes.length > 2 ? ` e mais ${nomes.length - 2}` : ""}`;
+  const campus = campusDoAluno && externa.campus !== campusDoAluno ? ` do câmpus ${externa.campus}` : "";
+  const origem = `Turma da lista de ${lista}${campus}.`;
+  return soInclusao ? origem : `${origem} Fora da lista do seu curso, confirme no Portal.`;
 }
 
 export function TelaGrade(props: {
@@ -1241,6 +1250,14 @@ export function TelaGrade(props: {
                       {soInclusao && (
                         <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-300">
                           O código não está na sua matriz, e a vaga depende de sobrar.
+                        </p>
+                      )}
+                      {/* Turma de outro curso (TASK-79). De onde ela veio, e o aviso
+                          quando é de matrícula, porque o Portal pode não mostrá-la
+                          na lista do curso. */}
+                      {item.selecaoOriginal?.externa && (
+                        <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-300">
+                          {textoDaTurmaExterna(item.selecaoOriginal.externa, props.matriz?.campus, soInclusao)}
                         </p>
                       )}
                       {semHorario && (
