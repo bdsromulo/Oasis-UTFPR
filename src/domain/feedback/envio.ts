@@ -65,6 +65,23 @@ export function ambienteAtual(): "sandbox" | "producao" {
   return __OASIS_BETA__ ? "sandbox" : "producao";
 }
 
+/** Entrada da seleção que marca o reporte feito no sandbox. */
+export const MARCA_SANDBOX = { chave: "Ambiente", valor: "Site de testes (sandbox)" } as const;
+
+/**
+ * No sandbox o contexto ganha a marca do ambiente de testes na seleção. A
+ * pessoa a vê no quadro "Enviado junto com o reporte" e a planilha a guarda na
+ * coluna da seleção, ao lado da coluna `ambiente` e da versão (commit). Na
+ * produção o contexto sai igual.
+ */
+export function contextoComAmbiente(
+  contexto: ContextoReporte,
+  ambiente: "sandbox" | "producao",
+): ContextoReporte {
+  if (ambiente !== "sandbox") return contexto;
+  return { ...contexto, selecao: { [MARCA_SANDBOX.chave]: MARCA_SANDBOX.valor, ...contexto.selecao } };
+}
+
 const MB = LIMITES.bytesPorAnexo / (1024 * 1024);
 
 function emailValido(email: string): boolean {

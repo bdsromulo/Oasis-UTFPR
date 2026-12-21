@@ -48,6 +48,10 @@ import { SidebarNavegacao, type AbaPrincipal } from "./SidebarNavegacao";
  */
 const TutorialFicha = lazy(() => import("./telas/TutorialFicha").then((m) => ({ default: m.TutorialFicha })));
 const TelaCompletar = lazy(() => import("./telas/TelaCompletar").then((m) => ({ default: m.TelaCompletar })));
+// Turma de outro curso (TASK-79): o modal e as turmas do câmpus só baixam no primeiro clique.
+const InclusaoOutroCurso = lazy(() =>
+  import("./telas/InclusaoOutroCurso").then((m) => ({ default: m.InclusaoOutroCurso })),
+);
 const TelaSimuladorFormatura = lazy(() =>
   import("./telas/TelaSimuladorFormatura").then((m) => ({ default: m.TelaSimuladorFormatura })),
 );
@@ -93,6 +97,7 @@ import {
   IconInfo,
   IconMenu,
   IconMoon,
+  IconPlus,
   IconSearch,
   IconSettings,
   IconSun,
@@ -120,10 +125,8 @@ import {
 
 declare const __OASIS_BETA__: boolean;
 
-export interface SelecaoTurma {
-  codDisciplina: string;
-  codTurma: string;
-}
+import type { SelecaoTurma } from "../domain/tipos";
+export type { SelecaoTurma };
 
 type AbaSituacao = "painel" | "catalogo" | "trilhas";
 type AbaPlanejamento = "cursar" | "grade";
@@ -721,6 +724,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     });
   }
   const [modalGradeMagica, setModalGradeMagica] = useState(false);
+  const [modalOutroCurso, setModalOutroCurso] = useState(false);
 
   // Ficha da matéria (TASK-65). As camadas do voltar do Android ficam dentro dela.
   // Na volta do login do Google, reabre a avaliação de onde o aluno saiu.
@@ -1510,7 +1514,13 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       {/* Antes de qualquer outro aviso e em qualquer tela, inclusive as de
           material do projeto: o beta é o mesmo código do site, e quem chega por
           um link não teria como saber que está numa cópia de teste. */}
-      <AvisoBeta />
+      {__OASIS_BETA__ && (
+        <AvisoBeta
+          contextoDaTela={contextoDaTela}
+          gerarSavefile={dentroDaPlataforma ? montarSavefileAtual : null}
+          identidade={identidadeReporte}
+        />
+      )}
 
       {/* Banner do período escolhido. Fica fora do "Sobre", que é material do
           projeto e não do semestre.
@@ -1785,6 +1795,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
 
                 {/* As duas metades do Planejamento. A contagem fica ao lado do
                     rótulo, em cinza: é informação, não chamada para ação. */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
                 <AbasSegmentadas
                   rotulo="Seções do Planejamento"
                   valor={abaPlanejamento}
@@ -1801,6 +1812,13 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                     { id: "grade", rotulo: "Minha grade", contagem: selecao.length },
                   ]}
                 />
+                {!soOferta && (
+                  <Botao variante="sutil" onClick={() => setModalOutroCurso(true)} classe="max-sm:min-h-11">
+                    <IconPlus className="h-4 w-4" />
+                    Turma de outro curso
+                  </Botao>
+                )}
+                </div>
 
                 {abaPlanejamento === "cursar" ? (
                   soOferta ? (
@@ -1984,6 +2002,20 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
             </aside>
           )}
         </div>
+      )}
+
+      {!soOferta && modalOutroCurso && (
+        <Suspense fallback={null}>
+          <InclusaoOutroCurso
+            aberto={modalOutroCurso}
+            onFechar={() => setModalOutroCurso(false)}
+            semestre={semestreAtivo}
+            oferta={oferta}
+            matriz={matriz}
+            selecao={selecao}
+            setSelecao={setSelecao}
+          />
+        </Suspense>
       )}
 
       {/* Modal Sugestão de Grade unificado para todo o Planejamento */}

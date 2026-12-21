@@ -24,7 +24,8 @@ import {
 } from "../domain/motor/grade";
 import { faixaDoSlot } from "../domain/horarios";
 import type { SelecaoTurma } from "./App";
-import { Badge, Chevron, EtiquetaOnline } from "./componentes";
+import { Badge, Chevron, EtiquetaOnline, EtiquetaSoInclusao, SeloSoInclusao } from "./componentes";
+import { codigoDaTurma, frasesDeFase, soNaInclusao } from "../domain/motor/faseDaTurma";
 import { disciplinaCanonicaDaOferta } from "../domain/motor/identidade";
 import { nomeLegivel } from "./textos";
 
@@ -161,7 +162,7 @@ export function MiniGrade(props: {
   const conflitos = useMemo(() => detectarConflitos(itens), [itens]);
 
   const porSlot = useMemo(() => {
-    const mapa = new Map<string, { cor: string; codigo: string; codigoSelecao: string; nome: string; turma: string; sede?: string }[]>();
+    const mapa = new Map<string, { cor: string; codigo: string; codigoSelecao: string; nome: string; turma: string; sede?: string; inclusao: string | null }[]>();
     itens.forEach((item, i) => {
       const codigoCurricular = props.matriz
         ? disciplinaCanonicaDaOferta(
@@ -170,10 +171,13 @@ export function MiniGrade(props: {
             item.disciplina.nome,
           )?.codigo ?? item.disciplina.codigo
         : item.disciplina.codigo;
+      // código que a explicação cita, ou nulo quando a turma é de matrícula
+      const inclusao = soNaInclusao(item, props.matriz) ? codigoDaTurma(item) : null;
       for (const h of horariosUnicos(item.turma)) {
         const k = chaveSlot(h);
         const lista = mapa.get(k) ?? [];
         lista.push({
+          inclusao,
           cor: CORES_GRADE[i % CORES_GRADE.length],
           codigo: codigoCurricular,
           codigoSelecao: item.selecaoOriginal?.codDisciplina ?? item.disciplina.codigo,
@@ -191,6 +195,9 @@ export function MiniGrade(props: {
     if (!preview) return new Set<string>();
     return new Set(horariosUnicos(preview.turma).map(chaveSlot));
   }, [preview]);
+
+  const previaNaInclusao = !!preview && soNaInclusao(preview, props.matriz);
+  const fase = useMemo(() => frasesDeFase(itens, props.matriz), [itens, props.matriz]);
 
   const chavesGrades = cestaGrades ? Object.keys(cestaGrades).sort() : ["A"];
 
@@ -401,9 +408,9 @@ export function MiniGrade(props: {
                               choque
                                 ? "bg-red-500 ring-1 ring-red-600"
                                 : ocupantes.length
-                                  ? ocupantes[0].cor
+                                  ? `${ocupantes[0].cor} ${ocupantes[0].inclusao ? "hachura-inclusao" : ""}`
                                   : emPreview
-                                    ? "bg-utfpr-500/40 ring-1 ring-utfpr-500"
+                                    ? `bg-utfpr-500/40 ${previaNaInclusao ? "hachura-inclusao" : "ring-1 ring-utfpr-500"}`
                                     : "bg-zinc-100 dark:bg-zinc-800"
                             } ${
                               isHovered ? "ring-2 ring-zinc-950 dark:ring-white z-40 overflow-visible" : ""
@@ -438,7 +445,14 @@ export function MiniGrade(props: {
             ) : itens.length > 0 ? (
               <Badge tom="ok">sem conflitos</Badge>
             ) : null}
+            {/* Legenda da hachura, também para a turma sob o mouse */}
+            {(fase || previaNaInclusao) && <SeloSoInclusao />}
           </div>
+          {fase && (
+            <p className="text-[11px] text-zinc-600 dark:text-zinc-300">
+              {fase.contagem}. {fase.efeito}
+            </p>
+          )}
 
           {props.exclusoesSugestao &&
             ((props.exclusoesSugestao.disciplinas && props.exclusoesSugestao.disciplinas.length > 0) ||
@@ -511,13 +525,22 @@ export function MiniGrade(props: {
                       isHovered ? "bg-zinc-100 dark:bg-zinc-800 ring-1 ring-zinc-300 dark:ring-zinc-700 z-40 overflow-visible" : ""
                     }`}
                   >
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <span
-                        className={`h-2 w-2 shrink-0 rounded-full ${CORES_GRADE[i % CORES_GRADE.length]}`}
-                      />
-                      <span className="truncate text-zinc-600 dark:text-zinc-300">
-                        <span className="font-mono font-bold">{codigoCurricular}</span> {item.turma.codigo} · <span className="font-semibold text-zinc-800 dark:text-zinc-200">{nomeLegivel(item.disciplina.nome)}</span>
-                      </span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`h-2 w-2 shrink-0 rounded-full ${CORES_GRADE[i % CORES_GRADE.length]}`}
+                        />
+                        <span className="truncate text-zinc-600 dark:text-zinc-300">
+                          <span className="font-mono font-bold">{codigoCurricular}</span> {item.turma.codigo} · <span className="font-semibold text-zinc-800 dark:text-zinc-200">{nomeLegivel(item.disciplina.nome)}</span>
+                        </span>
+                      </div>
+                      {props.matriz && soNaInclusao(item, props.matriz) && (
+                        <EtiquetaSoInclusao
+                          codigo={codigoDaTurma(item)}
+                          matriz={props.matriz}
+                          classe="ml-3.5 text-left text-[11px] font-medium text-orange-800 dark:text-orange-300"
+                        />
+                      )}
                     </div>
                     {onRemoverTurma && (
                       <button
@@ -541,7 +564,7 @@ export function MiniGrade(props: {
 
           {itens.length > 0 && (
             <button
-              onClick={() => navigator.clipboard.writeText(relatorioTexto(itens))}
+              onClick={() => navigator.clipboard.writeText(relatorioTexto(itens, props.matriz))}
               className="w-full rounded-lg bg-utfpr-500 px-2 py-1.5 text-xs font-semibold text-zinc-900 transition-colors hover:bg-utfpr-400"
             >
               copiar p/ matrícula
@@ -608,7 +631,7 @@ export function MiniGrade(props: {
                                       key={`${ocup.codigo}-${ocup.turma}-${idxItem}`}
                                       onMouseEnter={() => setDisciplinaHoverId(ocup.codigo)}
                                       onMouseLeave={() => setDisciplinaHoverId(null)}
-                                      className={`group relative rounded-xl p-2 transition-colors ${ocup.cor} ${
+                                      className={`group relative rounded-xl p-2 transition-colors ${ocup.cor} ${ocup.inclusao ? "hachura-inclusao" : ""} ${
                                         isHovered ? "ring-2 ring-zinc-950 dark:ring-white z-10" : ""
                                       }`}
                                     >
@@ -623,6 +646,13 @@ export function MiniGrade(props: {
                                         <div className="mt-1 text-[10px] font-semibold flex items-center gap-0.5">
                                           {ocup.sede === ROTULO_ONLINE ? <EtiquetaOnline fonte={oferta.fonte} classe="font-semibold" /> : <span><IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> {ocup.sede}</span>}
                                         </div>
+                                      )}
+                                      {ocup.inclusao && props.matriz && (
+                                        <EtiquetaSoInclusao
+                                          codigo={ocup.inclusao}
+                                          matriz={props.matriz}
+                                          classe="mt-1 block text-left text-[10px] font-semibold"
+                                        />
                                       )}
                                       {onRemoverTurma && (
                                         <button
@@ -656,9 +686,12 @@ export function MiniGrade(props: {
             </div>
 
             <div className="mt-4 border-t border-zinc-100 pt-3 flex items-center justify-between text-xs text-zinc-500 dark:border-zinc-800 shrink-0">
-              <span>{contagemGradeExpandida(itens)}</span>
+              <span>
+                {contagemGradeExpandida(itens)}
+                {fase && <span className="block">{fase.contagem}. {fase.efeito}</span>}
+              </span>
               <button
-                onClick={() => navigator.clipboard.writeText(relatorioTexto(itens))}
+                onClick={() => navigator.clipboard.writeText(relatorioTexto(itens, props.matriz))}
                 className="rounded-xl bg-utfpr-500 px-4 py-1.5 font-display text-xs font-bold text-zinc-950 hover:bg-utfpr-400 transition-colors"
               >
                 {<IconClipboard className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} Copiar resumo p/ matrícula

@@ -932,13 +932,14 @@ curso.
 
      | Antiga para nova | Antiga declara código novo | Nova declara código antigo |
      |---|---|---|
-     | 806 para 981 | 117 | 3 (ICSX41←CSX41, FCH7FB←ES70H, ICSM46←CSM43) |
+     | 806 para 981 | 117 | 0 |
      | 844 para 962 | 160 | 1 (ELF81←EEC46) |
      | 823 para 973 | 76 | 0 |
      | 708 para 978 (PDF) | 149 linhas com equivalente | ELT7AK e ELT7BN sem equivalente |
 
-     As quatro exceções são declarações explícitas da matriz nova e valem pela regra da
-     seção 1.
+     A exceção da 962 é declaração explícita da matriz nova e vale pela regra da seção 1.
+     Correção de 20/12/2026. Esta tabela contava três declarações da 981 (CSX41, ES70H e
+     CSM43) que são da nossa curadoria. O PDF da 981 não as traz.
    - **Códigos fora dos nossos dados.** ELT7AM e ELT8AB não aparecem em nenhuma matriz de
      `data/`. Devem ser de Elétrica, curso que o Oásis não cobre.
    - **GEE7x1 e ELEW33/ELTE3 para a 978.** Saem do nível "possível" e vão para
@@ -983,10 +984,14 @@ levar às coordenações. As perguntas e os rascunhos de e-mail estão em
 
 ### 10.3 Onde a fonte contraria a regra do sentido
 
-Matrizes novas declaram códigos antigos 38 vezes. A 968 concentra 30 delas (EEX11, EEE31,
-EL71E, CSW40 e outras), a 973 tem 3, a 962 tem 2 e a 981 tem 3. Só uma tem turma aberta hoje.
+Matrizes novas declaram códigos antigos 35 vezes. A 968 concentra 30 delas (EEX11, EEE31,
+EL71E, CSW40 e outras), a 973 tem 3 e a 962 tem 2. Nenhuma tem turma aberta em 2026/2.
 
-| Matriz | Disciplina | Código antigo declarado | Aberto em 2026/2 |
+Correção de 20/12/2026. A versão anterior contava 38 e incluía três casos da 981. Eles são da
+nossa curadoria (`data/anotacoes-981.json`) e não estão no PDF oficial, conferido na versão de
+16/12/2026.
+
+| Matriz | Disciplina | Código antigo da curadoria | Aberto em 2026/2 |
 |---|---|---|---|
 | 981 | ICSX41 Trabalho de Conclusão 2 | CSX41 | sim, em todos os semestres que temos |
 | 981 | ICSM46 Programação para Dispositivos Móveis | CSM43 | não |
@@ -994,14 +999,18 @@ EL71E, CSW40 e outras), a 973 tem 3, a 962 tem 2 e a 981 tem 3. Só uma tem turm
 
 Leitura proposta. A declaração explícita da matriz nova vence a regra geral do sentido, porque
 a regra 1 diz que código listado vale. Essas declarações parecem servir à migração de quem
-cursou a versão antiga. Para o aluno da 981, a turma de CSX41 vale na matrícula. Fica para o
-dono confirmar.
+cursou a versão antiga.
+
+Os três casos da 981 seguem outra regra. Pela decisão do dono de 20/12/2026, a curadoria diz
+como a matéria conta e não abre a matrícula. O CSX41 é exceção. Para o dono, em 20/12/2026, TCC é
+sempre de matrícula, porque não tem aula nem vaga que sobre para a inclusão. O app trata a turma
+de CSX41 como de matrícula para o aluno da 981. Se cursada, ela conta como ICSX41.
 
 ### 10.4 Achados que viram pergunta
 
 | # | Curso | Achado |
 |---|---|---|
-| A1 | BSI 981 | EST70B Noções de Estatística abre com 2 aulas assíncronas (30h). A 981 a declara equivalente de EST70C (60h) e grava 60h na declaração |
+| A1 | BSI 981 | EST70B Noções de Estatística abre com 2 aulas assíncronas (30h). A nossa curadoria a trata como equivalente de EST70C (60h), com 60h. O PDF da 981 só declara EST70A (corrigido em 20/12/2026) |
 | A2 | BSI 981 e 962 | ICSL40 e ICSL41, as duas disciplinas da trilha de Linguagens de Programação, não abriram em nenhum dos três semestres |
 | A3 | BSI 806 | MA70E Tópicos Matemáticos e GE72A Teorias Organizacionais são obrigatórias. Nem elas nem as equivalentes declaradas abriram em 2026/1 e 2026/2 (MAT7T1 e GEE73F só em 2025/2) |
 | A4 | Eng Comp 844 e Mecatrônica 823 | MA72A Cálculo 2 (60h) não abriu. Das equivalentes, só MA72H abriu, e só em 2025/2. MAT7C2 e MECP72B (90h) abrem todo semestre sem declaração. MA73A e MA73B (Cálculo 3) estão iguais |

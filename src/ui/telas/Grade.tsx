@@ -13,12 +13,13 @@ import {
   relatorioTexto,
   type ItemGrade,
 } from "../../domain/motor/grade";
-import type { Matriz, PerfilAluno, SelecaoTurma } from "../../domain/tipos";
+import type { Matriz, PerfilAluno, SelecaoTurma, TurmaExterna } from "../../domain/tipos";
 import { faixaDoSlot } from "../../domain/horarios";
 import { categoriaDe } from "../../domain/motor/elegiveis";
 import { disciplinaCanonicaDaOferta } from "../../domain/motor/identidade";
 import { calcularResumoProgressoGrade, obterCargaHoraria, type ResumoCategoriaGrade } from "../../domain/motor/progressoGrade";
-import { Badge, BalaoProgressoHover, BarraProgressoComPreview, Botao, Card, EtiquetaOnline, EtiquetaSemHorario, IconeStatusProgresso } from "../componentes";
+import { Badge, BalaoProgressoHover, BarraProgressoComPreview, Botao, Card, EtiquetaOnline, EtiquetaSemHorario, EtiquetaSoInclusao, IconeStatusProgresso, SeloSoInclusao } from "../componentes";
+import { codigoDaTurma, frasesDeFase, soNaInclusao } from "../../domain/motor/faseDaTurma";
 import { EXPLICACAO_SEM_HORARIO, tipoSemHorario } from "../../domain/motor/semHorario";
 import { IconCalendar, IconCheck, IconCopy, IconDownload, IconGraduationCap, IconHourglass, IconImage, IconInfo, IconLock, IconStar, IconTrash, IconUser, IconWarning, IconGrade, IconBan } from "../icons";
 import { ModalGradeMagica } from "./ModalGradeMagica";
@@ -216,6 +217,15 @@ function SecaoResumoImpactoGrade(props: {
   );
 }
 
+/** Origem da turma de outro curso, no cartão da Minha grade. */
+function textoDaTurmaExterna(externa: TurmaExterna, campusDoAluno: string | undefined, soInclusao: boolean): string {
+  const nomes = externa.relacoes.map(nomeLegivel);
+  const lista = `${nomes.slice(0, 2).join(", ")}${nomes.length > 2 ? ` e mais ${nomes.length - 2}` : ""}`;
+  const campus = campusDoAluno && externa.campus !== campusDoAluno ? ` do câmpus ${externa.campus}` : "";
+  const origem = `Turma da lista de ${lista}${campus}.`;
+  return soInclusao ? origem : `${origem} Fora da lista do seu curso, confirme no Portal.`;
+}
+
 export function TelaGrade(props: {
   oferta: OfertaSemestre;
   selecao: SelecaoTurma[];
@@ -323,17 +333,19 @@ export function TelaGrade(props: {
 
   const conflitos = useMemo(() => detectarConflitos(itens), [itens]);
   const porSlot = useMemo(() => {
-    const mapa = new Map<string, { item: ItemGrade; cor: string; sala: string | null }[]>();
+    const mapa = new Map<string, { item: ItemGrade; cor: string; sala: string | null; inclusao: boolean }[]>();
     itens.forEach((item, i) => {
+      const inclusao = soNaInclusao(item, props.matriz);
       for (const h of horariosUnicos(item.turma)) {
         const k = chaveSlot(h);
         const lista = mapa.get(k) ?? [];
-        lista.push({ item, cor: CORES[i % CORES.length], sala: salaVisivel(h) });
+        lista.push({ item, cor: CORES[i % CORES.length], sala: salaVisivel(h), inclusao });
         mapa.set(k, lista);
       }
     });
     return mapa;
-  }, [itens]);
+  }, [itens, props.matriz]);
+  const fase = useMemo(() => frasesDeFase(itens, props.matriz), [itens, props.matriz]);
 
   const semestresParaImportacao = useMemo(() => {
     if (!props.todasCestasPorSemestre) return [];
@@ -829,6 +841,11 @@ export function TelaGrade(props: {
           <Badge tom={conflitos.some((c) => c.tipo === "choque") ? "alerta" : "ok"}>
             {conflitos.length === 0 ? "Sem conflitos" : `${conflitos.length} conflito(s) detetado(s)`}
           </Badge>
+          {fase && (
+            <p className="basis-full text-sm text-zinc-700 dark:text-zinc-300">
+              {fase.contagem}. {fase.efeito}
+            </p>
+          )}
         </div>
         {/* no celular estes botões passavam de 570px numa tela de 375 e
             arrastavam a página inteira de lado; agora quebram em linhas */}
@@ -836,7 +853,7 @@ export function TelaGrade(props: {
           <Botao
             variante="primario"
             onClick={() => {
-              navigator.clipboard.writeText(relatorioTexto(itens));
+              navigator.clipboard.writeText(relatorioTexto(itens, props.matriz));
               setCopiado(true);
               setTimeout(() => setCopiado(false), 2000);
             }}
@@ -1021,12 +1038,12 @@ export function TelaGrade(props: {
                                 key={i}
                                 onMouseEnter={() => iniciarHover(codIdentificador)}
                                 onMouseLeave={cancelarHover}
-                                className={`group relative flex items-center justify-between gap-1 rounded-lg px-2 py-1 text-xs transition-colors ${o.cor} ${
+                                className={`group relative flex items-center justify-between gap-1 rounded-lg px-2 py-1 text-xs transition-colors ${o.cor} ${o.inclusao ? "hachura-inclusao" : ""} ${
                                   isHovered
                                     ? "ring-2 ring-zinc-950 dark:ring-white z-40 overflow-visible"
                                     : ""
                                 }`}
-                                title={`${nomeLegivel(o.item.disciplina.nome)} · ${o.item.turma.codigo}${o.sala ? ` (${o.sala})` : ""}${o.sala === ROTULO_ONLINE ? `. ${origemOnline(props.oferta.fonte)}` : ""}`}
+                                title={`${nomeLegivel(o.item.disciplina.nome)} · ${o.item.turma.codigo}${o.sala ? ` (${o.sala})` : ""}${o.sala === ROTULO_ONLINE ? `. ${origemOnline(props.oferta.fonte)}` : ""}${o.inclusao ? " · Só na inclusão" : ""}`}
                               >
                                 <div className="truncate min-w-0">
                                   <span className="font-mono font-bold">{codigoCurricular}</span>
@@ -1056,6 +1073,13 @@ export function TelaGrade(props: {
             })}
           </tbody>
         </table>
+        {/* Dentro do bloco exportado, para a imagem baixada levar a legenda */}
+        {fase && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+            <SeloSoInclusao />
+            <span>{itens.filter((i) => soNaInclusao(i, props.matriz)).map((i) => nomeLegivel(i.disciplina.nome)).join(", ")}</span>
+          </div>
+        )}
       </div>
 
       {props.exclusoesSugestao &&
@@ -1145,6 +1169,7 @@ export function TelaGrade(props: {
             // Turma sem horário fica fora da grade, mas é matéria do semestre (TASK-91)
             const semHorario = tipoSemHorario(item.disciplina, item.turma, discMatriz?.modelo);
             const modalidade = modalidadeDaTurma(item.turma);
+            const soInclusao = soNaInclusao(item, props.matriz);
 
             const codIdentificador = item.selecaoOriginal?.codDisciplina ?? item.disciplina.codigo;
             const chaveElemento = `card-${codIdentificador}-${item.turma.codigo}-${i}`;
@@ -1220,7 +1245,21 @@ export function TelaGrade(props: {
                           />
                         )}
                         {semHorario && <EtiquetaSemHorario tipo={semHorario} fonte={props.oferta.fonte} />}
+                        {soInclusao && <EtiquetaSoInclusao codigo={codigoDaTurma(item)} matriz={props.matriz!} />}
                       </div>
+                      {soInclusao && (
+                        <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-300">
+                          O código não está na sua matriz, e a vaga depende de sobrar.
+                        </p>
+                      )}
+                      {/* Turma de outro curso (TASK-79). De onde ela veio, e o aviso
+                          quando é de matrícula, porque o Portal pode não mostrá-la
+                          na lista do curso. */}
+                      {item.selecaoOriginal?.externa && (
+                        <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-300">
+                          {textoDaTurmaExterna(item.selecaoOriginal.externa, props.matriz?.campus, soInclusao)}
+                        </p>
+                      )}
                       {semHorario && (
                         <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-300">
                           {semHorario === "nao-informado"

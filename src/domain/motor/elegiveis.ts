@@ -5,6 +5,7 @@ import { ADIANTAMENTO_MAXIMO_PERIODOS, foraDaJanelaDePeriodo, rotuloDoConjunto }
 import { criarMapaIdentidade, type MapaIdentidade } from "./identidade";
 import { liberadoPorDesempenho } from "./prerequisitos";
 import { matriculasAtivas } from "./matriculas";
+import { codigosDeclarados } from "./faseDaTurma";
 
 export interface Elegivel {
   disciplina: DisciplinaMatriz;
@@ -150,7 +151,13 @@ export function buscarOfertaParaPlanejamento(
   }
 
   const candidatos = [d.codigo, ...comMesmoNome, ...outrasOfertasComMesmoNome, ...equivalentes];
-  const candidatosUnicos = Array.from(new Set(candidatos));
+  // O código escrito na matriz vem antes do que só casa por nome ou curadoria,
+  // porque é o que o aluno consegue pedir na matrícula (TASK-77). A ordenação é
+  // estável e mantém a preferência acima dentro de cada grupo.
+  const declarados = new Set(codigosDeclarados(d));
+  const candidatosUnicos = Array.from(new Set(candidatos)).sort(
+    (a, b) => Number(declarados.has(b)) - Number(declarados.has(a)),
+  );
 
   for (const codigo of candidatosUnicos) {
     const encontrada = ofertadas.get(codigo);
