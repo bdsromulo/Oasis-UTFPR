@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { PerfilAluno } from "../../domain/tipos";
 import type { SavefileOasis } from "../../domain/savefile";
 import { Botao, Badge } from "../componentes";
+import { formatarCoeficiente } from "../../domain/coeficientes";
 import {
   IconFileText,
   IconDownload,
@@ -323,7 +324,7 @@ export function TelaConfiguracoes(props: {
                         {perfilPreview.dataEmissao && (
                           <p><strong>Data de Emissão do Documento:</strong> {perfilPreview.dataEmissao}</p>
                         )}
-                        <p><strong>Disciplinas Aprovadas Detectadas:</strong> {perfilPreview.aprovadas.size} matérias | <strong>CR Absoluto:</strong> {perfilPreview.coefAbsoluto ?? "N/A"}</p>
+                        <p><strong>Disciplinas Aprovadas Detectadas:</strong> {perfilPreview.aprovadas.size} matérias | <strong>CR Absoluto:</strong> {formatarCoeficiente(perfilPreview.coefAbsoluto)}</p>
                       </div>
                     </div>
                     <button

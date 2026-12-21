@@ -169,6 +169,15 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-15 — Alinhar e Retificar a Exibição de CR Absoluto e CR Normalizado:**
+  - No cabeçalho de *Minha Situação*, CR Absoluto e CR Normalizado aparecem lado a lado sem explicar a diferença entre eles nem por que divergem tanto (ex.: `0.7583` contra `0.5653` no mesmo histórico), e com pesos visuais diferentes — o CR Absoluto vem destacado em amarelo e o Normalizado em cor neutra, sugerindo hierarquia que não existe.
+  - Padronizar o tratamento visual dos dois, deixar explícito qual é usado na **priorização de vagas na matrícula**, e explicar em tooltip como cada um é calculado.
+  - Conferir os dois números contra o Histórico Escolar oficial antes de qualquer ajuste de layout: a retificação é de **exibição**, e o valor exibido tem de continuar sendo exatamente o que o Portal informa.
+  - **Conferido em 21/12/2026.** Os 19 históricos de referência do acervo local que trazem coeficiente (9 matrizes) dão na tela os mesmos quatro dígitos do PDF. Só o separador mudava, ponto na tela e vírgula no Portal. Um PDF sem coeficiente mostra a célula vazia. A conferência rodou fora do repositório, sem copiar dado pessoal.
+  - **Entregue em 21/12/2026**, na branch `task-15-cr-situacao`. Os dois valores têm agora o mesmo peso e a mesma cor nos dois temas, e o amarelo do absoluto no tema escuro saiu. O valor aparece com vírgula, como no Portal, também na prévia de Configurações. Sob o normalizado, a frase "Vale na prioridade de vagas da matrícula". Cada rótulo abre uma dica no mouse, no toque e no teclado, com alvo de 44px, reaproveitando a `EtiquetaComOrigem` da TASK-98. Textos e formatador em `src/domain/coeficientes.ts` e teste em `tests/coeficientes.test.ts`. Conferido nos dois temas, em 1366px e 390px.
+  - **Fontes das dicas.** As fórmulas vêm do "Detalhamento do Cálculo do Coeficiente" que o Portal imprime no histórico, conferido em históricos de 962, 973 e 981. O absoluto é a soma de nota final × carga dividida por 10 × a carga total. O normalizado é 0,5 + 0,125 × (CR − média do curso) ÷ desvio-padrão, com média e desvio dos estudantes ativos por semestre. A regra de que o normalizado ordena as vagas dentro de cada grupo de prioridade é o Art. 24 do RODP, já registrado em `docs/superpowers/plans/2026-12-10-roadmap-expansao.md` §2.1.
+  - **Achado para o dono.** Num histórico de referência da 981, o normalizado do cabeçalho fica 0,0010 abaixo do que o detalhamento do mesmo PDF calcula. A tela segue o cabeçalho, que é o valor oficial informado.
+
 - **TASK-102 — Matrizes sob demanda, fora do JavaScript inicial:**
   - **Registrado em 21/12/2026, a pedido do dono,** depois da análise dos limites de infraestrutura para a expansão a todos os cursos e câmpus. Branch `task-102-104-infra-expansao`.
   - **Problema.** Cada matriz entrava no JavaScript inicial, uns 6 KiB comprimidos por curso, porque o check-in usava todas para reconhecer o curso do histórico. Com as 9 matrizes de hoje o arquivo inicial estava em 252,5 KiB, perto do teto de 300 KiB de `scripts/verificar-bundle.mjs`. Com matriz para os 185 cursos do catálogo seriam cerca de 1,1 MB, baixados por todo aluno.
@@ -893,11 +902,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **O dado bruto sobrevive:** as cestas ficam em `localStorage` como pares `{codDisciplina, codTurma}` gravados verbatim e **não** são podados na escrita — a poda é só de renderização. Há do que reconstruir o aviso sem migração de schema.
   - Escopo do aviso: `removida`, `horario`, `sede` e `enquadramento`. Fora: professor, vagas, reserva e prioridade — nenhum muda o que o aluno consegue cursar, e professor tornaria a estreia ruidosa (este import preencheu `MAT7PC S25` e `S15`, que estavam vazios).
   - **Ordem de execução a documentar no `REPOSITORIO.md`:** o diff roda **antes** do commit da oferta nova; com o dado já em `HEAD`, a comparação sai vazia.
-
-- **TASK-15 — Alinhar e Retificar a Exibição de CR Absoluto e CR Normalizado:**
-  - No cabeçalho de *Minha Situação*, CR Absoluto e CR Normalizado aparecem lado a lado sem explicar a diferença entre eles nem por que divergem tanto (ex.: `0.7583` contra `0.5653` no mesmo histórico), e com pesos visuais diferentes — o CR Absoluto vem destacado em amarelo e o Normalizado em cor neutra, sugerindo hierarquia que não existe.
-  - Padronizar o tratamento visual dos dois, deixar explícito qual é usado na **priorização de vagas na matrícula**, e explicar em tooltip como cada um é calculado.
-  - Conferir os dois números contra o Histórico Escolar oficial antes de qualquer ajuste de layout: a retificação é de **exibição**, e o valor exibido tem de continuar sendo exatamente o que o Portal informa.
 
 - **TASK-23 — Seções de Apoio (BSI, extensível a outros cursos):**
   - Criar seções explicativas de apoio ao aluno, iniciando por BSI e com estrutura pensada para reaproveitar em outros cursos no futuro, cobrindo:
