@@ -23,6 +23,12 @@ import {
   type TurmaDoCampus,
   type TurmasDoCampus,
 } from "../../domain/ofertas/turmasDoCampus";
+import {
+  carregarVagasRestantes,
+  historicoDaMateria,
+  textoDoHistorico,
+  type VagasRestantesDoSemestre,
+} from "../../domain/ofertas/vagasRestantes";
 import { formatarSemestre } from "../../domain/semestres";
 import { escDaCamada, useCamadaHistorico } from "../hooks/useCamadaHistorico";
 import { normalizarBusca } from "../comandos";
@@ -92,11 +98,21 @@ function ComoFunciona() {
             Código fora da sua matriz só entra na inclusão. A vaga é a que sobrou depois da matrícula, por ordem de
             chegada, e pode não existir.
           </li>
+          <li>
+            Quando temos o relatório de vagas restantes da secretaria, a matéria mostra quantas vagas sobraram depois
+            da matrícula num semestre passado. Isso dá uma ideia da chance, mas não garante vaga no seu semestre.
+          </li>
           <li>O que a matéria vale para a sua formatura não muda por ela vir de outro curso.</li>
         </ul>
       )}
     </div>
   );
+}
+
+function HistoricoDaMateria(props: { relatorios: VagasRestantesDoSemestre[]; codigo: string; semestre: string }) {
+  const h = historicoDaMateria(props.relatorios, props.codigo, props.semestre);
+  if (!h) return null;
+  return <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{textoDoHistorico(h)}</p>;
 }
 
 export function InclusaoOutroCurso(props: {
@@ -122,6 +138,9 @@ export function InclusaoOutroCurso(props: {
 
   const [dados, setDados] = useState<TurmasDoCampus | null>(null);
   const [erro, setErro] = useState(false);
+  // Vagas que sobraram depois da matrícula em semestres passados. Sem relatório do
+  // câmpus, a lista fica vazia e a matéria não mostra histórico.
+  const [relatorios, setRelatorios] = useState<VagasRestantesDoSemestre[]>([]);
   const [tentativa, setTentativa] = useState(0);
   const [busca, setBusca] = useState("");
   const [soCabe, setSoCabe] = useState(true);
@@ -163,6 +182,19 @@ export function InclusaoOutroCurso(props: {
       atual = false;
     };
   }, [aberto, campus, base, tentativa]);
+
+  useEffect(() => {
+    if (!aberto) return;
+    let atual = true;
+    setRelatorios([]);
+    carregarVagasRestantes(campus).then(
+      (r) => atual && setRelatorios(r),
+      () => undefined,
+    );
+    return () => {
+      atual = false;
+    };
+  }, [aberto, campus]);
 
   useEffect(() => setLimite(POR_VEZ), [busca, soCabe, soMatricula, campus, horarioFiltrado, turmaNoHorario]);
 
@@ -384,6 +416,7 @@ export function InclusaoOutroCurso(props: {
                       )}
                       {m.naLista && <Badge tom="neutro">Também na lista do seu curso</Badge>}
                     </div>
+                    {m.inclusao && <HistoricoDaMateria relatorios={relatorios} codigo={m.d.codigo} semestre={props.semestre} />}
                     {!m.inclusao && (
                       <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
                         Fora da lista do seu curso, confirme no Portal.
