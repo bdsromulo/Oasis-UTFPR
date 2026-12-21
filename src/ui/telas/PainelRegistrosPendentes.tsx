@@ -76,13 +76,18 @@ function LinhaComponente(props: {
           <span className="block font-semibold text-zinc-900 dark:text-zinc-100">{nomeLegivel(c.rotulo)}</span>
           <span className="block text-zinc-500 dark:text-zinc-400">{detalheDe(c)}</span>
         </span>
+        {/* No celular o selo desce para a linha de baixo, para não espremer o nome. */}
         {registrado ? (
-          <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
+          <span className="inline-flex basis-full items-center gap-1 pl-7 font-semibold text-emerald-700 sm:basis-auto sm:pl-0 dark:text-emerald-400">
             <IconCheck className="h-3.5 w-3.5" />
             Registrado no histórico
           </span>
         ) : (
-          marcado && <SeloAguardandoRegistro />
+          marcado && (
+            <span className="basis-full pl-7 sm:basis-auto sm:pl-0">
+              <SeloAguardandoRegistro />
+            </span>
+          )
         )}
       </label>
     </li>
@@ -110,7 +115,7 @@ function LinhaExtensao(props: {
 
   return (
     <li className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-zinc-200/90 bg-white/60 p-2.5 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
-      <span className="min-w-0 flex-1">
+      <span className="min-w-0 basis-full sm:basis-auto sm:flex-1">
         <span className="block font-semibold text-zinc-900 dark:text-zinc-100">Extensão Universitária</span>
         <span className="block text-zinc-500 dark:text-zinc-400">
           {registradas}h de {exigida}h registradas no histórico

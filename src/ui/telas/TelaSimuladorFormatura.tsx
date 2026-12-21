@@ -257,11 +257,14 @@ function LinhaPendencia(props: { pendencia: PendenciaForaDaGrade; perfil: Perfil
             : `${p.exigido}h na matriz`}
         </span>
       </span>
+      {/* No celular a situação desce para a linha de baixo. */}
       {declarado && p.situacao === "cumprida" ? (
-        <SeloAguardandoRegistro />
+        <span className="basis-full sm:basis-auto">
+          <SeloAguardandoRegistro />
+        </span>
       ) : (
         <span
-          className={`inline-flex items-center gap-1 text-xs ${
+          className={`inline-flex basis-full items-center gap-1 text-xs sm:basis-auto ${
             p.situacao === "cumprida"
               ? "font-medium text-emerald-700 dark:text-emerald-400"
               : "text-zinc-600 dark:text-zinc-300"
