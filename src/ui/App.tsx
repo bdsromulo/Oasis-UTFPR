@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, use, useCallback, useEffect, useMemo, useState } from "react";
 import { useCamadaHistorico } from "./hooks/useCamadaHistorico";
 import { useContarJanela } from "./hooks/useContarJanela";
 import { caminhoDaTela, medidasDeEntrada, telemetria } from "./telemetria";
@@ -12,7 +12,9 @@ import { VERSAO_NOVIDADES } from "./novidades";
 import {
   dadosDoCurso,
   dadosDoCursoPorMatriz,
+  carregarMatrizDoCurso,
   carregarOfertasDoCurso,
+  carregarTodasMatrizes,
   carregarTodasOfertas,
   ofertasProntas,
   ofertaDoSemestre,
@@ -347,6 +349,10 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const cursoDoPerfil = dadosDoCursoPorMatriz(perfil?.matriz);
   const cursoAtivo = cursoDoPerfil?.id ?? preferencias.curso ?? "bsi-981";
   const dadosCurso = useMemo(() => dadosDoCurso(cursoAtivo), [cursoAtivo]);
+  // A matriz do curso chega por chunk próprio (TASK-102). Até ela chegar, a tela
+  // inteira espera no Suspense de main.tsx, porque quase tudo abaixo calcula sobre
+  // ela. Com a matriz já baixada, o `use` devolve na hora e nada pisca.
+  use(carregarMatrizDoCurso(dadosCurso));
   // Tier 3 (TASK-96): curso que o Oásis conhece só pelas turmas. A tela tem o
   // Planejamento e a página de completar o curso. A aba guardada ou pedida de outro
   // lugar cai no Planejamento, e a de completar não existe nos cursos com matriz.
@@ -370,8 +376,10 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         setVersaoOfertas((v) => v + 1);
         // O roster das avaliações é dos cursos com matriz. A Tier 3 não usa.
         if (dadosCurso.soOferta) return;
+        // As matrizes dos outros cursos vão junto, porque o nome de uma matéria
+        // avaliada pode estar só na matriz de outro curso (reviews/alvos.ts).
         const resto = () =>
-          void carregarTodasOfertas()
+          void Promise.all([carregarTodasOfertas(), carregarTodasMatrizes()])
             .then(() => ativo && setVersaoOfertas((v) => v + 1))
             .catch(() => {});
         if ("requestIdleCallback" in window) window.requestIdleCallback(resto, { timeout: 5000 });
@@ -826,7 +834,10 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     const p = parseHistorico(textos);
     const recusa = motivoDaRecusa(textos, p);
     if (recusa) throw new Error(recusa);
-    if (p.matriz && !dadosDoCursoPorMatriz(p.matriz)) throw new Error(recusaPorMatrizDesconhecida(p));
+    const cursoDoHistorico = dadosDoCursoPorMatriz(p.matriz);
+    if (p.matriz && !cursoDoHistorico) throw new Error(recusaPorMatrizDesconhecida(p));
+    // Baixa a matriz durante a prévia, para a troca de curso não esperar por ela.
+    if (cursoDoHistorico) await carregarMatrizDoCurso(cursoDoHistorico);
     return p;
   }
 

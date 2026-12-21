@@ -4,15 +4,6 @@ import {
   ofertaReferenciaDoSemestre,
   SEMESTRE_PLANEJAMENTO,
 } from "./semestres";
-import matriz981Json from "../../data/matriz-981.json";
-import matriz806Json from "../../data/matriz-806.json";
-import matriz844Json from "../../data/eng-comp/matriz-844.json";
-import matriz962Json from "../../data/eng-comp/matriz-962.json";
-import matriz968Json from "../../data/eng-eletronica/matriz-968.json";
-import matriz978Json from "../../data/eng-controle/matriz-978.json";
-import matriz973Json from "../../data/eng-mecatronica/matriz-973.json";
-import matriz823Json from "../../data/eng-mecatronica/matriz-823.json";
-import matriz976Json from "../../data/design/matriz-976.json";
 import { corrigirOferta } from "./motor/aulasOferta";
 import { carregarSoOferta, cursoSoOferta, ofertasSoOfertaProntas } from "./cursosSoOferta";
 
@@ -22,8 +13,12 @@ import { carregarSoOferta, cursoSoOferta, ofertasSoOfertaProntas } from "./curso
  * Sem isto o App importava a matriz 981 e as turmas de BSI direto, no topo do
  * arquivo — o que amarrava toda a tela de Planejamento a um curso só.
  *
- * As matrizes vêm no bundle inicial (o check-in precisa delas para detectar o
- * curso). As ofertas de turma, que são a maior parte dos dados, chegam por
+ * As matrizes também chegam por curso e sob demanda (TASK-102), por
+ * `carregarMatrizDoCurso`. Até lá cada curso tem uma matriz vazia que já traz o
+ * número certo, e é isso que o check-in usa para reconhecer o curso do
+ * histórico. Com a matriz no JavaScript inicial, cada curso novo pesava uns
+ * 6 KiB para todo aluno, inclusive para quem nunca abre aquele curso.
+ * As ofertas de turma, que são a maior parte dos dados, chegam por
  * curso e sob demanda: ver `carregarOfertasDoCurso`. Até lá cada semestre do
  * curso aponta para uma oferta vazia, com as MESMAS chaves de semestre da
  * oferta real, para que a lista de períodos não mude quando os dados chegam.
@@ -119,6 +114,119 @@ function ofertasEmCarregamento(grupo: GrupoOferta): Record<string, OfertaSemestr
   );
 }
 
+/**
+ * Carregadores das matrizes, um chunk por arquivo. A chave é o id do curso. Curso
+ * com matriz novo entra aqui e na lista `CURSOS`.
+ */
+const CARREGADORES_MATRIZ: Record<string, () => Promise<unknown>> = {
+  "bsi-981": () => import("../../data/matriz-981.json"),
+  "bsi-806": () => import("../../data/matriz-806.json"),
+  "eng-comp": () => import("../../data/eng-comp/matriz-844.json"),
+  "eng-comp-962": () => import("../../data/eng-comp/matriz-962.json"),
+  "eng-eletronica-968": () => import("../../data/eng-eletronica/matriz-968.json"),
+  "eng-controle-978": () => import("../../data/eng-controle/matriz-978.json"),
+  "eng-mecatronica-973": () => import("../../data/eng-mecatronica/matriz-973.json"),
+  "eng-mecatronica-823": () => import("../../data/eng-mecatronica/matriz-823.json"),
+  "design-976": () => import("../../data/design/matriz-976.json"),
+};
+
+/**
+ * Matriz vazia que segura o lugar até o chunk chegar. Traz só o número, que basta
+ * para o check-in reconhecer o curso e para `descricaoDoCurso`.
+ */
+export function matrizVazia(numero: number): Matriz {
+  return {
+    matriz: numero,
+    curso: "",
+    campus: "",
+    cargas: {
+      obrigatorias: 0,
+      optativas: 0,
+      extensao: 0,
+      eletiva: 0,
+      soma: 0,
+      soma_sem_ext: 0,
+      chext_disc_obrigatorias: 0,
+      chext_disc_optativas: 0,
+      ch_total_ppc: 0,
+    },
+    conjuntos: {},
+    eletiva: { ch: 0, periodo_inicial: 0, periodo_final: 0, prereq_periodo: 0 },
+    disciplinas: [],
+  };
+}
+
+/**
+ * Promessa no formato que o `use()` do React 19 lê sem suspender: depois de
+ * resolvida, ela carrega `status` e `value`. Sem isso a tela piscaria o estado
+ * de carregamento a cada troca de curso, mesmo com a matriz já baixada.
+ */
+type PromessaMarcada<T> = Promise<T> & { status?: "fulfilled" | "rejected"; value?: T; reason?: unknown };
+
+function marcar<T>(promessa: Promise<T>): PromessaMarcada<T> {
+  const p = promessa as PromessaMarcada<T>;
+  p.then(
+    (valor) => {
+      p.status = "fulfilled";
+      p.value = valor;
+    },
+    (erro) => {
+      p.status = "rejected";
+      p.reason = erro;
+    },
+  );
+  return p;
+}
+
+const matrizesProntas = new Set<string>();
+const matrizesEmAndamento = new Map<string, PromessaMarcada<void>>();
+const MATRIZ_PRONTA: PromessaMarcada<void> = Object.assign(Promise.resolve(), { status: "fulfilled" as const });
+
+/** A matriz do curso já chegou? Curso da Tier 3 não tem matriz e conta como pronto. */
+export function matrizPronta(c: DadosCurso): boolean {
+  return !!c.soOferta || !CARREGADORES_MATRIZ[c.id] || matrizesProntas.has(c.id);
+}
+
+/**
+ * Baixa a matriz do curso e preenche o objeto que ele já tem, sem trocar a
+ * referência. Pedidos repetidos recebem a mesma promessa. Uma falha também fica
+ * guardada até `esquecerFalhasDeMatriz`, porque o React pede a promessa de novo a
+ * cada tentativa de desenhar a tela, e uma promessa nova por vez repetiria o
+ * download sem parar.
+ */
+export function carregarMatrizDoCurso(c: DadosCurso): Promise<void> {
+  // A mesma promessa do começo ao fim. O React compara a promessa que suspendeu a
+  // tela com a que recebe quando tenta de novo, e reclama se elas forem diferentes.
+  const pedida = matrizesEmAndamento.get(c.id);
+  if (pedida) return pedida;
+  if (matrizPronta(c)) return MATRIZ_PRONTA;
+  const promessa = marcar(
+    CARREGADORES_MATRIZ[c.id]()
+      .then((m) => {
+        const matriz = ((m as { default?: unknown }).default ?? m) as Matriz;
+        if (matriz.matriz !== c.matriz.matriz) {
+          throw new Error(`O chunk da matriz ${c.matriz.matriz} trouxe a matriz ${matriz.matriz}.`);
+        }
+        Object.assign(c.matriz, matriz);
+        matrizesProntas.add(c.id);
+      })
+  );
+  matrizesEmAndamento.set(c.id, promessa);
+  return promessa;
+}
+
+/** Descarta os downloads que falharam, para o "Tentar de novo" pedir outra vez. */
+export function esquecerFalhasDeMatriz(): void {
+  for (const [id, p] of matrizesEmAndamento) {
+    if ((p as PromessaMarcada<void>).status === "rejected") matrizesEmAndamento.delete(id);
+  }
+}
+
+/** Baixa as matrizes de todos os cursos. Usado pelos testes e pelos scripts. */
+export async function carregarTodasMatrizes(): Promise<void> {
+  await Promise.all(CURSOS.map(carregarMatrizDoCurso));
+}
+
 const grupoDoCurso = new Map<string, GrupoOferta>();
 const prontos = new Set<GrupoOferta>();
 const emAndamento = new Map<GrupoOferta, Promise<void>>();
@@ -138,7 +246,7 @@ export const BSI = curso(
     id: "bsi-981",
     rotulo: "Bacharelado em Sistemas de Informação",
     rotuloCurto: "BSI",
-    matriz: matriz981Json as unknown as Matriz,
+    matriz: matrizVazia(981),
   },
   "bsi",
 );
@@ -153,7 +261,7 @@ export const BSI_806 = curso(
     id: "bsi-806",
     rotulo: "Bacharelado em Sistemas de Informação (806)",
     rotuloCurto: "BSI (806)",
-    matriz: matriz806Json as unknown as Matriz,
+    matriz: matrizVazia(806),
   },
   "bsi",
 );
@@ -167,7 +275,7 @@ export const ENG_COMP = curso(
     id: "eng-comp",
     rotulo: "Engenharia de Computação (844)",
     rotuloCurto: "Eng. Comp. (844)",
-    matriz: matriz844Json as unknown as Matriz,
+    matriz: matrizVazia(844),
   },
   "eng-comp",
 );
@@ -177,7 +285,7 @@ export const ENG_COMP_962 = curso(
     id: "eng-comp-962",
     rotulo: "Engenharia de Computação (962)",
     rotuloCurto: "Eng. Comp. (962)",
-    matriz: matriz962Json as unknown as Matriz,
+    matriz: matrizVazia(962),
   },
   "eng-comp",
 );
@@ -193,7 +301,7 @@ export const ENG_ELETRONICA = curso(
     id: "eng-eletronica-968",
     rotulo: "Engenharia Eletrônica (968)",
     rotuloCurto: "Eng. Eletrônica",
-    matriz: matriz968Json as unknown as Matriz,
+    matriz: matrizVazia(968),
   },
   "eletronica",
 );
@@ -206,7 +314,7 @@ export const ENG_CONTROLE = curso(
     id: "eng-controle-978",
     rotulo: "Engenharia de Controle e Automação (978)",
     rotuloCurto: "Eng. Controle",
-    matriz: matriz978Json as unknown as Matriz,
+    matriz: matrizVazia(978),
   },
   "controle",
 );
@@ -220,7 +328,7 @@ export const ENG_MECATRONICA = curso(
     id: "eng-mecatronica-973",
     rotulo: "Engenharia Mecatrônica (973)",
     rotuloCurto: "Eng. Mecatrônica",
-    matriz: matriz973Json as unknown as Matriz,
+    matriz: matrizVazia(973),
   },
   "mecatronica",
 );
@@ -230,7 +338,7 @@ export const ENG_MECATRONICA_823 = curso(
     id: "eng-mecatronica-823",
     rotulo: "Engenharia Mecatrônica (823)",
     rotuloCurto: "Eng. Mecatrônica (823)",
-    matriz: matriz823Json as unknown as Matriz,
+    matriz: matrizVazia(823),
   },
   "mecatronica",
 );
@@ -242,7 +350,7 @@ export const DESIGN = curso(
     id: "design-976",
     rotulo: "Bacharelado em Design (976)",
     rotuloCurto: "Design",
-    matriz: matriz976Json as unknown as Matriz,
+    matriz: matrizVazia(976),
   },
   "design",
 );
