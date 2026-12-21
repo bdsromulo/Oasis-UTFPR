@@ -401,8 +401,18 @@ export function BotaoIconeComDica(props: {
   dica: string;
   onClick: () => void;
   classe?: string;
+  /**
+   * "fechar" pinta o botão de vermelho com o ícone preto. O guia reserva o
+   * vermelho para erro, e esta é uma exceção pedida pelo dono em 21/12/2026,
+   * para quem está no formulário de reporte achar onde fecha.
+   */
+  tom?: "neutro" | "fechar";
 }) {
   const [visivel, setVisivel] = useState(false);
+  const cores =
+    props.tom === "fechar"
+      ? "bg-red-500 text-zinc-950 hover:bg-red-400"
+      : "text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white";
   return (
     <div
       className="relative"
@@ -415,7 +425,7 @@ export function BotaoIconeComDica(props: {
         aria-label={props.dica}
         onFocus={() => setVisivel(true)}
         onBlur={() => setVisivel(false)}
-        className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-200/60 hover:text-zinc-950 max-sm:h-11 max-sm:w-11 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white ${props.classe ?? ""}`}
+        className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg transition-colors max-sm:h-11 max-sm:w-11 ${cores} ${props.classe ?? ""}`}
       >
         {props.children}
       </button>

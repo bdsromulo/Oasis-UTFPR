@@ -50,6 +50,12 @@ export interface PropsFichaMateria {
   /** Na volta do login do Google, a ficha já abre na avaliação. */
   retornoLogin: RetornoLogin["resultado"] | null;
   onFechar: () => void;
+  /**
+   * Avisa quando a ficha entra e sai do formulário de reporte. A gaveta
+   * (FichaSobDemanda) fica larga e deixa de fechar pelo clique fora enquanto
+   * ele está na tela, igual à do reporte geral.
+   */
+  aoMudarReporte?: (reportando: boolean) => void;
 }
 
 const CLASSE_ROTULO = "text-zinc-500 dark:text-zinc-400";
@@ -135,8 +141,9 @@ export default function FichaMateria(props: PropsFichaMateria) {
   // O formulário é uma camada própria por cima da ficha. A camada da ficha fica
   // em FichaSobDemanda (abrirFicha.tsx), para existir antes deste pedaço chegar.
   // O voltar do Android sai do formulário e deixa a ficha aberta. Se as duas
-  // fecharem juntas (clique fora, no computador), a pilha desfaz as duas
-  // entradas numa volta só, em qualquer ordem de limpeza.
+  // fecharem juntas (pelo X do formulário), a pilha desfaz as duas entradas
+  // numa volta só, em qualquer ordem de limpeza. O clique fora não fecha
+  // nada enquanto o formulário está na tela.
   const ehTopoFormulario = useCamadaHistorico(reportando, () => setReportando(false), "fichaMateriaReporte");
 
   /**
@@ -209,6 +216,11 @@ export default function FichaMateria(props: PropsFichaMateria) {
       reportarRef.current?.querySelector("button")?.focus();
     }
   }, [reportando]);
+
+  const { aoMudarReporte } = props;
+  useEffect(() => {
+    aoMudarReporte?.(reportando);
+  }, [reportando, aoMudarReporte]);
 
   // Esc faz o mesmo caminho do voltar do Android. Com o formulário no topo,
   // volta para a ficha. O Esc da ficha fechada fica em FichaSobDemanda.

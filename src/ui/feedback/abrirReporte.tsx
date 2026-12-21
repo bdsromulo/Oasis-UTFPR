@@ -116,7 +116,7 @@ export function ReporteGeralSobDemanda(props: {
   }, [Formulario]);
 
   return (
-    <PainelFicha rotulo="Reportar ou sugerir" onFechar={onFechar}>
+    <PainelFicha rotulo="Reportar ou sugerir" largo fechaComCliqueFora={false} onFechar={onFechar}>
       {Formulario ? (
         <div ref={rolagemRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <Formulario

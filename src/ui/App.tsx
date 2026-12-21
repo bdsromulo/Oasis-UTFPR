@@ -1461,7 +1461,13 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       {/* Antes de qualquer outro aviso e em qualquer tela, inclusive as de
           material do projeto: o beta é o mesmo código do site, e quem chega por
           um link não teria como saber que está numa cópia de teste. */}
-      <AvisoBeta />
+      {__OASIS_BETA__ && (
+        <AvisoBeta
+          contextoDaTela={contextoDaTela}
+          gerarSavefile={dentroDaPlataforma ? montarSavefileAtual : null}
+          identidade={identidadeReporte}
+        />
+      )}
 
       {/* Banner do período escolhido. Fica fora do "Sobre", que é material do
           projeto e não do semestre.
