@@ -22,6 +22,9 @@ import {
   calcularMatchSocial,
   type ResultadoComparacaoSocial,
 } from "../../domain/social/comparador";
+import { compararGrades } from "../../domain/social/gradeComparada";
+import type { OasisSharePayload } from "../../domain/social/compartilhamento";
+import { GradeComparadaDoMatch } from "./GradeComparada";
 import { Badge, Botao, Card } from "../componentes";
 import { faixaDoSlot } from "../../domain/horarios";
 import { nomeLegivel } from "../textos";
@@ -93,6 +96,12 @@ export function TelaAmigosMatch({
   const [nomeApelido, setNomeApelido] = useState("");
   const [copiado, setCopiado] = useState(false);
   const [resultado, setResultado] = useState<ResultadoComparacaoSocial | null>(null);
+  const [payloadAmigo, setPayloadAmigo] = useState<OasisSharePayload | null>(null);
+  // Refeita a cada mudança da sua grade, para o Unificar aparecer na hora.
+  const gradeComparada = useMemo(
+    () => (payloadAmigo ? compararGrades(oferta, selecao, payloadAmigo) : null),
+    [payloadAmigo, oferta, selecao],
+  );
   const [erro, setErro] = useState<string | null>(null);
 
   const meuCodigo = useMemo(
@@ -121,6 +130,7 @@ export function TelaAmigosMatch({
 
     const res = calcularMatchSocial(perfil, selecao, payload, oferta, matriz);
     setResultado(res);
+    setPayloadAmigo(payload);
   }
 
   return (
@@ -217,6 +227,7 @@ export function TelaAmigosMatch({
               <Botao
                 onClick={() => {
                   setResultado(null);
+                  setPayloadAmigo(null);
                   setCodigoInput("");
                 }}
                 variante="neutro"
@@ -266,6 +277,8 @@ export function TelaAmigosMatch({
               </div>
             </div>
           </div>
+
+          {gradeComparada && <GradeComparadaDoMatch grade={gradeComparada} amigoNome={resultado.amigoNome} />}
 
           {/* SEÇÃO 1: Turmas exatas em comum */}
           <div>

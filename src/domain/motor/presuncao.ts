@@ -13,9 +13,14 @@
 // Situação divergiriam.
 import type { DisciplinaCursada, Matriz, PerfilAluno, ResumoConjunto } from "../tipos";
 import type { CargasDoCampus } from "../cargasDoCampus";
-import { chextCreditavel, contaNoBlocoOptativo, descricaoDoCurso } from "../cursos";
+import { chextCreditavel, contaNoBlocoOptativo, descricaoDoCurso, exigeExtensao } from "../cursos";
 import { disciplinaCanonicaDaOferta } from "./identidade";
 import { matriculasAtivas } from "./matriculas";
+import {
+  componentesDeRegistro,
+  registradoNoHistorico,
+  type MarcacoesRegistro,
+} from "./componentesRegistro";
 
 /** Matérias em curso que ainda podem ser presumidas: as já aprovadas não contam. */
 export function matriculadasPresumiveis(perfil: PerfilAluno | null): PerfilAluno["matriculadas"] {
@@ -213,4 +218,84 @@ export function perfilComPresuncao(
     extensao,
     obrigatoriasFaltantes,
   };
+}
+
+/**
+ * Perfil com o que o aluno declarou como concluído e ainda não registrado
+ * (TASK-64): estágio, atividades complementares, ENADE e horas de extensão.
+ *
+ * Mesmo desenho da presunção, e aplicado depois dela. O componente marcado
+ * entra em `aprovadas`, ganha uma cursada sintética com `declarada: true`, soma
+ * a carga dele nas obrigatórias e sai das pendentes. As horas de extensão somam
+ * ao registrado até o teto da exigência, e a parte declarada fica à vista em
+ * `extensao.chDeclarada`, para a tela mostrar as duas contas.
+ *
+ * Marcação de componente que o histórico já registra não muda nada: somaria a
+ * carga duas vezes. Devolve o próprio perfil quando não há o que aplicar.
+ */
+export function perfilComRegistros(
+  perfil: PerfilAluno | null,
+  marcacoes: MarcacoesRegistro,
+  matriz: Matriz,
+): PerfilAluno | null {
+  if (!perfil) return null;
+
+  const alvos = componentesDeRegistro(matriz).filter(
+    (c) => marcacoes.componentes.includes(c.codigo) && !registradoNoHistorico(c.codigo, perfil, matriz),
+  );
+  const horasDeclaradas = exigeExtensao(matriz) ? (marcacoes.extensao?.horas ?? 0) : 0;
+  if (alvos.length === 0 && horasDeclaradas <= 0) return perfil;
+
+  const aprovadas = new Set(perfil.aprovadas);
+  const cursadas = [...perfil.cursadas];
+  const resumoGeral = perfil.resumoGeral
+    ? { ...perfil.resumoGeral, obrigatorias: { ...perfil.resumoGeral.obrigatorias } }
+    : null;
+
+  for (const c of alvos) {
+    aprovadas.add(c.codigo);
+    cursadas.push({
+      codigo: c.codigo,
+      nome: c.nome,
+      situacao: "aprovado",
+      origem: "obrigatoria",
+      media: null,
+      frequencia: null,
+      cht: c.horas || null,
+      ano: null,
+      semestre: null,
+      declarada: true,
+    });
+    if (c.horas > 0 && resumoGeral) {
+      const o = resumoGeral.obrigatorias;
+      o.aprovada += c.horas;
+      o.faltante = Math.max(0, o.faltante - c.horas);
+      if (o.cursada !== undefined) o.cursada += c.horas;
+      if (o.aprovadaTotal !== undefined) o.aprovadaTotal += c.horas;
+    }
+  }
+
+  const marcados = new Set(alvos.map((c) => c.codigo));
+  const obrigatoriasFaltantes = perfil.obrigatoriasFaltantes.filter((f) => !marcados.has(f.codigo));
+
+  let extensao = perfil.extensao;
+  if (horasDeclaradas > 0) {
+    const base = perfil.extensao ?? {
+      chTotal: matriz.cargas.extensao,
+      chCursada: 0,
+      chFaltante: matriz.cargas.extensao,
+    };
+    const exigida = base.chTotal || matriz.cargas.extensao;
+    const somadas = Math.min(horasDeclaradas, Math.max(0, exigida - base.chCursada));
+    if (somadas > 0) {
+      extensao = {
+        ...base,
+        chCursada: base.chCursada + somadas,
+        chFaltante: Math.max(0, base.chFaltante - somadas),
+        chDeclarada: (base.chDeclarada ?? 0) + somadas,
+      };
+    }
+  }
+
+  return { ...perfil, aprovadas, cursadas, resumoGeral, obrigatoriasFaltantes, extensao };
 }

@@ -37,6 +37,7 @@ import {
 } from "../cursos";
 import { criarMapaIdentidade, type MapaIdentidade } from "./identidade";
 import { buscarOfertaParaPlanejamento, cumpre } from "./elegiveis";
+import { estagiosDaMatriz } from "./componentesRegistro";
 import { liberadoPorDesempenho } from "./prerequisitos";
 import { turmaViolaJanela } from "./grade-magica";
 import { haveriaConflito, itensDaSelecao, type ItemGrade } from "./grade";
@@ -186,12 +187,51 @@ export interface DisciplinaPlanejada {
   turma: string | null;
   /** código sob o qual a turma aparece na oferta (pode ser um equivalente) */
   codigoOferta: string | null;
+  /**
+   * O estágio fica num semestre porque a vaga leva tempo, mas é pendência e não
+   * carga (TASK-22). Não soma horas ao semestre nem às obrigatórias, e a tela o
+   * mostra como aviso, sem número de horas.
+   */
+  pendencia?: "estagio";
+}
+
+/**
+ * O que se cumpre fora da grade de aulas e não entra na conta de horas nem na
+ * data de formatura (TASK-22). O motor só avisa. Estágio e extensão.
+ */
+export interface PendenciaForaDaGrade {
+  tipo: "estagio" | "extensao";
+  /** código da matriz, no estágio */
+  codigo: string | null;
+  rotulo: string;
+  /** carga do estágio na matriz, ou a extensão que o curso exige */
+  exigido: number;
+  /**
+   * Extensão já cumprida, registrada ou declarada. No estágio é a carga dele
+   * quando cumprido e 0 quando não.
+   */
+  cumprido: number;
+  /**
+   * Na extensão, o que falta depois do CHEXT das disciplinas planejadas. No
+   * estágio, a carga dele enquanto não está cumprido.
+   */
+  faltante: number;
+  /**
+   * "na-projecao" quer dizer que o plano cobre a pendência: o estágio tem
+   * semestre reservado, ou o CHEXT das disciplinas planejadas fecha a extensão.
+   */
+  situacao: "cumprida" | "na-projecao" | "a-cumprir";
+  /** semestre em que a projeção reserva o estágio */
+  semestre: string | null;
 }
 
 export interface SemestreProjetado {
   semestre: string;
   disciplinas: DisciplinaPlanejada[];
-  /** carga total do semestre, incluindo o que não ocupa vaga de aula */
+  /**
+   * Carga total do semestre, incluindo o que não ocupa vaga de aula, como TCC e
+   * atividades complementares. O estágio fica de fora: é pendência (TASK-22).
+   */
   horas: number;
   /**
    * Carga que disputa vaga de aula — é esta que responde ao teto de matrícula
@@ -346,7 +386,15 @@ export interface ResultadoSimulacao {
    * horizonte, embora os dois deixem `semestreFormatura` em null.
    */
   cursoIntegralizado: boolean;
+  /**
+   * Todas as disciplinas já cumpridas, sem semestre a projetar, e ainda sobra
+   * pendência fora da grade, como horas de extensão. `cursoIntegralizado` fica
+   * falso nesse caso, porque o curso não fechou.
+   */
+  disciplinasIntegralizadas: boolean;
   requisitos: Requisito[];
+  /** estágios e extensão, que o motor avisa sem contar como hora (TASK-22) */
+  pendencias: PendenciaForaDaGrade[];
   horasRestantes: number;
   avisos: string[];
   /** trilhas que a projeção fecha integralmente (90h cada) */
@@ -378,11 +426,12 @@ function ocupaVaga(d: DisciplinaMatriz): boolean {
  *
  * Tudo que o aluno vai cursar conta — inclusive estágio, TCC e atividades
  * complementares, que não ocupam vaga de aula mas são disciplinas da matriz e
- * aparecem na lista do semestre. A atividade extensionista é a única exceção:
- * ela não é disciplina, é carga a cumprir em projeto que o aluno ainda escolhe.
+ * aparecem na lista do semestre. Ficam de fora a atividade extensionista, que
+ * não é disciplina, e o estágio, que desde a TASK-22 aparece no semestre como
+ * pendência e não como matéria.
  */
 export function ehMateria(d: DisciplinaPlanejada): boolean {
-  return d.codigo !== "EXTENSAO";
+  return d.codigo !== "EXTENSAO" && !d.pendencia;
 }
 
 /** "Período:4" -> 4 */
@@ -674,21 +723,29 @@ export function simularFormatura(
 
   const cumprido = cumpridoPorCategoria(perfil, matriz);
 
-  // Medido AQUI, contra o histórico, e não depois do laço: a projeção vai
-  // marcando as obrigatórias como cumpridas conforme planeja, e o estágio é uma
-  // delas. Consultado no fim, ele apareceria sempre resolvido.
-  const estagiosPendentes = cursoDesc.estagios.filter(
-    (e) => !cumpre(e.codigo, perfilOriginal, mapa),
-  );
+  // Estágios lidos da matriz, na ordem em que o aluno os cumpre (TASK-22). São
+  // obrigatórias da matriz, mas pendência e não carga: ficam num semestre e
+  // saem da conta de horas.
+  const estagios = estagiosDaMatriz(matriz);
+  const ordemDoEstagio = new Map(estagios.map((e, i) => [e.codigo, i]));
+  const horasDeEstagio = estagios.reduce((a, e) => a + e.horas, 0);
+  const ehEstagio = (codigo: string) => ordemDoEstagio.has(codigo);
 
   // Obrigatórias: o cumprido sai do próprio roster (soma exatamente a carga da
   // matriz), e não do Quadro Resumo. Assim o "já concluído" e o "a planejar"
-  // falam da mesma lista de disciplinas e nunca somam mais que o exigido.
+  // falam da mesma lista de disciplinas e nunca somam mais que o exigido. O
+  // estágio sai dos dois lados: virou pendência à parte.
   const obrigatoriasPendentes = matriz.disciplinas.filter(
-    (d) => d.conjunto === null && !d.codigo.startsWith("ENADE") && !cumpre(d.codigo, perfil, mapa),
+    (d) =>
+      d.conjunto === null &&
+      !d.codigo.startsWith("ENADE") &&
+      !ehEstagio(d.codigo) &&
+      !cumpre(d.codigo, perfil, mapa),
   );
   cumprido.obrigatorias =
-    matriz.cargas.obrigatorias - obrigatoriasPendentes.reduce((a, d) => a + d.horas.total, 0);
+    matriz.cargas.obrigatorias -
+    horasDeEstagio -
+    obrigatoriasPendentes.reduce((a, d) => a + d.horas.total, 0);
 
   const conjuntoSegundoEstrato = cursoDesc.categorias.find(
     (c) => c.id === "segundoEstrato",
@@ -700,7 +757,7 @@ export function simularFormatura(
     (c) => c.id === "expressaoGrafica",
   )?.conjunto;
   const exigido: Record<IdCategoria, number> = {
-    obrigatorias: matriz.cargas.obrigatorias,
+    obrigatorias: matriz.cargas.obrigatorias - horasDeEstagio,
     segundoEstrato:
       conjuntoSegundoEstrato === undefined
         ? 0
@@ -723,7 +780,8 @@ export function simularFormatura(
         ? 0
         : matriz.conjuntos[String(cursoDesc.agregadorTrilhas)]?.ch ?? 0,
     eletivas: matriz.cargas.eletiva,
-    // 844 declara 0 e some da lista; BSI pede 330h e a 962, 420h
+    // 844 declara 0. A extensão não é mais requisito por hora (TASK-22): o
+    // valor serve para medir a pendência no fim.
     extensao: matriz.cargas.extensao ?? 0,
   };
 
@@ -1117,9 +1175,6 @@ export function simularFormatura(
   const semestres: SemestreProjetado[] = [];
   let semestreAtual = semestreInicial;
   let eletivasPendentes = falta("eletivas");
-  // horas de extensão que a projeção não conseguiu casar com disciplina da
-  // matriz e virou atividade a escolher: é o que o aluno precisa correr atrás
-  let horasExtensaoGenerica = 0;
   let semestresSemProgresso = 0;
 
   for (let passo = 0; passo < horizonte; passo++) {
@@ -1128,7 +1183,6 @@ export function simularFormatura(
       falta("segundoEstrato") === 0 &&
       falta("humanidades") === 0 &&
       falta("expressaoGrafica") === 0 &&
-      falta("extensao") === 0 &&
       !faltaAlgumGrupoOpcao() &&
       !faltaTerceiroEstrato() &&
       eletivasPendentes === 0 &&
@@ -1252,6 +1306,8 @@ export function simularFormatura(
     // matérias entram; este teto limita quanto elas pesam — 6 matérias de 90h
     // são 540h, e a UTFPR não deixa matricular isso.
     let chAula = 0;
+    // Um estágio por semestre (TASK-22): o Estágio 1 e o 2 nunca dividem semestre.
+    let estagioNoSemestre = false;
 
     // ---- semestre importado do Planejamento de Matrícula -----------------
     // Aqui não há o que escolher: as matérias e as turmas são as que o aluno já
@@ -1266,6 +1322,7 @@ export function simularFormatura(
         // fora da matriz (ou na pool de eletivas): conta como eletiva livre
         const cat: IdCategoria = dMatriz ? (categoriaDe(dMatriz, matriz) ?? "eletivas") : "eletivas";
         const horas = dMatriz?.horas.total ?? item.horas;
+        const estagioFixado = dMatriz ? ehEstagio(dMatriz.codigo) : false;
 
         escolhidas.push({
           codigo: dMatriz?.codigo ?? item.codigoOferta,
@@ -1277,9 +1334,11 @@ export function simularFormatura(
           conjunto: dMatriz?.conjunto ?? null,
           turma: item.turma,
           codigoOferta: item.codigoOferta,
+          ...(estagioFixado ? { pendencia: "estagio" as const } : {}),
         });
 
-        planejado[cat] += horas;
+        if (estagioFixado) estagioNoSemestre = true;
+        planejado[cat] += estagioFixado ? 0 : horas;
         planejado.extensao += chextCreditavel(matriz, dMatriz);
         if (cat === "eletivas") eletivasPendentes = Math.max(0, eletivasPendentes - horas);
         if (cat === "trilhas" && dMatriz?.conjunto != null && ehTrilha(cursoDesc, dMatriz.conjunto)) {
@@ -1304,6 +1363,15 @@ export function simularFormatura(
     for (const d of elegiveis) {
       const cat = categoriaDe(d, matriz)!;
       const consome = ocupaVaga(d);
+      const estagio = ehEstagio(d.codigo);
+      if (estagio) {
+        if (estagioNoSemestre) continue;
+        // Na ordem da matriz: o seguinte só depois que o anterior estiver
+        // cumprido ou num semestre anterior desta projeção. A 806 não declara
+        // pré-requisito entre eles, e sem isto o Estágio 2 viria antes do 1.
+        const ordem = ordemDoEstagio.get(d.codigo)!;
+        if (estagios.slice(0, ordem).some((e) => !cumpre(e.codigo, perfil, mapa))) continue;
+      }
       if (consome && vagas <= 0) continue;
       // Estoura o teto de matrícula: fica para o próximo semestre, como quem não
       // acha vaga. A checagem precede a reserva de turma e o estado das trilhas
@@ -1320,8 +1388,11 @@ export function simularFormatura(
       // não está sendo ofertada (mesmo que seja uma optativa ou humanidade) gera
       // frustração na importação. Então, exigimos que a disciplina exista na oferta
       // do período (mesmo que não tenha horário, como TCC).
+      //
+      // O estágio fica de fora: ele nunca aparece nas Turmas Abertas, e a regra o
+      // empurrava sempre para o segundo semestre, atrasando a formatura à toa.
       let ofertaDaDisciplina: DisciplinaOfertada | null = null;
-      if (passo === 0 && !fixadoAqui && referencia.oferta) {
+      if (passo === 0 && !fixadoAqui && referencia.oferta && !estagio) {
         ofertaDaDisciplina = buscarOfertaParaPlanejamento(d, referencia.ofertadas, mapa);
         if (!ofertaDaDisciplina) continue;
       }
@@ -1402,7 +1473,8 @@ export function simularFormatura(
 
       // Toda optativa do bloco conta para a carga agregada. Nas trilhas, as horas
       // acima de 90h continuam contando; nas isoladas, contam apenas no total.
-      const contribui = d.horas.total;
+      // O estágio não contribui com hora nenhuma: é pendência (TASK-22).
+      const contribui = estagio ? 0 : d.horas.total;
       if (cat === "trilhas") {
         if (!faltaTerceiroEstrato() && !pedida) continue;
 
@@ -1464,7 +1536,9 @@ export function simularFormatura(
         exclusaoIgnorada: violacaoDe(d) ?? violacaoDeDocente,
         turma: turmaEscolhida?.codigo ?? null,
         codigoOferta: ofertaDaDisciplina?.codigo ?? null,
+        ...(estagio ? { pendencia: "estagio" as const } : {}),
       });
+      if (estagio) estagioNoSemestre = true;
       planejado[cat] += contribui;
       // A extensão não é uma categoria à parte na matriz: ela vem embutida como
       // CHEXT de disciplinas que já contam noutro bloco. Creditamos aqui para não
@@ -1510,34 +1584,6 @@ export function simularFormatura(
       eletivasPendentes -= horas;
       vagas--;
       chAula += horas;
-    }
-
-    // Sobrando extensão depois de contar o CHEXT das disciplinas planejadas, o
-    // saldo é carga que o aluno cumpre em projeto que ele mesmo escolhe.
-    //
-    // Ela entra na CONTA do semestre e não na LISTA dele. Listar "Extensão a
-    // definir (90h)" em cada semestre dava a entender que a projeção já tinha
-    // resolvido o assunto, quando é o oposto: não existe disciplina da matriz
-    // para apontar, e é justamente o item que depende de o aluno correr atrás.
-    // O aviso no topo da tela diz isso uma vez, com o total.
-    //
-    // A carga segue acumulando 90h por semestre projetado, para o ritmo ficar
-    // plausível, e continua sem disputar vaga de turma: acontece junto das aulas.
-    let progrediuExtensao = false;
-    if (falta("extensao") > 0) {
-      const horas = Math.min(falta("extensao"), 90);
-      horasExtensaoGenerica += horas;
-      planejado.extensao += horas;
-      progrediuExtensao = true;
-    }
-
-    // Extensão avançando sozinha não é semestre: sem disciplina nenhuma, o card
-    // apareceria vazio na tela. O laço segue para o próximo semestre e a carga
-    // continua acumulando fora da grade.
-    if (escolhidas.length === 0 && progrediuExtensao) {
-      semestresSemProgresso = 0;
-      semestreAtual = proximoSemestre(semestreAtual);
-      continue;
     }
 
     if (escolhidas.length === 0) {
@@ -1610,7 +1656,8 @@ export function simularFormatura(
     semestres.push({
       semestre: semestreAtual,
       disciplinas: escolhidas,
-      horas: escolhidas.reduce((a, d) => a + d.horas, 0),
+      // o estágio fica na lista mas não soma: é pendência, não carga (TASK-22)
+      horas: escolhidas.filter((d) => !d.pendencia).reduce((a, d) => a + d.horas, 0),
       // sai da lista final, e não do contador do laço: o semestre importado do
       // Planejamento não passa por ele e ficaria com 0h de sala na tela
       chAula: escolhidas.filter((d) => d.ocupaVaga).reduce((a, d) => a + d.horas, 0),
@@ -1701,7 +1748,6 @@ export function simularFormatura(
     falta("segundoEstrato") === 0 &&
     falta("humanidades") === 0 &&
     falta("expressaoGrafica") === 0 &&
-    falta("extensao") === 0 &&
     !faltaTerceiroEstrato() &&
     eletivasPendentes === 0;
 
@@ -1711,26 +1757,65 @@ export function simularFormatura(
     );
   }
 
-  // O plano cobre as horas, mas não diz em quê: essas horas não saíram de uma
-  // disciplina da matriz, e sim de atividade que o aluno ainda vai escolher.
-  // Sem este aviso, a tela daria a entender que basta cursar o que está listado.
-  //
-  // O estágio entra no mesmo aviso, e só quando ainda não consta como concluído
-  // no histórico: é a outra exigência que não se resolve escolhendo turma, e
-  // quem já cumpriu não precisa ler cobrança sobre ela.
-  if (horasExtensaoGenerica > 0) {
-    const partes = [
-      `Você ainda deve buscar matérias ou projetos extensionistas para concluir o curso nesses próximos períodos: faltam ${horasExtensaoGenerica}h de extensão que não estão vinculadas a uma disciplina da sua matriz.`,
-    ];
-    if (estagiosPendentes.length > 0) {
-      const total = estagiosPendentes.reduce((a, e) => a + e.ch, 0);
-      partes.push(
-        estagiosPendentes.length > 1
-          ? `O mesmo vale para o estágio: faltam ${estagiosPendentes.length} etapas, ${total}h no total, e a vaga é você que procura.`
-          : `O mesmo vale para o estágio supervisionado, ${total}h, cuja vaga é você que procura.`,
+  // ---- pendências fora da grade (TASK-22) --------------------------------
+  // Estágio e extensão não entram na conta de horas nem seguram a data de
+  // formatura. O motor diz o que falta e onde o plano os acomoda.
+  const pendencias: PendenciaForaDaGrade[] = [];
+  const semestreDoEstagio = (codigo: string) =>
+    semestres.find((s) => s.disciplinas.some((d) => d.codigo === codigo))?.semestre ?? null;
+  for (const e of estagios) {
+    // Medido contra o perfil de entrada: a projeção marca como cumprido o que
+    // planeja, e consultado o perfil do laço o estágio pareceria resolvido.
+    const feito = cumpre(e.codigo, perfilOriginal, mapa);
+    const semestre = feito ? null : semestreDoEstagio(e.codigo);
+    pendencias.push({
+      tipo: "estagio",
+      codigo: e.codigo,
+      rotulo: e.rotulo,
+      exigido: e.horas,
+      cumprido: feito ? e.horas : 0,
+      faltante: feito ? 0 : e.horas,
+      situacao: feito ? "cumprida" : semestre ? "na-projecao" : "a-cumprir",
+      semestre,
+    });
+  }
+  if (exigido.extensao > 0) {
+    const cumpridaExt = Math.min(exigido.extensao, cumprido.extensao);
+    const faltanteExt = Math.max(0, exigido.extensao - cumpridaExt - planejado.extensao);
+    pendencias.push({
+      tipo: "extensao",
+      codigo: null,
+      rotulo: "Extensão Universitária",
+      exigido: exigido.extensao,
+      cumprido: cumpridaExt,
+      faltante: faltanteExt,
+      situacao:
+        cumpridaExt >= exigido.extensao ? "cumprida" : faltanteExt === 0 ? "na-projecao" : "a-cumprir",
+      semestre: null,
+    });
+    if (faltanteExt > 0) {
+      avisos.push(
+        `Faltam ${faltanteExt}h de extensão além do que as disciplinas da projeção já creditam. ` +
+          `Elas não entram na conta dos semestres nem mudam a data estimada, mas o curso só ` +
+          `fecha com elas. Procure projetos ou matérias extensionistas.`,
       );
     }
-    avisos.push(partes.join(" "));
+  }
+  const estagiosNoPlano = pendencias.filter(
+    (p) => p.tipo === "estagio" && p.situacao === "na-projecao",
+  );
+  if (estagiosNoPlano.length > 1) {
+    avisos.push(
+      `A projeção reserva um estágio por semestre (${estagiosNoPlano
+        .map((p) => `${p.rotulo} em ${formatarSemestre(p.semestre!)}`)
+        .join(", ")}). O estágio não soma horas ao semestre, e a vaga é você que procura.`,
+    );
+  } else if (estagiosNoPlano.length === 1) {
+    const p = estagiosNoPlano[0];
+    avisos.push(
+      `${p.rotulo} fica em ${formatarSemestre(p.semestre!)} nesta projeção. Ele não soma ` +
+        `horas ao semestre, e a vaga é você que procura.`,
+    );
   }
 
   const requisitos: Requisito[] = (
@@ -1742,7 +1827,6 @@ export function simularFormatura(
       ["opcoes", cursoDesc.rotuloOpcoes ?? "Opções do Curso"],
       ["trilhas", cursoDesc.matriz === 981 ? "Trilhas (3º estrato)" : cursoDesc.rotuloBlocoTrilhas],
       ["eletivas", "Eletivas"],
-      ["extensao", "Extensão Universitária"],
     ] as [IdCategoria, string][]
   )
     .map(([id, nome]) => ({
@@ -1767,11 +1851,15 @@ export function simularFormatura(
       horas,
     }));
 
+  const disciplinasIntegralizadas = fechou && semestres.length === 0;
   return {
     semestres,
     semestreFormatura: fechou ? semestres[semestres.length - 1]?.semestre ?? null : null,
-    cursoIntegralizado: fechou && semestres.length === 0,
+    cursoIntegralizado:
+      disciplinasIntegralizadas && pendencias.every((p) => p.situacao === "cumprida"),
+    disciplinasIntegralizadas,
     requisitos,
+    pendencias,
     horasRestantes: requisitos.reduce((a, r) => a + r.faltante, 0),
     avisos,
     trilhasFechadas,

@@ -7,8 +7,15 @@ import type { OfertaSemestre, PerfilAluno } from "../domain/tipos";
 import { parseHistorico } from "../domain/historico/parser";
 import { motivoDaRecusa, recusaPorMatrizDesconhecida } from "../domain/historico/recusa";
 import { carregarCargasDoCampus, codigosForaDaMatriz, type CargasDoCampus } from "../domain/cargasDoCampus";
-import { matriculadasPresumiveis, perfilComPresuncao } from "../domain/motor/presuncao";
+import { matriculadasPresumiveis, perfilComPresuncao, perfilComRegistros } from "../domain/motor/presuncao";
+import {
+  MARCACOES_VAZIAS,
+  normalizarMarcacoes,
+  reconciliarMarcacoes,
+  type MarcacoesRegistro,
+} from "../domain/motor/componentesRegistro";
 import { PainelAprovacaoPresumida } from "./telas/PainelAprovacaoPresumida";
+import { PainelRegistrosPendentes } from "./telas/PainelRegistrosPendentes";
 import { ID_MENU_AVALIACAO, MenuAvaliacaoSemestre } from "./feedback/MenuAvaliacaoSemestre";
 import { VERSAO_NOVIDADES } from "./novidades";
 import {
@@ -115,7 +122,7 @@ import { AvisoBeta } from "./telas/AvisoBeta";
 import { TelaTurmasDoCurso } from "./telas/TurmasDoCurso";
 import { preverOferta, type OfertaPrevista } from "../domain/motor/previsaoOferta";
 import { ProvedorToasts, useToasts } from "./toasts/contexto";
-import { avisarRemocao } from "./toasts/avisos";
+import { avisarRegistroLancado, avisarRemocao } from "./toasts/avisos";
 import { PilhaToasts } from "./toasts/PilhaToasts";
 import {
   criarSavefile,
@@ -152,6 +159,10 @@ const CHAVE_GRADE_SIMULADOR = "oasis.grade_simulador.v1";
 // indistinguível do real no próximo carregamento, e a suposição deixaria de ser
 // reversível.
 const CHAVE_PRESUMIDAS = "oasis.materias_presumidas.v1";
+// Estágio, atividades complementares, ENADE e horas de extensão que o aluno
+// declarou como concluídos e ainda não registrados (TASK-64). Mesmo cuidado da
+// presunção: só as marcações, nunca o perfil derivado.
+const CHAVE_MARCACOES_REGISTRO = "oasis.marcacoes_registro.v1";
 // Marca que a virada para o semestre de planejamento já foi aplicada às
 // preferências guardadas. Sem ela, quem já usava o site continuaria abrindo no
 // semestre que era o padrão quando entrou — 2026.2, cuja matrícula já passou.
@@ -519,9 +530,36 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     };
   }, [perfil, matriz]);
 
+  // Declaração do aluno sobre o que aguarda registro (TASK-64). Desligada por
+  // padrão, e aplicada depois da presunção.
+  const [marcacoesRegistro, setMarcacoesRegistro] = useState<MarcacoesRegistro>(() => {
+    try {
+      return normalizarMarcacoes(JSON.parse(localStorage.getItem(CHAVE_MARCACOES_REGISTRO) ?? "null"));
+    } catch {
+      return MARCACOES_VAZIAS;
+    }
+  });
+  useEffect(() => {
+    localStorage.setItem(CHAVE_MARCACOES_REGISTRO, JSON.stringify(marcacoesRegistro));
+  }, [marcacoesRegistro]);
+  // Fim natural da marcação: o histórico novo já traz o registro. Ela sai sem
+  // ação do aluno, e o aviso aparece uma vez. Roda contra o perfil real, e por
+  // isso cobre o PDF novo, o savefile e a troca de curso pelo mesmo caminho.
+  useEffect(() => {
+    const r = reconciliarMarcacoes(marcacoesRegistro, perfil, matriz);
+    if (!r.mudou) return;
+    setMarcacoesRegistro(r.marcacoes);
+    avisarRegistroLancado(toasts, r.avisos);
+  }, [marcacoesRegistro, perfil, matriz, toasts]);
+
   const perfilEfetivo = useMemo(
-    () => perfilComPresuncao(perfil, presumidasEfetivas, matriz, cargasDoCampus),
-    [perfil, presumidasEfetivas, matriz, cargasDoCampus],
+    () =>
+      perfilComRegistros(
+        perfilComPresuncao(perfil, presumidasEfetivas, matriz, cargasDoCampus),
+        marcacoesRegistro,
+        matriz,
+      ),
+    [perfil, presumidasEfetivas, matriz, cargasDoCampus, marcacoesRegistro],
   );
 
   const [preview, setPreview] = useState<PreviewTurma | null>(null);
@@ -930,6 +968,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       exclusoesSimulador,
       modelagemSimulador,
       materiasPresumidas: presumidasEfetivas,
+      marcacoesRegistro,
     });
   }
 
@@ -965,6 +1004,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     }));
     setPerfil(perfilImportado);
     setPresumidas(dados.materiasPresumidas ?? semearPresumidas(perfilImportado));
+    setMarcacoesRegistro(normalizarMarcacoes(dados.marcacoesRegistro));
     if (perfilImportado) salvarPerfil(perfilImportado, preferencias.privado);
     else {
       localStorage.removeItem(CHAVE_PERFIL);
@@ -1090,6 +1130,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     sessionStorage.removeItem(CHAVE_PERFIL);
     setPerfil(null);
     setPresumidas([]);
+    setMarcacoesRegistro(MARCACOES_VAZIAS);
     setCheckinConcluido(false);
     setTodasCestasPorSemestre({ [semestreAtivo]: { A: [] } });
     setTodasExclusoesPorSemestre({ [semestreAtivo]: { A: { disciplinas: [], professores: [] } } });
@@ -1114,6 +1155,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     localStorage.removeItem(CHAVE_CHECKIN);
     setPerfil(null);
     setPresumidas([]);
+    setMarcacoesRegistro(MARCACOES_VAZIAS);
     setCheckinConcluido(false);
     setTodasCestasPorSemestre({ [semestreAtivo]: { A: [] } });
     setTodasExclusoesPorSemestre({ [semestreAtivo]: { A: { disciplinas: [], professores: [] } } });
@@ -1714,6 +1756,15 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                   />
                 )}
 
+                {abaSituacao === "painel" && perfil && (
+                  <PainelRegistrosPendentes
+                    perfil={perfil}
+                    matriz={matriz}
+                    marcacoes={marcacoesRegistro}
+                    onMudar={setMarcacoesRegistro}
+                  />
+                )}
+
                 {abaSituacao === "painel" && (
                   <TelaSituacao
                     perfil={perfilEfetivo}
@@ -1937,6 +1988,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                 perfilReal={perfil}
                 presumidas={presumidasEfetivas}
                 onMudarPresumidas={setPresumidas}
+                marcacoesRegistro={marcacoesRegistro}
+                onMudarMarcacoesRegistro={setMarcacoesRegistro}
                 cargasDoCampus={cargasDoCampus}
                 matriz={matriz}
                 ofertas={semestresDisponiveis.map((sem) => todasOfertas[sem]).filter(Boolean)}

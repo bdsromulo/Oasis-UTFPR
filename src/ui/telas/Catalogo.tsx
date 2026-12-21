@@ -3,6 +3,7 @@ import type { DisciplinaMatriz, Matriz, OfertaSemestre, PerfilAluno } from "../.
 import { POOL_ELETIVAS } from "../../domain/eletivas";
 import { montarPainel } from "../../domain/motor/situacao";
 import { Badge, Barra, Card, MenuOrdenacao } from "../componentes";
+import { SeloAguardandoRegistro } from "./PainelRegistrosPendentes";
 import { IconCheck, IconSearch } from "../icons";
 import { renderizarTextoComCodigos } from "./Situacao";
 import { matriculasAtivas } from "../../domain/motor/matriculas";
@@ -192,7 +193,10 @@ export function TelaCatalogo(props: {
 
   // Mapeamento das disciplinas com status no histórico do aluno
   const itensDisciplinas = useMemo(() => {
-    const mapaCursadas = new Map<string, { situacao: string; media: number | null; freq: number | null; cht: number; origem: string }>();
+    const mapaCursadas = new Map<
+      string,
+      { situacao: string; media: number | null; freq: number | null; cht: number; origem: string; declarada?: boolean }
+    >();
     if (perfil) {
       for (const c of perfil.cursadas) {
         mapaCursadas.set(c.codigo, {
@@ -201,6 +205,7 @@ export function TelaCatalogo(props: {
           freq: c.frequencia,
           cht: c.cht || 0,
           origem: c.origem,
+          declarada: c.declarada,
         });
       }
     }
@@ -229,6 +234,7 @@ export function TelaCatalogo(props: {
               freq: c.frequencia,
               cht: c.cht || 0,
               origem: c.origem,
+              declarada: c.declarada,
             };
             break;
           }
@@ -305,6 +311,7 @@ export function TelaCatalogo(props: {
             freq: c.frequencia,
             cht: c.cht || 0,
             origem: c.origem,
+            declarada: c.declarada,
           },
           temOferta: false,
           foraDaGrade: false,
@@ -793,7 +800,11 @@ export function TelaCatalogo(props: {
                         {d.periodo ? `${d.periodo}º Período` : "Optativa"}
                       </span>
                     </div>
-                    {concluida ? (
+                    {concluida && cursada?.declarada ? (
+                      // declarada pelo aluno e ainda não registrada (TASK-64):
+                      // nunca se mistura ao "Aprovado" do Portal
+                      <SeloAguardandoRegistro />
+                    ) : concluida ? (
                       <Badge tom="ok" icon={<IconCheck className="h-3 w-3" />}>
                         {cursada?.situacao === "aprovado" ? "Aprovado" : "Concluída"}
                       </Badge>

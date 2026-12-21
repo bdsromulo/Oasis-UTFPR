@@ -110,3 +110,19 @@ export function avisarProjecao(
     });
   }
 }
+
+/**
+ * O Portal registrou algo que o aluno tinha declarado (TASK-64). A marcação já
+ * saiu sozinha, e o aviso aparece uma vez para ele saber por quê.
+ */
+export function avisarRegistroLancado(toasts: ApiToasts, avisos: string[]): void {
+  for (const aviso of avisos) {
+    toasts.publicar({
+      chave: `registro:${aviso}`,
+      tom: "ok",
+      titulo: aviso,
+      descricao: "A marcação que você tinha feito saiu sozinha.",
+      duracaoMs: 8_000,
+    });
+  }
+}

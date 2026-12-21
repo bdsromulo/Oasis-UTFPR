@@ -249,16 +249,23 @@ describe("painel e motores com a 968", () => {
     });
     const por = (id: string) => sim.requisitos.find((r) => r.id === id);
     // nas obrigatórias o cumprido sai do roster da matriz, não do Quadro Resumo:
-    // este perfil sintético não declara nenhuma aprovada, então é 0 de 1710h
-    expect(por("obrigatorias")).toMatchObject({ exigido: 1710, cumprido: 0 });
+    // este perfil sintético não declara nenhuma aprovada, então é 0. O estágio
+    // de 360h saiu das horas e virou pendência (TASK-22).
+    expect(por("obrigatorias")).toMatchObject({ exigido: 1710 - 360, cumprido: 0 });
     expect(por("humanidades")).toMatchObject({ exigido: 210, cumprido: 60 });
     expect(por("opcoes")).toMatchObject({ exigido: 1875 });
     expect(por("trilhas")).toMatchObject({ exigido: 300, cumprido: 0 });
-    expect(por("extensao")).toMatchObject({ exigido: 465 });
+    expect(por("extensao")).toBeUndefined();
+    const pendencias = Object.fromEntries(sim.pendencias.map((p) => [p.tipo, p]));
+    expect(pendencias.extensao).toMatchObject({ exigido: 465 });
+    expect(pendencias.estagio).toMatchObject({ codigo: "ELS02", exigido: 360 });
     // a 968 não pede eletivas: o requisito some da lista
     expect(por("eletivas")).toBeUndefined();
-    // o total exigido é exatamente a carga do PPC
-    expect(sim.requisitos.reduce((a, r) => a + r.exigido, 0)).toBe(matriz.cargas.ch_total_ppc);
+    // horas por categoria mais as pendências fora da grade dão exatamente o PPC
+    expect(
+      sim.requisitos.reduce((a, r) => a + r.exigido, 0) +
+        sim.pendencias.reduce((a, p) => a + p.exigido, 0),
+    ).toBe(matriz.cargas.ch_total_ppc);
     expect(sim.trilhasExigidas).toBe(1);
   });
 

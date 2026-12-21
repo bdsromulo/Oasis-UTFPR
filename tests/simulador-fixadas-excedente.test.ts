@@ -173,6 +173,6 @@ describe("o que falta continua avisado", () => {
       ofertas,
       { ritmo: 6, semestreInicial: "2027-1" },
     );
-    expect(r.avisos.some((a) => /faltam \d+h de extensão/.test(a))).toBe(true);
+    expect(r.avisos.some((a) => /Faltam \d+h de extensão/.test(a))).toBe(true);
   });
 });

@@ -181,11 +181,14 @@ describe("descrição e motores da matriz 976", () => {
       horizonte: 20,
     });
     const por = (id: string) => sim.requisitos.find((r) => r.id === id);
-    expect(por("obrigatorias")).toMatchObject({ exigido: 2160 });
+    // o estágio de 360h saiu das horas e virou pendência (TASK-22)
+    expect(por("obrigatorias")).toMatchObject({ exigido: 2160 - 360 });
     expect(por("opcoes")).toMatchObject({ exigido: 420 });
     expect(por("trilhas")).toBeUndefined();
     expect(por("eletivas")).toBeUndefined();
-    expect(por("extensao")).toMatchObject({ exigido: 300, cumprido: 100 });
+    expect(por("extensao")).toBeUndefined();
+    expect(sim.pendencias.find((p) => p.tipo === "extensao")).toMatchObject({ exigido: 300, cumprido: 100 });
+    expect(sim.pendencias.find((p) => p.tipo === "estagio")).toMatchObject({ codigo: "DIN70A", exigido: 360 });
     // as 240h que faltam em 1129 entram no plano, mesmo com sobra nas gerais
     const deProjeto = sim.semestres
       .flatMap((s) => s.disciplinas)

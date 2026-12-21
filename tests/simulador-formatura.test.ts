@@ -1,6 +1,7 @@
 import "./comOfertas";
 import { describe, expect, it } from "vitest";
 import matrizJson from "../data/matriz-981.json";
+import matriz806Json from "../data/matriz-806.json";
 import turmas20252 from "../data/turmas/2025-2.json";
 import turmas20261 from "../data/turmas/2026-1.json";
 import turmas20262 from "../data/turmas/2026-2.json";
@@ -301,13 +302,15 @@ describe("simulação de formatura", () => {
       ofertas,
       { ritmo: 1, semestreInicial: "2026-2" },
     );
-    // com ritmo 1, estágio e atividades ainda assim cabem no mesmo semestre
-    const primeiro = r.semestres[0];
-    // o ritmo limita a disputa por vaga de aula, não a lista do semestre
-    expect(primeiro.vagasOcupadas).toBeLessThanOrEqual(1);
-    expect(primeiro.disciplinas.length).toBeGreaterThan(1);
-    // e o que a tela mostra segue a lista, podendo passar do ritmo
-    expect(primeiro.materias).toBeGreaterThan(primeiro.vagasOcupadas);
+    // Com ritmo 1, o que não disputa vaga de aula cabe além dele. Os estágios
+    // ficam um por semestre (TASK-22), e as atividades complementares dividem
+    // semestre com o Estágio 2.
+    const comAtividades = r.semestres.find((s) => s.disciplinas.some((d) => d.codigo === "ICSX50"))!;
+    expect(comAtividades.vagasOcupadas).toBeLessThanOrEqual(1);
+    expect(comAtividades.disciplinas.map((d) => d.codigo)).toEqual(["ICSX50", "ICSX52"]);
+    // o estágio está no semestre como pendência e não como matéria, então a
+    // contagem da tela segue só as matérias
+    expect(comAtividades.materias).toBe(1);
   });
 
   it("nunca contabiliza mais horas do que a categoria exige", () => {
@@ -329,7 +332,8 @@ describe("simulação de formatura", () => {
     );
     const obr = r.requisitos.find((q) => q.id === "obrigatorias")!;
     expect(obr.cumprido).toBe(0);
-    expect(obr.cumprido + obr.planejado).toBe(2005);
+    // 2005h da matriz menos os dois estágios de 200h, que viraram pendência
+    expect(obr.cumprido + obr.planejado).toBe(2005 - 400);
   });
 
   it("soma do roster obrigatório bate com a carga declarada na matriz", () => {
@@ -394,7 +398,7 @@ describe("simulação de formatura", () => {
   it("sem histórico, projeta o curso inteiro a partir do zero", () => {
     const r = simularFormatura(null, matriz, ofertas, { ritmo: 6, semestreInicial: "2026-2" });
     expect(r.semestres.length).toBeGreaterThan(4);
-    expect(r.requisitos.find((q) => q.id === "obrigatorias")!.faltante).toBe(2005);
+    expect(r.requisitos.find((q) => q.id === "obrigatorias")!.faltante).toBe(2005 - 400);
   });
 });
 
@@ -729,7 +733,9 @@ describe("motor em todos os cursos cobertos", () => {
             semestreInicial: "2026-2",
           });
           for (const s of r.semestres) {
-            const listadas = s.disciplinas.filter((d) => d.codigo !== "EXTENSAO");
+            // o estágio fica no semestre como pendência, numa linha à parte, e não
+            // é contado como matéria (TASK-22)
+            const listadas = s.disciplinas.filter((d) => d.codigo !== "EXTENSAO" && !d.pendencia);
             expect(
               s.materias,
               `${curso.rotuloCurto} ritmo ${ritmo} ${s.semestre}: diz ${s.materias}, lista ${listadas.length}`,
@@ -966,137 +972,182 @@ describe("exclusões de matéria, professor e trilha", () => {
  * escolhe — daí o placeholder, no mesmo espírito da eletiva livre.
  */
 describe("extensão curricular na projeção", () => {
-  it("cobra as horas de extensão que o curso exige", () => {
-    const perfil = perfilFake({
-      extensao: { chTotal: 330, chCursada: 60, chFaltante: 270 },
-    });
-    const r = simularFormatura(perfil, matriz, ofertas, {
-      ritmo: 5,
-      semestreInicial: "2026-1",
-      horizonte: 12,
-    });
-    const ext = r.requisitos.find((x) => x.id === "extensao");
-    expect(ext).toBeDefined();
-    expect(ext).toMatchObject({ exigido: 330, cumprido: 60 });
+  // TASK-22: a extensão continua cobrada, mas como pendência fora da grade. Ela
+  // não é mais requisito por hora, não soma 90h por semestre e não segura a
+  // data de formatura. O CHEXT das disciplinas planejadas segue abatendo o que
+  // falta, e o saldo vira aviso.
+  const simular = (perfil: PerfilAluno | null, m: Matriz = matriz) =>
+    simularFormatura(perfil, m, ofertas, { ritmo: 5, semestreInicial: "2026-1", horizonte: 12 });
+  const extensaoDe = (r: ReturnType<typeof simular>) => r.pendencias.find((p) => p.tipo === "extensao");
+
+  it("cobra as horas que o curso exige como pendência, não como requisito por hora", () => {
+    const r = simular(perfilFake({ extensao: { chTotal: 330, chCursada: 60, chFaltante: 270 } }));
+    expect(r.requisitos.find((x) => x.id === "extensao")).toBeUndefined();
+    expect(extensaoDe(r)).toMatchObject({ exigido: 330, cumprido: 60 });
   });
 
-  it("cobre a extensão na conta sem listá-la nos semestres", () => {
-    const perfil = perfilFake({
-      extensao: { chTotal: 330, chCursada: 0, chFaltante: 330 },
-    });
-    const r = simularFormatura(perfil, matriz, ofertas, {
-      ritmo: 5,
-      semestreInicial: "2026-1",
-      horizonte: 12,
-    });
-    // a projeção continua fechando: a carga entra no planejado da categoria
-    const ext = r.requisitos.find((x) => x.id === "extensao")!;
-    expect(ext.cumprido + ext.planejado).toBeGreaterThanOrEqual(ext.exigido);
-
-    // mas some da lista de cada semestre: extensão não é matéria que se cursa em
-    // turma, é atividade que o aluno procura em paralelo, e repetir "Extensão a
-    // definir (90h)" em todo semestre dava a entender que já estava resolvida
+  it("não lista a extensão em semestre nenhum", () => {
+    const r = simular(perfilFake({ extensao: { chTotal: 330, chCursada: 0, chFaltante: 330 } }));
     const atividades = r.semestres
       .flatMap((s) => s.disciplinas)
       .filter((d) => d.categoria === "extensao" || d.codigo === "EXTENSAO");
-    expect(atividades, "extensão não deve aparecer como item de semestre").toEqual([]);
+    expect(atividades).toEqual([]);
   });
 
-  it("não deixa semestre vazio quando só a extensão avança", () => {
-    const perfil = perfilFake({
-      extensao: { chTotal: 330, chCursada: 0, chFaltante: 330 },
-    });
-    const r = simularFormatura(perfil, matriz, ofertas, {
-      ritmo: 5,
-      semestreInicial: "2026-1",
-      horizonte: 12,
-    });
-    for (const s of r.semestres) {
-      expect(s.disciplinas.length, `semestre ${s.semestre} ficou sem nada`).toBeGreaterThan(0);
-    }
+  it("a extensão que falta não muda a data de formatura", () => {
+    const comExtensao = simular(perfilFake({ extensao: { chTotal: 330, chCursada: 0, chFaltante: 330 } }));
+    const semExtensao = simular(perfilFake({ extensao: { chTotal: 330, chCursada: 330, chFaltante: 0 } }));
+    expect(comExtensao.semestreFormatura).not.toBeNull();
+    expect(comExtensao.semestreFormatura).toBe(semExtensao.semestreFormatura);
+    expect(comExtensao.semestres.map((s) => s.horas)).toEqual(semExtensao.semestres.map((s) => s.horas));
   });
 
-  it("avisa que o aluno precisa buscar extensão e estágio por conta própria", () => {
-    const perfil = perfilFake({
-      extensao: { chTotal: 330, chCursada: 0, chFaltante: 330 },
-    });
-    const r = simularFormatura(perfil, matriz, ofertas, {
-      ritmo: 5,
-      semestreInicial: "2026-1",
-      horizonte: 12,
-    });
-    const aviso = r.avisos.find((a) => /extensionistas/.test(a));
-    expect(aviso, "sem aviso, a tela sugere que basta cursar o que está listado").toBeDefined();
-    expect(aviso).toContain("buscar matérias ou projetos extensionistas");
-    // o aviso informa quantas horas ainda não têm disciplina para apontar
-    expect(aviso).toMatch(/\d+h de extensão/);
-    // e o estágio pendente entra no mesmo aviso: é a outra coisa que não se
-    // resolve escolhendo turma
-    expect(aviso).toMatch(/[Ee]stágio/);
+  it("abate o CHEXT das disciplinas planejadas e avisa o saldo", () => {
+    const r = simular(perfilFake({ extensao: { chTotal: 330, chCursada: 0, chFaltante: 330 } }));
+    const ext = extensaoDe(r)!;
+    // as obrigatórias extensionistas da 981 entram no plano e creditam 60h
+    expect(ext.faltante).toBeLessThan(330);
+    expect(ext.situacao).toBe("a-cumprir");
+    const aviso = r.avisos.find((a) => /de extensão além do que as disciplinas/.test(a));
+    expect(aviso).toContain(`Faltam ${ext.faltante}h de extensão`);
+    expect(aviso).toContain("Procure projetos ou matérias extensionistas");
   });
 
-  it("não fala de estágio para quem já o concluiu", () => {
-    const codigosEstagio = descricaoDoCurso(matriz).estagios.map((e) => e.codigo);
-    const perfil = perfilFake({
-      extensao: { chTotal: 330, chCursada: 0, chFaltante: 330 },
-      aprovadas: new Set(codigosEstagio),
-      cursadas: codigosEstagio.map((codigo) => ({
-        codigo,
-        nome: "Estágio",
-        situacao: "aprovado",
-        cht: 200,
-      })) as PerfilAluno["cursadas"],
-    });
-    const r = simularFormatura(perfil, matriz, ofertas, {
-      ritmo: 5,
-      semestreInicial: "2026-1",
-      horizonte: 12,
-    });
-    const aviso = r.avisos.find((a) => /extensionistas/.test(a));
-    expect(aviso).toBeDefined();
-    expect(aviso).not.toMatch(/[Ee]stágio/);
+  it("não cobra nem avisa extensão de quem já cumpriu tudo", () => {
+    const r = simular(perfilFake({ extensao: { chTotal: 330, chCursada: 330, chFaltante: 0 } }));
+    expect(extensaoDe(r)).toMatchObject({ faltante: 0, situacao: "cumprida" });
+    expect(r.avisos.find((a) => /de extensão/.test(a))).toBeUndefined();
   });
 
-  it("não avisa quando nenhuma hora genérica foi necessária", () => {
-    const perfil = perfilFake({
-      extensao: { chTotal: 330, chCursada: 330, chFaltante: 0 },
-    });
-    const r = simularFormatura(perfil, matriz, ofertas, {
-      ritmo: 5,
-      semestreInicial: "2026-1",
-      horizonte: 12,
-    });
-    expect(r.avisos.find((a) => /extensionistas/.test(a))).toBeUndefined();
-  });
-
-  it("não cobra extensão de quem já cumpriu tudo", () => {
-    const perfil = perfilFake({
-      extensao: { chTotal: 330, chCursada: 330, chFaltante: 0 },
-    });
-    const r = simularFormatura(perfil, matriz, ofertas, {
-      ritmo: 5,
-      semestreInicial: "2026-1",
-      horizonte: 12,
-    });
-    expect(r.requisitos.find((x) => x.id === "extensao")).toMatchObject({
-      faltante: 0,
-      atendido: true,
-    });
-    const atividades = r.semestres
-      .flatMap((s) => s.disciplinas)
-      .filter((d) => d.categoria === "extensao");
-    expect(atividades).toHaveLength(0);
-  });
-
-  it("some da lista no curso que não exige extensão", () => {
-    // a 844 declara cargas.extensao = 0
+  it("some no curso que não exige extensão", () => {
     const semExtensao = { ...matriz, cargas: { ...matriz.cargas, extensao: 0 } } as Matriz;
-    const r = simularFormatura(perfilFake(), semExtensao, ofertas, {
-      ritmo: 5,
-      semestreInicial: "2026-1",
+    expect(extensaoDe(simular(perfilFake(), semExtensao))).toBeUndefined();
+  });
+
+  it("só a extensão pendente não é curso integralizado", () => {
+    const aprovadas = new Set<string>(
+      matriz.disciplinas.filter((d) => d.conjunto === null).map((d) => d.codigo),
+    );
+    const base = {
+      aprovadas,
+      resumoConjuntos: [
+        conjunto("1159", "Segundo Estrato", 360, 360),
+        conjunto("1161", "Optativas Do Ciclo De Humanidades", 135, 135),
+        conjunto("1164", "Desenvolvimento Baseado Em Plataformas", 90, 120),
+        conjunto("1165", "Banco De Dados", 90, 120),
+        conjunto("1171", "Sistemas Embarcados E Robótica", 90, 105),
+      ],
+      resumoGeral: {
+        obrigatorias: { total: 2005, aprovada: 2005, faltante: 0 },
+        optativas: { total: 840, aprovada: 840, faltante: 0 },
+        eletivas: { total: 105, aprovada: 105, faltante: 0 },
+      },
+    };
+    const r = simular(perfilFake({ ...base, extensao: { chTotal: 330, chCursada: 200, chFaltante: 130 } }));
+    expect(r.semestres).toEqual([]);
+    expect(r.disciplinasIntegralizadas).toBe(true);
+    expect(r.cursoIntegralizado).toBe(false);
+    expect(extensaoDe(r)).toMatchObject({ faltante: 130, situacao: "a-cumprir" });
+  });
+});
+
+describe("estágio como pendência (TASK-22)", () => {
+  /** Aluno do 8º período com tudo feito, menos os estágios. */
+  function perfilSoComEstagios(m: Matriz, over: Partial<PerfilAluno> = {}) {
+    const estagios = new Set(descricaoDoCurso(m).estagios.map((e) => e.codigo));
+    const aprovadas = new Set<string>(
+      m.disciplinas.filter((d) => d.conjunto === null && !estagios.has(d.codigo)).map((d) => d.codigo),
+    );
+    return perfilFake({
+      periodo: 8,
+      matriz: m.matriz,
+      aprovadas,
+      extensao: { chTotal: m.cargas.extensao, chCursada: m.cargas.extensao, chFaltante: 0 },
+      resumoConjuntos: [
+        conjunto("1159", "Segundo Estrato", 360, 360),
+        conjunto("1161", "Optativas Do Ciclo De Humanidades", 135, 135),
+        conjunto("1160", "Trilhas", 345, 360),
+        conjunto("1164", "Desenvolvimento Baseado Em Plataformas", 90, 120),
+        conjunto("1165", "Banco De Dados", 90, 120),
+        conjunto("1171", "Sistemas Embarcados E Robótica", 90, 120),
+      ],
+      resumoGeral: {
+        obrigatorias: { total: 2005, aprovada: 1605, faltante: 400 },
+        optativas: { total: 840, aprovada: 840, faltante: 0 },
+        eletivas: { total: 105, aprovada: 105, faltante: 0 },
+      },
+      ...over,
+    });
+  }
+  const simular = (perfil: PerfilAluno, m: Matriz = matriz) =>
+    simularFormatura(perfil, m, ofertas, { ritmo: 6, semestreInicial: "2027-1", horizonte: 12 });
+  const semestreDe = (r: ReturnType<typeof simular>, codigo: string) =>
+    r.semestres.find((s) => s.disciplinas.some((d) => d.codigo === codigo))?.semestre;
+
+  it("põe o Estágio 1 e o Estágio 2 em semestres diferentes, na ordem", () => {
+    const r = simular(perfilSoComEstagios(matriz));
+    expect(semestreDe(r, "ICSX51")).toBe("2027-1");
+    expect(semestreDe(r, "ICSX52")).toBe("2027-2");
+    expect(r.semestreFormatura).toBe("2027-2");
+  });
+
+  it("vale também na 806, que não declara pré-requisito entre os estágios", () => {
+    const m806 = matriz806Json as unknown as Matriz;
+    const r = simularFormatura(perfilSoComEstagios(m806), m806, ofertas, {
+      ritmo: 6,
+      semestreInicial: "2027-1",
       horizonte: 12,
     });
-    expect(r.requisitos.find((x) => x.id === "extensao")).toBeUndefined();
+    const s1 = semestreDe(r, "CSX51");
+    const s2 = semestreDe(r, "CSX52");
+    expect(s1).toBeDefined();
+    expect(s2).toBeDefined();
+    expect(s1! < s2!).toBe(true);
+  });
+
+  it("não soma horas ao semestre nem às obrigatórias", () => {
+    const r = simular(perfilSoComEstagios(matriz));
+    for (const s of r.semestres) {
+      const estagio = s.disciplinas.find((d) => d.pendencia === "estagio");
+      if (!estagio) continue;
+      expect(s.horas, `${s.semestre} somou o estágio`).toBe(
+        s.disciplinas.filter((d) => !d.pendencia).reduce((a, d) => a + d.horas, 0),
+      );
+      expect(s.materias).toBe(s.disciplinas.filter((d) => !d.pendencia).length);
+    }
+    const obr = r.requisitos.find((q) => q.id === "obrigatorias")!;
+    expect(obr).toMatchObject({ exigido: 1605, faltante: 0, planejado: 0 });
+  });
+
+  it("descreve cada estágio nas pendências e avisa onde ele ficou", () => {
+    const r = simular(perfilSoComEstagios(matriz));
+    expect(r.pendencias.filter((p) => p.tipo === "estagio")).toEqual([
+      expect.objectContaining({ codigo: "ICSX51", situacao: "na-projecao", semestre: "2027-1", exigido: 200 }),
+      expect.objectContaining({ codigo: "ICSX52", situacao: "na-projecao", semestre: "2027-2", exigido: 200 }),
+    ]);
+    const aviso = r.avisos.find((a) => /um estágio por semestre/.test(a));
+    expect(aviso).toContain("Estágio 1 em 2027.1");
+    expect(aviso).toContain("Estágio 2 em 2027.2");
+    expect(aviso).toContain("a vaga é você que procura");
+  });
+
+  it("com o Estágio 1 cumprido, o 2 entra já no primeiro semestre", () => {
+    const base = perfilSoComEstagios(matriz);
+    base.aprovadas.add("ICSX51");
+    const r = simular(base);
+    expect(semestreDe(r, "ICSX51")).toBeUndefined();
+    expect(semestreDe(r, "ICSX52")).toBe("2027-1");
+    expect(r.pendencias.find((p) => p.codigo === "ICSX51")).toMatchObject({ situacao: "cumprida" });
+    expect(r.avisos.find((a) => /Estágio 2 fica em 2027.1/.test(a))).toBeDefined();
+  });
+
+  it("não fala de estágio para quem já concluiu os dois", () => {
+    const base = perfilSoComEstagios(matriz);
+    base.aprovadas.add("ICSX51");
+    base.aprovadas.add("ICSX52");
+    const r = simular(base);
+    expect(r.avisos.find((a) => /[Ee]stágio/.test(a))).toBeUndefined();
+    expect(r.cursoIntegralizado).toBe(true);
   });
 });
 
