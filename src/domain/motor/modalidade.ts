@@ -23,7 +23,7 @@ export function horarioOnline(h: Pick<Horario, "sala">): boolean {
   return h.sala === SALA_ONLINE;
 }
 
-/** Sede da aula presencial, ou "Online" quando não há sala física. */
+/** Sede da aula presencial, "Online" quando não há sala física, vazio em câmpus de uma sede só. */
 export function localDoHorario(h: Pick<Horario, "sala" | "sede">): string {
   return horarioOnline(h) ? ROTULO_ONLINE : h.sede;
 }

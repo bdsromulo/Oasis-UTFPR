@@ -1,5 +1,6 @@
 import { rotuloDoConjunto } from "../cursos";
-import { ofertaDoSemestre, type DadosCurso } from "../dadosCurso";
+import { ofertaDoSemestre, semestresReaisDoCurso, type DadosCurso } from "../dadosCurso";
+import { cargaPelasAulas } from "../motor/aulasOferta";
 import { rotuloSlotComSede } from "../motor/grade";
 import { criarMapaIdentidade, type MapaIdentidade } from "../motor/identidade";
 import type { Matriz } from "../tipos";
@@ -79,7 +80,14 @@ export function resumoDaMateria(
       equivalentes: daMatriz.equivalentes.map((e) => e.codigo),
     };
   }
-  const daOferta = ofertaDoSemestre(curso, semestre).disciplinas.find((d) => d.codigo === codigo);
+  const daOferta =
+    ofertaDoSemestre(curso, semestre).disciplinas.find((d) => d.codigo === codigo) ??
+    // Na Tier 3 não há matriz para dizer o nome, então vale o de qualquer semestre.
+    (curso.soOferta
+      ? semestresReaisDoCurso(curso)
+          .flatMap((s) => curso.ofertas[s].disciplinas)
+          .find((d) => d.codigo === codigo)
+      : undefined);
   if (!daOferta) return null;
   return {
     codigo,
@@ -87,7 +95,7 @@ export function resumoDaMateria(
     naMatriz: false,
     categoria: null,
     periodo: null,
-    cargaHoraria: null,
+    cargaHoraria: curso.soOferta ? cargaPelasAulas(daOferta) : null,
     prerequisitos: [],
     equivalentes: [],
   };
@@ -137,7 +145,8 @@ export function montarContextoReporte(args: {
   return {
     origem,
     cursoId: curso?.id ?? null,
-    matriz: curso?.matriz.matriz ?? null,
+    // Curso da Tier 3 tem a matriz vazia, de número 0.
+    matriz: curso?.matriz.matriz || null,
     materia,
     selecao: { ...(selecao ?? {}) },
     versao,

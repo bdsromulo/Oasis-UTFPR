@@ -27,7 +27,8 @@ export function rotuloSlot(h: Horario): string {
 }
 
 export function rotuloSlotComSede(h: Horario): string {
-  return `${DIAS[h.dia]} ${h.turno}${h.aula} (${localDoHorario(h)})`;
+  const local = localDoHorario(h);
+  return local ? `${rotuloSlot(h)} (${local})` : rotuloSlot(h);
 }
 
 /** horários únicos da turma (a fonte repete o bloco por professor) */

@@ -52,6 +52,8 @@ export function PainelMenuMobile(props: {
   onMudarTema: (t: "claro" | "escuro") => void;
   /** Configurações só existem depois de entrar na plataforma */
   mostrarConfiguracoes: boolean;
+  /** curso da Tier 3, que não usa histórico */
+  soOferta?: boolean;
   onAbrirConfiguracoes: () => void;
   onAbrirComoUsar: () => void;
   onAbrirSobre: () => void;
@@ -134,7 +136,7 @@ export function PainelMenuMobile(props: {
             <LinhaAcao
               icone={<IconSettings className="h-4 w-4" />}
               rotulo="Configurações"
-              descricao="Histórico, curso, semestre e privacidade"
+              descricao={props.soOferta ? "Trocar de curso, savefile e dados salvos" : "Histórico, curso, semestre e privacidade"}
               onClick={fecharEntao(props.onAbrirConfiguracoes)}
             />
           )}

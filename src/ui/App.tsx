@@ -4,7 +4,7 @@ import { useContarJanela } from "./hooks/useContarJanela";
 import { caminhoDaTela, medidasDeEntrada, telemetria } from "./telemetria";
 import type { OfertaSemestre, PerfilAluno } from "../domain/tipos";
 import { parseHistorico } from "../domain/historico/parser";
-import { motivoDaRecusa } from "../domain/historico/recusa";
+import { motivoDaRecusa, recusaPorMatrizDesconhecida } from "../domain/historico/recusa";
 import { carregarCargasDoCampus, codigosForaDaMatriz, type CargasDoCampus } from "../domain/cargasDoCampus";
 import { matriculadasPresumiveis, perfilComPresuncao } from "../domain/motor/presuncao";
 import { PainelAprovacaoPresumida } from "./telas/PainelAprovacaoPresumida";
@@ -45,6 +45,7 @@ import { SidebarNavegacao, type AbaPrincipal } from "./SidebarNavegacao";
  * inclusive quem só quer olhar as turmas abertas do celular.
  */
 const TutorialFicha = lazy(() => import("./telas/TutorialFicha").then((m) => ({ default: m.TutorialFicha })));
+const TelaCompletar = lazy(() => import("./telas/TelaCompletar").then((m) => ({ default: m.TelaCompletar })));
 const TelaSimuladorFormatura = lazy(() =>
   import("./telas/TelaSimuladorFormatura").then((m) => ({ default: m.TelaSimuladorFormatura })),
 );
@@ -97,6 +98,8 @@ import { atalhoAbreMenu, GRUPO_DISCIPLINAS, type Comando } from "./comandos";
 import { nomeLegivel } from "./textos";
 import { comTransicao } from "./transicao";
 import { AvisoBeta } from "./telas/AvisoBeta";
+import { TelaTurmasDoCurso } from "./telas/TurmasDoCurso";
+import { preverOferta, type OfertaPrevista } from "../domain/motor/previsaoOferta";
 import { ProvedorToasts, useToasts } from "./toasts/contexto";
 import { avisarRemocao } from "./toasts/avisos";
 import { PilhaToasts } from "./toasts/PilhaToasts";
@@ -165,6 +168,33 @@ function PontoNovidade() {
       aria-hidden="true"
       className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-utfpr-500 ring-2 ring-white dark:ring-zinc-950"
     />
+  );
+}
+
+/** O que cada etiqueta de previsão da Tier 3 quer dizer, com a medição que a sustenta. */
+function LegendaPrevisao() {
+  return (
+    <dl className="space-y-1.5 px-3.5 pb-3 pl-10 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 [&_dt]:font-semibold [&_dt]:text-zinc-800 dark:[&_dt]:text-zinc-200">
+      <div>
+        <dt>Muito provável</dt>
+        <dd>Abriu nos dois últimos semestres. Em Curitiba, 95 de cada 100 matérias assim voltaram a abrir.</dd>
+      </div>
+      <div>
+        <dt>Só em semestre ímpar ou par</dt>
+        <dd>Abre em semestres alternados. Deve voltar, mas só há dois semestres de cada tipo para comparar.</dd>
+      </div>
+      <div>
+        <dt>Incerta</dt>
+        <dd>Abriu no semestre espelhado e não no seguinte. Voltaram 29 de cada 100.</dd>
+      </div>
+      <div>
+        <dt>Pode abrir e Pouco provável</dt>
+        <dd>
+          Não abriram no semestre espelhado e só aparecem se você ligar o filtro. Das que abriram no
+          semestre mais recente, 53 de cada 100 voltaram. Das que só abriram antes, 12 de cada 100.
+        </dd>
+      </div>
+    </dl>
   );
 }
 
@@ -242,7 +272,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const [checkinConcluido, setCheckinConcluido] = useState<boolean>(
     () => localStorage.getItem(CHAVE_CHECKIN) === "true",
   );
-  const [aba, setAba] = useState<AbaPrincipal>(() => (lerPerfil() ? "situacao" : "planejamento"));
+  const [abaEscolhida, setAba] = useState<AbaPrincipal>(() => (lerPerfil() ? "situacao" : "planejamento"));
   const [abaSituacao, setAbaSituacao] = useState<AbaSituacao>("painel");
   const [abaPlanejamento, setAbaPlanejamento] = useState<AbaPlanejamento>("cursar");
   const [categoriaCatalogo, setCategoriaCatalogo] = useState<CategoriaCatalogo>("todas");
@@ -314,6 +344,12 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const cursoDoPerfil = dadosDoCursoPorMatriz(perfil?.matriz);
   const cursoAtivo = cursoDoPerfil?.id ?? preferencias.curso ?? "bsi-981";
   const dadosCurso = useMemo(() => dadosDoCurso(cursoAtivo), [cursoAtivo]);
+  // Tier 3 (TASK-96): curso que o Oásis conhece só pelas turmas. A tela tem o
+  // Planejamento e a página de completar o curso. A aba guardada ou pedida de outro
+  // lugar cai no Planejamento, e a de completar não existe nos cursos com matriz.
+  const soOferta = !!dadosCurso.soOferta;
+  const abaExiste = abaEscolhida === "planejamento" || soOferta === (abaEscolhida === "completar");
+  const aba: AbaPrincipal = abaExiste ? abaEscolhida : "planejamento";
 
   // As ofertas de turma chegam por curso, fora do JavaScript inicial. Primeiro
   // as do curso em uso; as dos outros cursos depois, quando o navegador estiver
@@ -329,6 +365,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       .then(() => {
         if (!ativo) return;
         setVersaoOfertas((v) => v + 1);
+        // O roster das avaliações é dos cursos com matriz. A Tier 3 não usa.
+        if (dadosCurso.soOferta) return;
         const resto = () =>
           void carregarTodasOfertas()
             .then(() => ativo && setVersaoOfertas((v) => v + 1))
@@ -362,9 +400,20 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   // Num semestre projetado a oferta vem espelhada da real de mesma paridade —
   // `oferta.semestre` continua dizendo de onde as turmas vieram, e é disso que
   // o banner se serve para avisar que o quadro é provável, não publicado.
-  const oferta = useMemo<OfertaSemestre>(
+  const ofertaDaFonte = useMemo<OfertaSemestre>(
     () => ofertaDoSemestre(dadosCurso, semestreAtivo),
     [semestreAtivo, dadosCurso, versaoOfertas],
+  );
+  // Na Tier 3 o semestre projetado também conhece as matérias que só abriram em outros
+  // semestres. A grade resolve todas, e a lista decide quais mostrar.
+  const { oferta, previsoes } = useMemo<OfertaPrevista>(
+    () =>
+      soOferta && !todasOfertas[semestreAtivo]
+        ? preverOferta(ofertaDaFonte, todasOfertas)
+        : { oferta: ofertaDaFonte, previsoes: new Map() },
+    // `versaoOfertas` porque `todasOfertas` é preenchido por dentro. Num curso sem turma no
+    // semestre espelhado, nada mais muda quando as outras ofertas chegam.
+    [soOferta, ofertaDaFonte, todasOfertas, semestreAtivo, versaoOfertas],
   );
   const semestresReais = useMemo(
     () => semestresReaisDoCurso(dadosCurso),
@@ -737,8 +786,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   // confirma a leitura neste navegador. As Novidades ficam só com o ponto no sino. Quem volta
   // do login do Google cai direto na avaliação.
   useEffect(() => {
-    if (checkinConcluido && !tutorialVisto && !retornoLogin) setTutorialAberto(true);
-  }, [checkinConcluido, tutorialVisto, retornoLogin]);
+    if (checkinConcluido && !soOferta && !tutorialVisto && !retornoLogin) setTutorialAberto(true);
+  }, [checkinConcluido, soOferta, tutorialVisto, retornoLogin]);
 
   async function processarArquivo(arq: File, dados?: DadosCheckin) {
     setCarregando(true);
@@ -773,6 +822,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     const p = parseHistorico(textos);
     const recusa = motivoDaRecusa(textos, p);
     if (recusa) throw new Error(recusa);
+    if (p.matriz && !dadosDoCursoPorMatriz(p.matriz)) throw new Error(recusaPorMatrizDesconhecida(p));
     return p;
   }
 
@@ -1015,6 +1065,30 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     localStorage.removeItem(CHAVE_GRADE_SIMULADOR);
   }
 
+  /** Troca de curso na Tier 3. As grades são do curso que sai, e o aviso permite voltar. */
+  function handleTrocarCurso() {
+    const anterior = { cestas: todasCestasPorSemestre, grade: gradeAtiva, selecao, preferencias };
+    const qtd = Object.values(anterior.cestas)
+      .flatMap((cestas) => Object.values(cestas))
+      .reduce((total, turmas) => total + turmas.length, 0);
+    handleTrocarUsuario();
+    if (qtd === 0) return;
+    avisarRemocao(toasts, {
+      chave: "trocar-curso",
+      titulo: `Grades de ${dadosCurso.rotuloCurto} removidas`,
+      descricao: `${qtd} ${qtd === 1 ? "turma estava nelas" : "turmas estavam nelas"}.`,
+      desfazer: () => {
+        setPreferencias(anterior.preferencias);
+        setTodasCestasPorSemestre(anterior.cestas);
+        localStorage.setItem(CHAVE_CESTAS_POR_SEMESTRE, JSON.stringify(anterior.cestas));
+        setGradeAtiva(anterior.grade);
+        setSelecao(anterior.selecao);
+        setCheckinConcluido(true);
+        localStorage.setItem(CHAVE_CHECKIN, "true");
+      },
+    });
+  }
+
   // "sistema" segue o SO. O botão do topo sempre oferece o tema oposto ao que
   // está na tela, qualquer que seja a origem dele.
   const temaEscuroAtivo =
@@ -1068,7 +1142,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           }),
         });
       }
-      lista.push(
+      if (!soOferta) lista.push(
         {
           id: "ir:catalogo",
           grupo: "Ir para",
@@ -1086,6 +1160,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
             setAbaSituacao("trilhas");
           }),
         },
+      );
+      lista.push(
         {
           id: "ir:abertas",
           grupo: "Ir para",
@@ -1117,17 +1193,29 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         });
       }
       lista.push(
-        {
-          id: "ir:match",
-          grupo: "Ir para",
-          rotulo: "Oásis Match",
-          termos: ["amigos", "turma junto"],
-          executar: irPara(() => setAba("match")),
-        },
+        soOferta
+          ? {
+              id: "ir:completar",
+              grupo: "Ir para",
+              rotulo: "Deixe seu Oásis mais completo",
+              termos: ["matriz", "histórico", "enviar curso"],
+              executar: irPara(() => setAba("completar")),
+            }
+          : {
+              id: "ir:match",
+              grupo: "Ir para",
+              rotulo: "Oásis Match",
+              termos: ["amigos", "turma junto"],
+              executar: irPara(() => setAba("match")),
+            },
         {
           id: "acao:config",
           grupo: "Ações",
-          rotulo: perfil ? "Configurações e histórico" : "Configurações e importar histórico",
+          rotulo: soOferta
+            ? "Configurações e trocar de curso"
+            : perfil
+              ? "Configurações e histórico"
+              : "Configurações e importar histórico",
           termos: ["pdf", "perfil", "savefile"],
           executar: () => setModalConfigAberto(true),
         },
@@ -1139,7 +1227,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           executar: () => setPreferencias({ ...preferencias, tema: temaEscuroAtivo ? "claro" : "escuro" }),
         },
         { id: "acao:novidades", grupo: "Ações", rotulo: "Novidades", termos: ["o que mudou"], executar: abrirNovidades },
-        { id: "acao:tutorial", grupo: "Ações", rotulo: "Tutorial da ficha da matéria", termos: ["passo a passo", "avaliar professor", "avaliações"], executar: abrirTutorial },
+        ...(soOferta ? [] : [{ id: "acao:tutorial", grupo: "Ações", rotulo: "Tutorial da ficha da matéria", termos: ["passo a passo", "avaliar professor", "avaliações"], executar: abrirTutorial }]),
       );
     }
     lista.push(
@@ -1167,7 +1255,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       },
     );
     if (dentroDaPlataforma) {
-      for (const d of matriz.disciplinas) {
+      for (const d of soOferta ? oferta.disciplinas : matriz.disciplinas) {
         lista.push({
           id: `disc:${d.codigo}`,
           grupo: GRUPO_DISCIPLINAS,
@@ -1181,7 +1269,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     return lista;
     // Os setters do React são estáveis e abrirNovidades só chama um deles.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dentroDaPlataforma, perfil, matriz, temaEscuroAtivo, preferencias, abrirFicha]);
+  }, [dentroDaPlataforma, perfil, matriz, soOferta, oferta, temaEscuroAtivo, preferencias, abrirFicha]);
 
   // A barra de abas do celular existe sempre que a pessoa está dentro da
   // plataforma. As telas de material do projeto têm o próprio "Voltar".
@@ -1231,13 +1319,17 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
             {/* No celular o rótulo curto cabe numa linha só. O longo quebrava
                 em duas e empurrava o conteúdo para baixo. */}
             <p className="mt-1 truncate text-xs text-zinc-500 dark:text-zinc-400">
+              {/* Antes de entrar não há curso escolhido para anunciar. */}
+              {!dentroDaPlataforma ? "Planejamento de grade" : <>
               <span className="sm:hidden">
-                {dadosCurso.rotuloCurto} · Matriz {matriz.matriz}
+                {dadosCurso.rotuloCurto} · {soOferta ? matriz.campus : `Matriz ${matriz.matriz}`}
                 {perfil && <> · {perfil.periodo}º período</>}
               </span>
               <span className="hidden sm:inline">
-                {dadosCurso.rotulo} · Câmpus Curitiba · Matriz {matriz.matriz}
+                {dadosCurso.rotulo} · Câmpus {matriz.campus}
+                {!soOferta && ` · Matriz ${matriz.matriz}`}
               </span>
+              </>}
             </p>
           </div>
         </div>
@@ -1312,7 +1404,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                     </span>
                   </span>
                 ) : (
-                  <span className="font-medium text-zinc-600 dark:text-zinc-300">Modo Livre</span>
+                  <span className="font-medium text-zinc-600 dark:text-zinc-300">{soOferta ? "Configurações" : "Modo Livre"}</span>
                 )}
                 <IconSettings className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
               </button>
@@ -1381,7 +1473,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       {/* Uma linha só, com o detalhe sob demanda. A versão anterior ocupava
           um quarto da tela do celular antes de qualquer conteúdo. O essencial
           (planejamento, turmas prováveis, vão mudar) continua sempre visível. */}
-      {descritorSemestre.estado === "planejamento" && !sobreAberta && !comoUsarAberta && (
+      {dentroDaPlataforma && descritorSemestre.estado === "planejamento" && !sobreAberta && !comoUsarAberta && (
         <details className="group mb-5 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
           <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2.5 px-3.5 py-2.5 [&::-webkit-details-marker]:hidden">
             <IconClipboard className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
@@ -1407,10 +1499,11 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
             , o último semestre de mesma paridade. Serve para ensaiar a matrícula, mas a oferta
             oficial vai trazer outras turmas.
           </p>
+          {soOferta && <LegendaPrevisao />}
         </details>
       )}
 
-      {descritorSemestre.estado === "corrente" && !sobreAberta && !comoUsarAberta && (
+      {dentroDaPlataforma && descritorSemestre.estado === "corrente" && !sobreAberta && !comoUsarAberta && (
         <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
           <IconClipboard className="mt-0.5 h-4 w-4 shrink-0 text-orange-700 dark:text-orange-400" />
           <p className="leading-relaxed">
@@ -1481,7 +1574,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
             }
             temPerfil={!!perfil}
             qtdTurmasSelecao={selecao.length}
-
+            soOferta={soOferta}
           />
 
           {/* coluna principal */}
@@ -1625,9 +1718,11 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                       <path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
                     </svg>
                   </span>
-                  <p className="w-full text-xs text-zinc-500 sm:w-auto dark:text-zinc-400">
-                    Vale para as turmas e a grade. Histórico e coeficiente seguem no período atual.
-                  </p>
+                  {!soOferta && (
+                    <p className="w-full text-xs text-zinc-500 sm:w-auto dark:text-zinc-400">
+                      Vale para as turmas e a grade. Histórico e coeficiente seguem no período atual.
+                    </p>
+                  )}
                 </div>
 
                 {/* As duas metades do Planejamento. A contagem fica ao lado do
@@ -1640,14 +1735,33 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                     {
                       id: "cursar",
                       rotulo: "Matérias abertas",
-                      contagem: oferta.disciplinas.reduce((acc, d) => acc + d.turmas.length, 0),
+                      // Na Tier 3 o número é o de matérias, o mesmo que a lista mostra logo abaixo.
+                      contagem: soOferta
+                        ? ofertaDaFonte.disciplinas.length
+                        : ofertaDaFonte.disciplinas.reduce((acc, d) => acc + d.turmas.length, 0),
                     },
                     { id: "grade", rotulo: "Minha grade", contagem: selecao.length },
                   ]}
                 />
 
                 {abaPlanejamento === "cursar" ? (
-                  (preferencias.layout ?? layout) === "gnh" ? (
+                  soOferta ? (
+                    <TelaTurmasDoCurso
+                      key={`${dadosCurso.id}/${semestreAtivo}`}
+                      oferta={oferta}
+                      previsoes={previsoes}
+                      ofertas={todasOfertas}
+                      selecao={selecao}
+                      setSelecao={setSelecao}
+                      onPreview={setPreview}
+                      onAbrirMobilePreview={(p) => {
+                        setPreview(p);
+                        setMobileGradeDrawerAberto(true);
+                      }}
+                      filtrarConflitos={!!preferencias.filtrarConflitos}
+                      onMudarFiltrarConflitos={(v) => setPreferencias({ ...preferencias, filtrarConflitos: v })}
+                    />
+                  ) : (preferencias.layout ?? layout) === "gnh" ? (
                     <TelaLayoutGNH
                       perfil={perfilEfetivo}
                       matriz={matriz}
@@ -1689,7 +1803,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                     onNovaGrade={handleNovaGrade}
                     onRemoverGrade={handleRemoverGrade}
                     perfil={perfilEfetivo}
-                    matriz={matriz}
+                    matriz={soOferta ? undefined : matriz}
+                    soOferta={soOferta}
                     onAbrirGradeMagica={() => setModalGradeMagica(true)}
                     exclusoesSugestao={exclusoesAtivas}
                     onLimparExclusoes={() => {
@@ -1714,6 +1829,12 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                   />
                 )}
               </div>
+            )}
+
+            {aba === "completar" && (
+              <Suspense fallback={<CarregadorPontos classe="text-zinc-400" rotulo="Carregando a página" />}>
+                <TelaCompletar cursoId={dadosCurso.id} />
+              </Suspense>
             )}
 
             {aba === "simulador" && SIMULADOR_LIBERADO && perfil && (
@@ -1808,7 +1929,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       )}
 
       {/* Modal Sugestão de Grade unificado para todo o Planejamento */}
-      <ModalGradeMagica
+      {!soOferta && <ModalGradeMagica
         aberto={modalGradeMagica}
         onFechar={() => setModalGradeMagica(false)}
         perfil={perfilEfetivo}
@@ -1826,7 +1947,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           setModalGradeMagica(false);
           setAbaPlanejamento("grade");
         }}
-      />
+      />}
 
       <MenuComandos
         aberto={menuComandosAberto}
@@ -1862,7 +1983,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         onExportarSavefile={exportarSavefile}
         onAnalisarSavefile={analisarSavefile}
         onConfirmarSavefile={confirmarSavefile}
-        onTrocarUsuario={handleTrocarUsuario}
+        onTrocarUsuario={soOferta ? handleTrocarCurso : handleTrocarUsuario}
+        cursoSoOferta={soOferta ? dadosCurso.rotulo : undefined}
         onLimparDados={handleLimparDados}
         carregandoPDF={carregando}
       />
@@ -1991,6 +2113,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       <PainelMenuMobile
         aberto={menuMobileAberto}
         onFechar={() => setMenuMobileAberto(false)}
+        soOferta={soOferta}
         temaAtivo={preferencias.tema}
         onMudarTema={(t) => setPreferencias({ ...preferencias, tema: t })}
         mostrarConfiguracoes={!!perfil || checkinConcluido}

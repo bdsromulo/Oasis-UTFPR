@@ -21,3 +21,14 @@ export function motivoDaRecusa(linhas: string[], perfil: PerfilAluno): string | 
   }
   return null;
 }
+
+/**
+ * Histórico válido de uma matriz que o Oásis não tem (TASK-96). Antes ele entrava e
+ * virava Sistemas de Informação, com todas as contas erradas.
+ */
+export function recusaPorMatrizDesconhecida(perfil: PerfilAluno): string {
+  return (
+    `O Oásis ainda não tem a matriz ${perfil.matriz}, então este histórico não pode ser usado. ` +
+    "Você pode montar sua grade mesmo assim. Escolha seu câmpus e seu curso na página inicial e entre sem o histórico."
+  );
+}
