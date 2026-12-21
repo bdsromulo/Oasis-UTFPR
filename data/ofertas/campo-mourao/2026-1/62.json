@@ -1,0 +1,252 @@
+{
+ "curso": "TECNOL IA APLICADA",
+ "codigo_curso": "62",
+ "semestre": "2026-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T07:52:34",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "HUM001",
+   "nome": "Filosofia Da Ciência E Da Tecnologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "F101",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "F101",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frederico Lopes De Oliveira Diehl",
+     "professores": [
+      "Frederico Lopes De Oliveira Diehl"
+     ],
+     "optativa_matrizes": [
+      "94",
+      "93",
+      "84",
+      "91",
+      "89",
+      "85",
+      "87",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HUM002",
+   "nome": "Fundamentos Da Ética",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "F109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frederico Lopes De Oliveira Diehl",
+     "professores": [
+      "Frederico Lopes De Oliveira Diehl"
+     ],
+     "optativa_matrizes": [
+      "94",
+      "93",
+      "84",
+      "91",
+      "85",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HUM007",
+   "nome": "Liderança E Relações Interpessoais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "F109",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "F109",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Edson Hirata",
+     "professores": [
+      "Edson Hirata"
+     ],
+     "optativa_matrizes": [
+      "94",
+      "93",
+      "84",
+      "91",
+      "89",
+      "85",
+      "87",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HUM009",
+   "nome": "Mercosul, Fronteira E Desenvolvimento Regional",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "D105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "D105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Emilio Gonzalez",
+     "professores": [
+      "Emilio Gonzalez"
+     ],
+     "optativa_matrizes": [
+      "94",
+      "93",
+      "84",
+      "89",
+      "85",
+      "87",
+      "86",
+      "88"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HUM012",
+   "nome": "Tecnologia E Sociedade",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "HUMA",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Frederico Lopes De Oliveira Diehl",
+     "professores": [
+      "Frederico Lopes De Oliveira Diehl"
+     ],
+     "optativa_matrizes": [
+      "94",
+      "93",
+      "84",
+      "91",
+      "89",
+      "85",
+      "86",
+      "88",
+      "87"
+     ],
+     "optativa": true
+    }
+   ]
+  }
+ ]
+}

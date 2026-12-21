@@ -33,6 +33,17 @@ Diferenças em relação ao PDF, registradas para não virarem surpresa:
   - valor publicado é preservado. Aulas presenciais negativas (regra R8, 978)
     ficam como vieram.
 
+Outros câmpus (TASK-96, coleta de 21/12/2026):
+  - código de disciplina com 9 caracteres. DPR01MEIU (Design de Soluções para
+    Problemas Reais), extensionista de Apucarana, aparece em 7 cursos nos quatro
+    semestres, com "-4 Aulas semanais presenciais" e horários repetidos como
+    5T2(H003) duas vezes. O leitor aceita códigos de 3 a 12 caracteres, porque
+    Campo Mourão tem PROJETOS00H (Gestão de Projetos), com 11;
+  - código com espaço. TCC II (Trabalho de Conclusão de Curso II), curso 31 de
+    Campo Mourão, vem assim no HTML. O espaço é aceito só entre letras ou dígitos;
+  - a sede sai dos asteriscos da sala, que só têm sentido em Curitiba. Fora dela
+    toda sala sai como "Centro", e o app não mostra sede para esses câmpus.
+
 Token de horário que o leitor não reconhece levanta `ErroLeitura` com o token no
 texto. Nada é descartado em silêncio.
 
@@ -63,7 +74,8 @@ RE_CARGA = re.compile(
     rf"\(\s*{NUM} Aulas semanais presenciais,\s*{NUM} Aulas semanais ass[ií]ncronas,"
     rf"\s*{NUM} horas semestrais extensionistas\s*\)"
 )
-RE_DISCIPLINA = re.compile(r"^\s*([A-Z0-9]{3,8})\s+-\s+(.+?)\s*$")
+# 3 a 12 caracteres, com espaço só no meio (TCC II e PROJETOS00H, Campo Mourão).
+RE_DISCIPLINA = re.compile(r"^\s*([A-Z0-9][A-Z0-9 ]{1,10}[A-Z0-9])\s+-\s+(.+?)\s*$")
 RE_PRIORIDADE = re.compile(r"^(\d+)\s+-\s+(.+)$")
 
 COLUNAS_TURMA = 10
@@ -392,7 +404,11 @@ def _cursos_da_rodada(rodada: Path) -> tuple[list[dict], list[str]]:
 
 
 def publicar_rodada(
-    rodada: Path, semestre: str, destino: Path, avisos: list[str] | None = None
+    rodada: Path,
+    semestre: str,
+    destino: Path,
+    avisos: list[str] | None = None,
+    salas_simultaneas: bool = False,
 ) -> list[str]:
     """Converte, valida e publica uma rodada de coleta inteira, ou nada.
 
@@ -402,6 +418,7 @@ def publicar_rodada(
     Tudo é gerado numa pasta temporária ao lado de `destino` e só troca no fim.
     O nome do curso no título de cada página precisa ser o do combo em `cursos.json`.
     Se `avisos` vier, recebe as divergências entre cursos achadas ao montar o índice.
+    `salas_simultaneas` vai para `validar_estrutura` (outros câmpus, TASK-96).
     """
     # Importados aqui porque validate_turmas_html importa este módulo.
     from gerar_indice_campus import gerar_indice, gravar_json
@@ -434,7 +451,7 @@ def publicar_rodada(
             erros.append(
                 f"curso {codigo}: a página é de {dados['curso']!r} e o combo diz {item['nome']!r}"
             )
-        erros += [f"curso {codigo}: estrutura: {e}" for e in validar_estrutura(dados)[0]]
+        erros += [f"curso {codigo}: estrutura: {e}" for e in validar_estrutura(dados, salas_simultaneas)[0]]
         erros += [
             f"curso {codigo}: cobertura: {e}"
             for e in conferir_cobertura(decodificar(bruto), dados)

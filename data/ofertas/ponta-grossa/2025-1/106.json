@@ -1,0 +1,637 @@
+{
+ "curso": "ENGENHARIA MECATRÔNICA",
+ "codigo_curso": "106",
+ "semestre": "2025-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:19:51",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "MEC68A",
+   "nome": "Comando Numérico Computadorizado",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "FMRE",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Pericles Secco Cancian",
+     "professores": [
+      "Pericles Secco Cancian"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT131",
+   "nome": "Cálculo 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AI21",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Ednei Felix Reis",
+     "professores": [
+      "Ednei Felix Reis"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT141",
+   "nome": "Cálculo Numérico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP51",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Bioproc E Biotec"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Mecânica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Ciência Da Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia De Produção"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L011",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodrigo Frehse Pereira",
+     "professores": [
+      "Rodrigo Frehse Pereira"
+     ],
+     "optativa_matrizes": [
+      "843"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EE41",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Mecânica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Ciência Da Computação"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia De Produção"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Bioproc E Biotec"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L011",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L002",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L002",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Angelo Marcelo Tusset",
+     "professores": [
+      "Angelo Marcelo Tusset"
+     ],
+     "optativa_matrizes": [
+      "843"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "DESENHO2",
+   "nome": "Desenho Técnico 2",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EM31A",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecânica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "K003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "K003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "K003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alexandre De Castro Alves",
+     "professores": [
+      "Alexandre De Castro Alves"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EM31B",
+     "enquadramento": "Presencial",
+     "vagas_total": 21,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecânica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "K003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "K003",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "K003",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodrigo Villaca Santos",
+     "professores": [
+      "Rodrigo Villaca Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "FT101",
+   "nome": "Fenômenos De Transporte",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EE41",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia De Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "L010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L010",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L010",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luiz Eduardo Melo Lima",
+     "professores": [
+      "Luiz Eduardo Melo Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EST121",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EQ51",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia De Produção"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Bioproc E Biotec"
+      },
+      {
+       "ordem": 2,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L004",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L004",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcos Tadeu Andrade Cordeiro",
+     "professores": [
+      "Marcos Tadeu Andrade Cordeiro"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT101",
+   "nome": "Pré-Cálculo",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "RE42C",
+     "enquadramento": "Presencial",
+     "vagas_total": 45,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Mecânica"
+      },
+      {
+       "ordem": 1,
+       "curso": "Ciência Da Computação"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia De Produção"
+      },
+      {
+       "ordem": 1,
+       "curso": "Eng Bioproc E Biotec"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L113",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L113",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L114",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L114",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristiane Toniolo Dias",
+     "professores": [
+      "Cristiane Toniolo Dias"
+     ],
+     "optativa_matrizes": [
+      "844",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ETICAPC00H",
+   "nome": "Ética, Profissão E Cidadania",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPTAI",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol. Automação Ind."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L005",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L005",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Edson Jacinski Rafael De Araujo E Viana Leite",
+     "professores": [
+      "Edson Jacinski",
+      "Rafael De Araujo E Viana Leite"
+     ],
+     "optativa_matrizes": [
+      "843",
+      "844",
+      "820",
+      "824",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  }
+ ]
+}

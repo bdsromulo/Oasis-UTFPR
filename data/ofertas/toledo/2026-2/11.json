@@ -1,0 +1,4754 @@
+{
+ "curso": "LIC. EM MATEMÁTICA",
+ "codigo_curso": "11",
+ "semestre": "2026-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:28:52",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "LMA6E",
+   "nome": "Álgebra",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT63",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wilian Francisco De Araujo",
+     "professores": [
+      "Wilian Francisco De Araujo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECP42A",
+   "nome": "Álgebra Linear",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CP24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Suellen Ribeiro Pardo Garcia",
+     "professores": [
+      "Suellen Ribeiro Pardo Garcia"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA4E",
+   "nome": "Álgebra Linear 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Suellen Ribeiro Pardo Garcia",
+     "professores": [
+      "Suellen Ribeiro Pardo Garcia"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA7D",
+   "nome": "Análise Real 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SH73",
+     "enquadramento": "Presencial",
+     "vagas_total": 1,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Leandro Antunes",
+     "professores": [
+      "Leandro Antunes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA8B",
+   "nome": "Análise Real 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT83",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leandro Antunes",
+     "professores": [
+      "Leandro Antunes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA4D",
+   "nome": "Cálculo De Funções De Várias Variáveis",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Wilian Francisco De Araujo",
+     "professores": [
+      "Wilian Francisco De Araujo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA2D",
+   "nome": "Cálculo Diferencial",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT23",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Regina Piovesan",
+     "professores": [
+      "Marcia Regina Piovesan"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT001",
+   "nome": "Cálculo Diferencial E Integral 1",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP24",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Araceli Ciotti De Marins",
+     "professores": [
+      "Araceli Ciotti De Marins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Regina Piovesan",
+     "professores": [
+      "Marcia Regina Piovesan"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CV14",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 6,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Regiane Slongo Fagundes",
+     "professores": [
+      "Regiane Slongo Fagundes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EL14",
+     "enquadramento": "Presencial",
+     "vagas_total": 60,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Araceli Ciotti De Marins",
+     "professores": [
+      "Araceli Ciotti De Marins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT003",
+   "nome": "Cálculo Diferencial E Integral 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Galina",
+     "professores": [
+      "Vanderlei Galina"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CP24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Galina",
+     "professores": [
+      "Vanderlei Galina"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CV24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adriano Gomes De Santana",
+     "professores": [
+      "Adriano Gomes De Santana"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EL24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 6,
+       "sala": "E106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Adriano Gomes De Santana",
+     "professores": [
+      "Adriano Gomes De Santana"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT004",
+   "nome": "Cálculo Diferencial E Integral 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C306",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dione Ines Christ Milani",
+     "professores": [
+      "Dione Ines Christ Milani"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CV34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dione Ines Christ Milani",
+     "professores": [
+      "Dione Ines Christ Milani"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EL34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dione Ines Christ Milani",
+     "professores": [
+      "Dione Ines Christ Milani"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA6D",
+   "nome": "Cálculo Numérico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT63",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Galina",
+     "professores": [
+      "Vanderlei Galina"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT006",
+   "nome": "Cálculo Numérico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP54",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gustavo Henrique Dalposso",
+     "professores": [
+      "Gustavo Henrique Dalposso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CV44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gustavo Henrique Dalposso",
+     "professores": [
+      "Gustavo Henrique Dalposso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EL34",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gustavo Henrique Dalposso",
+     "professores": [
+      "Gustavo Henrique Dalposso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECP44A",
+   "nome": "Cálculo 4",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karen Carrilho Da Silva Lira",
+     "professores": [
+      "Karen Carrilho Da Silva Lira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EET44A",
+   "nome": "Cálculo 4b",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ET44",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C307",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 6,
+       "sala": "C307",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karen Carrilho Da Silva Lira",
+     "professores": [
+      "Karen Carrilho Da Silva Lira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EBP41B",
+   "nome": "Computação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 49,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C201 LINF3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C201 LINF3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C201 LINF3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C201 LINF3",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jones Erni Schmitz",
+     "professores": [
+      "Jones Erni Schmitz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EET41B",
+   "nome": "Computação 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EL14",
+     "enquadramento": "Presencial",
+     "vagas_total": 31,
+     "vagas_calouros": 20,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C201 LINF3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C201 LINF3",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E306 LINF6",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E306 LINF6",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jefferson Gustavo Martins",
+     "professores": [
+      "Jefferson Gustavo Martins"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA2F",
+   "nome": "Construções Geométricas",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT23",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Loreci Zanardini",
+     "professores": [
+      "Loreci Zanardini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA5C",
+   "nome": "Currículo E Avaliação Em Matemática",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT83",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Barbara Winiarski Diesel Novaes",
+     "professores": [
+      "Barbara Winiarski Diesel Novaes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "SH83",
+     "enquadramento": "Presencial",
+     "vagas_total": 1,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Barbara Winiarski Diesel Novaes",
+     "professores": [
+      "Barbara Winiarski Diesel Novaes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM002",
+   "nome": "Economia Contemporânea",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPCP",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 5,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diane Aparecida Ostroski Weber",
+     "professores": [
+      "Diane Aparecida Ostroski Weber"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "61",
+      "57",
+      "52",
+      "55",
+      "56",
+      "33",
+      "41",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "OPPQ",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tec. Proc. Quím."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 1,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diane Aparecida Ostroski Weber",
+     "professores": [
+      "Diane Aparecida Ostroski Weber"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "61",
+      "57",
+      "52",
+      "55",
+      "56",
+      "33",
+      "41",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "OPTI",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist. Para Internet"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "03VIDEOCON",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diane Aparecida Ostroski Weber",
+     "professores": [
+      "Diane Aparecida Ostroski Weber"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "61",
+      "57",
+      "52",
+      "55",
+      "56",
+      "33",
+      "41",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "LMA6A",
+   "nome": "Educação Matemática Inclusiva 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT63",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Aline Keryn Pin",
+     "professores": [
+      "Aline Keryn Pin"
+     ],
+     "optativa_matrizes": [
+      "33",
+      "41"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "LMA4G",
+   "nome": "Elementos De Matemática 3",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SH33",
+     "enquadramento": "Presencial",
+     "vagas_total": 1,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Regiane Slongo Fagundes",
+     "professores": [
+      "Regiane Slongo Fagundes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM004",
+   "nome": "Engenharia E Gestão Financeira 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPET",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "AVA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "AVA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Osni Hoss",
+     "professores": [
+      "Osni Hoss"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "61",
+      "57",
+      "52",
+      "55",
+      "56",
+      "33",
+      "41",
+      "54",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "MAT005",
+   "nome": "Equações Diferenciais Ordinárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jocelaine Cargnelutti",
+     "professores": [
+      "Jocelaine Cargnelutti"
+     ],
+     "optativa_matrizes": [
+      "49"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "CV34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 6,
+       "sala": "C206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Suellen Ribeiro Pardo Garcia",
+     "professores": [
+      "Suellen Ribeiro Pardo Garcia"
+     ],
+     "optativa_matrizes": [
+      "49"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EL34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karen Carrilho Da Silva Lira",
+     "professores": [
+      "Karen Carrilho Da Silva Lira"
+     ],
+     "optativa_matrizes": [
+      "49"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "LMA6G",
+   "nome": "Estágio Supervisionado Na Educação Básica 2",
+   "aulas_semanais_presenciais": 7,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT63",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 5,
+       "sala": "AVA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 6,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Emerson Tortola",
+     "professores": [
+      "Emerson Tortola"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA8C",
+   "nome": "Estágio Supervisionado Na Educação Básica 4",
+   "aulas_semanais_presenciais": 7,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT83",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C105 LIFE",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C105 LIFE",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C105 LIFE",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C105 LIFE",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C105 LIFE",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 5,
+       "sala": "AVA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 6,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanessa Largo Andrade",
+     "professores": [
+      "Vanessa Largo Andrade"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM006",
+   "nome": "Estudos Culturais E Relações Étnico-Raciais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPCP",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 3,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daiane Da Silva Lourenco",
+     "professores": [
+      "Daiane Da Silva Lourenco"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "61",
+      "57",
+      "55",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS001",
+   "nome": "Física 1",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcello Antonio Alves Talarico",
+     "professores": [
+      "Marcello Antonio Alves Talarico"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "CP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Danuce Marcele Dudek",
+     "professores": [
+      "Danuce Marcele Dudek"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "CV24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcello Antonio Alves Talarico",
+     "professores": [
+      "Marcello Antonio Alves Talarico"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EL14",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Danuce Marcele Dudek",
+     "professores": [
+      "Danuce Marcele Dudek"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS002",
+   "nome": "Física 2",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Douglas Jose Coutinho",
+     "professores": [
+      "Douglas Jose Coutinho"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "CP24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leonardo De Lima",
+     "professores": [
+      "Leonardo De Lima"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EL24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "E106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Douglas Jose Coutinho",
+     "professores": [
+      "Douglas Jose Coutinho"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "FIS003",
+   "nome": "Física 3",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CV44",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael Bertolini Frigori",
+     "professores": [
+      "Rafael Bertolini Frigori"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EL34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rafael Bertolini Frigori",
+     "professores": [
+      "Rafael Bertolini Frigori"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ECV42A",
+   "nome": "Fundamentos De Programação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CV24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rosane Fatima Passarini",
+     "professores": [
+      "Rosane Fatima Passarini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECP41C",
+   "nome": "Fundamentos De Programação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CPES",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E305 LINF5",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E305 LINF5",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Andres Eduardo Coca Salazar",
+     "professores": [
+      "Andres Eduardo Coca Salazar"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E307LREDES",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E307LREDES",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E302 LINF1",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Bruno Meneghel Zilli",
+     "professores": [
+      "Bruno Meneghel Zilli"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA2E",
+   "nome": "Geometria Analítica E Álgebra De Vetores",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT23",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jahina Fagundes De Assis Hattori",
+     "professores": [
+      "Jahina Fagundes De Assis Hattori"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "SP23",
+     "enquadramento": "Presencial",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Jahina Fagundes De Assis Hattori",
+     "professores": [
+      "Jahina Fagundes De Assis Hattori"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT002",
+   "nome": "Geometria Analítica E Álgebra Linear",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BP14",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Paulo De Oliveira",
+     "professores": [
+      "Marcio Paulo De Oliveira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CV14",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 1,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 1,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "C203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Robson Willians Vinciguerra",
+     "professores": [
+      "Robson Willians Vinciguerra"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EL14",
+     "enquadramento": "Presencial",
+     "vagas_total": 56,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "E106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tatiany Mottin Dartora",
+     "professores": [
+      "Tatiany Mottin Dartora"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA4F",
+   "nome": "Geometria 2",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Loreci Zanardini",
+     "professores": [
+      "Loreci Zanardini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "TSIN33G",
+   "nome": "História Da Tecnologia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SI33",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist. Para Internet"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 6,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cezar Ricardo De Freitas",
+     "professores": [
+      "Cezar Ricardo De Freitas"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA3B",
+   "nome": "Laboratório De Matemática",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Emerson Tortola",
+     "professores": [
+      "Emerson Tortola"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM001",
+   "nome": "Leitura E Escrita Acadêmica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPET",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C306",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daiane Da Silva Lourenco",
+     "professores": [
+      "Daiane Da Silva Lourenco"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "52",
+      "55",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "TSIN34G",
+   "nome": "Leitura E Escrita Acadêmica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SI43",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist. Para Internet"
+      },
+      {
+       "ordem": 2,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "ON-LINE 01",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Daiane Da Silva Lourenco",
+     "professores": [
+      "Daiane Da Silva Lourenco"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HUM014",
+   "nome": "Libras",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPBP",
+     "enquadramento": "Presencial",
+     "vagas_total": 28,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Bioprocessos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Aline Keryn Pin",
+     "professores": [
+      "Aline Keryn Pin"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "61",
+      "57",
+      "52",
+      "55",
+      "54",
+      "53",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ECP42B",
+   "nome": "Lógica Para Computação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CP24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "E204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gustavo Henrique Paetzold",
+     "professores": [
+      "Gustavo Henrique Paetzold"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA4A",
+   "nome": "Metodologia E Prática De Ensino De Matemática Na Educação Básica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanessa Largo Andrade",
+     "professores": [
+      "Vanessa Largo Andrade"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA6B",
+   "nome": "Modelagem Matemática A",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT63",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodolfo Eduardo Vertuan",
+     "professores": [
+      "Rodolfo Eduardo Vertuan"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA6C",
+   "nome": "Modelagem Matemática B",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT63",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jahina Fagundes De Assis Hattori",
+     "professores": [
+      "Jahina Fagundes De Assis Hattori"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA2A",
+   "nome": "Políticas Educacionais E Gestão Escolar",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT23",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cezar Ricardo De Freitas",
+     "professores": [
+      "Cezar Ricardo De Freitas"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECP43A",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CP34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. De Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 1,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rosangela Aparecida Botinha Assumpcao",
+     "professores": [
+      "Rosangela Aparecida Botinha Assumpcao"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ECV43C",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CV34",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Civil"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "E203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Regiane Slongo Fagundes",
+     "professores": [
+      "Regiane Slongo Fagundes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EET42A",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EL24",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Eletrônica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "C202 LINF4",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rosangela Aparecida Botinha Assumpcao",
+     "professores": [
+      "Rosangela Aparecida Botinha Assumpcao"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA6F",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT63",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "AVA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rosangela Aparecida Botinha Assumpcao",
+     "professores": [
+      "Rosangela Aparecida Botinha Assumpcao"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "SH63",
+     "enquadramento": "Presencial",
+     "vagas_total": 1,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Rosangela Aparecida Botinha Assumpcao",
+     "professores": [
+      "Rosangela Aparecida Botinha Assumpcao"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "OPMA027",
+   "nome": "Resolução De Problemas",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT83",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Leandro Antunes",
+     "professores": [
+      "Leandro Antunes"
+     ],
+     "optativa_matrizes": [
+      "56",
+      "33",
+      "41"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HUM041",
+   "nome": "Soft Skills",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPBP",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cibele Barbosa Ferreira",
+     "professores": [
+      "Cibele Barbosa Ferreira"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "58"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "OPBPA",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "E205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 5,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cibele Barbosa Ferreira",
+     "professores": [
+      "Cibele Barbosa Ferreira"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "58"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "OPPQ",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tec. Proc. Quím."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "AVA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "AVA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cibele Barbosa Ferreira",
+     "professores": [
+      "Cibele Barbosa Ferreira"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "58"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "SI33",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Sist. Para Internet"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "E204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 3,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cibele Barbosa Ferreira",
+     "professores": [
+      "Cibele Barbosa Ferreira"
+     ],
+     "optativa_matrizes": [
+      "21",
+      "60",
+      "58"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "LMA4B",
+   "nome": "Tendências Em Educação Matemática",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C205",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C205",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tatiany Mottin Dartora",
+     "professores": [
+      "Tatiany Mottin Dartora"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA2B",
+   "nome": "Teorias Da Aprendizagem Em Educação Matemática",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT23",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C204",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C204",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Barbara Winiarski Diesel Novaes",
+     "professores": [
+      "Barbara Winiarski Diesel Novaes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "OPMA015",
+   "nome": "Tópicos Da Educação Algébrica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT83",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "C203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "C203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tatiany Mottin Dartora",
+     "professores": [
+      "Tatiany Mottin Dartora"
+     ],
+     "optativa_matrizes": [
+      "56"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "MAT58D",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 3.6,
+   "aulas_semanais_assincronas": 0.4,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "MT83",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Suellen Ribeiro Pardo Garcia",
+     "professores": [
+      "Suellen Ribeiro Pardo Garcia"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA2G",
+   "nome": "Unidade Curricular De Extensão 1",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 75,
+   "turmas": [
+    {
+     "codigo": "MT23",
+     "enquadramento": "Presencial",
+     "vagas_total": 1,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C105 LIFE",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C105 LIFE",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C105 LIFE",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 1,
+       "sala": "AVA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodolfo Eduardo Vertuan Aline Keryn Pin",
+     "professores": [
+      "Rodolfo Eduardo Vertuan",
+      "Aline Keryn Pin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "MT23A",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C105 LIFE",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C105 LIFE",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C105 LIFE",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 3,
+       "sala": "AVA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Rodolfo Eduardo Vertuan Aline Keryn Pin",
+     "professores": [
+      "Rodolfo Eduardo Vertuan",
+      "Aline Keryn Pin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "LMA5H",
+   "nome": "Unidade Curricular De Extensão 3",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 90,
+   "turmas": [
+    {
+     "codigo": "MT43",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Lic. Em Matemática"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "C303 LEM",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "AVA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 5,
+       "sala": "AVA",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 6,
+       "sala": "AVA",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Renato Francisco Merli",
+     "professores": [
+      "Renato Francisco Merli"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

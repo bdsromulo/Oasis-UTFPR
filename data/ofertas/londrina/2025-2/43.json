@@ -1,0 +1,219 @@
+{
+ "curso": "ENG. AMBIENTAL",
+ "codigo_curso": "43",
+ "semestre": "2025-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:06:43",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "GE98A",
+   "nome": "Economia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EM81",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Materiais"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "K312",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 6,
+       "sala": "K312",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raul Hidetoci Mioshi Junior",
+     "professores": [
+      "Raul Hidetoci Mioshi Junior"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EEC02S",
+   "nome": "Eletrotécnica Básica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SH51",
+     "enquadramento": "Presencial",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "Claudia Santos Fiuza Lima",
+     "professores": [
+      "Claudia Santos Fiuza Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB020",
+   "nome": "Fundamentos De Engenharia De Segurança Do Trabalho",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS61",
+     "enquadramento": "Presencial",
+     "vagas_total": 8,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Amb. E Sanit."
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng De Materiais"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "A103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "A103",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "A103",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Sueli Tavares De Melo Souza",
+     "professores": [
+      "Sueli Tavares De Melo Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EA65B",
+   "nome": "Hidráulica Aplicada",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "SH51",
+     "enquadramento": "Presencial",
+     "vagas_total": 5,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [],
+     "professores_raw": "Ajadir Fazolo",
+     "professores": [
+      "Ajadir Fazolo"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "EB63A",
+   "nome": "Mecânica Geral 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "DP41",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Amb. E Sanit."
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng De Materiais"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 1,
+       "sala": "ZSV10",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 2,
+       "sala": "ZSV10",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 3,
+       "sala": "ZSV10",
+       "sede": "Centro"
+      },
+      {
+       "dia": 7,
+       "turno": "M",
+       "aula": 4,
+       "sala": "ZSV10",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Alexandre Sordi",
+     "professores": [
+      "Alexandre Sordi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "curso": "ENG. AMBIENTAL",
+ "codigo_curso": "43",
+ "semestre": "2026-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:07:48",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "EA68A",
+   "nome": "Avaliação Dos Impactos Ambientais A",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "DP81",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Amb. E Sanit."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "B203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 4,
+       "sala": "B203",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "B203",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcelo Eduardo Freres Stipp",
+     "professores": [
+      "Marcelo Eduardo Freres Stipp"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT06S",
+   "nome": "Cálculo Diferencial E Integral 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS21",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Amb. E Sanit."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 5,
+       "sala": "K206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 6,
+       "sala": "K206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "K206",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 6,
+       "sala": "K206",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Karina Alessandra Pessoa Da Silva",
+     "professores": [
+      "Karina Alessandra Pessoa Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "GE69B",
+   "nome": "Economia Do Meio Ambiente",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AS91",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng. Amb. E Sanit."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "A105",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "A105",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Raul Hidetoci Mioshi Junior",
+     "professores": [
+      "Raul Hidetoci Mioshi Junior"
+     ],
+     "optativa_matrizes": [
+      "30"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HU94N",
+   "nome": "Libras 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EM21",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Materiais"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "A102",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "A102",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Roberto Antonio Alves",
+     "professores": [
+      "Roberto Antonio Alves"
+     ],
+     "optativa_matrizes": [
+      "19"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HU99A",
+   "nome": "Ética Profissão E Cidadania",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EM91",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng De Materiais"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "K207",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 6,
+       "sala": "K207",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fernanda Di Flora Garcia",
+     "professores": [
+      "Fernanda Di Flora Garcia"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HU67A",
+   "nome": "Ética, Profissão E Cidadania",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ME81",
+     "enquadramento": "Presencial",
+     "vagas_total": 23,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Mecânica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "K214",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "K214",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fernanda Di Flora Garcia",
+     "professores": [
+      "Fernanda Di Flora Garcia"
+     ],
+     "optativa_matrizes": [
+      "48"
+     ],
+     "optativa": true
+    }
+   ]
+  }
+ ]
+}

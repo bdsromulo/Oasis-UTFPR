@@ -1,0 +1,835 @@
+{
+ "curso": "TECNOL SEGURANÇA CIBER",
+ "codigo_curso": "288",
+ "semestre": "2026-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:12:14",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "PRO1036",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CC7",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciência Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "H614",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "H614",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carlos Laercio Wrasse",
+     "professores": [
+      "Carlos Laercio Wrasse"
+     ],
+     "optativa_matrizes": [
+      "660",
+      "655"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "ELE7",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H614",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H614",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciano Da Costa Barzotto",
+     "professores": [
+      "Luciano Da Costa Barzotto"
+     ],
+     "optativa_matrizes": [
+      "660",
+      "655"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EP9",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "H610",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "H610",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciano Da Costa Barzotto",
+     "professores": [
+      "Luciano Da Costa Barzotto"
+     ],
+     "optativa_matrizes": [
+      "660",
+      "655"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1008",
+   "nome": "Inglês Básico 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPTAH",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H34",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H34",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H34",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joice Maria Maltauro Juliano",
+     "professores": [
+      "Joice Maria Maltauro Juliano"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "657",
+      "654",
+      "659",
+      "658",
+      "662"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1015",
+   "nome": "Introdução À Língua Brasileira De Sinais",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BQLQ4",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Licenc.Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "H38",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Mendonca Lopes Valentin",
+     "professores": [
+      "Silvana Mendonca Lopes Valentin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1001",
+   "nome": "Leitura E Escrita Acadêmica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR1",
+     "enquadramento": "Presencial",
+     "vagas_total": 34,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I12",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I12",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Mendonca Lopes Valentin",
+     "professores": [
+      "Silvana Mendonca Lopes Valentin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "AMB1",
+     "enquadramento": "Presencial",
+     "vagas_total": 34,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "J47",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "J47",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jacqueline Lidiane De Souza",
+     "professores": [
+      "Jacqueline Lidiane De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CC5",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciência Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "J47",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "J47",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jacqueline Lidiane De Souza",
+     "professores": [
+      "Jacqueline Lidiane De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ELE1",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "I11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dayse Grassi Bernardon",
+     "professores": [
+      "Dayse Grassi Bernardon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EP1",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "I11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dayse Grassi Bernardon",
+     "professores": [
+      "Dayse Grassi Bernardon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "TAL1",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "J47",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "J47",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jacqueline Lidiane De Souza",
+     "professores": [
+      "Jacqueline Lidiane De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "TMI1",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol.Manut.Indl."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I16",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I16",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Mendonca Lopes Valentin",
+     "professores": [
+      "Silvana Mendonca Lopes Valentin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1004",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPTAHUMAN",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "I11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dayse Grassi Bernardon",
+     "professores": [
+      "Dayse Grassi Bernardon"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "654",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1017",
+   "nome": "Noções Linguísticas E Culturais Da Língua Brasileira De Sinais",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "LQ5",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      },
+      {
+       "ordem": 1,
+       "curso": "Licenc.Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I43",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Mendonca Lopes Valentin",
+     "professores": [
+      "Silvana Mendonca Lopes Valentin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "PRO1003",
+   "nome": "Projetos Inovadores Aplicados",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 6,
+   "horas_semestrais_extensionistas": 120,
+   "turmas": [
+    {
+     "codigo": "MEIU1",
+     "enquadramento": "Presencial",
+     "vagas_total": 0,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "A301",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "A301",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Reginaldo Borges Elias Lira Dos Santos Junior",
+     "professores": [
+      "Reginaldo Borges",
+      "Elias Lira Dos Santos Junior"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "659",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "654",
+      "658",
+      "662"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1007",
+   "nome": "Psicologia E Desenvolvimento Humano",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPHUMCC",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H37",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 5,
+       "sala": "H37",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Shiderlene Vieira De Almeida Araujo",
+     "professores": [
+      "Shiderlene Vieira De Almeida Araujo"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "657",
+      "654",
+      "659",
+      "658",
+      "662"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "TMI5OP",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I16",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I16",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Shiderlene Vieira De Almeida Araujo",
+     "professores": [
+      "Shiderlene Vieira De Almeida Araujo"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "657",
+      "654",
+      "659",
+      "658",
+      "662"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1005",
+   "nome": "Sociologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EP3",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L23",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L23",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Shiderlene Vieira De Almeida Araujo",
+     "professores": [
+      "Shiderlene Vieira De Almeida Araujo"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "656",
+      "660",
+      "657",
+      "654",
+      "659",
+      "658",
+      "662"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1001",
+   "nome": "Sustentabilidade E Gestão",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ELE5",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H34",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H34",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "H34",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Renato Santos Flauzino",
+     "professores": [
+      "Renato Santos Flauzino"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "654"
+     ],
+     "optativa": true
+    }
+   ]
+  }
+ ]
+}

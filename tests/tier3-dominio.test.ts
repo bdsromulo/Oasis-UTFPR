@@ -2,6 +2,7 @@ import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buscarCursos, CAMPI, campusPorId, cursoDoCatalogo, CURSOS_MAPEADOS } from "../src/domain/catalogo";
 import { CURSOS, carregarOfertasDoCurso, dadosDoCurso, ofertaDoSemestre, ofertasProntas, semestresDoCurso } from "../src/domain/dadosCurso";
+import { unirSalasDoMesmoHorario } from "../src/domain/cursosSoOferta";
 import { ehExtra, preverOferta, semestresComMesmoHorario } from "../src/domain/motor/previsaoOferta";
 import type { DisciplinaOfertada, OfertaSemestre, Turma } from "../src/domain/tipos";
 import { MATRIZES_DO_CURSO } from "../src/ui/telas/Checkin";
@@ -119,5 +120,23 @@ describe("previsão de oferta", () => {
     expect(semestresComMesmoHorario(ofertas, "SEMPRE", t, "2026-1")).toEqual(["2026-2"]);
     expect(semestresComMesmoHorario(ofertas, "IMPAR", t, "2026-1")).toEqual(["2025-1"]);
     expect(semestresComMesmoHorario(ofertas, "IMPAR", turma("X", []), "2026-1")).toEqual([]);
+  });
+});
+
+describe("salas simultâneas fora de Curitiba", () => {
+  it("une as salas de um mesmo horário e mantém os horários distintos", () => {
+    const h = (dia: number, aula: number, sala: string | null) => ({ dia, turno: "M" as const, aula, sala, sede: "" as const });
+    const oferta = {
+      curso: "x", semestre: "2026-1", fonte: "x",
+      disciplinas: [{ codigo: "EE67E", nome: "Instrumentação", turmas: [{ codigo: "EE71", horarios: [
+        h(3, 4, "K002"), h(3, 4, "V1-006"), h(3, 4, "V1-007"), h(3, 5, "V1-007"), h(3, 5, "K002"), h(3, 5, "K002"), h(4, 2, null),
+      ] }] }],
+    } as unknown as OfertaSemestre;
+    unirSalasDoMesmoHorario(oferta);
+    expect(oferta.disciplinas[0].turmas[0].horarios.map((x) => `${x.dia}M${x.aula} ${x.sala}`)).toEqual([
+      "3M4 K002, V1-006, V1-007",
+      "3M5 V1-007, K002",
+      "4M2 null",
+    ]);
   });
 });

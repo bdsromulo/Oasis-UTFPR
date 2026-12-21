@@ -160,15 +160,20 @@ export function TelaCheckin(props: Props) {
     });
   };
 
+  // Opção A (dono, 21/12/2026): histórico e curso lado a lado, com o histórico à
+  // esquerda e no amarelo. Quando a maioria dos cursos da UTFPR tiver matriz no
+  // Oásis, a página passa para a opção B, com o histórico ocupando o topo e o
+  // curso numa faixa compacta abaixo. Ver TASK-96 em Tasks.md.
   return (
     <div className="mx-auto max-w-5xl space-y-6 pt-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 max-w-xl">
+        <div className="min-w-0 max-w-2xl">
           <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             Monte sua grade
           </h2>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-            Escolha o curso e use as turmas abertas do Portal. Feito por estudantes, sem vínculo com a UTFPR.
+            Com o histórico, o Oásis mostra o que falta cursar. Sem ele, você monta a grade com as turmas
+            abertas do seu curso. Feito por estudantes, sem vínculo com a UTFPR.
           </p>
         </div>
         {/* A modelagem de GI é sobre o projeto, não sobre o aluno: fica acessível
@@ -179,10 +184,147 @@ export function TelaCheckin(props: Props) {
         </Botao>
       </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
-        <Card titulo="Escolha seu curso">
+      <div className="grid items-start gap-6 lg:grid-cols-[6fr_5fr]">
+        <Card titulo="Com o seu histórico">
           <div className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <p className="text-sm text-zinc-700 dark:text-zinc-300">
+              O Oásis lê o histórico em PDF do Portal do Aluno, reconhece seu curso e mostra as horas
+              cumpridas, os pré-requisitos e o que falta para se formar.
+            </p>
+            <label className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-utfpr-500 px-3.5 py-2.5 font-display text-sm font-semibold text-zinc-950 transition-colors focus-within:ring-2 focus-within:ring-zinc-900 focus-within:ring-offset-2 hover:bg-utfpr-400 dark:focus-within:ring-zinc-100 dark:focus-within:ring-offset-zinc-900">
+              {props.carregando ? <CarregadorPontos rotulo="Lendo o histórico" /> : <IconUpload className="h-5 w-5 shrink-0" />}
+              <span>{props.carregando ? "Lendo o histórico" : "Selecionar arquivo PDF"}</span>
+              <input
+                type="file"
+                accept="application/pdf"
+                className="sr-only"
+                onChange={(e) => {
+                  const arquivo = e.target.files?.[0];
+                  e.currentTarget.value = "";
+                  if (arquivo) props.onProcessarArquivo(arquivo);
+                }}
+              />
+            </label>
+            {props.erro && (
+              <div role="alert" className="flex gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-200">
+                <IconWarning className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{props.erro}</span>
+              </div>
+            )}
+            <div className="flex flex-wrap items-center justify-between gap-x-4">
+              <button
+                type="button"
+                onClick={() => setComoGerarAberto(true)}
+                className="min-h-11 cursor-pointer text-left text-sm text-zinc-700 underline underline-offset-2 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
+              >
+                Não sei gerar meu histórico
+              </button>
+              <p className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+                <IconShieldLock className="h-4 w-4 shrink-0" />
+                <span>O arquivo é lido no seu navegador e não sai dele.</span>
+              </p>
+            </div>
+
+            <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
+              <h3 className={ROTULO}>Cursos e matrizes disponíveis</h3>
+              <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                O histórico funciona para estes cursos de Curitiba.
+              </p>
+              <ul className="mt-2 space-y-1">
+                {CURSOS_DISPONIVEIS.map((item) => (
+                  <li key={item.nome} className="flex items-baseline justify-between gap-3 text-sm text-zinc-700 dark:text-zinc-300">
+                    <span className="min-w-0">{item.nome}</span>
+                    <span className="flex shrink-0 gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+                      {item.matrizes.map((numero) => (
+                        <span key={numero}>{numero}</span>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+              <div className="min-w-0">
+                <h3 className={ROTULO}>Já tenho um savefile</h3>
+                <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
+                  Traz o perfil e as grades salvos em outro navegador.
+                </p>
+              </div>
+              <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm font-medium text-zinc-800 transition-colors focus-within:ring-2 focus-within:ring-utfpr-500 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
+                <IconUpload className="h-4 w-4 shrink-0" />
+                <span>{processandoSavefile ? "Verificando o arquivo" : "Importar savefile"}</span>
+                <input
+                  type="file"
+                  accept="application/json,.json,.oasis"
+                  className="sr-only"
+                  onChange={async (e) => {
+                    const arquivo = e.target.files?.[0];
+                    e.currentTarget.value = "";
+                    if (!arquivo) return;
+                    setErroSavefile(null);
+                    setProcessandoSavefile(true);
+                    try {
+                      setSavefilePreview(await props.onAnalisarSavefile(arquivo));
+                    } catch (erro) {
+                      setErroSavefile(
+                        erro instanceof Error
+                          ? erro.message
+                          : "Não foi possível ler o savefile.",
+                      );
+                    } finally {
+                      setProcessandoSavefile(false);
+                    }
+                  }}
+                />
+              </label>
+            </div>
+
+            {erroSavefile && (
+              <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-600 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-400">
+                <IconWarning className="mr-1 inline h-4 w-4 align-[-0.2em]" /> {erroSavefile}
+              </div>
+            )}
+
+            {savefilePreview && (
+              <div className="rounded-lg border border-zinc-300 bg-zinc-50 p-3 text-sm dark:border-zinc-700 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-200">
+                <p className="font-display font-bold text-zinc-900 dark:text-white">
+                  Confirmar importação
+                </p>
+                <p className="mt-1 leading-relaxed">
+                  {savefilePreview.dados.perfil
+                    ? `Perfil de ${savefilePreview.dados.perfil.nome} e `
+                    : "Sem perfil de histórico e "}
+                  {Object.values(savefilePreview.dados.cestasPorSemestre).reduce(
+                    (total, cestas) => total + Object.keys(cestas).length,
+                    0,
+                  )} grade(s) serão carregados neste navegador.
+                </p>
+                <div className="mt-3 flex flex-wrap justify-end gap-2">
+                  <Botao variante="sutil" onClick={() => setSavefilePreview(null)}>
+                    Cancelar
+                  </Botao>
+                  <Botao
+                    variante="escuro"
+                    onClick={() => {
+                      props.onConfirmarSavefile(savefilePreview);
+                      setSavefilePreview(null);
+                    }}
+                  >
+                    Importar dados
+                  </Botao>
+                </div>
+              </div>
+            )}
+          </div>
+        </Card>
+
+        <Card titulo="Sem histórico">
+          <div className="space-y-4">
+            <p className="text-sm text-zinc-700 dark:text-zinc-300">
+              Escolha o curso e monte a grade com as turmas abertas do Portal.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <div className="space-y-1.5">
                 <label htmlFor={`${idCampos}-campus`} className={ROTULO}>Câmpus</label>
                 <select
@@ -205,7 +347,7 @@ export function TelaCheckin(props: Props) {
                   <input
                     id={`${idCampos}-busca`}
                     type="search"
-                    placeholder="Buscar por nome ou código"
+                    placeholder="Nome ou código"
                     value={busca}
                     onChange={(e) => setBusca(e.target.value)}
                     className={`${CAMPO} pl-9`}
@@ -223,7 +365,7 @@ export function TelaCheckin(props: Props) {
 
             <ul
               aria-label={`Cursos do câmpus ${campus.nome}`}
-              className="max-h-80 divide-y divide-zinc-200 overflow-y-auto rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800"
+              className="max-h-72 divide-y divide-zinc-200 overflow-y-auto rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800"
             >
               {cursos.map((c) => {
                 const conteudo = (
@@ -288,144 +430,18 @@ export function TelaCheckin(props: Props) {
 
             {coletado && (
               <div className="space-y-2">
-                <Botao variante="primario" classe="w-full min-h-11" desabilitado={!curso} onClick={entrar}>
-                  Entrar
+                <Botao variante="escuro" classe="w-full min-h-11" desabilitado={!curso} onClick={entrar}>
+                  Entrar sem histórico
                 </Botao>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400" aria-live="polite">
                   {!curso
                     ? "Marque um curso para entrar."
                     : mapeado
-                      ? `${curso.nome} tem a visão completa, com a matriz no Oásis. Importe o histórico para ver o que falta cursar.`
+                      ? `${curso.nome} tem a visão completa. Com o histórico, o Oásis mostra também o que falta cursar.`
                       : `${curso.nome} abre o planejamento com as turmas do Portal.`}
                 </p>
               </div>
             )}
-          </div>
-        </Card>
-
-        <Card titulo="Tenho o histórico ou um savefile">
-          <div className="space-y-4">
-            <p className="text-sm text-zinc-700 dark:text-zinc-300">
-              O histórico em PDF do Portal do Aluno mostra seu curso, as horas cumpridas e os pré-requisitos.
-              Vale para os cursos com visão completa.
-            </p>
-            <label className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm font-medium text-zinc-800 transition-colors focus-within:ring-2 focus-within:ring-utfpr-500 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
-              {props.carregando ? <CarregadorPontos rotulo="Lendo o histórico" /> : <IconUpload className="h-4 w-4 shrink-0" />}
-              <span>{props.carregando ? "Lendo o histórico" : "Selecionar arquivo PDF"}</span>
-              <input
-                type="file"
-                accept="application/pdf"
-                className="sr-only"
-                onChange={(e) => {
-                  const arquivo = e.target.files?.[0];
-                  e.currentTarget.value = "";
-                  if (arquivo) props.onProcessarArquivo(arquivo);
-                }}
-              />
-            </label>
-            {props.erro && (
-              <div role="alert" className="flex gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-200">
-                <IconWarning className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>{props.erro}</span>
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={() => setComoGerarAberto(true)}
-              className="min-h-11 cursor-pointer text-left text-sm text-zinc-700 underline underline-offset-2 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
-            >
-              Não sei gerar meu histórico
-            </button>
-            <p className="flex gap-2 text-xs text-zinc-600 dark:text-zinc-400">
-              <IconShieldLock className="h-4 w-4 shrink-0" />
-              <span>O arquivo é lido no seu navegador e não é enviado a lugar nenhum.</span>
-            </p>
-
-            <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
-              <h3 className={ROTULO}>Já tenho um savefile</h3>
-              <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
-                Restaure aqui o perfil, as grades montadas e as preferências levadas de outro navegador.
-              </p>
-              <label className="mt-3 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm font-medium text-zinc-800 transition-colors focus-within:ring-2 focus-within:ring-utfpr-500 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
-                <IconUpload className="h-4 w-4 shrink-0" />
-                <span>{processandoSavefile ? "Verificando o arquivo" : "Importar savefile"}</span>
-                <input
-                  type="file"
-                  accept="application/json,.json,.oasis"
-                  className="sr-only"
-                  onChange={async (e) => {
-                    const arquivo = e.target.files?.[0];
-                    e.currentTarget.value = "";
-                    if (!arquivo) return;
-                    setErroSavefile(null);
-                    setProcessandoSavefile(true);
-                    try {
-                      setSavefilePreview(await props.onAnalisarSavefile(arquivo));
-                    } catch (erro) {
-                      setErroSavefile(
-                        erro instanceof Error
-                          ? erro.message
-                          : "Não foi possível ler o savefile.",
-                      );
-                    } finally {
-                      setProcessandoSavefile(false);
-                    }
-                  }}
-                />
-              </label>
-
-              {erroSavefile && (
-                <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-600 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-400">
-                  <IconWarning className="mr-1 inline h-4 w-4 align-[-0.2em]" /> {erroSavefile}
-                </div>
-              )}
-
-              {savefilePreview && (
-                <div className="mt-3 rounded-lg border border-zinc-300 bg-zinc-50 p-3 text-sm dark:border-zinc-700 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-200">
-                  <p className="font-display font-bold text-zinc-900 dark:text-white">
-                    Confirmar importação
-                  </p>
-                  <p className="mt-1 leading-relaxed">
-                    {savefilePreview.dados.perfil
-                      ? `Perfil de ${savefilePreview.dados.perfil.nome} e `
-                      : "Sem perfil de histórico e "}
-                    {Object.values(savefilePreview.dados.cestasPorSemestre).reduce(
-                      (total, cestas) => total + Object.keys(cestas).length,
-                      0,
-                    )} grade(s) serão carregados neste navegador.
-                  </p>
-                  <div className="mt-3 flex flex-wrap justify-end gap-2">
-                    <Botao variante="sutil" onClick={() => setSavefilePreview(null)}>
-                      Cancelar
-                    </Botao>
-                    <Botao
-                      variante="primario"
-                      onClick={() => {
-                        props.onConfirmarSavefile(savefilePreview);
-                        setSavefilePreview(null);
-                      }}
-                    >
-                      Importar dados
-                    </Botao>
-                  </div>
-                </div>
-              )}
-            </div>
-            <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
-              <h3 className={ROTULO}>Cursos e matrizes disponíveis</h3>
-              <ul className="mt-2 space-y-1.5">
-                {CURSOS_DISPONIVEIS.map((item) => (
-                  <li key={item.nome} className="flex items-baseline justify-between gap-3 text-sm text-zinc-700 dark:text-zinc-300">
-                    <span className="min-w-0">{item.nome}</span>
-                    <span className="flex shrink-0 gap-2 text-zinc-600 dark:text-zinc-400">
-                      {item.matrizes.map((numero) => (
-                        <span key={numero}>{numero}</span>
-                      ))}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </Card>
       </div>

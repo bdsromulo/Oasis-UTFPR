@@ -116,3 +116,10 @@ def test_pdf_sem_disciplina_e_sem_turma_aparece():
     difs = comparar_com_pdf(DADOS, pdf)
     assert any("ICSHX0" in d and "só no HTML" in d for d in difs)
     assert any("EST70A N21" in d and "só no HTML" in d for d in difs)
+
+
+def test_salas_simultaneas_fora_de_curitiba_viram_aviso():
+    # EE71 de EE67E, Ponta Grossa: um professor, três laboratórios no mesmo horário (TASK-96).
+    erros, avisos = validar_estrutura(_turma_com_duas_salas(["A"]), salas_simultaneas=True)
+    assert not any("locais diferentes" in e for e in erros)
+    assert any("ao mesmo tempo" in a for a in avisos)

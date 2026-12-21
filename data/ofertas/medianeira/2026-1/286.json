@@ -1,0 +1,3355 @@
+{
+ "curso": "GESTÃO DO AGRONEGÓCIO",
+ "codigo_curso": "286",
+ "semestre": "2026-1",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:11:06",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "PRO1052",
+   "nome": "Administração",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR1",
+     "enquadramento": "Presencial",
+     "vagas_total": 34,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "H611",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H611",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cidmar Ortiz Dos Santos",
+     "professores": [
+      "Cidmar Ortiz Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "PRO1053",
+   "nome": "Administração",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "TECNOLOG",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      },
+      {
+       "ordem": 1,
+       "curso": "Tecnol.Manut.Indl."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H610",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H610",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H610",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Neron Alipio Cortes Berghauser",
+     "professores": [
+      "Neron Alipio Cortes Berghauser"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1088",
+   "nome": "Agronegócio E As Ciências Da Natureza",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 3,
+   "horas_semestrais_extensionistas": 75,
+   "turmas": [
+    {
+     "codigo": "AGR3",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I26",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I26",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carla Cristina Bem",
+     "professores": [
+      "Carla Cristina Bem"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "PRO1060",
+   "nome": "Associativismo E Cooperativismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR4",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H610",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H610",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Neron Alipio Cortes Berghauser",
+     "professores": [
+      "Neron Alipio Cortes Berghauser"
+     ],
+     "optativa_matrizes": [
+      "653"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1076",
+   "nome": "Cadeias Produtivas De Animais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR2",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L28",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L28",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L28",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marlon Rodrigues",
+     "professores": [
+      "Marlon Rodrigues"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1077",
+   "nome": "Cadeias Produtivas De Vegetais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR2",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L28",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L28",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L28",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marlon Rodrigues",
+     "professores": [
+      "Marlon Rodrigues"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1082",
+   "nome": "Cadeias Produtivas Florestais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR2",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L44",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L44",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carla Daniela Camara",
+     "professores": [
+      "Carla Daniela Camara"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1075",
+   "nome": "Climatologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR1",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Leopold Magalhaes",
+     "professores": [
+      "Vanderlei Leopold Magalhaes"
+     ],
+     "optativa_matrizes": [
+      "660"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1079",
+   "nome": "Computação Aplicada",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR2",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L12A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L12A",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Laercio Mantovani Frare",
+     "professores": [
+      "Laercio Mantovani Frare"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1085",
+   "nome": "Construções E Instalações Rurais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR3",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H39",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H39",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lisiane Sobucki",
+     "professores": [
+      "Lisiane Sobucki"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1087",
+   "nome": "Direito Ambiental E Agrário",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR3",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "H39",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H39",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H39",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana Bortoli Rodrigues Mees",
+     "professores": [
+      "Juliana Bortoli Rodrigues Mees"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "PRO1036",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CC7",
+     "enquadramento": "Presencial",
+     "vagas_total": 34,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciência Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H614",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "H614",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carlos Laercio Wrasse",
+     "professores": [
+      "Carlos Laercio Wrasse"
+     ],
+     "optativa_matrizes": [
+      "660",
+      "655"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "ELE7",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "H614",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 3,
+       "sala": "H614",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciano Da Costa Barzotto",
+     "professores": [
+      "Luciano Da Costa Barzotto"
+     ],
+     "optativa_matrizes": [
+      "660",
+      "655"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EP9",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "H610",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "H610",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Luciano Da Costa Barzotto",
+     "professores": [
+      "Luciano Da Costa Barzotto"
+     ],
+     "optativa_matrizes": [
+      "660",
+      "655"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "MAT1012",
+   "nome": "Estatística Experimental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR2",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      },
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I26",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I26",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Priscila Pigatto Gasparin",
+     "professores": [
+      "Priscila Pigatto Gasparin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1002",
+   "nome": "Estudos Culturais E Relações Étnico-Raciais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BQ1",
+     "enquadramento": "Presencial",
+     "vagas_total": 38,
+     "vagas_calouros": 20,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Química Industrial"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I12",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I12",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Claudimara Cassoli Bortoloto",
+     "professores": [
+      "Claudimara Cassoli Bortoloto"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "654",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1006",
+   "nome": "Filosofia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "CC1",
+     "enquadramento": "Presencial",
+     "vagas_total": 52,
+     "vagas_calouros": 42,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciência Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lairton Moacir Winter",
+     "professores": [
+      "Lairton Moacir Winter"
+     ],
+     "optativa_matrizes": [
+      "669",
+      "668",
+      "665",
+      "655",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "ELE2",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 2,
+       "sala": "L21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 3,
+       "sala": "L21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lairton Moacir Winter",
+     "professores": [
+      "Lairton Moacir Winter"
+     ],
+     "optativa_matrizes": [
+      "669",
+      "668",
+      "665",
+      "655",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "EP4",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lairton Moacir Winter",
+     "professores": [
+      "Lairton Moacir Winter"
+     ],
+     "optativa_matrizes": [
+      "669",
+      "668",
+      "665",
+      "655",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "LQ1",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 20,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Licenc.Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I12",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I12",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lairton Moacir Winter",
+     "professores": [
+      "Lairton Moacir Winter"
+     ],
+     "optativa_matrizes": [
+      "669",
+      "668",
+      "665",
+      "655",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "MAT1011",
+   "nome": "Fundamentos Da Matemática",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "TAL1",
+     "enquadramento": "Presencial",
+     "vagas_total": 42,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Pedro Elton Weber",
+     "professores": [
+      "Pedro Elton Weber"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT1013",
+   "nome": "Fundamentos Da Matemática Aplicada Ao Agronegócio",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR1",
+     "enquadramento": "Presencial",
+     "vagas_total": 42,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L27",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L27",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L27",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L27",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jairo Marlon Correa Eliane Pereira",
+     "professores": [
+      "Jairo Marlon Correa",
+      "Eliane Pereira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1073",
+   "nome": "Fundamentos De Agricultura",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR1",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L27",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L27",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L27",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marlon Rodrigues Carla Daniela Camara Larissa De Bortolli Chiamolera Sabbi",
+     "professores": [
+      "Marlon Rodrigues",
+      "Carla Daniela Camara",
+      "Larissa De Bortolli Chiamolera Sabbi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "MAT1001",
+   "nome": "Fundamentos De Matemática",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ALI1",
+     "enquadramento": "Presencial",
+     "vagas_total": 61,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "I11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Fausto Pinheiro Da Silva Eliane Pereira",
+     "professores": [
+      "Fausto Pinheiro Da Silva",
+      "Eliane Pereira"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "AMB1",
+     "enquadramento": "Presencial",
+     "vagas_total": 64,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanessa Hlenka",
+     "professores": [
+      "Vanessa Hlenka"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CC1",
+     "enquadramento": "Presencial",
+     "vagas_total": 58,
+     "vagas_calouros": 42,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciência Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "L41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "L41",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Priscila Pigatto Gasparin",
+     "professores": [
+      "Priscila Pigatto Gasparin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ELE1",
+     "enquadramento": "Presencial",
+     "vagas_total": 62,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L22",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L22",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L22",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L22",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Tatiane Tambarussi Thomaz",
+     "professores": [
+      "Tatiane Tambarussi Thomaz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1078",
+   "nome": "Fundamentos De Solo E Fertilidade",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR2",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L28",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L28",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L28",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lisiane Sobucki",
+     "professores": [
+      "Lisiane Sobucki"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1074",
+   "nome": "Fundamentos De Zootecnia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR1",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L27",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L27",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L27",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lisiane Sobucki",
+     "professores": [
+      "Lisiane Sobucki"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "PRO1057",
+   "nome": "Gestão Da Qualidade",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR2",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "H610",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H610",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H610",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Edilson Chibiaqui",
+     "professores": [
+      "Edilson Chibiaqui"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "PRO1067",
+   "nome": "Gestão De Pessoas",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR3",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H610",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H610",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Edilson Chibiaqui",
+     "professores": [
+      "Edilson Chibiaqui"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "PRO1012",
+   "nome": "Gestão Financeira",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EP4",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      },
+      {
+       "ordem": 2,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "I21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "I21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Lotario Fank",
+     "professores": [
+      "Lotario Fank"
+     ],
+     "optativa_matrizes": [
+      "656",
+      "660"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "PRO1059",
+   "nome": "Gestão Financeira E Custos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR4",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H615",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H615",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Reginaldo Borges",
+     "professores": [
+      "Reginaldo Borges"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "PRO1032",
+   "nome": "Gestão Mercadológica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR4",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "H611",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H611",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Becker",
+     "professores": [
+      "Marcio Becker"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EP8",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 1,
+       "sala": "H610",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 2,
+       "sala": "H610",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcio Becker",
+     "professores": [
+      "Marcio Becker"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1081",
+   "nome": "Hidrologia E Gestão De Recursos Hídricos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR2",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L44",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L44",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carla Cristina Bem",
+     "professores": [
+      "Carla Cristina Bem"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM1041",
+   "nome": "Higiene Industrial E Legislação",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "TAL3",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      },
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H35",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H35",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H35",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Gisele Teixeira De Souza",
+     "professores": [
+      "Gisele Teixeira De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "COM1001",
+   "nome": "Informática Instrumental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR1",
+     "enquadramento": "Presencial",
+     "vagas_total": 34,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L12A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L12A",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diego Venancio Thomaz",
+     "professores": [
+      "Diego Venancio Thomaz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ALI1",
+     "enquadramento": "Presencial",
+     "vagas_total": 32,
+     "vagas_calouros": 30,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "I25",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "I25",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Diego Venancio Thomaz",
+     "professores": [
+      "Diego Venancio Thomaz"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ELE1",
+     "enquadramento": "Presencial",
+     "vagas_total": 45,
+     "vagas_calouros": 44,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L12A",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L12A",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cesar Alfredo Cardoso",
+     "professores": [
+      "Cesar Alfredo Cardoso"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EP1",
+     "enquadramento": "Presencial",
+     "vagas_total": 46,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "I21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "I21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Hamilton Pereira Da Silva",
+     "professores": [
+      "Hamilton Pereira Da Silva"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1008",
+   "nome": "Inglês Básico 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPTAH",
+     "enquadramento": "Presencial",
+     "vagas_total": 15,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H34",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "T",
+       "aula": 3,
+       "sala": "H34",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 2,
+       "sala": "H34",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Joice Maria Maltauro Juliano",
+     "professores": [
+      "Joice Maria Maltauro Juliano"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "657",
+      "654",
+      "659",
+      "658",
+      "662"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1084",
+   "nome": "Interpretação Cartográfica E De Sistemas De Informação",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR3",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Leopold Magalhaes",
+     "professores": [
+      "Vanderlei Leopold Magalhaes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1072",
+   "nome": "Introdução À Gestão Do Agronegócio",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR1",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "L27",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "L27",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carla Cristina Bem",
+     "professores": [
+      "Carla Cristina Bem"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1015",
+   "nome": "Introdução À Língua Brasileira De Sinais",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "LQ4",
+     "enquadramento": "Presencial",
+     "vagas_total": 40,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Licenc.Química"
+      },
+      {
+       "ordem": 1,
+       "curso": "Química Industrial"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H38",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Mendonca Lopes Valentin",
+     "professores": [
+      "Silvana Mendonca Lopes Valentin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1001",
+   "nome": "Leitura E Escrita Acadêmica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR1",
+     "enquadramento": "Presencial",
+     "vagas_total": 32,
+     "vagas_calouros": 30,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I12",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I12",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Mendonca Lopes Valentin",
+     "professores": [
+      "Silvana Mendonca Lopes Valentin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "CC5",
+     "enquadramento": "Presencial",
+     "vagas_total": 24,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Ciência Computação"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "I11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dayse Grassi Bernardon",
+     "professores": [
+      "Dayse Grassi Bernardon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "ELE1",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Elétrica"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L41",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jacqueline Lidiane De Souza",
+     "professores": [
+      "Jacqueline Lidiane De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "EP1",
+     "enquadramento": "Presencial",
+     "vagas_total": 50,
+     "vagas_calouros": 44,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 2,
+       "sala": "L41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 3,
+       "sala": "L41",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dayse Grassi Bernardon",
+     "professores": [
+      "Dayse Grassi Bernardon"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "TAL1",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Jacqueline Lidiane De Souza",
+     "professores": [
+      "Jacqueline Lidiane De Souza"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "TMI1",
+     "enquadramento": "Presencial",
+     "vagas_total": 36,
+     "vagas_calouros": 30,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol.Manut.Indl."
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I16",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I16",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Mendonca Lopes Valentin",
+     "professores": [
+      "Silvana Mendonca Lopes Valentin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1004",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "OPTAHUMAN",
+     "enquadramento": "Presencial",
+     "vagas_total": 48,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "M",
+       "aula": 1,
+       "sala": "L41",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dayse Grassi Bernardon",
+     "professores": [
+      "Dayse Grassi Bernardon"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "654",
+      "659",
+      "658"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1086",
+   "nome": "Licenciamento Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR3",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H39",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H39",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Juliana Bortoli Rodrigues Mees",
+     "professores": [
+      "Juliana Bortoli Rodrigues Mees"
+     ],
+     "optativa_matrizes": [
+      "660"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "PRO1058",
+   "nome": "Logística E Gestão Da Cadeia De Suprimentos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR3",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "H615",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H615",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Reginaldo Borges",
+     "professores": [
+      "Reginaldo Borges"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1083",
+   "nome": "Manejo De Recursos Naturais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR3",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H39",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H39",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cristhiane Rohde",
+     "professores": [
+      "Cristhiane Rohde"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM1040",
+   "nome": "Microbiologia Geral",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR3",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "H39",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H39",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H39",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marcia Antonia Bartolomeu Agustini",
+     "professores": [
+      "Marcia Antonia Bartolomeu Agustini"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    },
+    {
+     "codigo": "TAL2",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      },
+      {
+       "ordem": 1,
+       "curso": "Licenc.Química"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "L39C",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "L39C",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "L39C",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "William Arthur Philip L Naidoo Terroso De Mendonca Brandao",
+     "professores": [
+      "William Arthur Philip L Naidoo Terroso De Mendonca Brandao"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1017",
+   "nome": "Noções Linguísticas E Culturais Da Língua Brasileira De Sinais",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "LQ5",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Licenc.Química"
+      },
+      {
+       "ordem": 2,
+       "curso": "Tecnol Em Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I43",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Silvana Mendonca Lopes Valentin",
+     "professores": [
+      "Silvana Mendonca Lopes Valentin"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1090",
+   "nome": "Oficinas De Capacitação Em Agronegócio",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 3,
+   "horas_semestrais_extensionistas": 75,
+   "turmas": [
+    {
+     "codigo": "AGR4",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "H611",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H611",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cidmar Ortiz Dos Santos",
+     "professores": [
+      "Cidmar Ortiz Dos Santos"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1091",
+   "nome": "Problemas Estrutrados No Agronegócio",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 3,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR4",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "J22",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Marlon Rodrigues",
+     "professores": [
+      "Marlon Rodrigues"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1007",
+   "nome": "Psicologia E Desenvolvimento Humano",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EP3",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 4,
+       "sala": "H34",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "M",
+       "aula": 5,
+       "sala": "H34",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Shiderlene Vieira De Almeida Araujo",
+     "professores": [
+      "Shiderlene Vieira De Almeida Araujo"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "657",
+      "654",
+      "659",
+      "658",
+      "662"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "HUMANAS",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 3,
+       "sala": "I11",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "T",
+       "aula": 4,
+       "sala": "I11",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Shiderlene Vieira De Almeida Araujo",
+     "professores": [
+      "Shiderlene Vieira De Almeida Araujo"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "653",
+      "656",
+      "660",
+      "657",
+      "654",
+      "659",
+      "658",
+      "662"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ELE1043",
+   "nome": "Segurança No Trabalho E Meio Ambiente",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "BQ1",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 15,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Química Industrial"
+      },
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I16",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I16",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Yuri Ferruzzi",
+     "professores": [
+      "Yuri Ferruzzi"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1080",
+   "nome": "Sensoriamento Remoto Aplicado Ao Agronegócio",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR2",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I21",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I21",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Leopold Magalhaes",
+     "professores": [
+      "Vanderlei Leopold Magalhaes"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1089",
+   "nome": "Serviços Ambientais Nos Agroecossistemas",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AGR4",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Gestão Do Agronegócio"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "H36",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H36",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H36",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Carla Daniela Camara",
+     "professores": [
+      "Carla Daniela Camara"
+     ],
+     "optativa_matrizes": [
+      "660"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "AMB1037",
+   "nome": "Sistemas De Gestão E Auditoria Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "AMB7",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng Amb/Sanitária"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 4,
+       "sala": "H36",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "T",
+       "aula": 5,
+       "sala": "H36",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Dangela Maria Fernandes Kitamura",
+     "professores": [
+      "Dangela Maria Fernandes Kitamura"
+     ],
+     "optativa_matrizes": [
+      "662"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "HLA1005",
+   "nome": "Sociologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "EP3",
+     "enquadramento": "Presencial",
+     "vagas_total": 44,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Eng.Produção"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 4,
+       "sala": "L23",
+       "sede": "Centro"
+      },
+      {
+       "dia": 6,
+       "turno": "M",
+       "aula": 5,
+       "sala": "L23",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Claudimara Cassoli Bortoloto",
+     "professores": [
+      "Claudimara Cassoli Bortoloto"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "656",
+      "660",
+      "657",
+      "654",
+      "659",
+      "658",
+      "662"
+     ],
+     "optativa": true
+    },
+    {
+     "codigo": "HUMANASOP",
+     "enquadramento": "Presencial",
+     "vagas_total": 30,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 4,
+       "sala": "I16",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 5,
+       "sala": "I16",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Claudimara Cassoli Bortoloto",
+     "professores": [
+      "Claudimara Cassoli Bortoloto"
+     ],
+     "optativa_matrizes": [
+      "667",
+      "669",
+      "668",
+      "665",
+      "655",
+      "656",
+      "660",
+      "657",
+      "654",
+      "659",
+      "658",
+      "662"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ALM1054",
+   "nome": "Tecnologia De Cereais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "TAL5",
+     "enquadramento": "Presencial",
+     "vagas_total": 20,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I41",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Nadia Cristiane Steinmacher",
+     "professores": [
+      "Nadia Cristiane Steinmacher"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  },
+  {
+   "codigo": "ALM1057",
+   "nome": "Tecnologia De Derivados Lácteos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "TAL5",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "H38",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 3,
+       "sala": "H38",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 4,
+       "sala": "H38",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 5,
+       "sala": "H38",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Celeide Pereira",
+     "professores": [
+      "Celeide Pereira"
+     ],
+     "optativa_matrizes": [
+      "665"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ALM1056",
+   "nome": "Tecnologia De Produtos Cárneos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "TAL5",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 3,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I41",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Cleusa Ines Weber",
+     "professores": [
+      "Cleusa Ines Weber"
+     ],
+     "optativa_matrizes": [
+      "668"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ALM1055",
+   "nome": "Tecnologia De Vegetais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 60,
+   "turmas": [
+    {
+     "codigo": "TAL5",
+     "enquadramento": "Presencial",
+     "vagas_total": 22,
+     "vagas_calouros": 0,
+     "reserva": "Aberta",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Tecnol Em Alimentos"
+      },
+      {
+       "ordem": 1,
+       "curso": "Engenharia Alimentos"
+      }
+     ],
+     "horarios": [
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 1,
+       "sala": "I41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 2,
+       "sala": "I41",
+       "sede": "Centro"
+      },
+      {
+       "dia": 5,
+       "turno": "N",
+       "aula": 3,
+       "sala": "I41",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Glaucia Cristina Moreira",
+     "professores": [
+      "Glaucia Cristina Moreira"
+     ],
+     "optativa_matrizes": [
+      "665"
+     ],
+     "optativa": true
+    }
+   ]
+  }
+ ]
+}

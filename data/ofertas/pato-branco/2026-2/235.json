@@ -1,0 +1,49 @@
+{
+ "curso": "ALEMÃO",
+ "codigo_curso": "235",
+ "semestre": "2026-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:17:29",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "CL24A",
+   "nome": "Alemâo 4",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ALE4",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 2,
+       "turno": "N",
+       "aula": 1,
+       "sala": "M104",
+       "sede": "Centro"
+      },
+      {
+       "dia": 2,
+       "turno": "T",
+       "aula": 6,
+       "sala": "M104",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Vanderlei Aparecido De Lima",
+     "professores": [
+      "Vanderlei Aparecido De Lima"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

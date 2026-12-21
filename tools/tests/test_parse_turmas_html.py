@@ -130,3 +130,15 @@ def test_primeiro_cabecalho_com_outra_classe_recusa():
     assert html != FIX.read_bytes()
     with pytest.raises(ErroLeitura):
         ler_html(html, "2026-2", "236", "2026-12-18")
+
+
+def test_codigo_de_nove_caracteres_aceito():
+    # DPR01MEIU, extensionista de Apucarana (TASK-96). O código antes de " - " tem 9 caracteres.
+    html = FIX.read_bytes().replace(b"ICSHX0 -", b"DPR01MEIU -", 1)
+    assert disc(ler_html(html, "2026-2", "236", "2026-12-18"), "DPR01MEIU")["turmas"]
+
+
+def test_codigo_com_espaco_no_meio_aceito():
+    # TCC II, curso 31 de Campo Mourão (TASK-96).
+    html = FIX.read_bytes().replace(b"ICSHX0 -", b"TCC II -", 1)
+    assert disc(ler_html(html, "2026-2", "236", "2026-12-18"), "TCC II")["turmas"]

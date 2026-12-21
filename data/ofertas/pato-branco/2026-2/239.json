@@ -1,0 +1,49 @@
+{
+ "curso": "ITALIANO",
+ "codigo_curso": "239",
+ "semestre": "2026-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:17:32",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "CL24IT",
+   "nome": "Italiano 4",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "ITA4",
+     "enquadramento": "Presencial",
+     "vagas_total": 25,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 4,
+       "sala": "M106",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "T",
+       "aula": 5,
+       "sala": "M106",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Camila Paula Camilotti",
+     "professores": [
+      "Camila Paula Camilotti"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}

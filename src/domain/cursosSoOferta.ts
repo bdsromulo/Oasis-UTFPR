@@ -6,7 +6,7 @@ import { cursoDoCatalogo, idDoCurso } from "./catalogo";
 import type { DadosCurso } from "./dadosCurso";
 import { corrigirOferta } from "./motor/aulasOferta";
 import { SEMESTRE_PLANEJAMENTO } from "./semestres";
-import type { Matriz, OfertaSemestre } from "./tipos";
+import type { Horario, Matriz, OfertaSemestre } from "./tipos";
 
 const MATRIZ_VAZIA: Omit<Matriz, "curso" | "campus"> = {
   matriz: 0,
@@ -75,6 +75,33 @@ function umaSede(oferta: OfertaSemestre): void {
   }
 }
 
+/**
+ * Fora de Curitiba o Portal lista uma aula em várias salas ao mesmo tempo, como a turma
+ * EE71 de EE67E em Ponta Grossa, com 3M4 em K002, V1-006 e V1-007. A turma usa os
+ * laboratórios juntos. Sem unir, a grade desenharia a aula três vezes, como choque, e
+ * contaria três aulas. Cada slot fica uma vez só, com as salas na ordem em que vieram.
+ */
+export function unirSalasDoMesmoHorario(oferta: OfertaSemestre): void {
+  for (const d of oferta.disciplinas) {
+    for (const t of d.turmas) {
+      const porSlot = new Map<string, { horario: Horario; salas: string[] }>();
+      for (const h of t.horarios) {
+        const chave = `${h.dia}${h.turno}${h.aula}`;
+        const atual = porSlot.get(chave);
+        if (!atual) {
+          porSlot.set(chave, { horario: { ...h }, salas: h.sala ? [h.sala] : [] });
+        } else if (h.sala && !atual.salas.includes(h.sala)) {
+          atual.salas.push(h.sala);
+        }
+      }
+      t.horarios = [...porSlot.values()].map(({ horario, salas }) => ({
+        ...horario,
+        sala: salas.length ? salas.join(", ") : null,
+      }));
+    }
+  }
+}
+
 export function carregarSoOferta(curso: DadosCurso): Promise<void> {
   if (prontos.has(curso.id)) return Promise.resolve();
   const andamento = emAndamento.get(curso.id);
@@ -85,7 +112,10 @@ export function carregarSoOferta(curso: DadosCurso): Promise<void> {
     .then((ofertas) => {
       for (const oferta of Object.values(ofertas)) {
         corrigirOferta(oferta);
-        if (campus.id !== "curitiba") umaSede(oferta);
+        if (campus.id !== "curitiba") {
+          umaSede(oferta);
+          unirSalasDoMesmoHorario(oferta);
+        }
       }
       Object.assign(curso.ofertas, ofertas);
       prontos.add(curso.id);

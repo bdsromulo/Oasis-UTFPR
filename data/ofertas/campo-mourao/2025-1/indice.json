@@ -1,0 +1,6159 @@
+{
+ "semestre": "2025-1",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "ALM31A",
+   "nome": "Informática",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "3"
+   ],
+   "turmas": [
+    "NA1A"
+   ]
+  },
+  {
+   "codigo": "ALM31B",
+   "nome": "Leitura E Escrita De Textos Acadêmicos",
+   "aulas_semanais_presenciais": -1,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "3"
+   ],
+   "turmas": [
+    "NA1A"
+   ]
+  },
+  {
+   "codigo": "ALM31C",
+   "nome": "Tópicos De Matemática",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "3"
+   ],
+   "turmas": [
+    "NA1A"
+   ]
+  },
+  {
+   "codigo": "ALM31D",
+   "nome": "Introdução À Tecnologia De Alimentos",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "3"
+   ],
+   "turmas": [
+    "NA1A"
+   ]
+  },
+  {
+   "codigo": "ALM31E",
+   "nome": "Química Experimental",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "3"
+   ],
+   "turmas": [
+    "NA1A"
+   ]
+  },
+  {
+   "codigo": "ALM31F",
+   "nome": "Química Geral",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "3",
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "NA1A"
+   ]
+  },
+  {
+   "codigo": "ALM31G",
+   "nome": "Química Orgânica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "3",
+    "25"
+   ],
+   "turmas": [
+    "NA1A"
+   ]
+  },
+  {
+   "codigo": "ALM32D",
+   "nome": "Bioquímica Geral",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "3",
+    "25"
+   ],
+   "turmas": [
+    "NA2A"
+   ]
+  },
+  {
+   "codigo": "ALM32F",
+   "nome": "Microbiologia Geral",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "3",
+    "25",
+    "60"
+   ],
+   "turmas": [
+    "NA2A"
+   ]
+  },
+  {
+   "codigo": "ALM33A",
+   "nome": "Análise De Alimentos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "3",
+    "25",
+    "34"
+   ],
+   "turmas": [
+    "NA3A"
+   ]
+  },
+  {
+   "codigo": "ALM33B",
+   "nome": "Química De Alimentos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "3",
+    "25",
+    "34"
+   ],
+   "turmas": [
+    "NA3A"
+   ]
+  },
+  {
+   "codigo": "ALM33C",
+   "nome": "Microbiologia De Alimentos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "3",
+    "25"
+   ],
+   "turmas": [
+    "NA3A"
+   ]
+  },
+  {
+   "codigo": "ALM33D",
+   "nome": "Higiene Industrial",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "3",
+    "25",
+    "60"
+   ],
+   "turmas": [
+    "NA3A"
+   ]
+  },
+  {
+   "codigo": "ALM33E",
+   "nome": "Gestão Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "3"
+   ],
+   "turmas": [
+    "NA3A"
+   ]
+  },
+  {
+   "codigo": "ALM33F",
+   "nome": "Gestão De Pessoas",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "3",
+    "25",
+    "30",
+    "31",
+    "35",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "NA3A"
+   ]
+  },
+  {
+   "codigo": "ALM33G",
+   "nome": "Operações Unitárias Na Industria De Alimentos 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "3"
+   ],
+   "turmas": [
+    "NA3A"
+   ]
+  },
+  {
+   "codigo": "ALM34B",
+   "nome": "Embalagens",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "3",
+    "25"
+   ],
+   "turmas": [
+    "NA4A"
+   ]
+  },
+  {
+   "codigo": "ALM34C",
+   "nome": "Análise Sensorial",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "3",
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "NA4A"
+   ]
+  },
+  {
+   "codigo": "ALM35A",
+   "nome": "Gestão Da Produção",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "3",
+    "25",
+    "31",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "NA5A"
+   ]
+  },
+  {
+   "codigo": "ALM35B",
+   "nome": "Nutrição",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "3",
+    "25",
+    "34"
+   ],
+   "turmas": [
+    "NA5A"
+   ]
+  },
+  {
+   "codigo": "ALM35C",
+   "nome": "Industrialização De Produtos De Origem Animal 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "3",
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "NA5A"
+   ]
+  },
+  {
+   "codigo": "ALM35D",
+   "nome": "Industrialização De Produtos De Origem Vegetal",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "3",
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "NA5A"
+   ]
+  },
+  {
+   "codigo": "ALM35E",
+   "nome": "Desenvolvimento De Novos Produtos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "3",
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "NA5A"
+   ]
+  },
+  {
+   "codigo": "ALM35F",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "3"
+   ],
+   "turmas": [
+    "NA5A"
+   ]
+  },
+  {
+   "codigo": "ALM35G",
+   "nome": "Projeto Integrador 2",
+   "aulas_semanais_presenciais": -2,
+   "aulas_semanais_assincronas": 4,
+   "horas_semestrais_extensionistas": 90,
+   "carga_horaria": 90,
+   "cursos": [
+    "3"
+   ],
+   "turmas": [
+    "NA5A"
+   ]
+  },
+  {
+   "codigo": "AP38O",
+   "nome": "Avaliações E Pericias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "IDO"
+   ]
+  },
+  {
+   "codigo": "BCC1001",
+   "nome": "Introdução À Programação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC1A",
+    "IC1B"
+   ]
+  },
+  {
+   "codigo": "BCC1002",
+   "nome": "Elementos De Lógica Digital",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC1A",
+    "IC1B",
+    "ICE"
+   ]
+  },
+  {
+   "codigo": "BCC1003",
+   "nome": "Computação E Tecnologia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC1A"
+   ]
+  },
+  {
+   "codigo": "BCC1004",
+   "nome": "Ética Em Computação",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC1A"
+   ]
+  },
+  {
+   "codigo": "BCC2001",
+   "nome": "Algoritmos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC2A",
+    "IC2B"
+   ]
+  },
+  {
+   "codigo": "BCC2002",
+   "nome": "Banco De Dados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC2A",
+    "ICE"
+   ]
+  },
+  {
+   "codigo": "BCC2003",
+   "nome": "Arquitetura E Organização De Computadores",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC2A",
+    "IC2B"
+   ]
+  },
+  {
+   "codigo": "BCC2004",
+   "nome": "Análise E Projeto De Software",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC2A"
+   ]
+  },
+  {
+   "codigo": "BCC3001",
+   "nome": "Algoritmos E Estruturas De Dados 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC3A"
+   ]
+  },
+  {
+   "codigo": "BCC3002",
+   "nome": "Interação Humano-Computador",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC3A"
+   ]
+  },
+  {
+   "codigo": "BCC3003",
+   "nome": "Redes De Computadores",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC3A",
+    "ICE"
+   ]
+  },
+  {
+   "codigo": "BCC3004",
+   "nome": "Engenharia De Software",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC3A"
+   ]
+  },
+  {
+   "codigo": "BCC4001",
+   "nome": "Algoritmos E Estruturas De Dados 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC4A"
+   ]
+  },
+  {
+   "codigo": "BCC4002",
+   "nome": "Lógica Matemática",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC4A"
+   ]
+  },
+  {
+   "codigo": "BCC4003",
+   "nome": "Processamento De Imagens",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC4A"
+   ]
+  },
+  {
+   "codigo": "BCC4004",
+   "nome": "Computação Física",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC4A",
+    "IC4B"
+   ]
+  },
+  {
+   "codigo": "BCC4005",
+   "nome": "Metodologia De Pesquisa Em Computação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC4A"
+   ]
+  },
+  {
+   "codigo": "BCC5001",
+   "nome": "Análise De Algoritmos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC5A"
+   ]
+  },
+  {
+   "codigo": "BCC5002",
+   "nome": "Sistemas Operacionais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC5A"
+   ]
+  },
+  {
+   "codigo": "BCC5003",
+   "nome": "Teoria Da Computação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC5A"
+   ]
+  },
+  {
+   "codigo": "BCC5004",
+   "nome": "Cibersegurança",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC5A",
+    "ICE"
+   ]
+  },
+  {
+   "codigo": "BCC5005",
+   "nome": "Projeto Integrador",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC5A"
+   ]
+  },
+  {
+   "codigo": "BCC6001",
+   "nome": "Algoritmos Em Grafos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC6A"
+   ]
+  },
+  {
+   "codigo": "BCC6002",
+   "nome": "Aspectos De Linguagens De Programação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC6A"
+   ]
+  },
+  {
+   "codigo": "BCC6003",
+   "nome": "Inteligência Computacional",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC6A"
+   ]
+  },
+  {
+   "codigo": "BCC7001",
+   "nome": "Trabalho De Conclusão De Curso 1",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": null,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC7A"
+   ]
+  },
+  {
+   "codigo": "BCC8001",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": null,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "IC8A"
+   ]
+  },
+  {
+   "codigo": "CA38O",
+   "nome": "Conforto Ambiental",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "30"
+   ],
+   "turmas": [
+    "IDO",
+    "IDO2"
+   ]
+  },
+  {
+   "codigo": "CA3XB",
+   "nome": "Ciências Ambientais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "30",
+    "31"
+   ],
+   "turmas": [
+    "IL8A"
+   ]
+  },
+  {
+   "codigo": "CV35B",
+   "nome": "Mecanica Dos Solos",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "22",
+    "30"
+   ],
+   "turmas": [
+    "IDE"
+   ]
+  },
+  {
+   "codigo": "CV35D",
+   "nome": "Teoria Das Estruturas 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "IDE2",
+    "TSPO"
+   ]
+  },
+  {
+   "codigo": "CV36A",
+   "nome": "Instalações Eletricas Prediais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "30"
+   ],
+   "turmas": [
+    "ID6A"
+   ]
+  },
+  {
+   "codigo": "CV36B",
+   "nome": "Administração",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID6A"
+   ]
+  },
+  {
+   "codigo": "CV36C",
+   "nome": "Hidraulica",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "22",
+    "30",
+    "60"
+   ],
+   "turmas": [
+    "ID6A"
+   ]
+  },
+  {
+   "codigo": "CV36D",
+   "nome": "Fundações",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID6A"
+   ]
+  },
+  {
+   "codigo": "CV36E",
+   "nome": "Teoria Das Estruturas 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID6A",
+    "TSPO"
+   ]
+  },
+  {
+   "codigo": "CV36F",
+   "nome": "Tecnologia Da Construção Civil 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID6A"
+   ]
+  },
+  {
+   "codigo": "CV36G",
+   "nome": "Logística E Gerência De Materiais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID6A"
+   ]
+  },
+  {
+   "codigo": "CV36H",
+   "nome": "Projeto De Pavimentação",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID6A"
+   ]
+  },
+  {
+   "codigo": "CV37A",
+   "nome": "Saneamento",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "30"
+   ],
+   "turmas": [
+    "ID7A"
+   ]
+  },
+  {
+   "codigo": "CV37B",
+   "nome": "Instalações Hidrossanitárias Prediais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID7A"
+   ]
+  },
+  {
+   "codigo": "CV37C",
+   "nome": "Concreto Armado1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID7A",
+    "TSPO"
+   ]
+  },
+  {
+   "codigo": "CV37D",
+   "nome": "Construções Em Madeira",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID7A",
+    "TSPO"
+   ]
+  },
+  {
+   "codigo": "CV37E",
+   "nome": "Qualidade Na Construção Civil",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID7A"
+   ]
+  },
+  {
+   "codigo": "CV38A",
+   "nome": "Gestao Ambiental",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID8A"
+   ]
+  },
+  {
+   "codigo": "CV38B",
+   "nome": "Sistemas Hidraulicos Urbanos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "30",
+    "60"
+   ],
+   "turmas": [
+    "ID8A"
+   ]
+  },
+  {
+   "codigo": "CV38C",
+   "nome": "Especificações E Orçamentos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "30"
+   ],
+   "turmas": [
+    "ID8A"
+   ]
+  },
+  {
+   "codigo": "CV38D",
+   "nome": "Concreto Armado 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID8A"
+   ]
+  },
+  {
+   "codigo": "CV38E",
+   "nome": "Construções Metálicas",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID8A",
+    "TSPO"
+   ]
+  },
+  {
+   "codigo": "CV38F",
+   "nome": "Engenharia Economica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "54"
+   ],
+   "turmas": [
+    "ID8A"
+   ]
+  },
+  {
+   "codigo": "CV39A",
+   "nome": "Gestao De Projetos De Edificios",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID9A"
+   ]
+  },
+  {
+   "codigo": "CV39B",
+   "nome": "Gerenciamento De Obras",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "30"
+   ],
+   "turmas": [
+    "ID9A"
+   ]
+  },
+  {
+   "codigo": "CV39C",
+   "nome": "Estruturas De Fundações",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID9A"
+   ]
+  },
+  {
+   "codigo": "CV39D",
+   "nome": "Patologia E Recuperação Das Construções",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID9A"
+   ]
+  },
+  {
+   "codigo": "EA32D",
+   "nome": "Ecossistemas",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22"
+   ],
+   "turmas": [
+    "IFE"
+   ]
+  },
+  {
+   "codigo": "EA34A",
+   "nome": "Cartografia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22"
+   ],
+   "turmas": [
+    "IFE"
+   ]
+  },
+  {
+   "codigo": "EA36A",
+   "nome": "Gestão Empresarial",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "30"
+   ],
+   "turmas": [
+    "IF6A"
+   ]
+  },
+  {
+   "codigo": "EA36B",
+   "nome": "Biodiversidade",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22"
+   ],
+   "turmas": [
+    "IF6A"
+   ]
+  },
+  {
+   "codigo": "EA36D",
+   "nome": "Bioestatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "34"
+   ],
+   "turmas": [
+    "IF6A"
+   ]
+  },
+  {
+   "codigo": "EA36F",
+   "nome": "Introdução A Processos Industriais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "60"
+   ],
+   "turmas": [
+    "IF6A"
+   ]
+  },
+  {
+   "codigo": "EA37A",
+   "nome": "Avaliação De Impactos Ambientais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "30",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IF7A"
+   ]
+  },
+  {
+   "codigo": "EA37B",
+   "nome": "Manejo De Recursos Naturais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22"
+   ],
+   "turmas": [
+    "IF7A"
+   ]
+  },
+  {
+   "codigo": "EA37C",
+   "nome": "Conversão, Conservação De Energia E Eficiêcia Energética",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22"
+   ],
+   "turmas": [
+    "IF7A"
+   ]
+  },
+  {
+   "codigo": "EA37D",
+   "nome": "Microbiologia Ambiental",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "22",
+    "34",
+    "60"
+   ],
+   "turmas": [
+    "IF7A"
+   ]
+  },
+  {
+   "codigo": "EA37F",
+   "nome": "Sistema De Gestão Ambiental",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IF7A"
+   ]
+  },
+  {
+   "codigo": "EA37G",
+   "nome": "Gerenciamento E Tratamento De Emissões Atmosféricas",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "34"
+   ],
+   "turmas": [
+    "IF7A"
+   ]
+  },
+  {
+   "codigo": "EA37H",
+   "nome": "Gestão De Qualidade",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "60"
+   ],
+   "turmas": [
+    "IF7A"
+   ]
+  },
+  {
+   "codigo": "EA38A",
+   "nome": "Recuperação De Áreas Degradadas",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 90,
+   "cursos": [
+    "22"
+   ],
+   "turmas": [
+    "IF8A"
+   ]
+  },
+  {
+   "codigo": "EA38B",
+   "nome": "Gerenciamento E Tratamento De Resíduos Sólidos",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 90,
+   "cursos": [
+    "22",
+    "34"
+   ],
+   "turmas": [
+    "IF8A"
+   ]
+  },
+  {
+   "codigo": "EA38C",
+   "nome": "Fontes De Energia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "30",
+    "34"
+   ],
+   "turmas": [
+    "IF8A"
+   ]
+  },
+  {
+   "codigo": "EA38E",
+   "nome": "Gerenciamento E Tratamento De Água",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 90,
+   "cursos": [
+    "22",
+    "30",
+    "34"
+   ],
+   "turmas": [
+    "IF8A"
+   ]
+  },
+  {
+   "codigo": "EA38F",
+   "nome": "Auditoria Ambiental",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IF8A"
+   ]
+  },
+  {
+   "codigo": "EA39A",
+   "nome": "Ética, Profissão E Cidadania",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "35",
+    "54"
+   ],
+   "turmas": [
+    "IF9A"
+   ]
+  },
+  {
+   "codigo": "EA39B",
+   "nome": "Bioprocessos E Biotecnologia Aplicada",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "22",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IF9A"
+   ]
+  },
+  {
+   "codigo": "EA39C",
+   "nome": "Gerenciamento E Tratamento De Efluentes",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 90,
+   "cursos": [
+    "22",
+    "34"
+   ],
+   "turmas": [
+    "IF9A"
+   ]
+  },
+  {
+   "codigo": "EAL1001",
+   "nome": "Introdução À Engenharia De Alimentos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25"
+   ],
+   "turmas": [
+    "IG1A"
+   ]
+  },
+  {
+   "codigo": "EAL1002",
+   "nome": "Química Experimental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IG1A"
+   ]
+  },
+  {
+   "codigo": "EAL2001",
+   "nome": "Físico-Química",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IG2A"
+   ]
+  },
+  {
+   "codigo": "EAL2002",
+   "nome": "Química Orgânica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25"
+   ],
+   "turmas": [
+    "IG2A"
+   ]
+  },
+  {
+   "codigo": "EAL3001",
+   "nome": "Bioquímica Geral",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "34"
+   ],
+   "turmas": [
+    "IG3A"
+   ]
+  },
+  {
+   "codigo": "EAL3002",
+   "nome": "Cinética Aplicada",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG3A"
+   ]
+  },
+  {
+   "codigo": "EAL4001",
+   "nome": "Fundamentos Dos Cálculos Em Engenharia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IG4A"
+   ]
+  },
+  {
+   "codigo": "EAL4002",
+   "nome": "Microbiologia Geral",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "34",
+    "60"
+   ],
+   "turmas": [
+    "IG4A"
+   ]
+  },
+  {
+   "codigo": "EAL5001",
+   "nome": "Mecânica Dos Fluidos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IG5A"
+   ]
+  },
+  {
+   "codigo": "EAL5002",
+   "nome": "Termodinâmica 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG5A",
+    "TSPO"
+   ]
+  },
+  {
+   "codigo": "EAL5003",
+   "nome": "Microbiologia De Alimentos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "34"
+   ],
+   "turmas": [
+    "IG5A"
+   ]
+  },
+  {
+   "codigo": "EAL5004",
+   "nome": "Química De Alimentos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "34"
+   ],
+   "turmas": [
+    "IG5A"
+   ]
+  },
+  {
+   "codigo": "EAL5005",
+   "nome": "Projeto Integrador 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IG5A"
+   ]
+  },
+  {
+   "codigo": "EAL6001",
+   "nome": "Transferência De Calor",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG6A",
+    "TSPO"
+   ]
+  },
+  {
+   "codigo": "EAL6002",
+   "nome": "Termodinâmica 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IG6A"
+   ]
+  },
+  {
+   "codigo": "EAL6003",
+   "nome": "Operações Unitárias 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IG6A"
+   ]
+  },
+  {
+   "codigo": "EAL6004",
+   "nome": "Análise De Alimentos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "34"
+   ],
+   "turmas": [
+    "IG6A"
+   ]
+  },
+  {
+   "codigo": "EAL6005",
+   "nome": "Análise Sensorial",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IG6A"
+   ]
+  },
+  {
+   "codigo": "EAL6006",
+   "nome": "Instalações Em Sistemas Industriais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG6A"
+   ]
+  },
+  {
+   "codigo": "EAL6007",
+   "nome": "Projeto Integrador 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 30,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IG6B"
+   ]
+  },
+  {
+   "codigo": "EAL7001",
+   "nome": "Embalagens",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25"
+   ],
+   "turmas": [
+    "IG7A"
+   ]
+  },
+  {
+   "codigo": "EAL7002",
+   "nome": "Fundamentos De Nutrição",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "34"
+   ],
+   "turmas": [
+    "IG7A"
+   ]
+  },
+  {
+   "codigo": "EAL7003",
+   "nome": "Higiene E Segurança Alimentar",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "60"
+   ],
+   "turmas": [
+    "IG7A"
+   ]
+  },
+  {
+   "codigo": "EAL7004",
+   "nome": "Operações Unitárias 2",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG7A"
+   ]
+  },
+  {
+   "codigo": "EAL7005",
+   "nome": "Instrumentação Industrial E Controle De Processos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG7A"
+   ]
+  },
+  {
+   "codigo": "EAL7006",
+   "nome": "Transferência De Massa",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG7A"
+   ]
+  },
+  {
+   "codigo": "EAL7007",
+   "nome": "Trabalho De Conclusão De Curso 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "34",
+    "54"
+   ],
+   "turmas": [
+    "IG7A"
+   ]
+  },
+  {
+   "codigo": "EAL8001",
+   "nome": "Operações Unitárias 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG8A"
+   ]
+  },
+  {
+   "codigo": "EAL8002",
+   "nome": "Engenharia Bioquímica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "34",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG8A",
+    "TSPO"
+   ]
+  },
+  {
+   "codigo": "EAL8004",
+   "nome": "Gestão Da Qualidade, Controle E Perícia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IG8A"
+   ]
+  },
+  {
+   "codigo": "EAL8005",
+   "nome": "Tratamento De Água E Resíduos Industriais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "34",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG8A",
+    "TSPO"
+   ]
+  },
+  {
+   "codigo": "EAL8006",
+   "nome": "Desenvolvimento De Novos Produtos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "30",
+    "54"
+   ],
+   "turmas": [
+    "IG8A"
+   ]
+  },
+  {
+   "codigo": "EAL8007",
+   "nome": "Gestão Empreeendedora E Inovação",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 30,
+   "carga_horaria": 30,
+   "cursos": [
+    "25"
+   ],
+   "turmas": [
+    "IG8A"
+   ]
+  },
+  {
+   "codigo": "EAL9003",
+   "nome": "Projeto Integrador 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 60,
+   "carga_horaria": 60,
+   "cursos": [
+    "25"
+   ],
+   "turmas": [
+    "IG9A"
+   ]
+  },
+  {
+   "codigo": "EAS1001",
+   "nome": "Química Geral Experimental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "60"
+   ],
+   "turmas": [
+    "IF1A"
+   ]
+  },
+  {
+   "codigo": "EAS1002",
+   "nome": "Introdução À Engenharia Ambiental E Sanitária",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "60"
+   ],
+   "turmas": [
+    "IF1A"
+   ]
+  },
+  {
+   "codigo": "EAS1003",
+   "nome": "Ecossistemas",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "60"
+   ],
+   "turmas": [
+    "IF1A"
+   ]
+  },
+  {
+   "codigo": "EAS2001",
+   "nome": "Botânica Aplicada",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "60"
+   ],
+   "turmas": [
+    "IF2A"
+   ]
+  },
+  {
+   "codigo": "EAS3001",
+   "nome": "Geologia E Pedologia",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "22",
+    "60"
+   ],
+   "turmas": [
+    "IF3A"
+   ]
+  },
+  {
+   "codigo": "EAS3002",
+   "nome": "Zoologia Aplicada",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "60"
+   ],
+   "turmas": [
+    "IF3A"
+   ]
+  },
+  {
+   "codigo": "EAS3003",
+   "nome": "Topografia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "60"
+   ],
+   "turmas": [
+    "IF3A"
+   ]
+  },
+  {
+   "codigo": "EAS4001",
+   "nome": "Cartografia Digital E Geoprocessamento",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "60"
+   ],
+   "turmas": [
+    "IF4A"
+   ]
+  },
+  {
+   "codigo": "EAS4002",
+   "nome": "Fenômenos De Transporte",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "34",
+    "60"
+   ],
+   "turmas": [
+    "IF4A"
+   ]
+  },
+  {
+   "codigo": "EAS5001",
+   "nome": "Geomorfologia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "60"
+   ],
+   "turmas": [
+    "IF5A"
+   ]
+  },
+  {
+   "codigo": "EAS5002",
+   "nome": "Hidráulica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "60"
+   ],
+   "turmas": [
+    "IF5A"
+   ]
+  },
+  {
+   "codigo": "EAS5003",
+   "nome": "Direito E Legislação Ambiental",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IF5A"
+   ]
+  },
+  {
+   "codigo": "EAS5004",
+   "nome": "Climatologia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "60"
+   ],
+   "turmas": [
+    "IF5A"
+   ]
+  },
+  {
+   "codigo": "EAS5005",
+   "nome": "Energia E Eficiência Energética",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "60"
+   ],
+   "turmas": [
+    "IF5A"
+   ]
+  },
+  {
+   "codigo": "EAS7001",
+   "nome": "Saúde Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "60"
+   ],
+   "turmas": [
+    "IFO"
+   ]
+  },
+  {
+   "codigo": "EAS8008",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": null,
+   "cursos": [
+    "60"
+   ],
+   "turmas": [
+    "IF10A"
+   ]
+  },
+  {
+   "codigo": "EC3XA",
+   "nome": "Economia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "30",
+    "34"
+   ],
+   "turmas": [
+    "ID7A"
+   ]
+  },
+  {
+   "codigo": "ECV1001",
+   "nome": "Expressão Gráfica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID1A",
+    "ID1B"
+   ]
+  },
+  {
+   "codigo": "ECV1002",
+   "nome": "Ciência Dos Materiais Aplicada À Engenharia Civil",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID1A",
+    "ID1B"
+   ]
+  },
+  {
+   "codigo": "ECV1003",
+   "nome": "Introdução À Engenharia Civil",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID1A"
+   ]
+  },
+  {
+   "codigo": "ECV2001",
+   "nome": "Desenho Arquitetônico",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID2A"
+   ]
+  },
+  {
+   "codigo": "ECV2002",
+   "nome": "Topografia",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID2A"
+   ]
+  },
+  {
+   "codigo": "ECV3001",
+   "nome": "Transportes",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID3A"
+   ]
+  },
+  {
+   "codigo": "ECV3002",
+   "nome": "Materiais De Construção Civil 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30",
+    "60"
+   ],
+   "turmas": [
+    "ID3A"
+   ]
+  },
+  {
+   "codigo": "ECV4001",
+   "nome": "Ciências Do Ambiente",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "30",
+    "60"
+   ],
+   "turmas": [
+    "ID4A"
+   ]
+  },
+  {
+   "codigo": "ECV4002",
+   "nome": "Resistência Dos Materiais 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID4A"
+   ]
+  },
+  {
+   "codigo": "ECV4003",
+   "nome": "Geologia Aplicada À Engenharia Civil",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID4A"
+   ]
+  },
+  {
+   "codigo": "ECV4004",
+   "nome": "Materiais De Construção Civil 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID4A"
+   ]
+  },
+  {
+   "codigo": "ECV5001",
+   "nome": "Mecânica Dos Fluídos E Transferência De Calor",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID5A"
+   ]
+  },
+  {
+   "codigo": "ECV5002",
+   "nome": "Tecnologia Da Construção Civil 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID5A"
+   ]
+  },
+  {
+   "codigo": "ECV5003",
+   "nome": "Resistência Dos Materiais 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID5A"
+   ]
+  },
+  {
+   "codigo": "ECV5004",
+   "nome": "Projeto Geométrico De Estradas",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID5A"
+   ]
+  },
+  {
+   "codigo": "ECV5005",
+   "nome": "Ética, Profissão E Cidadania",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "ID5A"
+   ]
+  },
+  {
+   "codigo": "EEL1001",
+   "nome": "Fundamentos Da Engenharia Eletrônica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL1A",
+    "IL1B",
+    "ILE"
+   ]
+  },
+  {
+   "codigo": "EEL1002",
+   "nome": "Introdução A Algoritmos E Programação",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL1A",
+    "IL1B",
+    "ILE"
+   ]
+  },
+  {
+   "codigo": "EEL1003",
+   "nome": "Introdução A Projetos",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 90,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL1A",
+    "IL1B",
+    "ILE"
+   ]
+  },
+  {
+   "codigo": "EEL1004",
+   "nome": "Desafio Interdisciplinar",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 15,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL1A"
+   ]
+  },
+  {
+   "codigo": "EEL2001",
+   "nome": "Tópicos Em Química",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL2A"
+   ]
+  },
+  {
+   "codigo": "EEL2002",
+   "nome": "Programação Estruturada",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL2A",
+    "IL2B"
+   ]
+  },
+  {
+   "codigo": "EEL2003",
+   "nome": "Circuitos Digitais Combinacionais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "30",
+    "31"
+   ],
+   "turmas": [
+    "IL2A",
+    "IL2B"
+   ]
+  },
+  {
+   "codigo": "EEL3001",
+   "nome": "Estrutura De Dados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL3A"
+   ]
+  },
+  {
+   "codigo": "EEL3002",
+   "nome": "Circuitos Digitais Sequenciais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30",
+    "31"
+   ],
+   "turmas": [
+    "IL3A",
+    "IL3B"
+   ]
+  },
+  {
+   "codigo": "EEL3003",
+   "nome": "Análise De Circuitos Elétricos 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30",
+    "31"
+   ],
+   "turmas": [
+    "IL3A",
+    "IL3B"
+   ]
+  },
+  {
+   "codigo": "EEL3004",
+   "nome": "Dispositivos Eletrônicos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL3A",
+    "IL3B"
+   ]
+  },
+  {
+   "codigo": "EEL4001",
+   "nome": "Fundamentos De Mecânica Dos Corpos Rígidos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL4A"
+   ]
+  },
+  {
+   "codigo": "EEL4002",
+   "nome": "Fundamentos De Fenômenos De Transporte",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL4A"
+   ]
+  },
+  {
+   "codigo": "EEL4003",
+   "nome": "Microcontroladores 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 1,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30",
+    "31"
+   ],
+   "turmas": [
+    "IL4A"
+   ]
+  },
+  {
+   "codigo": "EEL4004",
+   "nome": "Introdução A Redes De Computadores",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL4A"
+   ]
+  },
+  {
+   "codigo": "EEL4005",
+   "nome": "Análise De Circuitos Elétricos 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30",
+    "31"
+   ],
+   "turmas": [
+    "IL4C"
+   ]
+  },
+  {
+   "codigo": "EEL4006",
+   "nome": "Circuitos Eletrônicos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL4A"
+   ]
+  },
+  {
+   "codigo": "EEL4007",
+   "nome": "Dispositivos Eletrônicos De Potência",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL4A"
+   ]
+  },
+  {
+   "codigo": "EEL5001",
+   "nome": "Microcontroladores 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30",
+    "31"
+   ],
+   "turmas": [
+    "IL5A"
+   ]
+  },
+  {
+   "codigo": "EEL5002",
+   "nome": "Eletromagnetismo",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30",
+    "31"
+   ],
+   "turmas": [
+    "IL5A"
+   ]
+  },
+  {
+   "codigo": "EEL5003",
+   "nome": "Amplificadores",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL5A"
+   ]
+  },
+  {
+   "codigo": "EEL5004",
+   "nome": "Filtragem Analógica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL5A"
+   ]
+  },
+  {
+   "codigo": "EEL5005",
+   "nome": "Sensores E Atuadores",
+   "aulas_semanais_presenciais": 2.933333333333333,
+   "aulas_semanais_assincronas": 0.06666666666666667,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 46,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL5A"
+   ]
+  },
+  {
+   "codigo": "EEL5006",
+   "nome": "Modelagem De Sistemas Físicos",
+   "aulas_semanais_presenciais": 2.933333333333333,
+   "aulas_semanais_assincronas": 0.06666666666666667,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 46,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL5A"
+   ]
+  },
+  {
+   "codigo": "EL38I",
+   "nome": "Modelagem E Simulação De Processos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG8A",
+    "IQ8A"
+   ]
+  },
+  {
+   "codigo": "EL39E",
+   "nome": "Planejamento De Projetos",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IG9A",
+    "IQ9A"
+   ]
+  },
+  {
+   "codigo": "EL39F",
+   "nome": "Laboratório De Fenômenos De Transporte E Operações Unitárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG9A",
+    "IQ9A"
+   ]
+  },
+  {
+   "codigo": "EL39G",
+   "nome": "Ciclos Termodinamicos E Refrigeracao",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25"
+   ],
+   "turmas": [
+    "IG9A"
+   ]
+  },
+  {
+   "codigo": "EM38O",
+   "nome": "Topicos Especiais Em Estruturas De Madeira",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "IDO"
+   ]
+  },
+  {
+   "codigo": "EM39O",
+   "nome": "Engenharia Médica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "ILO"
+   ]
+  },
+  {
+   "codigo": "EP3XA",
+   "nome": "Ética, Profissão E Cidadania",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "35",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "ID9A"
+   ]
+  },
+  {
+   "codigo": "EQ39A",
+   "nome": "Engenharia Energética",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ9A"
+   ]
+  },
+  {
+   "codigo": "EQM1001",
+   "nome": "Química Experimental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IQ1A"
+   ]
+  },
+  {
+   "codigo": "EQM1002",
+   "nome": "Introdução À Engenharia Química",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "54"
+   ],
+   "turmas": [
+    "IQ1A"
+   ]
+  },
+  {
+   "codigo": "EQM2001",
+   "nome": "Físico-Química",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IQ2A"
+   ]
+  },
+  {
+   "codigo": "EQM3001",
+   "nome": "Cinética Aplicada",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ3A"
+   ]
+  },
+  {
+   "codigo": "EQM3002",
+   "nome": "Química Orgânica 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "54"
+   ],
+   "turmas": [
+    "IQ3A"
+   ]
+  },
+  {
+   "codigo": "EQM4001",
+   "nome": "Fundamentos Dos Cálculos Em Engenharia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IQ4A"
+   ]
+  },
+  {
+   "codigo": "EQM4002",
+   "nome": "Química Orgânica Experimental",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "54"
+   ],
+   "turmas": [
+    "IQ4A"
+   ]
+  },
+  {
+   "codigo": "EQM5001",
+   "nome": "Mecânica Dos Fluidos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IQ5A"
+   ]
+  },
+  {
+   "codigo": "EQM5002",
+   "nome": "Termodinâmica 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ5A"
+   ]
+  },
+  {
+   "codigo": "EQM5003",
+   "nome": "Métodos Instrumentais De Análise",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "34",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ5A"
+   ]
+  },
+  {
+   "codigo": "EQM5004",
+   "nome": "Projeto Integrador 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IQ5A"
+   ]
+  },
+  {
+   "codigo": "EQM6001",
+   "nome": "Transferência De Calor",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ6A"
+   ]
+  },
+  {
+   "codigo": "EQM6002",
+   "nome": "Termodinâmica 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IQ6A"
+   ]
+  },
+  {
+   "codigo": "EQM6003",
+   "nome": "Operações Unitárias 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IQ6A",
+    "TSPO"
+   ]
+  },
+  {
+   "codigo": "EQM6004",
+   "nome": "Instalações Em Sistemas Industriais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ6A"
+   ]
+  },
+  {
+   "codigo": "EQM6005",
+   "nome": "Indústrias Químicas 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ6A"
+   ]
+  },
+  {
+   "codigo": "EQM6006",
+   "nome": "Cálculo De Reatores 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ6A"
+   ]
+  },
+  {
+   "codigo": "EQM6007",
+   "nome": "Projeto Integrador 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 30,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IQ6B"
+   ]
+  },
+  {
+   "codigo": "EQM7001",
+   "nome": "Operações Unitárias 2",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ7A"
+   ]
+  },
+  {
+   "codigo": "EQM7002",
+   "nome": "Instrumentação Industrial E Controle De Processos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ7A"
+   ]
+  },
+  {
+   "codigo": "EQM7003",
+   "nome": "Transferência De Massa",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ7A"
+   ]
+  },
+  {
+   "codigo": "EQM7005",
+   "nome": "Indústrias Químicas 2",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "54"
+   ],
+   "turmas": [
+    "IQ7A"
+   ]
+  },
+  {
+   "codigo": "EQM7006",
+   "nome": "Cálculo De Reatores 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "54"
+   ],
+   "turmas": [
+    "IQ7A"
+   ]
+  },
+  {
+   "codigo": "EQM8001",
+   "nome": "Operações Unitárias 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ8A"
+   ]
+  },
+  {
+   "codigo": "EQM8002",
+   "nome": "Engenharia Bioquímica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "34",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ8A"
+   ]
+  },
+  {
+   "codigo": "EQM8004",
+   "nome": "Gestão Empreendedora E Inovação",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 30,
+   "carga_horaria": 30,
+   "cursos": [
+    "54"
+   ],
+   "turmas": [
+    "IQ8A"
+   ]
+  },
+  {
+   "codigo": "EQM8005",
+   "nome": "Gestão Da Qualidade, Controle E Perícia",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IQ8A"
+   ]
+  },
+  {
+   "codigo": "EQM8006",
+   "nome": "Tratamento De Água E Resíduos Industriais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "34",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ8A"
+   ]
+  },
+  {
+   "codigo": "EQM8007",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": null,
+   "cursos": [
+    "54"
+   ],
+   "turmas": [
+    "IQ8A"
+   ]
+  },
+  {
+   "codigo": "EQM9003",
+   "nome": "Introdução À Engenharia Biomolecular",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "54"
+   ],
+   "turmas": [
+    "IQ7A"
+   ]
+  },
+  {
+   "codigo": "EQM9004",
+   "nome": "Projeto Integrador 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 60,
+   "carga_horaria": 60,
+   "cursos": [
+    "54"
+   ],
+   "turmas": [
+    "IQ9A"
+   ]
+  },
+  {
+   "codigo": "HA3XA",
+   "nome": "Hidrologia Aplicada",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "30",
+    "60"
+   ],
+   "turmas": [
+    "ID7A"
+   ]
+  },
+  {
+   "codigo": "HUM001",
+   "nome": "Filosofia Da Ciência E Da Tecnologia",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "34",
+    "35",
+    "54",
+    "60",
+    "62"
+   ],
+   "turmas": [
+    "HUMA"
+   ]
+  },
+  {
+   "codigo": "HUM002",
+   "nome": "Fundamentos Da Ética",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "34",
+    "35",
+    "54",
+    "60",
+    "62"
+   ],
+   "turmas": [
+    "HUMA"
+   ]
+  },
+  {
+   "codigo": "HUM005",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "3",
+    "22",
+    "25",
+    "30",
+    "31",
+    "34",
+    "35",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "HUMA"
+   ]
+  },
+  {
+   "codigo": "HUM012",
+   "nome": "Tecnologia E Sociedade",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "34",
+    "35",
+    "54",
+    "60",
+    "62"
+   ],
+   "turmas": [
+    "HUMA"
+   ]
+  },
+  {
+   "codigo": "HUM017",
+   "nome": "Educação Em Direitos Humanos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "3",
+    "25",
+    "30",
+    "31",
+    "54"
+   ],
+   "turmas": [
+    "HUMA"
+   ]
+  },
+  {
+   "codigo": "IM38O",
+   "nome": "Impermeabilização",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "IDO"
+   ]
+  },
+  {
+   "codigo": "ING1",
+   "nome": "Inglês 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "24"
+   ],
+   "turmas": [
+    "NE1"
+   ]
+  },
+  {
+   "codigo": "ING3",
+   "nome": "Inglês 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "24"
+   ],
+   "turmas": [
+    "NE3"
+   ]
+  },
+  {
+   "codigo": "ING4",
+   "nome": "Inglês 4",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "24"
+   ],
+   "turmas": [
+    "NE4"
+   ]
+  },
+  {
+   "codigo": "LI23O",
+   "nome": "Língua Brasileira De Sinais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33A"
+   ]
+  },
+  {
+   "codigo": "LQM1001",
+   "nome": "Química Geral",
+   "aulas_semanais_presenciais": 8,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 120,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ1A"
+   ]
+  },
+  {
+   "codigo": "LQM1002",
+   "nome": "Ensino De Química E Sociedade",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ1A"
+   ]
+  },
+  {
+   "codigo": "LQM1003",
+   "nome": "História Da Educação",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ1A"
+   ]
+  },
+  {
+   "codigo": "LQM1004",
+   "nome": "Acessibilidade Educacional E Social",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ1A"
+   ]
+  },
+  {
+   "codigo": "LQM1005",
+   "nome": "Comunicação Linguística",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ1A"
+   ]
+  },
+  {
+   "codigo": "LQM1006",
+   "nome": "Geometria Analítica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ1A"
+   ]
+  },
+  {
+   "codigo": "LQM1007",
+   "nome": "Pré-Cálculo",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ1A"
+   ]
+  },
+  {
+   "codigo": "LQM1008",
+   "nome": "Metodologia De Pesquisa",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ1A"
+   ]
+  },
+  {
+   "codigo": "LQM3001",
+   "nome": "Química Orgânica Teórica 1",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ3A"
+   ]
+  },
+  {
+   "codigo": "LQM3002",
+   "nome": "Termodinâmica E Equilíbrio",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 90,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ3A"
+   ]
+  },
+  {
+   "codigo": "LQM3003",
+   "nome": "Concepções Sobre O Ensino E Aprendizagem De Ciências",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ3A"
+   ]
+  },
+  {
+   "codigo": "LQM3004",
+   "nome": "História Da Química E Ensino De Química",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ3A"
+   ]
+  },
+  {
+   "codigo": "LQM3005",
+   "nome": "Políticas Públicas Educacionais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ3A"
+   ]
+  },
+  {
+   "codigo": "LQM3006",
+   "nome": "Didática Geral 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ3A"
+   ]
+  },
+  {
+   "codigo": "LQM3007",
+   "nome": "Projeto Integrador 1",
+   "aulas_semanais_presenciais": 7,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 105,
+   "carga_horaria": 105,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ3A"
+   ]
+  },
+  {
+   "codigo": "LQM35G",
+   "nome": "Estágio Curricular Supervisionado 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ5A"
+   ]
+  },
+  {
+   "codigo": "LQM36A",
+   "nome": "Métodos Instrumentais De Análise",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 90,
+   "cursos": [
+    "22",
+    "34"
+   ],
+   "turmas": [
+    "NQ6A"
+   ]
+  },
+  {
+   "codigo": "LQM36B",
+   "nome": "Métodos Físicos Em Análise Orgânica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ6A"
+   ]
+  },
+  {
+   "codigo": "LQM36D",
+   "nome": "Instrumentação Para O Ensino De Química 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ6A"
+   ]
+  },
+  {
+   "codigo": "LQM36F",
+   "nome": "Trabalho De Conclusão De Curso 1",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 2,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ6A"
+   ]
+  },
+  {
+   "codigo": "LQM37A",
+   "nome": "Fundamentos De Controle De Qualidade",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ7A"
+   ]
+  },
+  {
+   "codigo": "LQM37B",
+   "nome": "Bioquímica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ7A"
+   ]
+  },
+  {
+   "codigo": "LQM37C",
+   "nome": "Métodos Cromatográficos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "34"
+   ],
+   "turmas": [
+    "NQ7A"
+   ]
+  },
+  {
+   "codigo": "LQM37D",
+   "nome": "Libras 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ7A"
+   ]
+  },
+  {
+   "codigo": "LQM37E",
+   "nome": "Instrumentação Para O Ensino De Química 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ7A"
+   ]
+  },
+  {
+   "codigo": "LQM37F",
+   "nome": "Estágio Curricular Supervisionado 3",
+   "aulas_semanais_presenciais": 7,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 105,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ7A"
+   ]
+  },
+  {
+   "codigo": "LQM37G",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ7A"
+   ]
+  },
+  {
+   "codigo": "LQM38A",
+   "nome": "Química Do Estado Sólido",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ8A"
+   ]
+  },
+  {
+   "codigo": "LQM38B",
+   "nome": "Microbiologia",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "22",
+    "34"
+   ],
+   "turmas": [
+    "NQ8A"
+   ]
+  },
+  {
+   "codigo": "LQM38C",
+   "nome": "Libras 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ8A"
+   ]
+  },
+  {
+   "codigo": "LQM38D",
+   "nome": "Estágio Curricular Supervisionado 4",
+   "aulas_semanais_presenciais": 10,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 150,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ8A"
+   ]
+  },
+  {
+   "codigo": "LQM4002",
+   "nome": "Química Orgânica Experimental",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ4B"
+   ]
+  },
+  {
+   "codigo": "LQM5001",
+   "nome": "Química Analítica 2",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ5A"
+   ]
+  },
+  {
+   "codigo": "LQM5002",
+   "nome": "Recursos Didáticos Para O Ensino De Química",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ5A"
+   ]
+  },
+  {
+   "codigo": "LQM5004",
+   "nome": "Estágio Supervisionado Em Química 1",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 90,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ5A"
+   ]
+  },
+  {
+   "codigo": "LQM5005",
+   "nome": "Projeto Integrador 2",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 90,
+   "carga_horaria": 90,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ5A"
+   ]
+  },
+  {
+   "codigo": "LQM5006",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ5A"
+   ]
+  },
+  {
+   "codigo": "LQM5007",
+   "nome": "Física 2",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQ5A"
+   ]
+  },
+  {
+   "codigo": "LT35D",
+   "nome": "Princípios De Máquinas Elétricas",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30",
+    "31"
+   ],
+   "turmas": [
+    "ILE"
+   ]
+  },
+  {
+   "codigo": "LT36A",
+   "nome": "Processamento Digital De Sinais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL6A"
+   ]
+  },
+  {
+   "codigo": "LT36B",
+   "nome": "Controle 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL6A"
+   ]
+  },
+  {
+   "codigo": "LT36D",
+   "nome": "Microcontroladores",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 90,
+   "cursos": [
+    "30",
+    "31"
+   ],
+   "turmas": [
+    "IL6A"
+   ]
+  },
+  {
+   "codigo": "LT36E",
+   "nome": "Eletrônica De Potência",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 90,
+   "cursos": [
+    "30",
+    "31"
+   ],
+   "turmas": [
+    "IL6A"
+   ]
+  },
+  {
+   "codigo": "LT36F",
+   "nome": "Sensores Industriais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL6A"
+   ]
+  },
+  {
+   "codigo": "LT37A",
+   "nome": "Introdução A Projetos De Cis Dedicados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL7A"
+   ]
+  },
+  {
+   "codigo": "LT37B",
+   "nome": "Controle 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL7A"
+   ]
+  },
+  {
+   "codigo": "LT37C",
+   "nome": "Fundamentos De Comunicações",
+   "aulas_semanais_presenciais": 6,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 90,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL7A"
+   ]
+  },
+  {
+   "codigo": "LT37D",
+   "nome": "Sistemas Operacionais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL7A"
+   ]
+  },
+  {
+   "codigo": "LT37E",
+   "nome": "Princípios De Engenharia Biomédica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL7A"
+   ]
+  },
+  {
+   "codigo": "LT38A",
+   "nome": "Projeto De Circuitos Integrados Semidedicados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL8A"
+   ]
+  },
+  {
+   "codigo": "LT38B",
+   "nome": "Controle Supervisório",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL8A",
+    "IL8C"
+   ]
+  },
+  {
+   "codigo": "LT38C",
+   "nome": "Sistemas Embarcados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL8A"
+   ]
+  },
+  {
+   "codigo": "LT39A",
+   "nome": "Projeto De Sistemas Integrados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL9A",
+    "IL9C"
+   ]
+  },
+  {
+   "codigo": "LT39B",
+   "nome": "Engenharia Do Produto",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30",
+    "31"
+   ],
+   "turmas": [
+    "IL9A"
+   ]
+  },
+  {
+   "codigo": "MG3XD",
+   "nome": "Mecanica Geral 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "54"
+   ],
+   "turmas": [
+    "IDE"
+   ]
+  },
+  {
+   "codigo": "NCM001",
+   "nome": "Comunicação Linguística",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "30",
+    "34",
+    "35",
+    "60"
+   ],
+   "turmas": [
+    "IC1A",
+    "ID1A",
+    "IF1A"
+   ]
+  },
+  {
+   "codigo": "NCM002",
+   "nome": "Álgebra Linear",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "35",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IC3A",
+    "ID2A",
+    "IF2A",
+    "IL2A",
+    "IQ2A"
+   ]
+  },
+  {
+   "codigo": "NCM003",
+   "nome": "Cálculo Numérico",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "35",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "ID4A",
+    "IF4A",
+    "IQ4A",
+    "TSPO"
+   ]
+  },
+  {
+   "codigo": "NCM004",
+   "nome": "Cálculo Diferencial E Integral 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "34",
+    "35",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IC2A",
+    "ID2A",
+    "IF2A",
+    "IG2A",
+    "IL2A",
+    "IQ2A"
+   ]
+  },
+  {
+   "codigo": "NCM005",
+   "nome": "Cálculo Diferencial E Integral 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "ID3A",
+    "IF3A",
+    "IL3A",
+    "IQ3A"
+   ]
+  },
+  {
+   "codigo": "NCM006",
+   "nome": "Cálculo Diferencial E Integral 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "30",
+    "31",
+    "54"
+   ],
+   "turmas": [
+    "ID4A",
+    "IL4A",
+    "IQ4A"
+   ]
+  },
+  {
+   "codigo": "NCM007",
+   "nome": "Equações Diferenciais Ordinárias",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "25",
+    "30",
+    "54"
+   ],
+   "turmas": [
+    "ID3A",
+    "IG3A",
+    "IQ3A"
+   ]
+  },
+  {
+   "codigo": "NCM008",
+   "nome": "Geometria Analítica",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "34",
+    "35",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "ID1A",
+    "IF1A",
+    "IG1A",
+    "IL1A",
+    "ILE",
+    "IQ1A"
+   ]
+  },
+  {
+   "codigo": "NCM009",
+   "nome": "Introdução Às Equações Diferenciais Parciais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IG5A",
+    "IQ5A"
+   ]
+  },
+  {
+   "codigo": "NCM010",
+   "nome": "Pré-Cálculo",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "34",
+    "35",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IC1A",
+    "ID1A",
+    "IF1A",
+    "IG1A",
+    "IL1A",
+    "ILE",
+    "IQ1A"
+   ]
+  },
+  {
+   "codigo": "NCM011",
+   "nome": "Probabilidade E Estatística",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "34",
+    "35",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IC3A",
+    "ID3A",
+    "IF4A",
+    "IG4A",
+    "IQ4A"
+   ]
+  },
+  {
+   "codigo": "NCM012",
+   "nome": "Física 1",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "34",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "ID2A",
+    "IF2A",
+    "IL1A",
+    "IL1B",
+    "ILE",
+    "IQ2A"
+   ]
+  },
+  {
+   "codigo": "NCM013",
+   "nome": "Física 2",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "34",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "ID3A",
+    "IF3A",
+    "IL2A",
+    "IL2B",
+    "IQ3A"
+   ]
+  },
+  {
+   "codigo": "NCM014",
+   "nome": "Física 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "34",
+    "35",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "ID4A",
+    "IF4A",
+    "IG4A",
+    "IL3A",
+    "IL3B"
+   ]
+  },
+  {
+   "codigo": "NCM015",
+   "nome": "Fundamentos De Programação",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "ID1A",
+    "IF1A",
+    "IG1A",
+    "IQ1A"
+   ]
+  },
+  {
+   "codigo": "NCM016",
+   "nome": "Desenho Técnico",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IF2A",
+    "IG1A",
+    "IQ1A"
+   ]
+  },
+  {
+   "codigo": "NCM017",
+   "nome": "Ética, Profissão E Cidadania",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IG2A",
+    "IQ2A"
+   ]
+  },
+  {
+   "codigo": "NCM018",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "30",
+    "31",
+    "35",
+    "60"
+   ],
+   "turmas": [
+    "IC4A",
+    "ID5A"
+   ]
+  },
+  {
+   "codigo": "NCM019",
+   "nome": "Gestão De Pessoas",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "30",
+    "31",
+    "35",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "ID4A",
+    "IQ4A"
+   ]
+  },
+  {
+   "codigo": "NCM020",
+   "nome": "Viabilidade Econômica E Financeira De Projetos",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "35",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "ID5A",
+    "IQ7A"
+   ]
+  },
+  {
+   "codigo": "NCM022",
+   "nome": "Mecânica Geral",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "ID3A",
+    "IF4A",
+    "IG3A",
+    "IQ3A"
+   ]
+  },
+  {
+   "codigo": "NCM023",
+   "nome": "Metodologia De Pesquisa",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "34",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "ID2A",
+    "IF2A",
+    "IQ1A"
+   ]
+  },
+  {
+   "codigo": "NCM024",
+   "nome": "Fundamentos De Química",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IF1A",
+    "IG1A",
+    "IQ1A"
+   ]
+  },
+  {
+   "codigo": "NCM025",
+   "nome": "Química Orgânica 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IF2A",
+    "IQ2A"
+   ]
+  },
+  {
+   "codigo": "NCM026",
+   "nome": "Química Analítica Quantitativa",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "3",
+    "22",
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IF3A",
+    "IG3A",
+    "IQ3A"
+   ]
+  },
+  {
+   "codigo": "NCM027",
+   "nome": "Biologia Química",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IQ5A"
+   ]
+  },
+  {
+   "codigo": "NCM028",
+   "nome": "Ciência Dos Materiais",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IF3A",
+    "IQ5A"
+   ]
+  },
+  {
+   "codigo": "NCM029",
+   "nome": "Princípios De Resistência Dos Materiais",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IF5A",
+    "IG5A",
+    "IQ5A"
+   ]
+  },
+  {
+   "codigo": "NCM030",
+   "nome": "Segurança Do Trabalho",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "25",
+    "54",
+    "60"
+   ],
+   "turmas": [
+    "IF8A",
+    "IG7A",
+    "IQ7A"
+   ]
+  },
+  {
+   "codigo": "OPT003",
+   "nome": "Bancos De Dados Avançados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "ICO"
+   ]
+  },
+  {
+   "codigo": "OPT012",
+   "nome": "Interfaces Não Convencionais",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "ICO"
+   ]
+  },
+  {
+   "codigo": "OPT019",
+   "nome": "Qualidade De Software",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "ICO"
+   ]
+  },
+  {
+   "codigo": "OPT021",
+   "nome": "Sistemas Distribuídos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "ICO"
+   ]
+  },
+  {
+   "codigo": "OPT027",
+   "nome": "Visualização De Dados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "ICO"
+   ]
+  },
+  {
+   "codigo": "OPT048",
+   "nome": "Tecnologia De Cana-De-Açúcar",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "25",
+    "34",
+    "54"
+   ],
+   "turmas": [
+    "IGO",
+    "IQO"
+   ]
+  },
+  {
+   "codigo": "OPT071",
+   "nome": "Desempenho De Edificações",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "IDO"
+   ]
+  },
+  {
+   "codigo": "OPT078",
+   "nome": "Obras De Terra",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "IDO"
+   ]
+  },
+  {
+   "codigo": "OPT089",
+   "nome": "Perícia Ambiental",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "22",
+    "60"
+   ],
+   "turmas": [
+    "IFO"
+   ]
+  },
+  {
+   "codigo": "OPT117",
+   "nome": "Desenvolvimento Para Plataformas Legadas",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "35"
+   ],
+   "turmas": [
+    "ICO"
+   ]
+  },
+  {
+   "codigo": "OPT123",
+   "nome": "Química De Interfaces",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQO"
+   ]
+  },
+  {
+   "codigo": "OPT155",
+   "nome": "Combustíveis Fósseis E Energias Renováveis",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQO"
+   ]
+  },
+  {
+   "codigo": "OPT160",
+   "nome": "Projeto De Placas De Circuito Impresso.",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "ILO"
+   ]
+  },
+  {
+   "codigo": "OPT163",
+   "nome": "Níveis De Eficiência Energética Em Ambientes Construídos.",
+   "aulas_semanais_presenciais": 8,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 120,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "IDO"
+   ]
+  },
+  {
+   "codigo": "OPT171",
+   "nome": "Modelagem 3d Aplicada À Engenharia.",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "25",
+    "54"
+   ],
+   "turmas": [
+    "IGO",
+    "IQO"
+   ]
+  },
+  {
+   "codigo": "PJ38O",
+   "nome": "Projeto De Estruturas De Concreto Armado",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "30"
+   ],
+   "turmas": [
+    "IDO"
+   ]
+  },
+  {
+   "codigo": "PT39O",
+   "nome": "Gestão De Projetos Tecnológicos",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "ILO2"
+   ]
+  },
+  {
+   "codigo": "QCE37O",
+   "nome": "Combustíveis Fósseis E Energias Renováveis",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "34"
+   ],
+   "turmas": [
+    "NQO"
+   ]
+  },
+  {
+   "codigo": "RA38O",
+   "nome": "Reúso Da Água",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "30"
+   ],
+   "turmas": [
+    "IFO2"
+   ]
+  },
+  {
+   "codigo": "RB39O",
+   "nome": "Introdução A Robótica",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "ILO"
+   ]
+  },
+  {
+   "codigo": "ST3XA",
+   "nome": "Fundamentos De Engenharia De Segurança Do Trabalho",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "54"
+   ],
+   "turmas": [
+    "ID7A"
+   ]
+  },
+  {
+   "codigo": "TC310A",
+   "nome": "Trabalho De Conclusão De Curso Ii",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": null,
+   "cursos": [
+    "22"
+   ],
+   "turmas": [
+    "IF10A"
+   ]
+  },
+  {
+   "codigo": "TC39A",
+   "nome": "Trabalho De Conclusão De Curso I",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "34",
+    "60"
+   ],
+   "turmas": [
+    "IF9A"
+   ]
+  },
+  {
+   "codigo": "TCC II",
+   "nome": "Trabalho De Conclusão De Curso Ii",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": null,
+   "cursos": [
+    "31"
+   ],
+   "turmas": [
+    "IL10A"
+   ]
+  },
+  {
+   "codigo": "TCC1",
+   "nome": "Trabalho De Conclusão De Curso",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "22",
+    "25",
+    "30",
+    "31",
+    "34",
+    "54"
+   ],
+   "turmas": [
+    "ID9A",
+    "IL8A"
+   ]
+  },
+  {
+   "codigo": "TCC2",
+   "nome": "Trabalho De Conclusão De Curso",
+   "aulas_semanais_presenciais": 0,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": null,
+   "cursos": [
+    "25",
+    "30",
+    "54"
+   ],
+   "turmas": [
+    "ID10A",
+    "IG10A",
+    "IQ9A"
+   ]
+  },
+  {
+   "codigo": "TI21A",
+   "nome": "Lingua Portuguesa E Literatura Brasileira 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31A"
+   ]
+  },
+  {
+   "codigo": "TI21B",
+   "nome": "Língua Estrangeira Moderna 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31A"
+   ]
+  },
+  {
+   "codigo": "TI21C",
+   "nome": "Educação Física 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31A"
+   ]
+  },
+  {
+   "codigo": "TI21D",
+   "nome": "Artes",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31A"
+   ]
+  },
+  {
+   "codigo": "TI21E",
+   "nome": "Informática",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31A",
+    "M31B"
+   ]
+  },
+  {
+   "codigo": "TI21F",
+   "nome": "História 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31A"
+   ]
+  },
+  {
+   "codigo": "TI21G",
+   "nome": "Geografia 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31A"
+   ]
+  },
+  {
+   "codigo": "TI21H",
+   "nome": "Filosofia 1",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 15,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31B"
+   ]
+  },
+  {
+   "codigo": "TI21I",
+   "nome": "Sociologia 1",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 15,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31B"
+   ]
+  },
+  {
+   "codigo": "TI21J",
+   "nome": "Matemática 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31A",
+    "M31E"
+   ]
+  },
+  {
+   "codigo": "TI21K",
+   "nome": "Química 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31A",
+    "M31C"
+   ]
+  },
+  {
+   "codigo": "TI21L",
+   "nome": "Biologia 1",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31A"
+   ]
+  },
+  {
+   "codigo": "TI21M",
+   "nome": "Algoritmos",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31A",
+    "M31B"
+   ]
+  },
+  {
+   "codigo": "TI22A",
+   "nome": "Língua Portuguesa E Literatura Brasileira 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32A"
+   ]
+  },
+  {
+   "codigo": "TI22B",
+   "nome": "Língua Estrangeira Moderna 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32A"
+   ]
+  },
+  {
+   "codigo": "TI22C",
+   "nome": "Educação Física 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32A"
+   ]
+  },
+  {
+   "codigo": "TI22D",
+   "nome": "História 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32A"
+   ]
+  },
+  {
+   "codigo": "TI22E",
+   "nome": "Geografia 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32A"
+   ]
+  },
+  {
+   "codigo": "TI22F",
+   "nome": "Filosofia 2",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 15,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32B"
+   ]
+  },
+  {
+   "codigo": "TI22G",
+   "nome": "Sociologia 2",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 15,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32B"
+   ]
+  },
+  {
+   "codigo": "TI22H",
+   "nome": "Matemática 2",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32A"
+   ]
+  },
+  {
+   "codigo": "TI22I",
+   "nome": "Física 1",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M31A",
+    "M31B",
+    "M32A",
+    "M32B"
+   ]
+  },
+  {
+   "codigo": "TI22J",
+   "nome": "Química 2",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32A",
+    "M32B"
+   ]
+  },
+  {
+   "codigo": "TI22K",
+   "nome": "Biologia 2",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32A"
+   ]
+  },
+  {
+   "codigo": "TI22L",
+   "nome": "Instalação E Manutenção De Computadores",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32A",
+    "M32B"
+   ]
+  },
+  {
+   "codigo": "TI22M",
+   "nome": "Desenvolvimento Web 1",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32A",
+    "M32B"
+   ]
+  },
+  {
+   "codigo": "TI22N",
+   "nome": "Banco De Dados",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M32B"
+   ]
+  },
+  {
+   "codigo": "TI23A",
+   "nome": "Língua Portuguesa E Literatura Brasileira 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33A"
+   ]
+  },
+  {
+   "codigo": "TI23B",
+   "nome": "Língua Estrangeira Moderna 3",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33A"
+   ]
+  },
+  {
+   "codigo": "TI23C",
+   "nome": "Educação Física 3",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33B"
+   ]
+  },
+  {
+   "codigo": "TI23D",
+   "nome": "Filosofia 3",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 15,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33A"
+   ]
+  },
+  {
+   "codigo": "TI23E",
+   "nome": "Sociologia 3",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 15,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33B"
+   ]
+  },
+  {
+   "codigo": "TI23F",
+   "nome": "Matemática 3",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33A"
+   ]
+  },
+  {
+   "codigo": "TI23G",
+   "nome": "Física 2",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33A",
+    "M33B"
+   ]
+  },
+  {
+   "codigo": "TI23H",
+   "nome": "Química 3",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33A"
+   ]
+  },
+  {
+   "codigo": "TI23I",
+   "nome": "Biologia 3",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33A"
+   ]
+  },
+  {
+   "codigo": "TI23J",
+   "nome": "Desenvolvimento Web 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33A",
+    "M33B"
+   ]
+  },
+  {
+   "codigo": "TI23K",
+   "nome": "Redes De Computadores",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33A",
+    "M33B"
+   ]
+  },
+  {
+   "codigo": "TI23L",
+   "nome": "Análise E Projeto De Sistemas",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M33A",
+    "M33B"
+   ]
+  },
+  {
+   "codigo": "TI24A",
+   "nome": "Língua Portuguesa E Literatura Brasileira 4",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M34A"
+   ]
+  },
+  {
+   "codigo": "TI24B",
+   "nome": "Língua Estrangeira Moderna 4",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M34A"
+   ]
+  },
+  {
+   "codigo": "TI24C",
+   "nome": "Filosofia4",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 15,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M34A"
+   ]
+  },
+  {
+   "codigo": "TI24D",
+   "nome": "Sociologia 4",
+   "aulas_semanais_presenciais": 1,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 15,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M34A"
+   ]
+  },
+  {
+   "codigo": "TI24E",
+   "nome": "Matemática 4",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M34A"
+   ]
+  },
+  {
+   "codigo": "TI24F",
+   "nome": "Física 3",
+   "aulas_semanais_presenciais": 3,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 45,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M34A",
+    "M34B"
+   ]
+  },
+  {
+   "codigo": "TI24G",
+   "nome": "Empreendedorismo",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M34A"
+   ]
+  },
+  {
+   "codigo": "TI24H",
+   "nome": "Qualidade De Vida",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M34A"
+   ]
+  },
+  {
+   "codigo": "TI24I",
+   "nome": "Expressão E Interação Artistica",
+   "aulas_semanais_presenciais": 2,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 30,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M34A"
+   ]
+  },
+  {
+   "codigo": "TI24J",
+   "nome": "Desenvolvimento Web 3",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 60,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M34A"
+   ]
+  },
+  {
+   "codigo": "TI24K",
+   "nome": "Projeto Integrador",
+   "aulas_semanais_presenciais": 5,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "carga_horaria": 75,
+   "cursos": [
+    "59"
+   ],
+   "turmas": [
+    "M34B"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "curso": "ENGENHARIA ELETRÔNICA",
+ "codigo_curso": "40",
+ "semestre": "2025-2",
+ "fonte": "Turmas Abertas - Portal do Aluno (HTML)",
+ "gerado_em": "2026-12-21T08:20:24",
+ "coletado_em": "2026-12-21",
+ "disciplinas": [
+  {
+   "codigo": "IND01A",
+   "nome": "Industry 4.0 E 5.0",
+   "aulas_semanais_presenciais": 8,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 120,
+   "turmas": [
+    {
+     "codigo": "ENRQ",
+     "enquadramento": "Presencial",
+     "vagas_total": 100,
+     "vagas_calouros": 0,
+     "reserva": "Sem Reserva",
+     "prioridade_cursos": [],
+     "horarios": [
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 1,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      },
+      {
+       "dia": 4,
+       "turno": "N",
+       "aula": 2,
+       "sala": "SLVIRTUAL1",
+       "sede": "Centro"
+      }
+     ],
+     "professores_raw": "Mauricio Dos Santos Kaster Marcos Vinicius Barbosa Heliety Rodrigues Borges Barreto Rui Tadashi Yoshino Romel Da Rosa Da Silva Denilson Jose Marcolino De Aguiar Giovanni Bratti",
+     "professores": [
+      "Mauricio Dos Santos Kaster",
+      "Marcos Vinicius Barbosa",
+      "Heliety Rodrigues Borges Barreto",
+      "Rui Tadashi Yoshino",
+      "Romel Da Rosa Da Silva",
+      "Denilson Jose Marcolino De Aguiar",
+      "Giovanni Bratti"
+     ],
+     "optativa_matrizes": [
+      "826",
+      "844",
+      "820",
+      "827",
+      "819",
+      "822",
+      "77",
+      "821",
+      "814"
+     ],
+     "optativa": true
+    }
+   ]
+  },
+  {
+   "codigo": "ET30A",
+   "nome": "Trabalho De Conclusão De Curso 2",
+   "aulas_semanais_presenciais": 4,
+   "aulas_semanais_assincronas": 0,
+   "horas_semestrais_extensionistas": 0,
+   "turmas": [
+    {
+     "codigo": "YYY",
+     "enquadramento": "Presencial",
+     "vagas_total": 10,
+     "vagas_calouros": 0,
+     "reserva": "Fechada",
+     "prioridade_cursos": [
+      {
+       "ordem": 1,
+       "curso": "Engenharia Eletrônica"
+      }
+     ],
+     "horarios": [],
+     "professores_raw": "Josmar Ivanqui",
+     "professores": [
+      "Josmar Ivanqui"
+     ],
+     "optativa_matrizes": [],
+     "optativa": false
+    }
+   ]
+  }
+ ]
+}
