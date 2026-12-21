@@ -131,13 +131,17 @@ describe("ficha, reporte e página de completar", () => {
     expect(tela.selecao.Tela).toBe("Deixe seu Oásis mais completo");
   });
 
-  it("o pedido leva curso, câmpus e código, e a página não tem campo de arquivo", () => {
+  it("o pedido leva curso, câmpus e código, e a página recebe a matriz com o histórico opcional", () => {
     const link = decodeURIComponent(linkDoPedido("Tecnologia em Radiologia", "Curitiba", "39"));
     expect(link).toMatch(/^mailto:oasisutfpr@gmail\.com\?/);
     for (const parte of ["Tecnologia em Radiologia", "Curitiba", "39"]) expect(link).toContain(parte);
     const tela = html(createElement(TelaCompletar, { cursoId: "curitiba-39" }));
     expect(tela).toContain("Simulador de Formatura");
     expect(tela).toContain("Consulta Curso e Matriz Curricular");
-    expect(tela).not.toContain("<input");
+    expect(tela).toContain("Escolher a matriz");
+    expect(tela).toContain("Histórico completo (opcional)");
+    expect(tela).toContain("O PDF original não é enviado");
+    // Só o botão de enviar leva o amarelo.
+    expect(tela.match(/bg-utfpr-500/g)).toHaveLength(1);
   });
 });

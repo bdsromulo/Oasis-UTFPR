@@ -7,6 +7,7 @@ Este diretório guarda o script que recebe os reportes do site, grava numa plani
 - `nucleo.js` tem as regras puras, como validação, montagem da linha e texto do resumo. Os testes cobrem este arquivo.
 - `receptor.js` tem o que fala com o Google, como `doPost`, `configurar` e os gatilhos.
 - `avaliacao.js` tem a avaliação de professor, com a conferência do login Google e as abas `Reviews` e `Homologado`.
+- `curso.js` tem o pedido de curso novo, com a matriz, o histórico coberto e a aba `Cursos`.
 - `appsscript.json` é o manifesto do projeto, com fuso de São Paulo e a publicação aberta a qualquer pessoa.
 - `package.json` existe só para os testes lerem o `nucleo.js`. Não cole esse arquivo no Apps Script.
 
@@ -25,7 +26,7 @@ Este diretório guarda o script que recebe os reportes do site, grava numa plani
 ## Passo 3. Colar o código
 
 1. No `Código.gs`, apague tudo e cole o conteúdo de `receptor.js`. Renomeie o arquivo para `receptor`, passando o mouse sobre ele, abrindo o menu de três pontos e escolhendo Renomear.
-2. Ao lado de "Arquivos", clique no sinal de mais e escolha Script. Dê o nome `nucleo` e cole o conteúdo de `nucleo.js`. Repita para criar o arquivo `avaliacao` com o conteúdo de `avaliacao.js`. Os três funcionam juntos, então nunca atualize um só.
+2. Ao lado de "Arquivos", clique no sinal de mais e escolha Script. Dê o nome `nucleo` e cole o conteúdo de `nucleo.js`. Repita para criar o arquivo `avaliacao` com o conteúdo de `avaliacao.js` e o arquivo `curso` com o conteúdo de `curso.js`. Os quatro funcionam juntos, então nunca atualize um só.
 3. Clique na engrenagem Configurações do projeto, na barra da esquerda. Marque a caixa "Mostrar o arquivo de manifesto appsscript.json no editor".
 4. Volte para Editor, abra o `appsscript.json` na lista de arquivos, apague o conteúdo e cole o de `appsscript.json` deste diretório.
 5. Clique no disquete para salvar.
@@ -79,11 +80,21 @@ A cópia do Oásis é o arquivo que o aluno pode anexar ao reporte. Ela fica na 
 - A aba `Homologado` junta sozinha as aprovadas que vieram do site oficial. Não escreva nela. Se ela mostrar erro depois do `configurar()`, avise quem mantém o site.
 - Só a aba `Homologado` pode ser publicada na web. A `Reviews` e a `Reportes` nunca.
 
+## Pedidos de curso
+
+- Cada pedido entra na aba `Cursos` com a situação "novo". Os arquivos ficam na pasta "Oásis UTFPR · Matrizes e históricos".
+- O histórico chega já coberto, como imagem. O arquivo `dados.json` traz matérias, horas e semestres, sem notas, para a conferência automática.
+- Quando terminar a conferência, mude `situacao` para "concluído" ou "descartado". Na madrugada seguinte o histórico e os dados vão para a lixeira do Drive. A matriz fica.
+- A coluna `agradecer` diz se a pessoa aceita ter o nome nos agradecimentos do site. Com "não", o nome serve só para você.
+- O teto é de 10 pedidos por hora.
+- Para abrir o envio no site, atualize os quatro arquivos, rode `configurar()` e publique nova versão. O site percebe sozinho.
+
 ## Propriedades do script
 
 Ficam em Configurações do projeto, na seção Propriedades do script. Não há segredo no repositório.
 
 - `PASTA_ID` guarda a pasta dos anexos e é criada pelo `configurar()`.
+- `PASTA_CURSOS_ID` guarda a pasta das matrizes e dos históricos e é criada pelo `configurar()`.
 - `EMAIL_DESTINO` guarda o e-mail do resumo e começa em oasisutfpr@gmail.com. Mude aqui se precisar.
 - `SEGREDO_HASH` embaralha o e-mail de quem avalia. Nasce no `configurar()`. Não mude nem apague, porque a mesma conta passaria a contar como outra.
 - `ULTIMO_RESUMO` marca o último reporte já enviado no resumo e o script atualiza sozinho.

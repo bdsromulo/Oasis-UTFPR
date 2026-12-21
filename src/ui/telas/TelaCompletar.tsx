@@ -1,10 +1,11 @@
 // "Deixe seu Oásis mais completo", a segunda página da Tier 3 (TASK-96).
 //
-// Mostra o que o curso ganha e como a matriz e o histórico chegam ao projeto. O envio é
-// por e-mail, feito pelo próprio aluno. Esta página não recebe arquivo nem transmite nada.
+// Mostra o que o curso ganha e recebe a matriz e o histórico coberto (TASK-106). O e-mail
+// continua como alternativa.
 import { useState, type ReactNode } from "react";
 import { cursoDoCatalogo } from "../../domain/catalogo";
 import { Botao, Card } from "../componentes";
+import { FormularioCurso } from "../feedback/FormularioCurso";
 import { IconCheck, IconCopy, IconMail } from "../icons";
 import { EMAIL_CONTATO, useCopiarEmail } from "./Contato";
 import { ModalComoGerarHistorico } from "./ModalComoGerarHistorico";
@@ -21,8 +22,8 @@ const GANHOS: { nome: string; descricao: string; precisa: "Matriz" | "Matriz e h
 const REGRAS = [
   "Só a matriz é necessária. O histórico é opcional e serve para conferir as contas do Oásis com um caso real.",
   "Os dados da matriz ficam públicos no Oásis, como os dos outros cursos.",
-  "O histórico não é publicado nem repassado. Ele só é usado nessa conferência e é apagado assim que ela termina.",
-  "Você pode cobrir seu nome e seu RA antes de enviar. A conferência não precisa deles.",
+  "O histórico só sai do seu aparelho depois de coberto e conferido por você. A conferência não precisa do seu nome, do RA nem das notas.",
+  "O histórico coberto não é publicado nem repassado. Quando a conferência termina, ele vai para a lixeira do Google Drive, que o apaga em 30 dias.",
   "Envie só o seu histórico, nunca o de outra pessoa.",
   "O Oásis é feito por estudantes, sem vínculo com a UTFPR, e por isso não promete prazo.",
 ];
@@ -118,11 +119,21 @@ export function TelaCompletar(props: { cursoId: string }) {
       </Secao>
 
       <Secao titulo="Enviar">
-        <p>O e-mail abre com o curso preenchido. Anexe a matriz antes de enviar.</p>
+        <FormularioCurso
+          key={props.cursoId}
+          curso={{ id: props.cursoId, nome: curso.nome, campus: campus.nome, codigo: curso.codigo }}
+        />
+      </Secao>
+
+      <Secao titulo="Enviar por e-mail">
+        <p>
+          O e-mail abre com o curso preenchido. Anexe a matriz antes de enviar. Se quiser mandar o histórico, cubra os
+          dados no formulário acima e baixe o arquivo coberto.
+        </p>
         <div className="flex flex-wrap items-center gap-2">
           <a
             href={linkDoPedido(curso.nome, campus.nome, curso.codigo)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-utfpr-500 px-4 text-sm font-semibold text-zinc-950 transition-colors hover:bg-utfpr-400"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white"
           >
             <IconMail className="h-4 w-4 shrink-0" />
             Escrever o e-mail

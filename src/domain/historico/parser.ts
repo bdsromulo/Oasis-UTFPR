@@ -18,7 +18,7 @@ import type { DisciplinaCursada, PerfilAluno, ResumoConjunto, Situacao } from ".
 // linhas "Aprovado Em Exame De Suficiência" saem com "10.0" enquanto as demais
 // saem com "9,3" — e sem o ponto a linha inteira não casava, fazendo a disciplina
 // aprovada por suficiência desaparecer do sistema sem aviso.
-const RE_NUCLEO =
+export const RE_NUCLEO =
   /(?:^|\s)(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})(?:\s+(\d{1,3}))?\s+([\d,.]+|\*)\s+([\d,.]+|\*)\s+([12])\s*(20\d{2})/;
 // Forma de um código de disciplina: 2 a 5 letras, o primeiro dígito, e até 3
 // caracteres alfanuméricos de sufixo. O limite anterior de 4 letras rejeitava 44
@@ -38,7 +38,7 @@ const RE_TURMA = /^[A-Z]\d{2}$/;
 // ancorado no trecho estável (CHT..Ano) somado ao Sim/Não do fim da linha.
 // O lookbehind é essencial: sem ele, os dígitos de uma turma ("S73") seriam lidos
 // como CHT e a carga sairia errada.
-const RE_NUCLEO_ELETIVA =
+export const RE_NUCLEO_ELETIVA =
   /(?<![A-Za-z0-9])(\d{1,3})\s+(?:(\d{1,3})\s+)?([\d,]+|\*)\s+([\d,]+|\*)\s+([12])\s+(20\d{2})\b/;
 const RE_VALIDADO = /\b(Sim|Não)\s*$/;
 // o código raramente cai na linha-núcleo; costuma vir num fragmento "CODIGO - Nome",

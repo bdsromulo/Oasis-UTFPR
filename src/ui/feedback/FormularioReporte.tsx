@@ -40,6 +40,8 @@ import {
   recusaPorTamanho,
   reduzirImagem,
 } from "./arquivos";
+import { CLASSE_CAMPO, CLASSE_DICA } from "./estilosDeCampo";
+import { novoId } from "./novoId";
 
 type MotivoFalha = Extract<RespostaReceptor, { ok: false }>["motivo"];
 
@@ -70,16 +72,6 @@ const MENSAGEM_FALHA: Record<Exclude<MotivoFalha, "teto">, string> = {
   invalido: "Não deu para aceitar o reporte. Confira os campos e tente de novo.",
 };
 
-/** Id do reporte. O fallback cobre o site aberto por http, como no teste pelo IP da rede. */
-function novoId(): string {
-  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
-  const b = crypto.getRandomValues(new Uint8Array(16));
-  b[6] = (b[6] & 0x0f) | 0x40;
-  b[8] = (b[8] & 0x3f) | 0x80;
-  const h = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
-}
-
 function esperar(ms: number) {
   return new Promise<void>((resolver) => setTimeout(resolver, ms));
 }
@@ -88,11 +80,6 @@ function tamanhoLegivel(bytes: number): string {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
 }
-
-const CLASSE_CAMPO =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-base text-zinc-900 placeholder-zinc-500 transition-colors focus:border-zinc-500 sm:text-sm dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder-zinc-400 dark:focus:border-zinc-400";
-
-const CLASSE_DICA = "text-xs text-zinc-500 dark:text-zinc-400";
 
 function LinkEmail() {
   return (

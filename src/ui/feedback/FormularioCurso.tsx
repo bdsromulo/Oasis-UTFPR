@@ -1,0 +1,366 @@
+// Envio da matriz e do histórico coberto de um curso sem matriz (TASK-106).
+// O PDF original do histórico nunca sai do aparelho. O que segue é o PDF de imagens
+// montado das páginas que a pessoa conferiu em RevisaoDoHistorico.
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import type { AnexoCodificado } from "../../domain/feedback/envio";
+import { LIMITES, ambienteAtual, emailValido } from "../../domain/feedback/envio";
+import {
+  LIMITES_CURSO,
+  dadosDoHistorico,
+  enviarCurso,
+  recusaDaMatriz,
+  validarEnvioCurso,
+  type EnvioCurso,
+  type RespostaCurso,
+} from "../../domain/feedback/envioCurso";
+import { Botao, CarregadorPontos, LinkPrivacidade } from "../componentes";
+import { IconDownload, IconFileText, IconWarning } from "../icons";
+import { EMAIL_CONTATO } from "../telas/Contato";
+import { codificarArquivo } from "./arquivos";
+import { CLASSE_CAMPO, CLASSE_DICA } from "./estilosDeCampo";
+import { novoId } from "./novoId";
+import { RevisaoDoHistorico } from "./RevisaoDoHistorico";
+import { useRevisaoHistorico } from "./useRevisaoHistorico";
+
+type Motivo = Extract<RespostaCurso, { ok: false }>["motivo"];
+
+const FALHA: Record<Motivo, string> = {
+  fechado: "O envio pelo site ainda não está aberto, e nenhum arquivo foi transmitido.",
+  rede: "Não conseguimos enviar. Confira a conexão e tente de novo.",
+  servidor: "O envio não funcionou agora. Tente de novo em alguns minutos.",
+  teto: "Chegaram muitos pedidos nesta hora. Tente de novo mais tarde.",
+  invalido: "Não deu para aceitar o pedido. Confira os campos e tente de novo.",
+};
+
+function EscolherPdf(props: { rotulo: string; ocupado?: string; desabilitado?: boolean; onEscolher: (a: File) => void }) {
+  const entrada = useRef<HTMLInputElement>(null);
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Botao onClick={() => entrada.current?.click()} desabilitado={props.desabilitado || !!props.ocupado} classe="min-h-11">
+        <IconFileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span>{props.rotulo}</span>
+      </Botao>
+      {props.ocupado && <CarregadorPontos rotulo={props.ocupado} classe="text-zinc-500" />}
+      <input
+        ref={entrada}
+        type="file"
+        accept="application/pdf,.pdf"
+        aria-label={props.rotulo}
+        onChange={(e) => {
+          const arquivo = e.target.files?.[0];
+          // Limpa para o mesmo arquivo poder ser escolhido de novo.
+          e.target.value = "";
+          if (arquivo) props.onEscolher(arquivo);
+        }}
+        className="hidden"
+      />
+    </div>
+  );
+}
+
+function Aviso(props: { children: ReactNode }) {
+  return (
+    <p role="alert" className="mt-2 flex gap-2 text-sm text-red-700 dark:text-red-300">
+      <IconWarning className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <span className="min-w-0 break-words">{props.children}</span>
+    </p>
+  );
+}
+
+function Opcao(props: { marcada: boolean; onMudar: (v: boolean) => void; children: ReactNode }) {
+  return (
+    <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-sm">
+      <input
+        type="checkbox"
+        checked={props.marcada}
+        onChange={(e) => props.onMudar(e.target.checked)}
+        className="mt-0.5 h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-100"
+      />
+      <span>{props.children}</span>
+    </label>
+  );
+}
+
+const TITULO = "mb-1 font-medium text-zinc-900 dark:text-zinc-100";
+
+export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
+  const ids = useId();
+  const [id, setId] = useState(novoId);
+  const [abertoEm, setAbertoEm] = useState(() => Date.now());
+  const [matriz, setMatriz] = useState<{ nome: string; anexo: AnexoCodificado } | null>(null);
+  const [lendoMatriz, setLendoMatriz] = useState(false);
+  const [erroMatriz, setErroMatriz] = useState<string | null>(null);
+  const [identificar, setIdentificar] = useState(false);
+  const [nomeDigitado, setNomeDigitado] = useState("");
+  const [agradecer, setAgradecer] = useState(false);
+  const [email, setEmail] = useState("");
+  const [isca, setIsca] = useState("");
+  const [erros, setErros] = useState<string[]>([]);
+  const [falha, setFalha] = useState<Motivo | null>(null);
+  const [enviando, setEnviando] = useState(false);
+  const [enviado, setEnviado] = useState(false);
+  const enviandoRef = useRef(false);
+  const revisao = useRevisaoHistorico();
+  const confirmacaoRef = useRef<HTMLDivElement>(null);
+  // O formulário some e a página encurta. Sem isto, no celular a confirmação fica fora da vista.
+  useEffect(() => {
+    if (!enviado) return;
+    confirmacaoRef.current?.focus({ preventScroll: true });
+    confirmacaoRef.current?.scrollIntoView({ block: "center" });
+  }, [enviado]);
+  const comHistorico = revisao.aberto !== null;
+  const nome = !identificar ? null : comHistorico ? revisao.aberto!.perfil.nome : nomeDigitado.trim() || null;
+
+  async function escolherMatriz(arquivo: File) {
+    setMatriz(null);
+    setErroMatriz(null);
+    setLendoMatriz(true);
+    try {
+      if (arquivo.size > LIMITES_CURSO.bytesPorArquivo) throw new Error("O PDF da matriz passou de 5 MB. Gere de novo com Salvar como PDF.");
+      const { extrairLinhas } = await import("../../domain/historico/extrair-pdf-browser");
+      const linhas = await extrairLinhas(await arquivo.arrayBuffer());
+      const recusa = recusaDaMatriz(linhas.map((l) => l.texto));
+      if (recusa) throw new Error(recusa);
+      // O nome do arquivo pode trazer o nome da pessoa, então ele não segue.
+      const anexo = await codificarArquivo(new Blob([arquivo], { type: "application/pdf" }), "matriz.pdf");
+      setMatriz({ nome: arquivo.name, anexo });
+      setErros([]);
+    } catch (e) {
+      setErroMatriz(e instanceof Error ? e.message : "Não deu para ler este PDF.");
+    } finally {
+      setLendoMatriz(false);
+    }
+  }
+
+  function escolherHistorico(arquivo: File) {
+    setIdentificar(false);
+    setAgradecer(false);
+    void revisao.abrir(arquivo);
+  }
+
+  function mudarIdentificacao(ligar: boolean) {
+    setIdentificar(ligar);
+    if (!ligar) setAgradecer(false);
+    if (comHistorico) revisao.identificar(ligar);
+  }
+
+  async function enviar() {
+    if (enviandoRef.current) return;
+    setFalha(null);
+    const base = {
+      tipo: "curso", id, ambiente: ambienteAtual(), versao: __OASIS_VERSAO__, curso: props.curso,
+      matriz: matriz?.anexo ?? null, nome, agradecer, email: email.trim() || null, isca, abertoEm,
+    } as const;
+    const problemas = validarEnvioCurso({ ...base, historico: null, dados: null, revisou: false, enviadoEm: Date.now() });
+    if (comHistorico && (!revisao.conferido || !revisao.emDia || revisao.motivos.length > 0)) {
+      problemas.push("Confira todas as páginas do histórico e marque que conferiu, ou tire o histórico do envio.");
+    }
+    setErros(problemas);
+    if (problemas.length > 0) return;
+
+    enviandoRef.current = true;
+    setEnviando(true);
+    try {
+      const historico = comHistorico ? await codificarArquivo(await revisao.gerarPdf(), "historico-coberto.pdf") : null;
+      const falta = LIMITES.tempoMinimoMs - (Date.now() - abertoEm);
+      if (falta > 0) await new Promise((r) => setTimeout(r, falta));
+      const envio: EnvioCurso = {
+        ...base,
+        historico,
+        dados: comHistorico ? dadosDoHistorico(revisao.aberto!.perfil) : null,
+        revisou: comHistorico && revisao.conferido,
+        enviadoEm: Date.now(),
+      };
+      const ultimos = validarEnvioCurso(envio);
+      setErros(ultimos);
+      if (ultimos.length > 0) return;
+      const resposta = await enviarCurso(envio);
+      if (!resposta.ok) {
+        setFalha(resposta.motivo);
+        return;
+      }
+      revisao.tirar();
+      setEnviado(true);
+    } catch (e) {
+      setErros([e instanceof Error ? e.message : "Não deu para preparar o envio."]);
+    } finally {
+      enviandoRef.current = false;
+      setEnviando(false);
+    }
+  }
+
+  async function baixarHistorico() {
+    try {
+      const url = URL.createObjectURL(await revisao.gerarPdf());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "historico-coberto.pdf";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    } catch (e) {
+      setErros([e instanceof Error ? e.message : "Não deu para gerar o arquivo."]);
+    }
+  }
+
+  function recomecar() {
+    setId(novoId());
+    setAbertoEm(Date.now());
+    setMatriz(null);
+    setIdentificar(false);
+    setAgradecer(false);
+    setNomeDigitado("");
+    setEmail("");
+    setErros([]);
+    setEnviado(false);
+  }
+
+  if (enviado) {
+    return (
+      <div ref={confirmacaoRef} tabIndex={-1} role="status" className="space-y-3">
+        <p className="font-medium text-zinc-900 dark:text-zinc-100">Recebemos a matriz de {props.curso.nome}. Obrigado pela ajuda.</p>
+        <p>O curso passa pela conferência antes de aparecer aqui, e isso não tem prazo.</p>
+        <Botao onClick={recomecar}>Enviar outro arquivo</Botao>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative space-y-6">
+      <fieldset disabled={enviando} className="min-w-0 space-y-6 disabled:opacity-60">
+        <div>
+          <h4 className={TITULO}>Matriz curricular</h4>
+          <EscolherPdf
+            rotulo={matriz ? "Trocar a matriz" : "Escolher a matriz"}
+            ocupado={lendoMatriz ? "Conferindo a matriz" : undefined}
+            onEscolher={(a) => void escolherMatriz(a)}
+          />
+          {matriz && <p role="status" className="mt-2 break-words">{matriz.nome} foi reconhecida como matriz curricular.</p>}
+          {erroMatriz && <Aviso>{erroMatriz}</Aviso>}
+        </div>
+
+        <div className="space-y-3">
+          <div>
+            <h4 className={TITULO}>Histórico completo (opcional)</h4>
+            <p className="mb-2">
+              O Oásis cobre seu nome, RA, documentos, notas, frequência, coeficiente e reprovações aqui no seu aparelho.
+              Você confere cada página antes de enviar. O PDF original não é enviado.
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <EscolherPdf
+                rotulo={comHistorico ? "Trocar o histórico" : "Escolher o histórico"}
+                ocupado={revisao.lendo ? "Lendo o histórico" : undefined}
+                onEscolher={escolherHistorico}
+              />
+              {comHistorico && (
+                <Botao
+                  classe="min-h-11"
+                  onClick={() => {
+                    revisao.tirar();
+                    setErros([]);
+                  }}
+                >
+                  Tirar o histórico
+                </Botao>
+              )}
+            </div>
+            {revisao.erro && <Aviso>{revisao.erro}</Aviso>}
+          </div>
+          {comHistorico && (
+            <>
+              <RevisaoDoHistorico revisao={revisao} />
+              <p className={CLASSE_DICA}>
+                Vai junto uma lista das matérias aprovadas e em curso, com carga horária e semestre, e do que falta no curso.
+                Ela não tem notas. Mesmo sem o nome, essa lista pode permitir que um colega reconheça você.
+              </p>
+            </>
+          )}
+        </div>
+
+        <div>
+          <h4 className={TITULO}>Identificação (opcional)</h4>
+          <Opcao marcada={identificar} onMudar={mudarIdentificacao}>
+            {comHistorico ? "Quero me identificar. Meu nome deixa de ser coberto e vai junto." : "Quero me identificar."}
+          </Opcao>
+          {identificar && (
+            <div className="ml-7 space-y-2">
+              {comHistorico ? (
+                <p>Nome que será enviado: <span className="font-medium text-zinc-900 dark:text-zinc-100">{nome}</span></p>
+              ) : (
+                <div>
+                  <label htmlFor={`${ids}-nome`} className="mb-1.5 block text-sm">Seu nome</label>
+                  <input
+                    id={`${ids}-nome`}
+                    value={nomeDigitado}
+                    maxLength={LIMITES_CURSO.nome}
+                    autoComplete="name"
+                    onChange={(e) => setNomeDigitado(e.target.value)}
+                    className={CLASSE_CAMPO}
+                  />
+                </div>
+              )}
+              <Opcao marcada={agradecer} onMudar={setAgradecer}>
+                Meu nome pode aparecer nos agradecimentos do site.
+              </Opcao>
+            </div>
+          )}
+          <label htmlFor={`${ids}-email`} className="mb-1.5 mt-3 block text-sm">E-mail para resposta (opcional)</label>
+          <input
+            id={`${ids}-email`}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            value={email}
+            aria-invalid={erros.length > 0 && email.trim() !== "" && !emailValido(email.trim())}
+            onChange={(e) => setEmail(e.target.value)}
+            className={CLASSE_CAMPO}
+          />
+        </div>
+      </fieldset>
+
+      {/* Isca contra robôs, fora da tela, do leitor de tela e do Tab. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] top-0 h-px w-px overflow-hidden">
+        <label>
+          Site
+          <input type="text" name="site" tabIndex={-1} autoComplete="off" value={isca} onChange={(e) => setIsca(e.target.value)} />
+        </label>
+      </div>
+
+      <div className="space-y-3">
+        {erros.length > 0 && (
+          <ul role="alert" className="space-y-1 text-sm text-red-700 dark:text-red-300">
+            {erros.map((e) => <li key={e}>{e}</li>)}
+          </ul>
+        )}
+        {falha && (
+          <div role="alert" className="space-y-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 dark:border-zinc-800 dark:bg-zinc-800/40">
+            <p>
+              {FALHA[falha]} Se preferir, mande a matriz para {EMAIL_CONTATO}
+              {comHistorico ? " e anexe o histórico coberto, nunca o original." : "."}
+            </p>
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <Botao variante="primario" onClick={() => void enviar()} desabilitado={enviando || lendoMatriz || revisao.lendo} classe="min-h-11 min-w-32">
+            {enviando ? (
+              <>
+                <CarregadorPontos rotulo="Enviando os arquivos" />
+                <span>Enviando</span>
+              </>
+            ) : (
+              <span>{falha && falha !== "fechado" ? "Tentar de novo" : "Enviar"}</span>
+            )}
+          </Botao>
+          {comHistorico && revisao.conferido && (
+            <Botao onClick={() => void baixarHistorico()} desabilitado={enviando} classe="min-h-11">
+              <IconDownload className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Baixar o histórico coberto</span>
+            </Botao>
+          )}
+        </div>
+        <p className={CLASSE_DICA}>
+          Ao enviar, você concorda com as regras acima e com a <LinkPrivacidade />.
+        </p>
+      </div>
+    </div>
+  );
+}
