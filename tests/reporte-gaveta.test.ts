@@ -4,9 +4,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { BotaoIconeComDica } from "../src/ui/componentes";
 
-// Gaveta do reporte geral no computador (pedido do dono em 21/12/2026). Ela é
-// mais larga que a da ficha, não fecha com clique no fundo escuro e tem o X em
-// vermelho. A ficha da matéria, que é consulta, continua como estava.
+// Gaveta do reporte no computador (pedido do dono em 21/12/2026). Ela é mais
+// larga que a da ficha, não fecha com clique no fundo escuro e tem o X em
+// vermelho. Vale para o reporte geral e para o aberto pela ficha da matéria. A
+// ficha em si, que é consulta, continua estreita e fechando pelo clique fora.
 
 function fonte(caminho: string) {
   return readFileSync(new URL(`../${caminho}`, import.meta.url), "utf8");
@@ -35,12 +36,20 @@ describe("gaveta do reporte geral", () => {
     expect(painel).toContain('props.largo ? "lg:w-[36rem]" : "lg:w-[26rem]"');
   });
 
-  it("a ficha da matéria continua estreita e fechando pelo clique fora", () => {
+  it("a ficha da matéria é estreita e fecha pelo clique fora, até abrir o reporte", () => {
     const fichaSobDemanda = trecho(ficha, "export function FichaSobDemanda(");
+    expect(fichaSobDemanda).toContain("const [reportando, setReportando] = useState(false);");
     const abertura = fichaSobDemanda.slice(fichaSobDemanda.indexOf("<PainelFicha"));
-    const tag = abertura.slice(0, abertura.indexOf(">"));
-    expect(tag).not.toContain("largo");
-    expect(tag).not.toContain("fechaComCliqueFora");
+    const tag = abertura.slice(0, abertura.indexOf(">\n"));
+    expect(tag).toContain("largo={reportando}");
+    expect(tag).toContain("fechaComCliqueFora={!reportando}");
+    expect(fichaSobDemanda).toContain("aoMudarReporte={setReportando}");
+  });
+
+  it("a ficha avisa a gaveta quando entra e quando sai do formulário de reporte", () => {
+    const fichaMateria = fonte("src/ui/feedback/FichaMateria.tsx");
+    expect(fichaMateria).toContain("aoMudarReporte?: (reportando: boolean) => void;");
+    expect(fichaMateria).toMatch(/useEffect\(\(\) => \{\s*aoMudarReporte\?\.\(reportando\);\s*\}, \[reportando, aoMudarReporte\]\);/);
   });
 
   it("no celular a folha segue ocupando a largura inteira", () => {

@@ -213,6 +213,10 @@ export function FichaSobDemanda(
 
   const ehTopoFicha = useCamadaHistorico(true, onFechar, "fichaMateria");
 
+  // Com o formulário de reporte na tela, a gaveta segue a do reporte geral.
+  // Trocar de matéria pelo Ctrl+K monta outra ficha, que avisa false.
+  const [reportando, setReportando] = useState(false);
+
   // Esc fecha a ficha só quando ela é o topo. Com o formulário aberto, o topo
   // é ele, e quem trata o Esc é a FichaMateria, que volta para a ficha.
   useEffect(() => {
@@ -222,9 +226,14 @@ export function FichaSobDemanda(
   }, [ehTopoFicha, onFechar]);
 
   return (
-    <PainelFicha rotulo={`Ficha da matéria ${ficha.codigo}`} onFechar={onFechar}>
+    <PainelFicha
+      rotulo={`Ficha da matéria ${ficha.codigo}`}
+      largo={reportando}
+      fechaComCliqueFora={!reportando}
+      onFechar={onFechar}
+    >
       {Ficha ? (
-        <Ficha key={ficha.codigo} {...ficha} />
+        <Ficha key={ficha.codigo} {...ficha} aoMudarReporte={setReportando} />
       ) : (
         <EsperaNoPainel
           falhou={falhou}
