@@ -1,9 +1,25 @@
 // Exibição das avaliações: nota geral, frases dos quesitos e polaridade das etiquetas (TASK-101).
-import { describe, it, expect } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { beforeEach, describe, it, expect, vi } from "vitest";
+import { esquecerConta, guardarConta } from "../src/domain/feedback/login";
 import { agregar } from "../src/domain/reviews/acervo";
 import { POLARIDADE_TAG, TAGS } from "../src/domain/reviews/etiquetas";
 import { REGUAS, fraseDoQuesito } from "../src/domain/reviews/reguas";
 import type { Review } from "../src/domain/reviews/tipos";
+import { CamposReview } from "../src/ui/feedback/FormularioReview";
+
+let gaveta: Map<string, string>;
+beforeEach(() => {
+  gaveta = new Map();
+  vi.stubGlobal("sessionStorage", {
+    get length() { return gaveta.size; },
+    key: (i: number) => [...gaveta.keys()][i] ?? null,
+    getItem: (k: string) => gaveta.get(k) ?? null,
+    setItem: (k: string, v: string) => void gaveta.set(k, v),
+    removeItem: (k: string) => void gaveta.delete(k),
+  });
+});
 
 function review(parcial: Partial<Review>): Review {
   return {
@@ -49,5 +65,19 @@ describe("exibição das avaliações", () => {
   });
   it("rótulo novo", () => {
     expect(REGUAS.find((r) => r.campo === "personalidade")?.rotulo).toBe("Relação com a turma");
+  });
+  it("formulário mostra Relação com a turma como título da régua, sem Trato", () => {
+    const carga = { email: "a@alunos.utfpr.edu.br", hd: "alunos.utfpr.edu.br", email_verified: true, exp: 9e9, name: "Nome Civil" };
+    guardarConta(`c.${Buffer.from(JSON.stringify(carga)).toString("base64url")}.a`);
+    const html = renderToStaticMarkup(createElement(CamposReview, {
+      alvo: { codigo: "ICSE20", codigoCanonico: "ICSE20", nome: "Técnicas De Programação", semestre: "2025/2" },
+      matriz: 981, nomeHistorico: null, professores: ["Fulano De Tal"], professorInicial: "Fulano De Tal",
+      conta: { credencial: "c", email: carga.email }, onLoginVencido: () => {}, onEnviado: () => {},
+    }));
+    esquecerConta();
+    expect(html).toContain("<legend");
+    expect(html).toContain(">Relação com a turma</legend>");
+    expect(html).not.toMatch(/>Trato<\/legend>/);
+    expect(html).not.toMatch(/>Trato</);
   });
 });
