@@ -1,5 +1,4 @@
 // Leitura das avaliações dentro da ficha da matéria (TASK-65, desenho §5.2).
-// Trato, didática, carga e dificuldade nunca viram um número só.
 import { useId, useState } from "react";
 import { agregar } from "../../domain/reviews/acervo";
 import { DESCRICAO_TAG } from "../../domain/reviews/etiquetas";
@@ -10,11 +9,11 @@ import { nomeLegivel } from "../textos";
 const CLASSE_DICA = "text-xs text-zinc-500 dark:text-zinc-400";
 const SISTEMA = { provas: "provas", trabalhos: "trabalhos", misto: "provas e trabalhos" } as const;
 
-/** "Trato 4,2 · Didática 3,8 · Carga 3,1 · Dificuldade 4,0", ou nulo com poucas avaliações. */
+/** "Relação com a turma 4,2 · Didática 3,8 · Carga 3,1 · Dificuldade 4,0", ou nulo com poucas avaliações. */
 export function mediasEmLinha(a: AgregadoReviews): string | null {
-  if (!a.estatisticaExibivel) return null;
+  if (a.poucasAvaliacoes) return null;
   const v = (n: number | null) => (n ?? 0).toFixed(1).replace(".", ",");
-  return `Trato ${v(a.personalidade)} · Didática ${v(a.didatica)} · Carga ${v(a.cargaTrabalho)} · Dificuldade ${v(a.dificuldade)}`;
+  return `Relação com a turma ${v(a.personalidade)} · Didática ${v(a.didatica)} · Carga ${v(a.cargaTrabalho)} · Dificuldade ${v(a.dificuldade)}`;
 }
 
 export function contagem(n: number): string {

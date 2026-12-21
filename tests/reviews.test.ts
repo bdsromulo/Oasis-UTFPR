@@ -283,18 +283,18 @@ describe("roster sobre as ofertas reais", () => {
 });
 
 describe("agregação", () => {
-  it("abaixo do limiar, comentários aparecem mas médias não", () => {
+  it("com uma avaliação já há médias, e abaixo do limiar o aviso de poucas avaliações", () => {
     const ag = agregar([review({ personalidade: 5 })]);
     expect(ag.n).toBe(1);
-    expect(ag.estatisticaExibivel).toBe(false);
-    expect(ag.personalidade).toBeNull();
-    expect(ag.reviews.length).toBe(1); // o comentário continua acessível
+    expect(ag.poucasAvaliacoes).toBe(true);
+    expect(ag.personalidade).toBe(5);
+    expect(ag.reviews.length).toBe(1);
   });
 
-  it("a partir do limiar, calcula as médias", () => {
+  it("a partir do limiar, deixa de avisar poucas avaliações", () => {
     const rs = Array.from({ length: LIMIAR_ESTATISTICA }, () => review({ personalidade: 4, didatica: 5 }));
     const ag = agregar(rs);
-    expect(ag.estatisticaExibivel).toBe(true);
+    expect(ag.poucasAvaliacoes).toBe(false);
     expect(ag.personalidade).toBe(4);
     expect(ag.didatica).toBe(5);
   });
