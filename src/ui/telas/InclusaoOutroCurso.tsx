@@ -24,16 +24,18 @@ import {
   type TurmasDoCampus,
 } from "../../domain/ofertas/turmasDoCampus";
 import {
+  abriuVaga,
   carregarVagasRestantes,
   historicoDaMateria,
   textoDoHistorico,
+  type HistoricoDeVagas,
   type VagasRestantesDoSemestre,
 } from "../../domain/ofertas/vagasRestantes";
 import { formatarSemestre } from "../../domain/semestres";
 import { escDaCamada, useCamadaHistorico } from "../hooks/useCamadaHistorico";
 import { normalizarBusca } from "../comandos";
 import { AbasSegmentadas, Badge, Botao, CarregadorPontos, Chevron, EtiquetaSoInclusao } from "../componentes";
-import { IconX } from "../icons";
+import { IconCheck, IconX } from "../icons";
 import { nomeLegivel } from "../textos";
 import { resumoHorarios } from "./ModalGradeProjetada";
 import { FiltroHorario, useFiltroHorario } from "./FiltroHorario";
@@ -52,6 +54,8 @@ interface LinhaMateria {
   inclusao: boolean;
   /** a matéria também tem turma na lista do curso do aluno */
   naLista: boolean;
+  /** vagas que sobraram no último relatório, só para matéria de inclusão */
+  historico: HistoricoDeVagas | null;
   turmas: LinhaTurma[];
 }
 
@@ -61,12 +65,13 @@ function Filtro(props: { ativo: boolean; onMudar: (v: boolean) => void; children
       type="button"
       aria-pressed={props.ativo}
       onClick={() => props.onMudar(!props.ativo)}
-      className={`min-h-9 cursor-pointer rounded-lg border px-3 text-xs font-semibold transition-colors max-sm:min-h-11 ${
+      className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors max-sm:min-h-11 ${
         props.ativo
           ? "border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900"
           : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
       }`}
     >
+      {props.ativo && <IconCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
       {props.children}
     </button>
   );
@@ -99,20 +104,15 @@ function ComoFunciona() {
             chegada, e pode não existir.
           </li>
           <li>
-            Quando temos o relatório de vagas restantes da secretaria, a matéria mostra quantas vagas sobraram depois
-            da matrícula num semestre passado. Isso dá uma ideia da chance, mas não garante vaga no seu semestre.
+            A matéria de inclusão mostra se abriu vaga na inclusão do último semestre verificado, pelo relatório de
+            vagas restantes da secretaria. Isso dá uma ideia da chance, mas não garante vaga no seu semestre. O filtro
+            Com histórico de vagas esconde as matérias sem registro.
           </li>
           <li>O que a matéria vale para a sua formatura não muda por ela vir de outro curso.</li>
         </ul>
       )}
     </div>
   );
-}
-
-function HistoricoDaMateria(props: { relatorios: VagasRestantesDoSemestre[]; codigo: string; semestre: string }) {
-  const h = historicoDaMateria(props.relatorios, props.codigo, props.semestre);
-  if (!h) return null;
-  return <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{textoDoHistorico(h)}</p>;
 }
 
 export function InclusaoOutroCurso(props: {
@@ -145,6 +145,9 @@ export function InclusaoOutroCurso(props: {
   const [busca, setBusca] = useState("");
   const [soCabe, setSoCabe] = useState(true);
   const [soMatricula, setSoMatricula] = useState(false);
+  // Ligado por padrão, como pediu o dono em 21/12/2026. Só vale quando o câmpus
+  // tem relatório de vagas, e nunca esconde matéria de matrícula.
+  const [soHistorico, setSoHistorico] = useState(true);
   // Turno e janela de aulas, o mesmo filtro da lista de matérias abertas. Serve a
   // quem quer preencher um horário livre com eletivas.
   const filtroHorario = useFiltroHorario();
@@ -196,7 +199,7 @@ export function InclusaoOutroCurso(props: {
     };
   }, [aberto, campus]);
 
-  useEffect(() => setLimite(POR_VEZ), [busca, soCabe, soMatricula, campus, horarioFiltrado, turmaNoHorario]);
+  useEffect(() => setLimite(POR_VEZ), [busca, soCabe, soMatricula, soHistorico, campus, horarioFiltrado, turmaNoHorario]);
 
   const itens = useMemo(() => (aberto ? itensDaSelecao(oferta, selecao) : []), [aberto, oferta, selecao]);
   const escolhidas = useMemo(() => new Set(selecao.map((s) => `${s.codDisciplina}/${s.codTurma}`)), [selecao]);
@@ -220,10 +223,12 @@ export function InclusaoOutroCurso(props: {
               conflito: !escolhidas.has(`${d.codigo}/${t.codigo}`) && haveriaConflito(outrosItens, disciplina, turma),
             };
           });
+        const inclusao = faseDoCodigo(matriz, d.codigo) === "inclusao";
         return {
           d,
-          inclusao: faseDoCodigo(matriz, d.codigo) === "inclusao",
+          inclusao,
           naLista: d.turmas.some(naLista),
+          historico: inclusao ? historicoDaMateria(relatorios, d.codigo, props.semestre) : null,
           turmas,
         };
       })
@@ -231,7 +236,9 @@ export function InclusaoOutroCurso(props: {
       .sort(
         (a, b) => Number(a.inclusao) - Number(b.inclusao) || nomeLegivel(a.d.nome).localeCompare(nomeLegivel(b.d.nome), "pt-BR"),
       );
-  }, [aberto, dados, itens, escolhidas, matriz, oferta, parte]);
+  }, [aberto, dados, itens, escolhidas, matriz, oferta, parte, relatorios, props.semestre]);
+
+  const temHistorico = materias.some((m) => m.historico);
 
   const lista = useMemo(() => {
     const termo = normalizarBusca(busca);
@@ -241,7 +248,8 @@ export function InclusaoOutroCurso(props: {
       .filter(
         (m) =>
           (!termo || normalizarBusca(`${m.d.codigo} ${m.d.nome}`).includes(termo)) &&
-          (!soMatricula || !m.inclusao),
+          (!soMatricula || !m.inclusao) &&
+          (!soHistorico || !temHistorico || !m.inclusao || abriuVaga(m.historico)),
       )
       .map((m) =>
         soCabe || horarioFiltrado
@@ -254,7 +262,7 @@ export function InclusaoOutroCurso(props: {
           : m,
       )
       .filter((m) => m.turmas.length > 0);
-  }, [materias, busca, soMatricula, soCabe, horarioFiltrado, turmaNoHorario]);
+  }, [materias, busca, soMatricula, soHistorico, temHistorico, soCabe, horarioFiltrado, turmaNoHorario]);
 
   const adicionar = (d: DisciplinaDoCampus, t: TurmaDoCampus) => {
     if (!dados) return;
@@ -342,6 +350,11 @@ export function InclusaoOutroCurso(props: {
                 <Filtro ativo={soCabe} onMudar={setSoCabe}>
                   Cabe na minha grade
                 </Filtro>
+                {temHistorico && (
+                  <Filtro ativo={soHistorico} onMudar={setSoHistorico}>
+                    Com histórico de vagas
+                  </Filtro>
+                )}
                 <Filtro ativo={soMatricula} onMudar={setSoMatricula}>
                   Só de matrícula
                 </Filtro>
@@ -416,7 +429,9 @@ export function InclusaoOutroCurso(props: {
                       )}
                       {m.naLista && <Badge tom="neutro">Também na lista do seu curso</Badge>}
                     </div>
-                    {m.inclusao && <HistoricoDaMateria relatorios={relatorios} codigo={m.d.codigo} semestre={props.semestre} />}
+                    {m.historico && (
+                      <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{textoDoHistorico(m.historico)}</p>
+                    )}
                     {!m.inclusao && (
                       <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
                         Fora da lista do seu curso, confirme no Portal.

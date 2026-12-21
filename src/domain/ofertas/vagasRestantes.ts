@@ -6,8 +6,9 @@
 // restantes são o que a inclusão teve para oferecer naquele semestre.
 //
 // O código da turma muda de um semestre para outro, então o histórico é por
-// matéria. O dono pediu em 21/12/2026 o semestre correspondente, de mesma
-// paridade, quando houver. Senão vale o mais novo que tenha a matéria.
+// matéria. O dono pediu em 21/12/2026 que valha só o relatório mais recente. A
+// matéria que não abriu vaga nele, ou que nem aparece nele, fica sem registro, e
+// a frase diz qual foi o último semestre verificado.
 import { formatarSemestre } from "../semestres";
 
 export interface VagasRestantesDoSemestre {
@@ -19,7 +20,9 @@ export interface VagasRestantesDoSemestre {
 }
 
 export interface HistoricoDeVagas {
+  /** último semestre verificado */
   semestre: string;
+  /** turmas da matéria nesse semestre, zero quando ela não aparece no relatório */
   turmas: number;
   /** turmas que terminaram a matrícula com ao menos uma vaga */
   comVaga: number;
@@ -61,38 +64,40 @@ export function carregarVagasRestantes(campus: string | null): Promise<VagasRest
 }
 
 /**
- * O que sobrou da matéria depois da matrícula, num semestre anterior ao planejado.
- * Prefere o mais novo de mesma paridade. Sem ele, o mais novo que tenha a matéria.
+ * O que sobrou da matéria depois da matrícula, no relatório mais recente anterior
+ * ao semestre planejado. Nulo só quando o câmpus não tem relatório desse período.
  */
 export function historicoDaMateria(
   relatorios: VagasRestantesDoSemestre[],
   codigo: string,
   semestrePlanejado: string,
 ): HistoricoDeVagas | null {
-  const anteriores = relatorios
-    .filter((r) => r.semestre < semestrePlanejado && r.disciplinas[codigo])
-    .sort((a, b) => b.semestre.localeCompare(a.semestre));
-  const paridade = semestrePlanejado.slice(-1);
-  const escolhido = anteriores.find((r) => r.semestre.endsWith(paridade)) ?? anteriores[0];
-  if (!escolhido) return null;
-  const turmas = Object.values(escolhido.disciplinas[codigo]);
+  const ultimo = relatorios
+    .filter((r) => r.semestre < semestrePlanejado)
+    .sort((a, b) => b.semestre.localeCompare(a.semestre))[0];
+  if (!ultimo) return null;
+  const turmas = Object.values(ultimo.disciplinas[codigo] ?? {});
   return {
-    semestre: escolhido.semestre,
+    semestre: ultimo.semestre,
     turmas: turmas.length,
     comVaga: turmas.filter(([, , restantes]) => restantes > 0).length,
     vagas: turmas.reduce((soma, [, , restantes]) => soma + Math.max(0, restantes), 0),
   };
 }
 
+/** A matéria abriu ao menos uma vaga na inclusão do último semestre verificado. */
+export function abriuVaga(h: HistoricoDeVagas | null): boolean {
+  return !!h && h.comVaga > 0;
+}
+
 /** Frase do histórico para o aluno. */
 export function textoDoHistorico(h: HistoricoDeVagas): string {
   const sem = formatarSemestre(h.semestre);
-  const vagas = `${h.vagas} ${h.vagas === 1 ? "vaga" : "vagas"}`;
   if (h.comVaga === 0) {
-    return h.turmas === 1
-      ? `Em ${sem}, a turma não sobrou com vaga depois da matrícula.`
-      : `Em ${sem}, nenhuma das ${h.turmas} turmas sobrou com vaga depois da matrícula.`;
+    return `Não há registro de vagas desta matéria na inclusão (último semestre verificado ${sem}).`;
   }
-  if (h.turmas === 1) return `Em ${sem}, a turma sobrou com ${vagas} depois da matrícula.`;
-  return `Em ${sem}, ${h.comVaga} de ${h.turmas} turmas sobraram com vaga depois da matrícula, ${vagas} ao todo.`;
+  const vagas = `${h.vagas} ${h.vagas === 1 ? "vaga" : "vagas"}`;
+  if (h.turmas === 1) return `Em ${sem}, a matéria abriu ${vagas} na inclusão.`;
+  const verbo = h.comVaga === 1 ? "abriu" : "abriram";
+  return `Em ${sem}, ${h.comVaga} de ${h.turmas} turmas ${verbo} vagas na inclusão, ${vagas} ao todo.`;
 }

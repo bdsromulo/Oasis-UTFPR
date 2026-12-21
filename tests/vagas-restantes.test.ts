@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  abriuVaga,
   carregarVagasRestantes,
   historicoDaMateria,
   semestresComVagas,
@@ -22,37 +23,39 @@ const RELATORIOS = [
 ];
 
 describe("histórico de vagas da matéria", () => {
-  it("prefere o semestre de mesma paridade", () => {
-    expect(historicoDaMateria(RELATORIOS, "ICSB30", "2027-1")).toEqual({ semestre: "2023-1", turmas: 1, comVaga: 1, vagas: 14 });
-    expect(historicoDaMateria(RELATORIOS, "ICSB30", "2027-2")).toEqual({ semestre: "2024-2", turmas: 3, comVaga: 2, vagas: 15 });
+  it("usa só o relatório mais recente anterior ao semestre planejado", () => {
+    expect(historicoDaMateria(RELATORIOS, "ICSB30", "2027-1")).toEqual({ semestre: "2024-2", turmas: 3, comVaga: 2, vagas: 15 });
+    expect(historicoDaMateria(RELATORIOS, "ICSB30", "2024-2")).toEqual({ semestre: "2023-2", turmas: 1, comVaga: 0, vagas: 0 });
   });
 
-  it("sem a paridade, usa o mais novo que tenha a matéria", () => {
-    expect(historicoDaMateria(RELATORIOS, "ELEX10", "2027-1")?.semestre).toBe("2023-2");
+  it("matéria fora do último relatório fica sem registro, mesmo tendo aberto vaga antes", () => {
+    const h = historicoDaMateria(RELATORIOS, "ELEX10", "2027-1");
+    expect(h).toEqual({ semestre: "2024-2", turmas: 0, comVaga: 0, vagas: 0 });
+    expect(abriuVaga(h)).toBe(false);
   });
 
-  it("ignora relatório do próprio semestre planejado ou posterior", () => {
-    expect(historicoDaMateria(RELATORIOS, "ICSB30", "2024-2")?.semestre).toBe("2023-2");
+  it("sem relatório anterior ao semestre planejado não há histórico", () => {
     expect(historicoDaMateria(RELATORIOS, "ICSB30", "2023-1")).toBeNull();
+    expect(historicoDaMateria([], "ICSB30", "2027-1")).toBeNull();
+    expect(abriuVaga(null)).toBe(false);
   });
 
-  it("matéria que não aparece em nenhum relatório fica sem histórico", () => {
-    expect(historicoDaMateria(RELATORIOS, "XXX999", "2027-1")).toBeNull();
-  });
-
-  it("a frase diz o semestre e o que sobrou", () => {
+  it("a frase diz o semestre e o que abriu", () => {
     expect(textoDoHistorico({ semestre: "2024-2", turmas: 3, comVaga: 2, vagas: 15 })).toBe(
-      "Em 2024.2, 2 de 3 turmas sobraram com vaga depois da matrícula, 15 vagas ao todo.",
+      "Em 2024.2, 2 de 3 turmas abriram vagas na inclusão, 15 vagas ao todo.",
     );
-    expect(textoDoHistorico({ semestre: "2023-1", turmas: 1, comVaga: 1, vagas: 1 })).toBe(
-      "Em 2023.1, a turma sobrou com 1 vaga depois da matrícula.",
+    expect(textoDoHistorico({ semestre: "2024-2", turmas: 3, comVaga: 1, vagas: 4 })).toBe(
+      "Em 2024.2, 1 de 3 turmas abriu vagas na inclusão, 4 vagas ao todo.",
     );
-    expect(textoDoHistorico({ semestre: "2023-2", turmas: 2, comVaga: 0, vagas: 0 })).toBe(
-      "Em 2023.2, nenhuma das 2 turmas sobrou com vaga depois da matrícula.",
+    expect(textoDoHistorico({ semestre: "2024-2", turmas: 1, comVaga: 1, vagas: 1 })).toBe(
+      "Em 2024.2, a matéria abriu 1 vaga na inclusão.",
     );
-    expect(textoDoHistorico({ semestre: "2023-2", turmas: 1, comVaga: 0, vagas: 0 })).toBe(
-      "Em 2023.2, a turma não sobrou com vaga depois da matrícula.",
-    );
+  });
+
+  it("sem vaga ou fora do relatório, a frase diz que não há registro", () => {
+    const texto = "Não há registro de vagas desta matéria na inclusão (último semestre verificado 2024.2).";
+    expect(textoDoHistorico({ semestre: "2024-2", turmas: 2, comVaga: 0, vagas: 0 })).toBe(texto);
+    expect(textoDoHistorico({ semestre: "2024-2", turmas: 0, comVaga: 0, vagas: 0 })).toBe(texto);
   });
 });
 
