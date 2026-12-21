@@ -21,10 +21,17 @@ Quando a mesma disciplina vem com nome ou aulas diferentes em cursos diferentes,
 divergência vira aviso com os dois valores.
 
 ``carga_horaria`` é calculada, e não lida da fonte. Ver ``carga_horaria``.
+
+Grava também ``turmas.json`` (TASK-78), com as turmas de todos os cursos do câmpus para
+o modal "Turma de outro curso". Cada turma sai uma vez, com ``relacoes``, os códigos
+dos cursos em cuja relação ela aparece, e ``cursos`` dá o nome de cada código. A turma
+guarda só o que a tela usa. Reserva e prioridade ficam de fora, porque na inclusão elas
+não valem. O arquivo é compacto, porque só o app o lê. Ver ``gerar_turmas``.
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -34,7 +41,8 @@ CAMPOS = (
     "aulas_semanais_assincronas",
     "horas_semestrais_extensionistas",
 )
-ARQUIVOS_DA_PASTA = {"cursos.json", "indice.json"}
+ARQUIVOS_DA_PASTA = {"cursos.json", "indice.json", "turmas.json"}
+CAMPOS_DA_TURMA = ("codigo", "enquadramento", "vagas_total", "horarios", "professores")
 
 
 def _ordem_curso(codigo: str):
@@ -120,6 +128,60 @@ def gerar_indice(
     return {"semestre": semestre, "coletado_em": coletado_em, "disciplinas": disciplinas}, avisos
 
 
+def gerar_turmas(
+    ofertas: dict[str, dict], semestre: str, coletado_em: str, nomes: dict[str, str]
+) -> tuple[dict, list[str]]:
+    """Turmas de todos os cursos, uma vez cada, com os cursos em que aparecem.
+
+    A disciplina tem os campos do índice. Quando a mesma turma vem diferente em dois
+    cursos, fica a do menor código de curso, como no índice, e a diferença vira aviso.
+    """
+    indice, avisos = gerar_indice(ofertas, semestre, coletado_em)
+    turmas: dict[str, dict[str, dict]] = {}
+    for curso in sorted(ofertas, key=_ordem_curso):
+        for disc in ofertas[curso].get("disciplinas", []):
+            da_disciplina = turmas.setdefault(disc["codigo"], {})
+            for t in disc.get("turmas", []):
+                enxuta = {campo: t.get(campo) for campo in CAMPOS_DA_TURMA}
+                existente = da_disciplina.get(t["codigo"])
+                if existente is None:
+                    da_disciplina[t["codigo"]] = {**enxuta, "relacoes": [curso]}
+                    continue
+                existente["relacoes"].append(curso)
+                if {**existente, "relacoes": None} != {**enxuta, "relacoes": None}:
+                    avisos.append(
+                        f"{disc['codigo']} {t['codigo']}: turma diferente no curso {curso},"
+                        f" fica a do curso {existente['relacoes'][0]}"
+                    )
+    disciplinas = []
+    for linha in indice["disciplinas"]:
+        sem_listas = {k: v for k, v in linha.items() if k not in ("cursos", "turmas")}
+        por_codigo = turmas[linha["codigo"]]
+        disciplinas.append({**sem_listas, "turmas": [por_codigo[c] for c in sorted(por_codigo)]})
+    usados = {c for linha in indice["disciplinas"] for c in linha["cursos"]}
+    return {
+        "semestre": semestre,
+        "coletado_em": coletado_em,
+        "cursos": {c: nomes[c] for c in sorted(usados, key=_ordem_curso) if c in nomes},
+        "disciplinas": disciplinas,
+    }, avisos
+
+
+def ler_nomes_dos_cursos(pasta: Path) -> dict[str, str]:
+    """Nome de cada curso do ``cursos.json`` da pasta, sem o prefixo "0236 - "."""
+    caminho = pasta / "cursos.json"
+    if not caminho.exists():
+        return {}
+    return {
+        c["codigo"]: re.sub(r"^\d+\s*-\s*", "", c["nome"]).strip()
+        for c in json.loads(caminho.read_text(encoding="utf-8"))
+    }
+
+
+def serializar_turmas(dados: dict) -> str:
+    return json.dumps(dados, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
 def ler_pasta(pasta: Path) -> dict[str, dict]:
     """Ofertas por código de curso, a partir dos ``<código>.json`` da pasta."""
     return {
@@ -148,6 +210,10 @@ def main(argv: list[str] | None = None) -> int:
         ofertas, qualquer.get("semestre", pasta.name), qualquer.get("coletado_em", "")
     )
     gravar_json(pasta / "indice.json", indice)
+    turmas, _ = gerar_turmas(
+        ofertas, indice["semestre"], indice["coletado_em"], ler_nomes_dos_cursos(pasta)
+    )
+    (pasta / "turmas.json").write_text(serializar_turmas(turmas), encoding="utf-8")
     print(f"cursos: {len(ofertas)} | disciplinas: {len(indice['disciplinas'])}")
     print(f"avisos: {len(avisos)}")
     for a in avisos:

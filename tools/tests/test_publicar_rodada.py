@@ -24,7 +24,7 @@ def test_rodada_completa_publica(tmp_path):
     destino = tmp_path / "data"
     assert publicar_rodada(r, "2026-2", destino) == []
     assert sorted(p.name for p in destino.iterdir()) == [
-        "235.json", "236.json", "cursos.json", "indice.json",
+        "235.json", "236.json", "cursos.json", "indice.json", "turmas.json",
     ]
     dados = json.loads((destino / "236.json").read_text(encoding="utf-8"))
     assert dados["coletado_em"] == "2026-12-18" and dados["codigo_curso"] == "236"

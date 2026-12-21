@@ -404,7 +404,13 @@ def publicar_rodada(
     Se `avisos` vier, recebe as divergências entre cursos achadas ao montar o índice.
     """
     # Importados aqui porque validate_turmas_html importa este módulo.
-    from gerar_indice_campus import gerar_indice, gravar_json
+    from gerar_indice_campus import (
+        gerar_indice,
+        gerar_turmas,
+        gravar_json,
+        ler_nomes_dos_cursos,
+        serializar_turmas,
+    )
     from validate_turmas_estrutura import validar_estrutura
     from validate_turmas_html import conferir_cobertura
 
@@ -455,6 +461,10 @@ def publicar_rodada(
             gravar_json(temporaria / f"{codigo}.json", dados)
         shutil.copyfile(rodada / "cursos.json", temporaria / "cursos.json")
         gravar_json(temporaria / "indice.json", indice)
+        turmas, _ = gerar_turmas(
+            ofertas, semestre, coletado_em, ler_nomes_dos_cursos(temporaria)
+        )
+        (temporaria / "turmas.json").write_text(serializar_turmas(turmas), encoding="utf-8")
 
         if antiga.exists():
             shutil.rmtree(antiga)
@@ -488,7 +498,7 @@ def main(argv: list[str] | None = None) -> int:
     erros = publicar_rodada(args.rodada, args.semestre, destino, avisos)
     if not erros:
         for arq in sorted(destino.glob("*.json")):
-            if arq.name in ("cursos.json", "indice.json"):
+            if arq.name in ("cursos.json", "indice.json", "turmas.json"):
                 continue
             dados = json.loads(arq.read_text(encoding="utf-8"))
             disc = dados["disciplinas"]
