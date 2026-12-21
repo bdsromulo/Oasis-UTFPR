@@ -202,13 +202,15 @@ describe("descrição e motores da matriz 978", () => {
       horizonte: 20,
     });
     const por = (id: string) => sim.requisitos.find((r) => r.id === id);
-    expect(por("obrigatorias")).toMatchObject({ exigido: 3525 });
+    // o estágio de 360h saiu das horas e virou pendência (TASK-22)
+    expect(por("obrigatorias")).toMatchObject({ exigido: 3525 - 360 });
     // O simulador parte das 240h aprovadas no Quadro Resumo. O painel limita
     // cada trilha a 135h para mostrar o fechamento de cada exigência.
     expect(por("opcoes")).toMatchObject({ exigido: 675, cumprido: 240 });
     expect(por("trilhas")).toBeUndefined();
     expect(por("eletivas")).toBeUndefined();
-    expect(por("extensao")).toMatchObject({ exigido: 420, cumprido: 195 });
+    expect(por("extensao")).toBeUndefined();
+    expect(sim.pendencias.find((p) => p.tipo === "extensao")).toMatchObject({ exigido: 420, cumprido: 195 });
   });
 });
 
@@ -285,7 +287,7 @@ describe("extensão da matriz 978", () => {
       semestreInicial: "2026-2",
       horizonte: 20,
     });
-    expect(sim.requisitos.find((r) => r.id === "extensao")).toMatchObject({
+    expect(sim.pendencias.find((p) => p.tipo === "extensao")).toMatchObject({
       exigido: 420,
       cumprido: 195,
     });
