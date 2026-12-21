@@ -38,6 +38,7 @@ import {
 import { criarMapaIdentidade, type MapaIdentidade } from "./identidade";
 import { buscarOfertaParaPlanejamento, cumpre } from "./elegiveis";
 import { estagiosDaMatriz } from "./componentesRegistro";
+import { desempatarPorExtensao } from "./desempateExtensao";
 import { liberadoPorDesempenho } from "./prerequisitos";
 import { turmaViolaJanela } from "./grade-magica";
 import { haveriaConflito, itensDaSelecao, type ItemGrade } from "./grade";
@@ -1172,6 +1173,23 @@ export function simularFormatura(
     return Math.ceil(restante / menor) * menor;
   };
 
+  /**
+   * A exigência que a disciplina ajuda a fechar, para o desempate da TASK-56.
+   * Obrigatória fica de fora porque não tem substituta: todas serão cursadas.
+   * Na trilha, a exigência é a própria trilha. No grupo de escolha, o grupo. Nas
+   * demais categorias, a categoria inteira, que é como `falta` a mede.
+   */
+  const exigenciaDoDesempate = (d: DisciplinaMatriz): string | null => {
+    const cat = categoriaDe(d, matriz);
+    if (cat === null || cat === "obrigatorias") return null;
+    if (cat === "trilhas") return `trilhas:${ehTrilha(cursoDesc, d.conjunto) ? d.conjunto : "isoladas"}`;
+    if (cat === "opcoes") {
+      const grupo = grupoOpcaoDe(cursoDesc, d.conjunto);
+      return grupo === null ? null : `opcoes:${grupo}`;
+    }
+    return cat;
+  };
+
   const semestres: SemestreProjetado[] = [];
   let semestreAtual = semestreInicial;
   let eletivasPendentes = falta("eletivas");
@@ -1251,7 +1269,7 @@ export function simularFormatura(
       continue;
     }
 
-    elegiveis.sort((a, b) => {
+    const prioridade = (a: DisciplinaMatriz, b: DisciplinaMatriz) => {
       const catA = categoriaDe(a, matriz)!;
       const catB = categoriaDe(b, matriz)!;
       // 0. o que o aluno prendeu NESTE semestre vem antes de tudo, inclusive
@@ -1298,7 +1316,15 @@ export function simularFormatura(
       // 6. período previsto na matriz
       if (a.periodo !== b.periodo) return a.periodo - b.periodo;
       return b.horas.total - a.horas.total;
-    });
+    };
+    // 7. Empate de verdade na mesma exigência: vem antes a que embute mais
+    //    extensão creditável (TASK-56). Ver `desempatarPorExtensao`.
+    const fila = desempatarPorExtensao(
+      elegiveis.sort(prioridade),
+      prioridade,
+      exigenciaDoDesempate,
+      (d) => chextCreditavel(matriz, d),
+    );
 
     const escolhidas: DisciplinaPlanejada[] = [];
     let vagas = ritmoDoSemestre(semestreAtual);
@@ -1360,7 +1386,7 @@ export function simularFormatura(
       }
     }
 
-    for (const d of elegiveis) {
+    for (const d of fila) {
       const cat = categoriaDe(d, matriz)!;
       const consome = ocupaVaga(d);
       const estagio = ehEstagio(d.codigo);
