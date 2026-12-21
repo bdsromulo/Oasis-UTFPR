@@ -13,6 +13,9 @@ import { itensDaSelecao, type PreviewTurma } from "../MiniGrade";
 import { EXIGE_HISTORICO } from "../SidebarNavegacao";
 import { Badge, Botao, Card, MenuOrdenacao, BalaoProgressoHover, SeloSoInclusao } from "../componentes";
 import { explicacaoInclusao, faseDoCodigo } from "../../domain/motor/faseDaTurma";
+import { historicoDaMateria, textoDoHistorico, type VagasRestantesDoSemestre } from "../../domain/ofertas/vagasRestantes";
+import { campusDoCurso } from "../../domain/ofertas/turmasDoCampus";
+import { useVagasRestantes } from "../hooks/useVagasRestantes";
 import { obterCargaHoraria } from "../../domain/motor/progressoGrade";
 import {
   IconBarChart,
@@ -91,7 +94,13 @@ function CardDisciplinaPossoCursar({
   perfil,
   turmaNoHorario = () => true,
   fonte,
+  relatorios = [],
+  semestre = "",
 }: {
+  /** relatório de vagas restantes, para o histórico da matéria de inclusão */
+  relatorios?: VagasRestantesDoSemestre[];
+  /** semestre da oferta, para escolher o relatório anterior a ele */
+  semestre?: string;
   e: Elegivel;
   /** fonte da oferta, para a etiqueta dizer de onde veio a classificação (TASK-98) */
   fonte?: string;
@@ -161,6 +170,8 @@ function CardDisciplinaPossoCursar({
   // As turmas da linha vêm todas do mesmo código, então a fase vale para ela toda (TASK-77)
   const soInclusao =
     !!matriz && !!e.oferta && e.oferta.turmas.length > 0 && faseDoCodigo(matriz, codIdentificador) === "inclusao";
+  // Fica no painel aberto, e não no cartão fechado, como pediu o dono em 21/12/2026.
+  const historico = soInclusao ? historicoDaMateria(relatorios, codIdentificador, semestre) : null;
 
   return (
     <>
@@ -240,6 +251,7 @@ function CardDisciplinaPossoCursar({
               <span>{explicacaoInclusao(codIdentificador, matriz!)}</span>
             </div>
           )}
+          {historico && <p className="px-1 text-xs text-zinc-600 dark:text-zinc-400">{textoDoHistorico(historico)}</p>}
           {/* Aviso, e não mais bloqueio (TASK-45): a lista de turmas segue logo
               abaixo e a adição está liberada. O vermelho saiu junto com o
               bloqueio — quem lê precisa entender que é pendência a conferir no
@@ -378,6 +390,7 @@ export function TelaPossoCursar(props: {
   );
 
   const itensSelecao = useMemo(() => itensDaSelecao(oferta, selecao), [oferta, selecao]);
+  const relatorios = useVagasRestantes(campusDoCurso(matriz.campus), oferta.semestre);
 
   // progresso de horas por trilha (do próprio histórico) para o sub-filtro
   const horasTrilha = useMemo(() => {
@@ -661,6 +674,8 @@ export function TelaPossoCursar(props: {
             matriz={matriz}
             perfil={perfil}
             turmaNoHorario={turmaNoHorario}
+            relatorios={relatorios}
+            semestre={oferta.semestre}
           />
         ))}
       </div>

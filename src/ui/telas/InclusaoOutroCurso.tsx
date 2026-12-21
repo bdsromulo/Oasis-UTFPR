@@ -23,14 +23,8 @@ import {
   type TurmaDoCampus,
   type TurmasDoCampus,
 } from "../../domain/ofertas/turmasDoCampus";
-import {
-  abriuVaga,
-  carregarVagasRestantes,
-  historicoDaMateria,
-  textoDoHistorico,
-  type HistoricoDeVagas,
-  type VagasRestantesDoSemestre,
-} from "../../domain/ofertas/vagasRestantes";
+import { abriuVaga, historicoDaMateria, textoDoHistorico, type HistoricoDeVagas } from "../../domain/ofertas/vagasRestantes";
+import { useVagasRestantes } from "../hooks/useVagasRestantes";
 import { formatarSemestre } from "../../domain/semestres";
 import { escDaCamada, useCamadaHistorico } from "../hooks/useCamadaHistorico";
 import { normalizarBusca } from "../comandos";
@@ -140,7 +134,7 @@ export function InclusaoOutroCurso(props: {
   const [erro, setErro] = useState(false);
   // Vagas que sobraram depois da matrícula em semestres passados. Sem relatório do
   // câmpus, a lista fica vazia e a matéria não mostra histórico.
-  const [relatorios, setRelatorios] = useState<VagasRestantesDoSemestre[]>([]);
+  const relatorios = useVagasRestantes(campus, props.semestre, aberto);
   const [tentativa, setTentativa] = useState(0);
   const [busca, setBusca] = useState("");
   const [soCabe, setSoCabe] = useState(true);
@@ -185,19 +179,6 @@ export function InclusaoOutroCurso(props: {
       atual = false;
     };
   }, [aberto, campus, base, tentativa]);
-
-  useEffect(() => {
-    if (!aberto) return;
-    let atual = true;
-    setRelatorios([]);
-    carregarVagasRestantes(campus).then(
-      (r) => atual && setRelatorios(r),
-      () => undefined,
-    );
-    return () => {
-      atual = false;
-    };
-  }, [aberto, campus]);
 
   useEffect(() => setLimite(POR_VEZ), [busca, soCabe, soMatricula, soHistorico, campus, horarioFiltrado, turmaNoHorario]);
 

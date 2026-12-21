@@ -66,15 +66,22 @@ describe("relatórios importados", () => {
   });
 
   it("os números de BSI batem com o relatório de 2024/2", async () => {
-    const relatorios = await carregarVagasRestantes("curitiba");
-    const r2024 = relatorios.find((r) => r.semestre === "2024-2")!;
+    const relatorios = await carregarVagasRestantes("curitiba", "2027-1");
+    expect(relatorios.map((r) => r.semestre)).toEqual(["2024-2"]);
+    const r2024 = relatorios[0];
     expect(r2024.fonte).toMatch(/^https:\/\/www\.utfpr\.edu\.br\/secretaria\/curitiba\//);
     expect(r2024.disciplinas.ICSB30.S71).toEqual([46, 46, 0]);
     expect(r2024.disciplinas.ICSA30.S01).toEqual([44, 44, 0]);
   });
 
+  it("carrega só o relatório mais recente anterior ao semestre planejado", async () => {
+    const relatorios = await carregarVagasRestantes("curitiba", "2024-2");
+    expect(relatorios.map((r) => r.semestre)).toEqual(["2023-2"]);
+  });
+
   it("câmpus sem relatório devolve lista vazia", async () => {
-    await expect(carregarVagasRestantes("londrina")).resolves.toEqual([]);
-    await expect(carregarVagasRestantes(null)).resolves.toEqual([]);
+    await expect(carregarVagasRestantes("londrina", "2027-1")).resolves.toEqual([]);
+    await expect(carregarVagasRestantes(null, "2027-1")).resolves.toEqual([]);
+    await expect(carregarVagasRestantes("curitiba", "2023-1")).resolves.toEqual([]);
   });
 });

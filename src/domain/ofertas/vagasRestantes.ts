@@ -49,16 +49,22 @@ export function semestresComVagas(campus: string | null): string[] {
 
 const cache = new Map<string, Promise<VagasRestantesDoSemestre[]>>();
 
-/** Todos os relatórios do câmpus. Lista vazia quando o câmpus não tem nenhum. */
-export function carregarVagasRestantes(campus: string | null): Promise<VagasRestantesDoSemestre[]> {
-  const semestres = semestresComVagas(campus);
-  if (!campus || semestres.length === 0) return Promise.resolve([]);
-  let promessa = cache.get(campus);
+/**
+ * O relatório mais recente do câmpus anterior ao semestre planejado, numa lista
+ * de um item. É o único que o histórico usa. Lista vazia quando não há nenhum.
+ */
+export function carregarVagasRestantes(
+  campus: string | null,
+  semestrePlanejado: string,
+): Promise<VagasRestantesDoSemestre[]> {
+  const ultimo = semestresComVagas(campus).find((s) => s < semestrePlanejado);
+  if (!campus || !ultimo) return Promise.resolve([]);
+  const chave = `${campus}/${ultimo}`;
+  let promessa = cache.get(chave);
   if (!promessa) {
-    const porSemestre = POR_CAMPUS.get(campus)!;
-    promessa = Promise.all(semestres.map((s) => porSemestre.get(s)!()));
-    promessa.catch(() => cache.delete(campus));
-    cache.set(campus, promessa);
+    promessa = POR_CAMPUS.get(campus)!.get(ultimo)!().then((r) => [r]);
+    promessa.catch(() => cache.delete(chave));
+    cache.set(chave, promessa);
   }
   return promessa;
 }
