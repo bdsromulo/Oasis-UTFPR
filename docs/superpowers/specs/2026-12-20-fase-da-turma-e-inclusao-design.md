@@ -151,6 +151,12 @@ Resumo da grade
 - Sai o texto que fala em reserva Fechada e prioridade. Na inclusão vale a vaga que sobrou, por
   ordem de chegada.
 - Turma sem horário pode ser incluída, como item à parte.
+- Acréscimo do dono em 21/12/2026. O modal separa as turmas do câmpus do aluno, tirado da matriz,
+  das turmas dos outros câmpus, que pouca gente usa. Hoje só Curitiba tem turmas coletadas.
+- Decisões da implementação (21/12/2026). Turma que já está na lista do curso não aparece no
+  modal. A base é o semestre de onde vêm as turmas do curso, ou o mais novo de mesma paridade.
+  Cursos da Tier 3, sem matriz, ficam sem o botão e sem marca de fase. Detalhes no plano
+  `docs/superpowers/plans/2026-12-21-fase-da-turma-etapa-2.md`.
 
 ### Etapa 3. Sugestão de Grade e Simulador (TASK-79)
 

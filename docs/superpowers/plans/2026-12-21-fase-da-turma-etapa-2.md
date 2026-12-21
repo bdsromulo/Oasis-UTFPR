@@ -1,6 +1,6 @@
 # Fase da turma, etapa 2. Turma de outro curso
 
-> **Para agentes:** execução em linha, tarefa por tarefa, com os passos marcados em `- [ ]`.
+> **Para agentes:** execução em linha, tarefa por tarefa, com os passos marcados em `- [x]`.
 
 **Objetivo.** O aluno acha no Planejamento uma turma de qualquer curso do câmpus, vê se ela é de
 matrícula ou só de inclusão e a põe na grade.
@@ -53,16 +53,16 @@ protótipo fazia, e a fase sai de `faseDaTurma.ts`, sem regra nova.
 **Arquivos.** `tools/gerar_indice_campus.py`, `tools/parse_turmas_html.py`,
 `tools/tests/test_turmas_campus.py` (novo), `data/ofertas/curitiba/*/turmas.json` (novos).
 
-- [ ] Teste de `gerar_turmas(ofertas, semestre, coletado_em, nomes)`. Turma repetida em dois cursos
+- [x] Teste de `gerar_turmas(ofertas, semestre, coletado_em, nomes)`. Turma repetida em dois cursos
   sai uma vez, com `relacoes` nos dois códigos. Turma com horário diferente entre cursos fica com a
   do menor código e gera aviso. `cursos` traz o nome sem o prefixo numérico.
-- [ ] Teste de dado em dia. Para cada pasta de `data/ofertas/*/*/` com `indice.json`, o
+- [x] Teste de dado em dia. Para cada pasta de `data/ofertas/*/*/` com `indice.json`, o
   `turmas.json` gravado é igual ao gerado.
-- [ ] Implementar. A turma guarda `codigo`, `enquadramento`, `vagas_total`, `horarios`,
+- [x] Implementar. A turma guarda `codigo`, `enquadramento`, `vagas_total`, `horarios`,
   `professores` e `relacoes`. A disciplina guarda os campos do índice e `carga_horaria`. JSON
   compacto. `turmas.json` entra nas listas de arquivos que não são curso.
-- [ ] `publicar_rodada` grava o `turmas.json` junto do `indice.json`.
-- [ ] Gerar os quatro semestres de Curitiba e rodar `python -m pytest tools/tests`.
+- [x] `publicar_rodada` grava o `turmas.json` junto do `indice.json`.
+- [x] Gerar os quatro semestres de Curitiba e rodar `python -m pytest tools/tests`.
 
 ### Tarefa 2. Carga e regras da turma de outro curso (TASK-78 e TASK-77)
 
@@ -78,11 +78,11 @@ protótipo fazia, e a fase sai de `faseDaTurma.ts`, sem regra nova.
 - `itensDaSelecao` resolve a seleção externa pelos próprios dados.
 - `faseDoCodigo` com matriz vazia devolve matrícula.
 
-- [ ] Testes. IF69D S11 escolhida pela 981 vira seleção comum, porque está na lista da BSI, e segue
+- [x] Testes. IF69D S11 escolhida pela 981 vira seleção comum, porque está na lista da BSI, e segue
   de inclusão. MAT7C1 S41 escolhida pela 962 vira seleção externa e é de matrícula. Uma turma fora
   da matriz da 981 vira externa e é de inclusão. A seleção externa sobrevive a `JSON.stringify` e
   volta igual em `itensDaSelecao`. Semestre 2027-1 usa a base 2026-1. Matriz vazia não marca nada.
-- [ ] Implementar e rodar `npx vitest run`.
+- [x] Implementar e rodar `npx vitest run`.
 
 ### Tarefa 3. Modal "Turma de outro curso" (TASK-79)
 
@@ -96,16 +96,16 @@ protótipo fazia, e a fase sai de `faseDaTurma.ts`, sem regra nova.
   lista do seu curso. Por turma, horários ou "Sem horário", professores, os cursos em que aparece e
   o botão Adicionar, Trocar para esta, Na grade ou Choca com a grade.
 
-- [ ] Implementar e conferir no navegador.
+- [x] Implementar e conferir no navegador.
 
 ### Tarefa 4. Turma de outro curso na Minha grade (TASK-79)
 
 **Arquivos.** `src/ui/telas/Grade.tsx`, `src/ui/MiniGrade.tsx`.
 
-- [ ] Cartão da turma externa de matrícula com o aviso "Fora da lista do seu curso, confirme no
+- [x] Cartão da turma externa de matrícula com o aviso "Fora da lista do seu curso, confirme no
   Portal." e os cursos em que ela aparece. Turma de outro câmpus diz o câmpus.
-- [ ] Conferir 1366px e 390px, claro e escuro, `npx vitest run`, `npm run build` e o §13 do guia.
+- [x] Conferir 1366px e 390px, claro e escuro, `npx vitest run`, `npm run build` e o §13 do guia.
 
 ### Tarefa 5. Documentos
 
-- [ ] `Tasks.md` nos blocos da TASK-78 e da TASK-79, a spec com o que mudou e este plano marcado.
+- [x] `Tasks.md` nos blocos da TASK-78 e da TASK-79, a spec com o que mudou e este plano marcado.
