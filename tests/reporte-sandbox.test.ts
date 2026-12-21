@@ -4,14 +4,15 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { ContextoReporte } from "../src/domain/feedback/contexto";
 import { MARCA_SANDBOX, contextoComAmbiente } from "../src/domain/feedback/envio";
-import { AvisoBeta } from "../src/ui/telas/AvisoBeta";
+import { AvisoBeta, MAILTO_SANDBOX } from "../src/ui/telas/AvisoBeta";
 import { PilulaFaleConosco } from "../src/ui/telas/Contato";
 
 // Reporte do sandbox como canal próprio. A faixa de testes traz a mesma pílula
 // do canto, e todo reporte feito no sandbox sai com a marca do ambiente.
 
 function fonte(caminho: string) {
-  return readFileSync(new URL(`../${caminho}`, import.meta.url), "utf8");
+  // Sem CRLF, para o teste valer com qualquer configuração de fim de linha do Git.
+  return readFileSync(new URL(`../${caminho}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 }
 
 const CONTEXTO: ContextoReporte = {
@@ -119,12 +120,16 @@ describe("faixa de testes com o botão de reportar", () => {
     expect(faixa).toContain("identidade={identidadeReporte}");
   });
 
-  it("não fala mais em e-mail nem em telefone para reportar", () => {
+  it("oferece o e-mail como outro jeito de avisar, com o sandbox no assunto, e nunca o telefone", () => {
     const faixa = renderToStaticMarkup(
       createElement(AvisoBeta, { ...PROPS_REPORTE, beta: true, receptorAtivo: true }),
     );
     expect(faixa).toContain("Reportar ou sugerir");
-    expect(faixa).not.toContain("mailto:");
+    expect(faixa).toContain(">oasisutfpr@gmail.com</a>");
+    expect(faixa).toContain(`href="${MAILTO_SANDBOX}"`);
+    expect(decodeURIComponent(MAILTO_SANDBOX)).toBe(
+      "mailto:oasisutfpr@gmail.com?subject=Reporte do ambiente de testes do Oásis",
+    );
     expect(faixa).not.toMatch(/telefone/i);
   });
 });

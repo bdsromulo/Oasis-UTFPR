@@ -10,7 +10,8 @@ import { BotaoIconeComDica } from "../src/ui/componentes";
 // ficha em si, que é consulta, continua estreita e fechando pelo clique fora.
 
 function fonte(caminho: string) {
-  return readFileSync(new URL(`../${caminho}`, import.meta.url), "utf8");
+  // Sem CRLF, para o teste valer com qualquer configuração de fim de linha do Git.
+  return readFileSync(new URL(`../${caminho}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 }
 
 const ficha = fonte("src/ui/feedback/abrirFicha.tsx");

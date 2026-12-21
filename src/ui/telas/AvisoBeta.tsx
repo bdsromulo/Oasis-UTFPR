@@ -11,13 +11,19 @@
 //
 // O reporte do sandbox é um canal próprio. A faixa traz a mesma pílula do canto
 // (Contato.tsx), que abre o mesmo formulário, e o envio sai com a marca do
-// ambiente de testes (contextoComAmbiente, em domain/feedback/envio.ts).
+// ambiente de testes (contextoComAmbiente, em domain/feedback/envio.ts). O
+// e-mail fica como outro jeito de avisar, com o assunto marcando o sandbox.
+//
+// O telefone pessoal do dono NÃO entra aqui. A faixa é pública e fica no ar.
 import { IconWarning } from "../icons";
-import { PilulaFaleConosco, type PropsReporteDaTela } from "./Contato";
+import { EMAIL_CONTATO, PilulaFaleConosco, type PropsReporteDaTela } from "./Contato";
 
 declare const __OASIS_BETA__: boolean;
 
 const SITE_ESTAVEL = "https://oasisutfpr.com.br";
+
+const ASSUNTO_SANDBOX = encodeURIComponent("Reporte do ambiente de testes do Oásis");
+export const MAILTO_SANDBOX = `mailto:${EMAIL_CONTATO}?subject=${ASSUNTO_SANDBOX}`;
 
 export function AvisoBeta(
   props: PropsReporteDaTela & {
@@ -62,6 +68,16 @@ export function AvisoBeta(
                 Ele fica aqui na faixa e no canto de baixo da tela. No celular aparece só o
                 envelope. O que você enviar daqui chega marcado como achado no ambiente de
                 testes, antes de ir para o site oficial.
+              </p>
+              <p className="mt-1.5">
+                Se preferir, escreva para{" "}
+                <a
+                  href={MAILTO_SANDBOX}
+                  className="whitespace-nowrap font-bold underline decoration-2 underline-offset-2 hover:text-amber-700 dark:hover:text-amber-300"
+                >
+                  {EMAIL_CONTATO}
+                </a>
+                .
               </p>
             </div>
             <PilulaFaleConosco
