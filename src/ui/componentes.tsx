@@ -455,6 +455,8 @@ export function Botao(props: {
   desabilitado?: boolean;
   classe?: string;
   title?: string;
+  /** Nome para leitor de tela quando o texto visível se repete na lista. */
+  rotuloAcessivel?: string;
 }) {
   const variantes = {
     primario:
@@ -475,6 +477,7 @@ export function Botao(props: {
       onClick={props.onClick}
       disabled={props.desabilitado}
       title={props.title}
+      aria-label={props.rotuloAcessivel}
       // max-sm:min-h-11 dá o mínimo confortável de toque no celular sem mexer
       // na densidade do desktop, onde o cursor não erra 36px
       className={`inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 max-sm:min-h-11 ${variantes[props.variante ?? "sutil"]} ${props.classe ?? ""}`}

@@ -59,7 +59,12 @@ const TelaSimuladorFormatura = lazy(() =>
 const carregarFicha = () => import("./feedback/FichaMateria");
 import type { RetornoLogin } from "../domain/feedback/retornoLogin";
 import { avaliacaoAberta } from "../domain/reviews/config";
-import { cursadasParaAvaliacao, itensDoSemestre, semestreDeReferencia } from "../domain/reviews/semestre";
+import {
+  cursadasParaAvaliacao,
+  itensDeOutrosSemestres,
+  itensDoSemestre,
+  semestreDeReferencia,
+} from "../domain/reviews/semestre";
 import { FichaSobDemanda, ProvedorFicha } from "./feedback/abrirFicha";
 import { montarContextoReporte, type ContextoReporte, type TelaOrigem } from "../domain/feedback/contexto";
 import { telaDoReporte } from "./feedback/abrirReporte";
@@ -355,7 +360,11 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     if (!tutorialAberto || !perfil) return null;
     const semestre = semestreDeReferencia(perfil);
     if (!semestre || !avaliacaoAberta(dadosCurso.matriz.matriz)) return null;
-    return itensDoSemestre(perfil, dadosCurso, semestre).length > 0 ? formatarSemestre(semestre) : null;
+    // Sem matéria avaliável, no semestre ou nos anteriores, o atalho não aparece.
+    const temAvaliavel =
+      itensDoSemestre(perfil, dadosCurso, semestre).some((i) => i.estado === "avaliavel") ||
+      itensDeOutrosSemestres(perfil, dadosCurso, semestre).length > 0;
+    return temAvaliavel ? formatarSemestre(semestre) : null;
   }, [tutorialAberto, perfil, dadosCurso]);
   const avaliarSemestreDoTutorial = useCallback(() => {
     fecharTutorial();
@@ -730,9 +739,11 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       setFichaAberta({ codigo, origem, avaliar: opcoes?.avaliar === true }),
     [],
   );
+  // As ofertas mudam o objeto do curso por dentro quando chegam. A versão refaz a
+  // lista para a matriculada aprovada ganhar o professor da turma.
   const cursadasDaFicha = useMemo(
-    () => (perfil ? cursadasParaAvaliacao(perfil, matriz) : null),
-    [perfil, matriz],
+    () => (perfil ? cursadasParaAvaliacao(perfil, dadosCurso) : null),
+    [perfil, dadosCurso, versaoOfertas],
   );
   const fecharFicha = useCallback(() => setFichaAberta(null), []);
   // Identidade original, só para a guarda da cópia limpa no reporte.

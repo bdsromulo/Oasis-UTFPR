@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { BSI, DESIGN, type DadosCurso } from "../src/domain/dadosCurso";
 import { parseHistorico } from "../src/domain/historico/parser";
 import type { DisciplinaCursada, PerfilAluno } from "../src/domain/tipos";
@@ -68,5 +68,34 @@ describe("MenuAvaliacaoSemestre", () => {
   });
   it("curso sem avaliação aberta não mostra o menu", () => {
     expect(menu({ aberto: true, curso: DESIGN })).toBe("");
+  });
+
+  it("os botões Avaliar são neutros e o amarelo cheio fica só na estrela", () => {
+    const html = menu({ aberto: true });
+    expect(html.match(/bg-utfpr-500/g)?.length).toBe(1);
+    expect(html).toMatch(/<button[^>]*min-h-11[^>]*>Avaliar<\/button>/);
+  });
+
+  it("cada Avaliar diz a matéria para o leitor de tela", () => {
+    expect(menu({ aberto: true })).toContain('aria-label="Avaliar Fundamentos de Empreendedorismo"');
+  });
+
+  describe("marca Avaliada", () => {
+    afterEach(() => vi.unstubAllGlobals());
+
+    const armazenamento = (enviadas: string[]): Storage =>
+      ({ getItem: () => JSON.stringify(enviadas) }) as unknown as Storage;
+
+    it("aparece para o envio feito neste navegador", () => {
+      vi.stubGlobal("localStorage", armazenamento(["GEE7E1@2026/2"]));
+      const html = menu({ aberto: true });
+      expect(html).toContain(">Avaliada<");
+      expect(html).not.toMatch(/>Avaliar<\/button>/);
+    });
+
+    it("não aparece para envio de outro semestre", () => {
+      vi.stubGlobal("localStorage", armazenamento(["GEE7E1@2026/1"]));
+      expect(menu({ aberto: true })).not.toContain(">Avaliada<");
+    });
   });
 });

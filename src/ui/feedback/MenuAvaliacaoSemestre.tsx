@@ -4,19 +4,21 @@
 import { useEffect, useMemo, useState } from "react";
 import { criarMapaIdentidade } from "../../domain/motor/identidade";
 import { codigosJaAvaliadosPor } from "../../domain/reviews/acervo";
+import { ofertasProntas, type DadosCurso } from "../../domain/dadosCurso";
 import { avaliacaoAberta } from "../../domain/reviews/config";
 import { lerEnviadas } from "../../domain/reviews/enviadas";
 import {
+  chaveEnviada,
+  itemJaAvaliado,
   itensDeOutrosSemestres,
   itensDoSemestre,
   semestreDeReferencia,
   type ItemAvaliacao,
 } from "../../domain/reviews/semestre";
 import type { AcervoReviews } from "../../domain/reviews/tipos";
-import type { DadosCurso } from "../../domain/dadosCurso";
 import { formatarSemestre } from "../../domain/semestres";
 import type { PerfilAluno } from "../../domain/tipos";
-import { Chevron } from "../componentes";
+import { Botao, Chevron } from "../componentes";
 import { IconStar } from "../icons";
 import { nomeLegivel } from "../textos";
 import { useAbrirFicha } from "./abrirFicha";
@@ -40,10 +42,7 @@ export function EstrelaAvaliacao() {
   );
 }
 
-/** Chave "CODIGO@AAAA/S" usada por `lerEnviadas`. */
-const chaveEnviada = (i: ItemAvaliacao) => `${i.codigo}@${i.semestre.replace("-", "/")}`;
-
-/** Códigos que o acervo já mostra como avaliados pelo aluno. Só carrega com o menu aberto. */
+/** Códigos canônicos que o acervo já mostra como avaliados pelo aluno. Só carrega com o menu aberto. */
 function useJaAvaliadas(aberto: boolean, perfil: PerfilAluno, curso: DadosCurso): Set<string> {
   const [codigos, setCodigos] = useState<Set<string>>(() => new Set());
   useEffect(() => {
@@ -81,13 +80,16 @@ function LinhaItem(props: { item: ItemAvaliacao; avaliada: boolean }) {
       ) : props.avaliada ? (
         <span className="shrink-0 text-xs font-semibold text-zinc-500 dark:text-zinc-400">Avaliada</span>
       ) : (
-        <button
-          type="button"
-          onClick={() => abrirFicha(item.codigo, "situacao", { avaliar: true })}
-          className="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-utfpr-500 px-3 py-1.5 text-sm font-semibold text-black transition-colors hover:bg-utfpr-400"
+        // Neutro, e não amarelo: o destaque da tela já é o cabeçalho (um amarelo por tela).
+        // A ficha acha o alvo pelo código da matriz, que vale também na consignação.
+        <Botao
+          variante="neutro"
+          classe="min-h-11 shrink-0"
+          rotuloAcessivel={`Avaliar ${nomeLegivel(item.nome)}`}
+          onClick={() => abrirFicha(item.codigoCanonico, "situacao", { avaliar: true })}
         >
           Avaliar
-        </button>
+        </Botao>
       )}
     </li>
   );
@@ -102,21 +104,23 @@ export function MenuAvaliacaoSemestre(props: {
   const { perfil, curso, aberto } = props;
   const [outrosAbertos, setOutrosAbertos] = useState(false);
   const semestre = semestreDeReferencia(perfil);
+  // As ofertas chegam depois e mudam o curso por dentro. Elas trazem o professor da turma.
+  const prontas = ofertasProntas(curso);
   const doSemestre = useMemo(
     () => (semestre ? itensDoSemestre(perfil, curso, semestre) : []),
-    [perfil, curso, semestre],
+    [perfil, curso, semestre, prontas],
   );
   const outros = useMemo(
     () => (semestre ? itensDeOutrosSemestres(perfil, curso, semestre) : []),
-    [perfil, curso, semestre],
+    [perfil, curso, semestre, prontas],
   );
   const jaAvaliadas = useJaAvaliadas(aberto, perfil, curso);
   const enviadas = lerEnviadas();
 
   if (!semestre || !avaliacaoAberta(curso.matriz.matriz)) return null;
-  if (!doSemestre.some((i) => i.estado === "avaliavel" || i.estado === "pendente")) return null;
+  if (doSemestre.length === 0) return null;
 
-  const avaliada = (i: ItemAvaliacao) => enviadas.has(chaveEnviada(i)) || jaAvaliadas.has(i.codigo);
+  const avaliada = (i: ItemAvaliacao) => itemJaAvaliado(i, enviadas, jaAvaliadas);
 
   return (
     <section id={ID_MENU_AVALIACAO} aria-label="Avaliação dos professores">
