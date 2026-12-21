@@ -33,6 +33,13 @@ export interface DadosSavefile {
    * custaria ao aluno a grade inteira por causa de um ajuste que ele nem fez.
    */
   modelagemSimulador?: unknown;
+  /**
+   * Estágio, atividades complementares, ENADE e horas de extensão que o aluno
+   * declarou como concluídos e ainda não registrados (TASK-64). Opcional pelo
+   * mesmo motivo de `materiasPresumidas`. É lido por `normalizarMarcacoes`,
+   * que descarta o que não for válido.
+   */
+  marcacoesRegistro?: unknown;
 }
 
 export interface SavefileOasis {

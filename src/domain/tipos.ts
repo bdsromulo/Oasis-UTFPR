@@ -151,6 +151,12 @@ export interface DisciplinaCursada {
    * persistida junto do perfil, e some quando ele desmarca a matéria.
    */
   presumida?: boolean;
+  /**
+   * Marca o componente (estágio, atividades complementares ou ENADE) que o
+   * aluno declarou como concluído e que o histórico ainda não registra
+   * (TASK-64). Também é derivada e nunca persiste junto do perfil.
+   */
+  declarada?: boolean;
 }
 
 export interface ResumoConjunto {
@@ -196,7 +202,17 @@ export interface PerfilAluno {
     chValidada: number;
     chTotal: number;
   } | null;
-  extensao: { chTotal: number; chCursada: number; chFaltante: number } | null;
+  extensao: {
+    chTotal: number;
+    /** registrada no histórico, somada à declarada quando há declaração */
+    chCursada: number;
+    chFaltante: number;
+    /**
+     * Parte de `chCursada` que o aluno declarou e o Portal ainda não lançou
+     * (TASK-64). Só existe no perfil derivado.
+     */
+    chDeclarada?: number;
+  } | null;
   resumoGeral: {
     obrigatorias: {
       total: number;

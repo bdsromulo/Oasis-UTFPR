@@ -85,9 +85,15 @@ describe("conservação da exigência de formatura", () => {
       const sim = simular(curso, perfilVazio(matriz.matriz));
       const req = Object.fromEntries(sim.requisitos.map((r) => [r.id, r]));
 
+      // Desde a TASK-22 o estágio é pendência e não hora de grade. A cobrança
+      // não some: o que sai das obrigatórias entra, inteiro, nas pendências.
       it("cobra as obrigatórias exatamente como a matriz declara", () => {
         expect(req.obrigatorias, "categoria obrigatórias existe").toBeTruthy();
-        expect(req.obrigatorias.exigido).toBe(cargas.obrigatorias);
+        const estagios = sim.pendencias.filter((p) => p.tipo === "estagio");
+        expect(estagios.length, "todo curso tem estágio").toBeGreaterThan(0);
+        expect(req.obrigatorias.exigido + estagios.reduce((a, p) => a + p.exigido, 0)).toBe(
+          cargas.obrigatorias,
+        );
       });
 
       it("reparte o bloco optativo sem perder nem inventar hora", () => {
@@ -103,7 +109,10 @@ describe("conservação da exigência de formatura", () => {
 
       it("cobra eletivas e extensão quando, e só quando, a matriz as exige", () => {
         expect(req.eletivas?.exigido ?? 0, "eletivas").toBe(cargas.eletiva);
-        expect(req.extensao?.exigido ?? 0, "extensão").toBe(cargas.extensao);
+        // a extensão é cobrada como pendência fora da grade (TASK-22)
+        expect(req.extensao, "extensão não é requisito por hora").toBeUndefined();
+        const ext = sim.pendencias.find((p) => p.tipo === "extensao");
+        expect(ext?.exigido ?? 0, "extensão").toBe(cargas.extensao);
       });
 
       it("não cobra categoria com exigência negativa ou fora da matriz", () => {
@@ -208,8 +217,12 @@ describe.skipIf(HISTORICOS.length === 0)("fidelidade ao Quadro Resumo (acervo lo
       cumpridoOptativo,
       `matriz ${perfil.matriz}: soma das categorias optativas x coluna E do Quadro Resumo, sem os conjuntos de 0h`,
     ).toBe(referencia);
+    // o estágio cumprido saiu das horas de obrigatórias e está nas pendências
+    const estagioCumprido = sim.pendencias
+      .filter((p) => p.tipo === "estagio")
+      .reduce((a, p) => a + p.cumprido, 0);
     expect(
-      req.obrigatorias.cumprido,
+      req.obrigatorias.cumprido + estagioCumprido,
       `matriz ${perfil.matriz}: obrigatórias cumpridas`,
     ).toBe(resumo!.obrigatorias.aprovada);
 
