@@ -116,7 +116,7 @@ export function MenuAvaliacaoSemestre(props: {
   const avaliada = (i: ItemAvaliacao) => enviadas.has(chaveEnviada(i)) || jaAvaliadas.has(i.codigo);
 
   return (
-    <section aria-label="Avaliação dos professores">
+    <section id="menu-avaliacao-semestre" aria-label="Avaliação dos professores">
       <button
         type="button"
         aria-expanded={aberto}

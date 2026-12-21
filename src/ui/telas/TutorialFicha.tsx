@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as EventoTeclado, type ReactNode } from "react";
 import { Badge, Botao, Chevron } from "../componentes";
 import { focaveis } from "../feedback/abrirFicha";
+import { CLASSE_BOTAO_AVALIACAO, EstrelaAvaliacao } from "../feedback/MenuAvaliacaoSemestre";
 import { escDaCamada, useCamadaHistorico } from "../hooks/useCamadaHistorico";
 import {
   IconBell,
@@ -272,7 +273,14 @@ export function passoDoGesto(dx: number, dy: number): -1 | 0 | 1 {
 const CLASSE_SETA =
   "flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors";
 
-export function TutorialFicha(props: { comAvaliacao: boolean; onFechar: () => void; inicial?: number }) {
+export function TutorialFicha(props: {
+  comAvaliacao: boolean;
+  onFechar: () => void;
+  inicial?: number;
+  /** Só vem quando há o que avaliar no semestre. Fecha o tutorial e abre o menu na Situação. */
+  onAvaliarSemestre?: () => void;
+  rotuloSemestre?: string;
+}) {
   const { onFechar } = props;
   const telas = telasDoTutorial(props.comAvaliacao);
   const [indice, setIndice] = useState(props.inicial ?? 0);
@@ -369,6 +377,16 @@ export function TutorialFicha(props: { comAvaliacao: boolean; onFechar: () => vo
             {tela.titulo}
           </h2>
           <p className="mt-2 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">{tela.texto}</p>
+          {tela.id === "avaliar" && props.onAvaliarSemestre && props.rotuloSemestre && (
+            <button
+              type="button"
+              onClick={props.onAvaliarSemestre}
+              className={`${CLASSE_BOTAO_AVALIACAO} mt-4 min-h-11 cursor-pointer`}
+            >
+              <EstrelaAvaliacao />
+              <span className="flex-1 text-base font-bold">Avaliar meus professores de {props.rotuloSemestre}</span>
+            </button>
+          )}
         </div>
 
         {tela.id === "capa" ? (

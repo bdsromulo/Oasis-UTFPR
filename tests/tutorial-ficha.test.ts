@@ -55,6 +55,25 @@ describe("telas do tutorial", () => {
   });
 });
 
+describe("atalho para o menu do semestre", () => {
+  const iAvaliar = ids(true).indexOf("avaliar");
+  it("com histórico, o passo de avaliar leva ao menu", () => {
+    const html = renderToStaticMarkup(
+      createElement(TutorialFicha, {
+        comAvaliacao: true,
+        inicial: iAvaliar,
+        onFechar: () => undefined,
+        onAvaliarSemestre: () => undefined,
+        rotuloSemestre: "2026.2",
+      }),
+    );
+    expect(html).toContain("Avaliar meus professores de 2026.2");
+  });
+  it("sem histórico, o botão não aparece", () => {
+    expect(desenhar(iAvaliar)).not.toContain("Avaliar meus professores");
+  });
+});
+
 describe("gesto de deslizar", () => {
   it("para a esquerda avança, para a direita volta, e rolar não conta", () => {
     expect(passoDoGesto(-80, 10)).toBe(1);
