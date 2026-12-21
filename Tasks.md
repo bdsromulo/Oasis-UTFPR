@@ -608,11 +608,13 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Registrado em 10/12/2026.** Onda 3. Depende de G3. Faz parte do marco G4.
   - **O que fazer.** Juntar as ofertas de todos os cursos do câmpus num índice só, sem repetir disciplina e turma e guardando de qual relação de Turmas Abertas cada turma veio. Carregar sob demanda, no mesmo padrão de `src/domain/ofertas/`.
   - **Zona de arquivos.** `src/domain/ofertas/**`, `src/domain/dadosCurso.ts`.
+  - **Em Andamento desde 21/12/2026** na branch local `task-79-turma-de-outro-curso`, junto com a TASK-79, como etapa 2 do desenho da fase da turma. Plano em `docs/superpowers/plans/2026-12-21-fase-da-turma-etapa-2.md`. O índice ganha um irmão, `turmas.json`, com as turmas de todos os cursos do câmpus. Por isso a zona inclui `tools/gerar_indice_campus.py` e `tools/parse_turmas_html.py`.
 
 - **TASK-79 — Tela da inclusão e integração com Grade e Simulador:**
   - **Registrado em 10/12/2026.** Onda 3. Depende de TASK-77 e TASK-78. Termina no marco G4.
   - **O que fazer.** Implementar o desenho aprovado na TASK-76. A turma incluída entra na grade com teste de choque (`motor/grade.ts`) e no Simulador com a categoria da TASK-77. Novidades explica a função nova.
   - **Zona de arquivos.** `src/ui/telas/Inclusao*.tsx` (novos), `src/ui/App.tsx`, `src/ui/novidades.ts`, testes da tela.
+  - **Em Andamento desde 21/12/2026** na branch local `task-79-turma-de-outro-curso`, como etapa 2 do desenho da fase da turma (botão "Turma de outro curso"). A etapa 3, com Sugestão de Grade e Simulador, fica para depois. O dono pediu em 21/12/2026 que o modal separe as turmas do câmpus do aluno das turmas dos outros câmpus.
   - **Pronto quando.** O dono aprova no beta com a oferta de 2027/1 importada, e a promoção à produção acontece antes da matrícula.
 
 - **TASK-80 — Todas as Turmas Abertas do Câmpus Curitiba:**
