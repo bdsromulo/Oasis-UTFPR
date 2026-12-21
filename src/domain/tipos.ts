@@ -233,4 +233,23 @@ export interface SelecaoTurma {
   codTurma: string;
   /** Se selecionou via turma que estava agrupada sob outro código (equivalência/mesmo nome) */
   codDisciplinaOferta?: string;
+  /** Turma que não está na relação do curso, escolhida em "Turma de outro curso" (TASK-79) */
+  externa?: TurmaExterna;
+}
+
+/**
+ * Turma de outra relação de Turmas Abertas, do câmpus do aluno ou de outro. Viaja
+ * com os próprios dados, porque a oferta do curso, onde a seleção comum é
+ * resolvida, não a tem. A fase sai do código, como em qualquer turma.
+ */
+export interface TurmaExterna {
+  /** a disciplina com só esta turma */
+  disciplina: DisciplinaOfertada;
+  turma: Turma;
+  /** nome do câmpus, como "Curitiba" */
+  campus: string;
+  /** semestre das Turmas Abertas de onde a turma saiu */
+  semestre: string;
+  /** nomes dos cursos em cuja relação a turma aparece */
+  relacoes: string[];
 }

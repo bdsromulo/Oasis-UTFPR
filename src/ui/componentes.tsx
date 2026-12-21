@@ -19,6 +19,7 @@ import {
 } from "../domain/motor/semHorario";
 import { ROTULO_ONLINE } from "../domain/motor/modalidade";
 import { origemOnline, origemSemHorario } from "../domain/motor/origemClassificacao";
+import { explicacaoInclusao, ROTULO_SO_INCLUSAO } from "../domain/motor/faseDaTurma";
 import { calcularProgressoMateria, type StatusIcone } from "../domain/motor/progressoGrade";
 import type { Matriz, PerfilAluno } from "../domain/tipos";
 import { nomeLegivel } from "./textos";
@@ -296,6 +297,36 @@ export function EtiquetaSemHorario({ tipo, fonte }: { tipo: TipoSemHorario; font
       <Badge tom={tipo === "nao-informado" ? "aviso" : "neutro"} icon={icone}>
         <span className={ROTULO_COM_DICA}>{ROTULO_SEM_HORARIO[tipo]}</span>
       </Badge>
+    </EtiquetaComOrigem>
+  );
+}
+
+/** Amostra da hachura, para quem lê o selo reconhecer o desenho na grade. */
+function AmostraInclusao() {
+  return <span aria-hidden="true" className="hachura-inclusao h-3 w-3 shrink-0 rounded-[3px]" />;
+}
+
+/**
+ * Selo da turma que só pode ser pedida na inclusão (TASK-77). Sem a dica, para
+ * caber dentro de cabeçalho que já é botão. Ali a explicação vem escrita ao abrir.
+ */
+export function SeloSoInclusao(props: { children?: ReactNode }) {
+  return (
+    <Badge tom="aviso" icon={<AmostraInclusao />}>
+      {props.children ?? ROTULO_SO_INCLUSAO}
+    </Badge>
+  );
+}
+
+/**
+ * O mesmo selo com a explicação ao passar o mouse, tocar ou focar. `classe`
+ * troca o selo por texto simples, para as casas da grade e a lista da prévia.
+ */
+export function EtiquetaSoInclusao(props: { codigo: string; matriz: Matriz; classe?: string }) {
+  const rotulo = <span className={ROTULO_COM_DICA}>{ROTULO_SO_INCLUSAO}</span>;
+  return (
+    <EtiquetaComOrigem dica={explicacaoInclusao(props.codigo, props.matriz)} classe={props.classe}>
+      {props.classe ? rotulo : <SeloSoInclusao>{rotulo}</SeloSoInclusao>}
     </EtiquetaComOrigem>
   );
 }

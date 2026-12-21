@@ -11,7 +11,11 @@ import { avisarChoque } from "../toasts/avisos";
 import type { SelecaoTurma } from "../App";
 import { itensDaSelecao, type PreviewTurma } from "../MiniGrade";
 import { EXIGE_HISTORICO } from "../SidebarNavegacao";
-import { Badge, Botao, Card, MenuOrdenacao, BalaoProgressoHover } from "../componentes";
+import { Badge, Botao, Card, MenuOrdenacao, BalaoProgressoHover, SeloSoInclusao } from "../componentes";
+import { explicacaoInclusao, faseDoCodigo } from "../../domain/motor/faseDaTurma";
+import { historicoDaMateria, textoDoHistorico, type VagasRestantesDoSemestre } from "../../domain/ofertas/vagasRestantes";
+import { campusDoCurso } from "../../domain/ofertas/turmasDoCampus";
+import { useVagasRestantes } from "../hooks/useVagasRestantes";
 import { obterCargaHoraria } from "../../domain/motor/progressoGrade";
 import {
   IconBarChart,
@@ -90,7 +94,13 @@ function CardDisciplinaPossoCursar({
   perfil,
   turmaNoHorario = () => true,
   fonte,
+  relatorios = [],
+  semestre = "",
 }: {
+  /** relatório de vagas restantes, para o histórico da matéria de inclusão */
+  relatorios?: VagasRestantesDoSemestre[];
+  /** semestre da oferta, para escolher o relatório anterior a ele */
+  semestre?: string;
   e: Elegivel;
   /** fonte da oferta, para a etiqueta dizer de onde veio a classificação (TASK-98) */
   fonte?: string;
@@ -157,6 +167,12 @@ function CardDisciplinaPossoCursar({
     return { turmasBSI: todas };
   }, [e.oferta, filtrarConflitos, selecao, itensSelecao, codIdentificador, turmaNoHorario]);
 
+  // As turmas da linha vêm todas do mesmo código, então a fase vale para ela toda (TASK-77)
+  const soInclusao =
+    !!matriz && !!e.oferta && e.oferta.turmas.length > 0 && faseDoCodigo(matriz, codIdentificador) === "inclusao";
+  // Fica no painel aberto, e não no cartão fechado, como pediu o dono em 21/12/2026.
+  const historico = soInclusao ? historicoDaMateria(relatorios, codIdentificador, semestre) : null;
+
   return (
     <>
     <Card classe="item-lista-longa flex flex-col justify-start !p-0 overflow-hidden">
@@ -218,6 +234,7 @@ function CardDisciplinaPossoCursar({
               matriculada
             </Badge>
           )}
+          {soInclusao && <SeloSoInclusao />}
           {e.motivoBloqueio && (
             <span title={e.motivoBloqueio} className="cursor-help">
               <Badge tom="alerta" icon={<IconWarning className="h-3 w-3" />}>pré-requisito pendente</Badge>
@@ -228,6 +245,13 @@ function CardDisciplinaPossoCursar({
 
       {expandido && (
         <div className="p-4 pt-0 border-t border-zinc-100 dark:border-zinc-800/80 space-y-2 mt-1">
+          {soInclusao && (
+            <div className="flex items-start gap-2 rounded-xl border border-zinc-200 bg-white p-2.5 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+              <IconWarning className="text-amber-600 dark:text-amber-400 h-4 w-4 shrink-0" />
+              <span>{explicacaoInclusao(codIdentificador, matriz!)}</span>
+            </div>
+          )}
+          {historico && <p className="px-1 text-xs text-zinc-600 dark:text-zinc-400">{textoDoHistorico(historico)}</p>}
           {/* Aviso, e não mais bloqueio (TASK-45): a lista de turmas segue logo
               abaixo e a adição está liberada. O vermelho saiu junto com o
               bloqueio — quem lê precisa entender que é pendência a conferir no
@@ -366,6 +390,7 @@ export function TelaPossoCursar(props: {
   );
 
   const itensSelecao = useMemo(() => itensDaSelecao(oferta, selecao), [oferta, selecao]);
+  const relatorios = useVagasRestantes(campusDoCurso(matriz.campus), oferta.semestre);
 
   // progresso de horas por trilha (do próprio histórico) para o sub-filtro
   const horasTrilha = useMemo(() => {
@@ -649,6 +674,8 @@ export function TelaPossoCursar(props: {
             matriz={matriz}
             perfil={perfil}
             turmaNoHorario={turmaNoHorario}
+            relatorios={relatorios}
+            semestre={oferta.semestre}
           />
         ))}
       </div>

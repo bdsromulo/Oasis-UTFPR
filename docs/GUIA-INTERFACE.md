@@ -20,7 +20,7 @@ Vale para humanos e para agentes. Se você é um agente, leia também `REPOSITOR
 | Proibido | Faça assim |
 |---|---|
 | Emoji e símbolos de texto como ícone (`✓ ✕ ⚡ ▲ ▼ ⛔ ⏰`) | Ícone de `src/ui/icons.tsx` (traço 1,5) ou `Chevron`. Estrelas de avaliação são exceção: são a própria nota. |
-| Degradê (`bg-gradient-*`, `bg-linear-*`) | Cor sólida. |
+| Degradê (`bg-gradient-*`, `bg-linear-*`) | Cor sólida. Única exceção, a hachura `hachura-inclusao` da turma que só abre na inclusão (TASK-77). Ela é informação e vem sempre com o texto "Só na inclusão" por perto. Não use em outra coisa. |
 | `backdrop-blur` | Fundo opaco. Desfoque é dos efeitos mais caros para a placa de vídeo e engasga PC fraco. |
 | `transition-all` | `transition-colors`, ou só a propriedade que muda (largura da barra, traço da rosca). |
 | `scale-*` e `brightness-*` no hover ou na seleção | Mudança de cor ou anel. Movimento não informa nada. |
