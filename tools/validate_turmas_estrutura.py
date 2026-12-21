@@ -17,6 +17,14 @@ por docente no mesmo horário. Em 2026/2 são ICSX10 S73 e S74 e ELT76F S21. Com
 lista presente e no máximo um local por professor no slot, o caso vira aviso. Sem
 a lista (JSON do PDF ou do Grade na Hora), a regra antiga continua valendo.
 
+Salas simultâneas fora de Curitiba (TASK-96, coleta de 21/12/2026). Em outros câmpus o
+HTML lista várias salas para a mesma aula com um só professor, como a turma EE71 de
+EE67E em Ponta Grossa, com 3M4 em K002, V1-006 e V1-007. É a turma usando vários
+laboratórios ao mesmo tempo. Com a lista de professores presente, todo caso de locais
+distintos no slot vira aviso, porque o leitor de HTML não cria nem funde salas. A
+tolerância só vale com ``salas_simultaneas=True``, que ``publicar_campus.py`` passa para
+os câmpus fora de Curitiba. Em Curitiba, duas salas com um professor seguem erro.
+
 A lógica fica em ``validar_estrutura``, usada também pela publicação de rodada
 (``parse_turmas_html.py``). A CLI imprime o mesmo de antes.
 """
@@ -36,13 +44,18 @@ def erro(erros: list[str], mensagem: str) -> None:
     erros.append(mensagem)
 
 
-def validar_estrutura(dados: dict) -> tuple[list[str], list[str]]:
-    """Devolve (erros, avisos) das invariantes estruturais de uma oferta."""
-    erros, avisos, _ = _validar(dados)
+def validar_estrutura(dados: dict, salas_simultaneas: bool = False) -> tuple[list[str], list[str]]:
+    """Devolve (erros, avisos) das invariantes estruturais de uma oferta.
+
+    `salas_simultaneas` liga a tolerância dos outros câmpus (ver o docstring do módulo).
+    """
+    erros, avisos, _ = _validar(dados, salas_simultaneas)
     return erros, avisos
 
 
-def _validar(dados: dict) -> tuple[list[str], list[str], tuple[int, int, int]]:
+def _validar(
+    dados: dict, salas_simultaneas: bool = False
+) -> tuple[list[str], list[str], tuple[int, int, int]]:
     """Como ``validar_estrutura``, devolvendo também (disciplinas, turmas, horários)."""
     erros: list[str] = []
     avisos: list[str] = []
@@ -118,6 +131,8 @@ def _validar(dados: dict) -> tuple[list[str], list[str], tuple[int, int, int]]:
 
             professores = turma.get("professores")
             n_professores = len(professores) if isinstance(professores, list) else 0
+            # Só o HTML traz a lista. Nele cada sala é um token explícito da fonte.
+            fonte_html = salas_simultaneas and isinstance(professores, list)
             # Locais distintos por slot, na ordem em que aparecem.
             locais_por_slot: dict[tuple[int, str, int], list[tuple[object, object]]] = {}
             # Contagem da regra antiga: cada horário cujo local difere do anterior
@@ -157,6 +172,11 @@ def _validar(dados: dict) -> tuple[list[str], list[str], tuple[int, int, int]]:
                     avisos.append(
                         f"{tag}: {len(locais)} salas no slot {dia}{turno}{aula} ({salas}),"
                         f" uma por professor"
+                    )
+                elif fonte_html:
+                    salas = ", ".join(str(sala) for _, sala in locais)
+                    avisos.append(
+                        f"{tag}: {len(locais)} salas ao mesmo tempo no slot {dia}{turno}{aula} ({salas})"
                     )
                 else:
                     for _ in range(trocas):

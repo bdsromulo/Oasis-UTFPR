@@ -40,7 +40,8 @@ from parse_turmas_html import decodificar
 from validate_turmas_estrutura import validar_estrutura
 
 RE_BLOCO_DISCIPLINA = re.compile(r'<td class="t" colspan="11"')
-RE_CODIGO_BLOCO = re.compile(r"<b>\s*([A-Z0-9]+)\s+-")
+# Mesma forma de código do leitor, com espaço só no meio (TCC II).
+RE_CODIGO_BLOCO = re.compile(r"<b>\s*([A-Z0-9](?:[A-Z0-9 ]*[A-Z0-9])?)\s+-")
 RE_LINHA = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
 RE_CELULA = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
 RE_TOKEN_HORARIO = re.compile(r"[2-7][MTN]\d")

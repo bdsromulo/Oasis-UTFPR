@@ -65,7 +65,10 @@ def main(argv: list[str] | None = None) -> int:
         for semestre, rodada in rodadas.items():
             avisos: list[str] = []
             destino = RAIZ / "data" / "ofertas" / campus.id / semestre
-            erros = publicar_rodada(rodada, semestre, destino, avisos)
+            # Fora de Curitiba o Portal lista várias salas para a mesma aula (TASK-96).
+            erros = publicar_rodada(
+                rodada, semestre, destino, avisos, salas_simultaneas=campus.id != "curitiba"
+            )
             print(f"{campus.nome} {semestre}: {'publicado' if not erros else f'{len(erros)} ERROS'}"
                   f", {len(avisos)} avisos, rodada {rodada.name}")
             for e in erros:
