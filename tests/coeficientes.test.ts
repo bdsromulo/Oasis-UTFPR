@@ -1,15 +1,13 @@
 // TASK-15: CR absoluto e normalizado com o mesmo peso, o valor do Portal e a dica
-// de como cada um é calculado. Valores fictícios. A conferência com históricos
+// de que o normalizado vale na matrícula. Valores fictícios. A conferência com históricos
 // reais foi feita fora do repositório, porque eles têm dados pessoais.
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import matriz981Json from "../data/matriz-981.json";
 import {
-  EXPLICACAO_CR_ABSOLUTO,
-  EXPLICACAO_CR_NORMALIZADO,
+  DICA_CR_NORMALIZADO,
   formatarCoeficiente,
-  ROTULO_CR_DA_MATRICULA,
 } from "../src/domain/coeficientes";
 import { parseHistorico } from "../src/domain/historico/parser";
 import type { Matriz } from "../src/domain/tipos";
@@ -59,12 +57,13 @@ describe("coeficientes de rendimento", () => {
     expect(valor("0,7583")).not.toMatch(/utfpr/);
   });
 
-  it("diz qual vale na matrícula e explica o cálculo dos dois", () => {
+  it("só o normalizado tem ponto de interrogação, com uma dica curta sobre a matrícula", () => {
     const html = situacao("0,7583", "0,5653");
-    expect(html).toContain(ROTULO_CR_DA_MATRICULA);
+    expect(html).toMatch(/CR Normalizado<svg/);
+    expect(html).not.toMatch(/CR Absoluto<svg/);
     // a dica fica no texto do botão para leitor de tela, além do balão
-    expect(html).toContain(EXPLICACAO_CR_ABSOLUTO.replace(/&/g, "&amp;"));
-    expect(html).toContain(EXPLICACAO_CR_NORMALIZADO.replace(/&/g, "&amp;"));
-    expect(EXPLICACAO_CR_NORMALIZADO).toMatch(/ordena as vagas na matrícula/);
+    expect(html.split(DICA_CR_NORMALIZADO)).toHaveLength(2);
+    expect(DICA_CR_NORMALIZADO).toMatch(/prioridade/);
+    expect(DICA_CR_NORMALIZADO.length).toBeLessThan(80);
   });
 });
