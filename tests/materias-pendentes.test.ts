@@ -68,7 +68,14 @@ describe("quadro de matérias pendentes", () => {
   });
 
   it("troca de turma não conta duas vezes", () => {
-    expect(quadro(perfilTrocaDeTurma, ["ICSO30"])).toContain("1 de 1 pendentes");
+    expect(quadro(perfilTrocaDeTurma, [])).toContain("1 de 1 pendentes");
+  });
+
+  it("o contador é o mesmo com nenhuma ou com todas marcadas", () => {
+    for (const compacto of [false, true]) {
+      expect(quadro(perfilMisto, [], compacto)).toContain("1 de 3 pendentes");
+      expect(quadro(perfilMisto, ["ICSO30"], compacto)).toContain("1 de 3 pendentes");
+    }
   });
 
   it("na versão compacta, a mesma regra", () => {

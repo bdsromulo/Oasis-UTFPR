@@ -60,12 +60,12 @@ describe("matéria já aprovada no quadro de matérias pendentes", () => {
     expect(linha).not.toContain("line-through");
   });
 
-  it.each([false, true])("fica recolhida e só a pendente entra na contagem (compacto: %s)", (compacto) => {
+  it.each([false, true])("fica recolhida e só a pendente entra no contador (compacto: %s)", (compacto) => {
     const comTudo = quadro(perfil(), [CURSANDO], compacto);
     const semNada = quadro(perfil(), [], compacto);
 
     expect(comTudo).toContain("1 de 2 pendentes");
-    expect(semNada).toContain("0 de 2 pendentes");
+    expect(semNada).toContain("1 de 2 pendentes");
     expect(comTudo).toContain("Ver as 1 já aprovadas no histórico");
   });
 
