@@ -8,6 +8,7 @@ import { motivoDaRecusa, recusaPorMatrizDesconhecida } from "../domain/historico
 import { carregarCargasDoCampus, codigosForaDaMatriz, type CargasDoCampus } from "../domain/cargasDoCampus";
 import { matriculadasPresumiveis, perfilComPresuncao } from "../domain/motor/presuncao";
 import { PainelAprovacaoPresumida } from "./telas/PainelAprovacaoPresumida";
+import { MenuAvaliacaoSemestre } from "./feedback/MenuAvaliacaoSemestre";
 import { VERSAO_NOVIDADES } from "./novidades";
 import {
   dadosDoCurso,
@@ -275,6 +276,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   );
   const [abaEscolhida, setAba] = useState<AbaPrincipal>(() => (lerPerfil() ? "situacao" : "planejamento"));
   const [abaSituacao, setAbaSituacao] = useState<AbaSituacao>("painel");
+  // Menu "Avalie os professores do semestre" em Minha Situação, recolhido por padrão.
+  const [menuAvaliacaoAberto, setMenuAvaliacaoAberto] = useState(false);
   const [abaPlanejamento, setAbaPlanejamento] = useState<AbaPlanejamento>("cursar");
   const [categoriaCatalogo, setCategoriaCatalogo] = useState<CategoriaCatalogo>("todas");
   const [layout, setLayout] = useState<Layout>(
@@ -1640,6 +1643,15 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                     presumidas={presumidasEfetivas}
                     onMudar={setPresumidas}
                     cargasDoCampus={cargasDoCampus}
+                  />
+                )}
+
+                {abaSituacao === "painel" && perfil && (
+                  <MenuAvaliacaoSemestre
+                    perfil={perfil}
+                    curso={dadosCurso}
+                    aberto={menuAvaliacaoAberto}
+                    onAlternar={() => setMenuAvaliacaoAberto((v) => !v)}
                   />
                 )}
 
