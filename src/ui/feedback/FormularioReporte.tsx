@@ -175,7 +175,7 @@ function ContextoTravado(props: { contexto: ContextoReporte }) {
           <span className="min-w-0 break-words text-sm font-medium text-zinc-900 dark:text-zinc-100">
             {nomeLegivel(m.nome)}
           </span>
-          {!m.naMatriz && <Badge tom="neutro">Fora da matriz</Badge>}
+          {!m.naMatriz && contexto.matriz !== null && <Badge tom="neutro">Fora da matriz</Badge>}
         </div>
       )}
       <p className={`${m ? "mt-1" : ""} ${CLASSE_DICA}`}>{partes.join(" · ")}</p>
@@ -190,7 +190,8 @@ function ContextoTravado(props: { contexto: ContextoReporte }) {
         </dl>
       )}
       <p className={`mt-1 ${CLASSE_DICA}`}>Preenchido pelo site. Vai junto com o reporte.</p>
-      {m && <ComoOasisMostra materia={m} />}
+      {/* Sem matriz (Tier 3) não há classificação nem pré-requisito para mostrar. */}
+      {m && contexto.matriz !== null && <ComoOasisMostra materia={m} />}
     </section>
   );
 }

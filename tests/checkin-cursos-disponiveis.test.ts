@@ -17,15 +17,22 @@ function renderizarCheckin() {
 }
 
 describe("cursos disponíveis no check-in", () => {
+  it("começa pela escolha do curso, sem nenhum marcado", () => {
+    const html = renderizarCheckin();
+    expect(html.indexOf("Escolha seu curso")).toBeLessThan(html.indexOf("Selecionar arquivo PDF"));
+    expect(html).not.toContain("checked");
+    expect(html).toContain("Tecnologia em Radiologia");
+    expect(html).toContain("Ponta Grossa (ainda sem turmas)");
+    expect(html.match(/Visão completa</g)).toHaveLength(6);
+  });
+
   it("exibe todos os cursos e matrizes cobertos abaixo da importação", () => {
     const html = renderizarCheckin();
     const importacao = html.indexOf("Já tenho um savefile");
     const lista = html.indexOf("Cursos e matrizes disponíveis");
-    const modoLivre = html.indexOf("2. Entrar sem Histórico");
 
     expect(importacao).toBeGreaterThanOrEqual(0);
     expect(lista).toBeGreaterThan(importacao);
-    expect(modoLivre).toBeGreaterThan(lista);
     expect(html).toContain("Sistemas de Informação");
     expect(html).toContain("Engenharia de Computação");
     expect(html).toContain("Engenharia Eletrônica");
@@ -52,7 +59,7 @@ describe("matrizes selecionáveis no modo livre", () => {
   });
 
   it("mantém a 981 como matriz padrão do BSI", () => {
-    // `selecionarCurso` adota a primeira opção disponível: trocar a ordem
+    // `escolherCurso` adota a primeira opção disponível: trocar a ordem
     // mudaria silenciosamente o padrão de quem entra sem histórico.
     expect(MATRIZES_DO_CURSO["bsi-981"].find((o) => o.disponivel)?.numero).toBe("981");
   });

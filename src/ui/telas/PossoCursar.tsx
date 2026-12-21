@@ -1,40 +1,24 @@
-import { localDoHorario, ROTULO_ONLINE } from "../../domain/motor/modalidade";
 import { useMemo, useState, useRef } from "react";
 import type { Matriz, OfertaSemestre, PerfilAluno, Turma } from "../../domain/tipos";
 import { listarElegiveis, type Elegivel } from "../../domain/motor/elegiveis";
 import {
-  horariosUnicos,
-  rotuloSlot,
   haveriaConflito,
   verificarChoqueAoAdicionar,
   type ItemGrade,
 } from "../../domain/motor/grade";
 import { useToasts } from "../toasts/contexto";
 import { avisarChoque } from "../toasts/avisos";
-import {
-  faixaDoSlot,
-  PRIMEIRO_SLOT,
-  rotuloDoSlot,
-  SLOTS_ORDENADOS,
-  ULTIMO_SLOT,
-} from "../../domain/horarios";
-import { turmaViolaJanela, turmaViolaTurnos } from "../../domain/motor/grade-magica";
 import type { SelecaoTurma } from "../App";
 import { itensDaSelecao, type PreviewTurma } from "../MiniGrade";
 import { EXIGE_HISTORICO } from "../SidebarNavegacao";
-import { Badge, Botao, Card, EtiquetaOnline, EtiquetaSemHorario, MenuOrdenacao, BalaoProgressoHover, SeloSoInclusao, useIsMobile } from "../componentes";
+import { Badge, Botao, Card, MenuOrdenacao, BalaoProgressoHover, SeloSoInclusao } from "../componentes";
 import { explicacaoInclusao, faseDoCodigo } from "../../domain/motor/faseDaTurma";
-import { tipoSemHorario } from "../../domain/motor/semHorario";
 import { obterCargaHoraria } from "../../domain/motor/progressoGrade";
 import {
   IconBarChart,
   IconCheck,
-  IconEye,
   IconFilter,
   IconLock,
-  IconPin,
-  IconPlus,
-  IconTrash,
   IconWarning,
   IconGrade,
 } from "../icons";
@@ -48,6 +32,8 @@ import {
 } from "../../domain/cursos";
 import { nomeLegivel } from "../textos";
 import { useAbrirFicha } from "../feedback/abrirFicha";
+import { FiltroHorario, useFiltroHorario } from "./FiltroHorario";
+import { LinhaTurma } from "./LinhaTurma";
 
 type Grupo = "todas" | "obrigatorias" | "estrato2" | "opcoes" | "trilhas" | "humanidades";
 
@@ -120,7 +106,6 @@ function CardDisciplinaPossoCursar({
   /** filtro de turno e janela vindo do painel de filtros (TASK-49) */
   turmaNoHorario?: (t: Turma) => boolean;
 }) {
-  const isMobile = useIsMobile();
   const abrirFicha = useAbrirFicha();
   const temHistorico = Boolean(perfil && perfil.cursadas && perfil.cursadas.length > 0);
   const [statusHoverTurma, setStatusHoverTurma] = useState<string | null>(null);
@@ -274,94 +259,18 @@ function CardDisciplinaPossoCursar({
                       (s) => s.codDisciplina === codIdentificador && s.codTurma === t.codigo,
                     );
                     return (
-                      <li
+                      <LinhaTurma
                         key={t.codigo}
-                        onMouseEnter={() => onPreview({ disciplina: e.oferta!, turma: t })}
-                        onMouseLeave={() => onPreview(null)}
-                        className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3 transition-colors ${
-                          marcada
-                            ? "border-utfpr-500/60 bg-utfpr-500/15 dark:bg-utfpr-500/10"
-                            : "border-zinc-200/80 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
-                        }`}
-                      >
-                        <div
-                          className="flex min-w-0 flex-1 basis-full cursor-pointer items-center gap-3 select-none sm:basis-0"
-                          onClick={() => alternarTurma(codIdentificador, t.codigo)}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={marcada}
-                            onChange={() => {}}
-                            className="h-4 w-4 rounded border-zinc-300 accent-utfpr-500 dark:border-zinc-700 pointer-events-none"
-                          />
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                                {t.codigo}
-                              </span>
-                              <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">
-                                {t.professores_raw || "Professor a definir"}
-                              </span>
-                              {Array.from(new Set(horariosUnicos(t).map((h) => localDoHorario(h))))
-                                .filter(Boolean)
-                                .map((s) => s === ROTULO_ONLINE ? (
-                                  <EtiquetaOnline
-                                    key={s}
-                                    fonte={fonte}
-                                    classe="rounded bg-zinc-200 px-1.5 py-0.5 font-sans text-[10px] font-bold text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300"
-                                  />
-                                ) : (
-                                  <span
-                                    key={s}
-                                    className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                                      s === "Ecoville" || s === "Neoville"
-                                        ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
-                                        : "bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300"
-                                    }`}
-                                  >
-                                    <IconPin className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> {s}
-                                  </span>
-                                ))}
-                            </div>
-                            <div className="mt-1 flex flex-wrap gap-1.5 font-mono text-xs text-zinc-600 dark:text-zinc-300">
-                              {(() => {
-                                const tipo = tipoSemHorario(e.oferta!, t, e.disciplina.modelo);
-                                return tipo ? <EtiquetaSemHorario tipo={tipo} fonte={fonte} /> : null;
-                              })()}
-                              {horariosUnicos(t).map((h, idx) => {
-                                const f = faixaDoSlot(h.turno, h.aula);
-                                return (
-                                  <span
-                                    key={idx}
-                                    title={f ? `${f.inicio}–${f.fim}` : undefined}
-                                    className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800"
-                                  >
-                                    {rotuloSlot(h)}
-                                  </span>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="ml-auto flex max-w-full shrink-0 flex-wrap items-center justify-end gap-1.5">
-                          {isMobile && (
-                            <button
-                              type="button"
-                              onClick={(ev) => {
-                                ev.stopPropagation();
-                                const p = { disciplina: e.oferta!, turma: t };
-                                onPreview(p);
-                                if (onAbrirMobilePreview) onAbrirMobilePreview(p);
-                              }}
-                              className="inline-flex items-center gap-1 rounded-xl border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 text-xs font-bold text-zinc-700 hover:bg-utfpr-500 hover:text-zinc-950 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-utfpr-400 dark:hover:text-zinc-950 transition-colors cursor-pointer"
-                              title="Espiar nesta turma na grade (ideal no celular ou para teste rápido)"
-                            >
-                              <IconEye className="h-4 w-4 shrink-0" />
-                              <span>Espiar</span>
-                            </button>
-                          )}
-                          {temHistorico && (
+                        disciplina={e.oferta!}
+                        turma={t}
+                        marcada={marcada}
+                        modelo={e.disciplina.modelo}
+                        fonte={fonte}
+                        onAlternar={() => alternarTurma(codIdentificador, t.codigo)}
+                        onPreview={onPreview}
+                        onAbrirMobilePreview={onAbrirMobilePreview}
+                        acoes={
+                          temHistorico && (
                             <div
                               className="relative inline-block"
                               onMouseEnter={() => iniciarHoverStatus(t.codigo)}
@@ -396,29 +305,9 @@ function CardDisciplinaPossoCursar({
                                 />
                               )}
                             </div>
-                          )}
-                          <Botao
-                            variante={marcada ? "sutil" : "neutro"}
-                            onClick={(evt) => {
-                              evt.stopPropagation();
-                              alternarTurma(codIdentificador, t.codigo);
-                            }}
-                            classe={`!px-2.5 !py-1 text-xs ${marcada ? "!text-red-600 hover:!bg-red-50 dark:hover:!bg-red-950/40" : ""}`}
-                          >
-                            {marcada ? (
-                              <>
-                                <IconTrash className="h-3.5 w-3.5" />
-                                <span>remover</span>
-                              </>
-                            ) : (
-                              <>
-                                <IconPlus className="h-3.5 w-3.5" />
-                                <span>adicionar</span>
-                              </>
-                            )}
-                          </Botao>
-                        </div>
-                      </li>
+                          )
+                        }
+                      />
                     );
                   })}
                 </ul>
@@ -470,11 +359,8 @@ export function TelaPossoCursar(props: {
   const [grupo, setGrupo] = useState<Grupo>("todas");
   const [trilha, setTrilha] = useState<string>("todas");
   // Turno e janela de aulas (TASK-49), as mesmas travas da Sugestão de Grade.
-  const [naoManha, setNaoManha] = useState(false);
-  const [naoTarde, setNaoTarde] = useState(false);
-  const [naoNoite, setNaoNoite] = useState(false);
-  const [aulaInicial, setAulaInicial] = useState(PRIMEIRO_SLOT);
-  const [aulaFinal, setAulaFinal] = useState(ULTIMO_SLOT);
+  const filtroHorario = useFiltroHorario();
+  const { ativo: horarioFiltrado, turmaNoHorario } = filtroHorario;
   const toasts = useToasts();
   const curso = descricaoDoCurso(matriz);
   const grupos = useMemo<[Grupo, string][]>(() => [
@@ -514,31 +400,6 @@ export function TelaPossoCursar(props: {
     }
     return [...vistos.entries()].sort((a, b) => a[1].localeCompare(b[1]));
   }, [elegiveis]);
-
-  // Janela invertida é pedido incoerente, não filtro: ignorar é melhor que
-  // devolver lista vazia sem o aluno entender por quê. O aviso na tela diz isso.
-  const janelaInvertida =
-    SLOTS_ORDENADOS.indexOf(aulaInicial) > SLOTS_ORDENADOS.indexOf(aulaFinal);
-  const restricaoHorario = useMemo(
-    () => ({
-      naoManha,
-      naoTarde,
-      naoNoite,
-      aulaInicial: janelaInvertida ? PRIMEIRO_SLOT : aulaInicial,
-      aulaFinal: janelaInvertida ? ULTIMO_SLOT : aulaFinal,
-    }),
-    [naoManha, naoTarde, naoNoite, aulaInicial, aulaFinal, janelaInvertida],
-  );
-  const horarioFiltrado =
-    naoManha || naoTarde || naoNoite || aulaInicial !== PRIMEIRO_SLOT || aulaFinal !== ULTIMO_SLOT;
-
-  /** A turma cabe no turno e na janela que o aluno pediu? */
-  const turmaNoHorario = useMemo(
-    () => (t: Turma) =>
-      !horarioFiltrado ||
-      (!turmaViolaTurnos(t, restricaoHorario) && !turmaViolaJanela(t, restricaoHorario)),
-    [horarioFiltrado, restricaoHorario],
-  );
 
   const filtrados = useMemo(() => {
     const buscaLimpa = busca
@@ -780,81 +641,7 @@ export function TelaPossoCursar(props: {
               nenhuma turma no horário pedido e, dentro do card, escondem as
               turmas que não servem — do contrário o aluno filtraria por noite e
               ainda veria turma de manhã na hora de escolher. */}
-          <div className="space-y-2.5 border-t border-zinc-100 pt-3 dark:border-zinc-800">
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="font-display text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                Turno:
-              </span>
-              {(
-                [
-                  ["M", "Manhã", naoManha, setNaoManha],
-                  ["T", "Tarde", naoTarde, setNaoTarde],
-                  ["N", "Noite", naoNoite, setNaoNoite],
-                ] as const
-              ).map(([id, rotulo, recusado, definir]) => (
-                <label
-                  key={id}
-                  className="flex cursor-pointer items-center gap-2 text-sm font-medium text-zinc-700 select-none dark:text-zinc-300"
-                >
-                  <input
-                    type="checkbox"
-                    checked={!recusado}
-                    onChange={(e) => definir(!e.target.checked)}
-                    className="h-4 w-4 rounded border-zinc-300 accent-utfpr-500 dark:border-zinc-700"
-                  />
-                  <span>{rotulo}</span>
-                </label>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-display text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                Horário:
-              </span>
-              <select
-                value={aulaInicial}
-                onChange={(e) => setAulaInicial(e.target.value)}
-                className="cursor-pointer rounded-xl border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-zinc-900 focus:border-utfpr-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-              >
-                {SLOTS_ORDENADOS.map((s) => (
-                  <option key={s} value={s}>
-                    A partir de {rotuloDoSlot(s)}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={aulaFinal}
-                onChange={(e) => setAulaFinal(e.target.value)}
-                className="cursor-pointer rounded-xl border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-zinc-900 focus:border-utfpr-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-              >
-                {SLOTS_ORDENADOS.map((s) => (
-                  <option key={s} value={s}>
-                    Até {rotuloDoSlot(s)}
-                  </option>
-                ))}
-              </select>
-              {horarioFiltrado && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setNaoManha(false);
-                    setNaoTarde(false);
-                    setNaoNoite(false);
-                    setAulaInicial(PRIMEIRO_SLOT);
-                    setAulaFinal(ULTIMO_SLOT);
-                  }}
-                  className="cursor-pointer rounded-xl border border-zinc-300 px-3 py-1.5 font-display text-xs font-bold text-zinc-600 transition-colors hover:border-red-400 hover:text-red-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-red-300"
-                >
-                  Limpar horário
-                </button>
-              )}
-            </div>
-            {janelaInvertida && (
-              <p className="text-[11px] font-bold text-red-600 dark:text-red-400">
-                A aula final vem antes da inicial, então a janela está sendo ignorada.
-              </p>
-            )}
-          </div>
+          <FiltroHorario filtro={filtroHorario} />
         </div>
       )}
       </div>

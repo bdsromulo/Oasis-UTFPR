@@ -245,8 +245,10 @@ export function TelaGrade(props: {
   onEnviarParaSimulador?: () => void;
   /** true quando esta grade já é a que alimenta o simulador */
   gradeNoSimulador?: boolean;
+  /** curso da Tier 3: sem Sugestão de Grade, categoria nem impacto no curso (TASK-96) */
+  soOferta?: boolean;
 }) {
-  const { oferta, selecao, setSelecao } = props;
+  const { oferta, selecao, setSelecao, soOferta = false } = props;
   const [copiado, setCopiado] = useState(false);
   const [modalGradeMagica, setModalGradeMagica] = useState(false);
   const [disciplinaHoverId, setDisciplinaHoverId] = useState<string | null>(null);
@@ -534,18 +536,20 @@ export function TelaGrade(props: {
 
   const modaisJSX = (
     <>
-      <ModalGradeMagica
-        aberto={modalGradeMagica}
-        onFechar={() => setModalGradeMagica(false)}
-        perfil={props.perfil ?? null}
-        matriz={props.matriz ?? null}
-        oferta={props.oferta}
-        selecaoAtual={props.selecao}
-        onGerarGrade={(s) => {
-          props.setSelecao(s);
-          setModalGradeMagica(false);
-        }}
-      />
+      {!soOferta && (
+        <ModalGradeMagica
+          aberto={modalGradeMagica}
+          onFechar={() => setModalGradeMagica(false)}
+          perfil={props.perfil ?? null}
+          matriz={props.matriz ?? null}
+          oferta={props.oferta}
+          selecaoAtual={props.selecao}
+          onGerarGrade={(s) => {
+            props.setSelecao(s);
+            setModalGradeMagica(false);
+          }}
+        />
+      )}
 
       {modalImportarAberto && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
@@ -770,17 +774,19 @@ export function TelaGrade(props: {
     return (
       <div className="space-y-6">
         {barraAbas}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-200/80 bg-white/80 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/80">
-          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-            Dica: você pode gerar uma grade ideal automaticamente ou adicionar matérias na aba Matérias Abertas.
-          </p>
-          <Botao
-            variante="primario"
-            onClick={props.onAbrirGradeMagica || (() => setModalGradeMagica(true))}
-          >
-            <IconGrade className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> Sugestão de Grade
-          </Botao>
-        </div>
+        {!soOferta && (
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-200/80 bg-white/80 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/80">
+            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              Dica: você pode gerar uma grade ideal automaticamente ou adicionar matérias na aba Matérias Abertas.
+            </p>
+            <Botao
+              variante="primario"
+              onClick={props.onAbrirGradeMagica || (() => setModalGradeMagica(true))}
+            >
+              <IconGrade className="inline h-4 w-4 shrink-0 align-[-0.2em]" /> Sugestão de Grade
+            </Botao>
+          </div>
+        )}
         <Card classe="p-12 text-center">
           <div className="flex flex-col items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500">
@@ -884,13 +890,15 @@ export function TelaGrade(props: {
           >
             <span className="inline-flex items-center gap-1.5">{baixandoImagem ? <IconHourglass className="h-4 w-4 shrink-0" /> : <IconImage className="h-4 w-4 shrink-0" />}<span>{baixandoImagem ? "Gerando imagem" : "Baixar imagem"}</span></span>
           </Botao>
-          <Botao
-            variante="sutil"
-            onClick={props.onAbrirGradeMagica || (() => setModalGradeMagica(true))}
-          >
-            <IconGrade className="h-4 w-4 shrink-0" />
-            <span>Sugestão de Grade</span>
-          </Botao>
+          {!soOferta && (
+            <Botao
+              variante="sutil"
+              onClick={props.onAbrirGradeMagica || (() => setModalGradeMagica(true))}
+            >
+              <IconGrade className="h-4 w-4 shrink-0" />
+              <span>Sugestão de Grade</span>
+            </Botao>
+          )}
           {podeEnviarAoSimulador && (
             <Botao
               variante="sutil"
@@ -1180,7 +1188,7 @@ export function TelaGrade(props: {
                     : "border-zinc-200/80 bg-white dark:border-zinc-800/80 dark:bg-zinc-900"
                 }`}
               >
-                {isEsteElemento && (
+                {isEsteElemento && !soOferta && (
                   <BalaoProgressoHover
                     codigoDisciplina={codigoCurricular}
                     nomeDisciplina={nomeLegivel(item.disciplina.nome)}
@@ -1214,9 +1222,11 @@ export function TelaGrade(props: {
                         <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                           Turma {item.turma.codigo}
                         </span>
-                        <span className="rounded-full bg-utfpr-500/10 px-2 py-0.5 font-sans text-[10px] font-bold text-utfpr-600 dark:bg-utfpr-500/20 dark:text-utfpr-400">
-                          {catNome}
-                        </span>
+                        {!soOferta && (
+                          <span className="rounded-full bg-utfpr-500/10 px-2 py-0.5 font-sans text-[10px] font-bold text-utfpr-600 dark:bg-utfpr-500/20 dark:text-utfpr-400">
+                            {catNome}
+                          </span>
+                        )}
                         {/* Na célula a origem só existe no `title`, que o toque não abre. */}
                         {(modalidade === "online" || modalidade === "hibrida") && (
                           <EtiquetaOnline
@@ -1279,7 +1289,7 @@ export function TelaGrade(props: {
       </div>
 
       {/* Resumo visual do Impacto da Grade nas Categorias do Curso */}
-      <SecaoResumoImpactoGrade itens={itens} perfil={props.perfil} matriz={props.matriz} />
+      {!soOferta && <SecaoResumoImpactoGrade itens={itens} perfil={props.perfil} matriz={props.matriz} />}
 
       {modaisJSX}
     </div>

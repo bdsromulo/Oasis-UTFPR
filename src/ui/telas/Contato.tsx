@@ -20,7 +20,7 @@ export const EMAIL_CONTATO = "oasisutfpr@gmail.com";
 const ASSUNTO = encodeURIComponent("Contato pelo Oásis UTFPR");
 export const LINK_MAILTO = `mailto:${EMAIL_CONTATO}?subject=${ASSUNTO}`;
 
-function useCopiarEmail() {
+export function useCopiarEmail() {
   const [copiado, setCopiado] = useState(false);
   async function copiar() {
     try {

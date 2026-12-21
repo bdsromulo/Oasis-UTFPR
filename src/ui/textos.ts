@@ -1,3 +1,5 @@
+import { formatarSemestre } from "../domain/semestres";
+
 /**
  * Ajustes de texto feitos só na exibição. O dado da matriz, da oferta e do
  * histórico continua como a fonte publica.
@@ -36,4 +38,11 @@ export function nomeLegivel(nome: string | null | undefined): string {
       return minuscula;
     })
     .join(" ");
+}
+
+const LISTA = new Intl.ListFormat("pt-BR", { type: "conjunction" });
+
+/** `["2025-1", "2026-1"]` vira "2025.1 e 2026.1". */
+export function listarSemestres(semestres: string[]): string {
+  return LISTA.format(semestres.map(formatarSemestre));
 }

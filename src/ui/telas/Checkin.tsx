@@ -1,20 +1,15 @@
-import { useState } from "react";
+import { useId, useState } from "react";
+import { buscarCursos, CAMPI, CAMPUS_PADRAO, campusPorId, CURSOS_MAPEADOS, idDoCurso } from "../../domain/catalogo";
 import type { SavefileOasis } from "../../domain/savefile";
-import { Card, Botao, Badge, CarregadorPontos, Chevron } from "../componentes";
+import { Card, Botao, Badge, CarregadorPontos } from "../componentes";
 import { ModalComoGerarHistorico } from "./ModalComoGerarHistorico";
 import {
-  IconBookOpen,
-  IconBuilding,
-  IconFileText,
   IconFolders,
-  IconGraduationCap,
   IconSearch,
   IconShieldLock,
   IconUpload,
   IconWarning,
-  LogoUTFPR,
 } from "../icons";
-import { nomeLegivel } from "../textos";
 
 export interface DadosCheckin {
   campus: string;
@@ -32,7 +27,7 @@ export interface OpcaoMatriz {
 /**
  * Matrizes conhecidas, inclusive as já anunciadas mas ainda não implementadas.
  *
- * A primeira opção disponível de cada curso é a que `selecionarCurso` adota
+ * A primeira opção disponível de cada curso é a que `escolherCurso` adota
  * como padrão, então a ordem aqui é significativa: matriz vigente primeiro.
  */
 export const MATRIZES_DO_CURSO: Record<string, OpcaoMatriz[]> = {
@@ -124,449 +119,318 @@ interface Props {
   onAbrirGestaoInformacao: () => void;
 }
 
+const CAMPO =
+  "min-h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100";
+const ROTULO = "text-sm font-medium text-zinc-700 dark:text-zinc-300";
+
 export function TelaCheckin(props: Props) {
-  const [campus, setCampus] = useState("curitiba");
-  const [curso, setCurso] = useState("bsi-981");
-  const [matriz, setMatriz] = useState("981");
-  const matrizesDoCurso =
-    MATRIZES_DO_CURSO[curso] ?? MATRIZES_DO_CURSO["bsi-981"];
-  const infoMatriz =
-    matrizesDoCurso.find((opcao) => opcao.numero === matriz) ??
-    matrizesDoCurso.find((opcao) => opcao.disponivel) ??
-    matrizesDoCurso[0];
-  const [buscaCampus, setBuscaCampus] = useState("");
-  const [buscaCurso, setBuscaCurso] = useState("");
-  const [openCampus, setOpenCampus] = useState(false);
-  const [openCurso, setOpenCurso] = useState(false);
-  const [openMatriz, setOpenMatriz] = useState(false);
+  const [campusId, setCampusId] = useState(CAMPUS_PADRAO);
+  const [codigo, setCodigo] = useState<string | null>(null);
+  const [matriz, setMatriz] = useState("");
+  const [busca, setBusca] = useState("");
   const [comoGerarAberto, setComoGerarAberto] = useState(false);
   const [savefilePreview, setSavefilePreview] = useState<SavefileOasis | null>(null);
   const [erroSavefile, setErroSavefile] = useState<string | null>(null);
   const [processandoSavefile, setProcessandoSavefile] = useState(false);
+  const idCampos = useId();
 
-  const listaCampus = [
-    { id: "curitiba", nome: "Câmpus Curitiba", disponivel: true },
-    { id: "ponta-grossa", nome: "Câmpus Ponta Grossa", disponivel: false },
-    { id: "cornelio", nome: "Câmpus Cornélio Procópio", disponivel: false },
-    { id: "patto-branco", nome: "Câmpus Pato Branco", disponivel: false },
-  ].filter((c) => c.nome.toLowerCase().includes(buscaCampus.toLowerCase()));
+  const campus = campusPorId(campusId) ?? CAMPI[0];
+  const coletado = campus.semestres.length > 0;
+  const cursos = buscarCursos(campus, busca);
+  const curso = campus.cursos.find((c) => c.codigo === codigo) ?? null;
+  /** chave em MATRIZES_DO_CURSO, só nos cursos que têm a visão completa */
+  const mapeado = curso ? CURSOS_MAPEADOS[idDoCurso(campus.id, curso.codigo)] : undefined;
 
-  const listaCursos = [
-    { id: "bsi-981", nome: "Bacharelado em Sistemas de Informação (BSI)", nomeCurto: "BSI", disponivel: true },
-    { id: "bcc", nome: "Bacharelado em Ciência da Computação (BCC)", nomeCurto: "BCC", disponivel: false },
-    { id: "eng-comp", nome: "Eng. Comp.", nomeCurto: "Eng. Comp.", disponivel: true },
-    { id: "eng-eletronica-968", nome: "Engenharia Eletrônica", nomeCurto: "Eng. Eletrônica", disponivel: true },
-    { id: "eng-controle", nome: "Engenharia de Controle e Automação", nomeCurto: "Eng. Controle", disponivel: true },
-    { id: "eng-mecatronica", nome: "Engenharia Mecatrônica", nomeCurto: "Eng. Mecatrônica", disponivel: true },
-    { id: "design", nome: "Design", nomeCurto: "Design", disponivel: true },
-    { id: "eng-soft", nome: "Engenharia de Software", nomeCurto: "Eng. Software", disponivel: false },
-  ].filter((c) => c.nome.toLowerCase().includes(buscaCurso.toLowerCase()));
-
-  const selecionarCurso = (id: string) => {
-    const matrizDisponivel = MATRIZES_DO_CURSO[id]?.find(
-      (opcao) => opcao.disponivel,
-    );
-    setCurso(id);
-    if (matrizDisponivel) setMatriz(matrizDisponivel.numero);
-    setOpenCurso(false);
-    setOpenMatriz(false);
+  const escolherCampus = (id: string) => {
+    setCampusId(id);
+    setCodigo(null);
+    setBusca("");
+  };
+  const escolherCurso = (novo: string) => {
+    const chave = CURSOS_MAPEADOS[idDoCurso(campus.id, novo)];
+    setCodigo(novo);
+    setMatriz(MATRIZES_DO_CURSO[chave]?.find((opcao) => opcao.disponivel)?.numero ?? "");
+  };
+  const entrar = () => {
+    if (!curso) return;
+    props.onContinuarSemRegistro({
+      campus: campus.id,
+      curso: mapeado ?? idDoCurso(campus.id, curso.codigo),
+      matriz,
+    });
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8 pt-4">
-      {/* A modelagem de GI é sobre o projeto, não sobre o aluno: fica acessível
-          aqui, antes de escolher entre importar o histórico ou entrar sem ele. */}
-      <div className="flex justify-end">
+    <div className="mx-auto max-w-5xl space-y-6 pt-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 max-w-xl">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            Monte sua grade
+          </h2>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            Escolha o curso e use as turmas abertas do Portal. Feito por estudantes, sem vínculo com a UTFPR.
+          </p>
+        </div>
+        {/* A modelagem de GI é sobre o projeto, não sobre o aluno: fica acessível
+            aqui, antes de escolher entre importar o histórico ou entrar sem ele. */}
         <Botao variante="sutil" onClick={props.onAbrirGestaoInformacao} classe="!text-xs">
           <IconFolders className="h-4 w-4 shrink-0" />
           <span>Gestão da Informação</span>
         </Botao>
       </div>
 
-      <div className="text-center space-y-3">
-        <div className="inline-flex items-center justify-center p-3 rounded-xl bg-utfpr-500/15 text-utfpr-600 dark:bg-utfpr-500/10 dark:text-utfpr-400 mb-1">
-          <LogoUTFPR className="w-12 h-12" />
-        </div>
-        <h1 className="font-display text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-          Bem-vindo ao <span className="text-utfpr-600 dark:text-utfpr-500">Oásis</span> UTFPR
-        </h1>
-        <p className="max-w-xl mx-auto text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-          A plataforma independente de planejamento curricular, sugestão e montagem de grade horária
-          feita de estudantes para estudantes da UTFPR.
-        </p>
-      </div>
-
-      {/* Seção 1: Com Histórico (Recomendado) */}
-      <Card titulo="1. Com meu Histórico (Recomendado)" classe="p-6 sm:p-8">
-        <div className="flex flex-col justify-between rounded-xl border-2 border-utfpr-500/60 bg-utfpr-500/5 p-6 transition-colors hover:border-utfpr-500 dark:bg-utfpr-500/5">
-          <div className="space-y-3">
-            <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-              Importe seu PDF emitido pelo Portal do Aluno. A plataforma identifica <strong>automaticamente seu curso e matriz</strong>, calcula as horas cumpridas, valida pré-requisitos e alerta sobre pendências.
-            </p>
-            <div className="rounded-xl bg-white/80 p-3 text-[11px] text-zinc-500 border border-zinc-200/60 dark:bg-zinc-900/80 dark:border-zinc-800">
-              {<IconShieldLock className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} Processamento <strong>100% no seu navegador</strong>. Seus dados nunca saem da sua máquina.
+      <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
+        <Card titulo="Escolha seu curso">
+          <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <label htmlFor={`${idCampos}-campus`} className={ROTULO}>Câmpus</label>
+                <select
+                  id={`${idCampos}-campus`}
+                  value={campus.id}
+                  onChange={(e) => escolherCampus(e.target.value)}
+                  className={`${CAMPO} cursor-pointer`}
+                >
+                  {CAMPI.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.semestres.length > 0 ? c.nome : `${c.nome} (ainda sem turmas)`}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor={`${idCampos}-busca`} className={ROTULO}>Curso</label>
+                <div className="relative">
+                  <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                  <input
+                    id={`${idCampos}-busca`}
+                    type="search"
+                    placeholder="Buscar por nome ou código"
+                    value={busca}
+                    onChange={(e) => setBusca(e.target.value)}
+                    className={`${CAMPO} pl-9`}
+                  />
+                </div>
+              </div>
             </div>
-          </div>
 
-          <label className="mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-utfpr-500 py-3 font-display text-sm font-bold text-zinc-950 transition-colors hover:bg-utfpr-400">
-            {props.carregando ? (
-              <CarregadorPontos rotulo="Lendo o histórico" />
-            ) : (
-              <IconUpload className="w-5 h-5 shrink-0" />
+            {!coletado && (
+              <p className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+                As turmas do câmpus {campus.nome} ainda não chegaram ao Oásis. Estes são os cursos que vão
+                abrir quando elas chegarem.
+              </p>
             )}
-            <span>{props.carregando ? "Lendo o histórico" : "Selecionar arquivo PDF"}</span>
-            <input
-              type="file"
-              accept="application/pdf"
-              className="hidden"
-              onChange={(e) =>
-                e.target.files?.[0] &&
-                props.onProcessarArquivo(e.target.files[0])
-              }
-            />
-          </label>
 
-          <button
-            type="button"
-            onClick={() => setComoGerarAberto(true)}
-            className="mt-3 min-h-11 w-full cursor-pointer text-center text-xs font-semibold text-zinc-500 underline decoration-dotted underline-offset-2 transition-colors hover:text-utfpr-600 dark:text-zinc-400 dark:hover:text-utfpr-400"
-          >
-            Não sei gerar meu histórico
-          </button>
+            <ul
+              aria-label={`Cursos do câmpus ${campus.nome}`}
+              className="max-h-80 divide-y divide-zinc-200 overflow-y-auto rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800"
+            >
+              {cursos.map((c) => {
+                const conteudo = (
+                  <>
+                    <span className="min-w-0 flex-1 text-sm text-zinc-800 dark:text-zinc-200">{c.nome}</span>
+                    {CURSOS_MAPEADOS[idDoCurso(campus.id, c.codigo)] && <Badge>Visão completa</Badge>}
+                    <span className="shrink-0 text-xs text-zinc-500 dark:text-zinc-400">{c.codigo}</span>
+                  </>
+                );
+                return (
+                  <li key={c.codigo}>
+                    {coletado ? (
+                      <label
+                        className={`flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 transition-colors ${
+                          c.codigo === codigo
+                            ? "bg-zinc-100 dark:bg-zinc-800"
+                            : "hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name={`${idCampos}-curso`}
+                          checked={c.codigo === codigo}
+                          onChange={() => escolherCurso(c.codigo)}
+                          className="h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-100"
+                        />
+                        {conteudo}
+                      </label>
+                    ) : (
+                      <div className="flex min-h-11 items-center gap-3 px-3 py-2">{conteudo}</div>
+                    )}
+                  </li>
+                );
+              })}
+              {cursos.length === 0 && (
+                <li className="px-3 py-4 text-sm text-zinc-600 dark:text-zinc-400">
+                  Nenhum curso de {campus.nome} com esse nome ou código.
+                </li>
+              )}
+            </ul>
 
-          <div className="my-4 flex items-center gap-3" aria-hidden="true">
-            <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
-            <span className="text-xs font-medium text-zinc-400">ou</span>
-            <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
+            {curso && mapeado && (
+              <fieldset className="space-y-1">
+                <legend className={ROTULO}>Matriz curricular</legend>
+                {MATRIZES_DO_CURSO[mapeado].filter((o) => o.disponivel).map((opcao) => (
+                  <label key={opcao.numero} className="flex min-h-11 cursor-pointer items-start gap-3 py-2">
+                    <input
+                      type="radio"
+                      name={`${idCampos}-matriz`}
+                      checked={opcao.numero === matriz}
+                      onChange={() => setMatriz(opcao.numero)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-100"
+                    />
+                    <span className="text-sm text-zinc-800 dark:text-zinc-200">
+                      {opcao.rotulo}
+                      <span className="block text-xs text-zinc-600 dark:text-zinc-400">{opcao.nota}</span>
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+            )}
+
+            {coletado && (
+              <div className="space-y-2">
+                <Botao variante="primario" classe="w-full min-h-11" desabilitado={!curso} onClick={entrar}>
+                  Entrar
+                </Botao>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400" aria-live="polite">
+                  {!curso
+                    ? "Marque um curso para entrar."
+                    : mapeado
+                      ? `${curso.nome} tem a visão completa, com a matriz no Oásis. Importe o histórico para ver o que falta cursar.`
+                      : `${curso.nome} abre o planejamento com as turmas do Portal.`}
+                </p>
+              </div>
+            )}
           </div>
+        </Card>
 
-          <div className="rounded-xl border border-zinc-200/90 bg-white/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/70">
-            <p className="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">
-              Já tenho um savefile
+        <Card titulo="Tenho o histórico ou um savefile">
+          <div className="space-y-4">
+            <p className="text-sm text-zinc-700 dark:text-zinc-300">
+              O histórico em PDF do Portal do Aluno mostra seu curso, as horas cumpridas e os pré-requisitos.
+              Vale para os cursos com visão completa.
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-              Restaure aqui o perfil, as grades montadas e as preferências levadas de outro navegador.
-            </p>
-            <label className="mt-3 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-utfpr-500/70 px-3.5 py-2 text-xs font-bold text-utfpr-700 transition-colors hover:bg-utfpr-500/10 dark:text-utfpr-400">
-              <IconUpload className="h-4 w-4 shrink-0" />
-              <span>{processandoSavefile ? "Verificando arquivo..." : "Importar savefile"}</span>
+            <label className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm font-medium text-zinc-800 transition-colors focus-within:ring-2 focus-within:ring-utfpr-500 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
+              {props.carregando ? <CarregadorPontos rotulo="Lendo o histórico" /> : <IconUpload className="h-4 w-4 shrink-0" />}
+              <span>{props.carregando ? "Lendo o histórico" : "Selecionar arquivo PDF"}</span>
               <input
                 type="file"
-                accept="application/json,.json,.oasis"
-                className="hidden"
-                onChange={async (e) => {
+                accept="application/pdf"
+                className="sr-only"
+                onChange={(e) => {
                   const arquivo = e.target.files?.[0];
                   e.currentTarget.value = "";
-                  if (!arquivo) return;
-                  setErroSavefile(null);
-                  setProcessandoSavefile(true);
-                  try {
-                    setSavefilePreview(await props.onAnalisarSavefile(arquivo));
-                  } catch (erro) {
-                    setErroSavefile(
-                      erro instanceof Error
-                        ? erro.message
-                        : "Não foi possível ler o savefile.",
-                    );
-                  } finally {
-                    setProcessandoSavefile(false);
-                  }
+                  if (arquivo) props.onProcessarArquivo(arquivo);
                 }}
               />
             </label>
-
-            {erroSavefile && (
-              <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-600 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-400">
-                <IconWarning className="mr-1 inline h-4 w-4 align-[-0.2em]" /> {erroSavefile}
+            {props.erro && (
+              <div role="alert" className="flex gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-200">
+                <IconWarning className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{props.erro}</span>
               </div>
             )}
+            <button
+              type="button"
+              onClick={() => setComoGerarAberto(true)}
+              className="min-h-11 cursor-pointer text-left text-sm text-zinc-700 underline underline-offset-2 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
+            >
+              Não sei gerar meu histórico
+            </button>
+            <p className="flex gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+              <IconShieldLock className="h-4 w-4 shrink-0" />
+              <span>O arquivo é lido no seu navegador e não é enviado a lugar nenhum.</span>
+            </p>
 
-            {savefilePreview && (
-              <div className="mt-3 rounded-xl border-2 border-utfpr-500 bg-utfpr-500/10 p-3 text-xs text-zinc-700 dark:text-zinc-200">
-                <p className="font-display font-bold text-zinc-900 dark:text-white">
-                  Confirmar importação
-                </p>
-                <p className="mt-1 leading-relaxed">
-                  {savefilePreview.dados.perfil
-                    ? `Perfil de ${savefilePreview.dados.perfil.nome} e `
-                    : "Sem perfil de histórico e "}
-                  {Object.values(savefilePreview.dados.cestasPorSemestre).reduce(
-                    (total, cestas) => total + Object.keys(cestas).length,
-                    0,
-                  )} grade(s) serão carregados neste navegador.
-                </p>
-                <div className="mt-3 flex flex-wrap justify-end gap-2">
-                  <Botao variante="sutil" onClick={() => setSavefilePreview(null)}>
-                    Cancelar
-                  </Botao>
-                  <Botao
-                    variante="primario"
-                    onClick={() => {
-                      props.onConfirmarSavefile(savefilePreview);
-                      setSavefilePreview(null);
-                    }}
-                  >
-                    Importar dados
-                  </Botao>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-5 rounded-xl border border-zinc-200/90 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-          <div className="flex items-start gap-2.5">
-            <IconGraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-utfpr-600 dark:text-utfpr-400" />
-            <div>
-              <h3 className="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                Cursos e matrizes disponíveis
-              </h3>
-              <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-                Ao importar o histórico, o Oásis identifica automaticamente uma destas matrizes.
+            <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
+              <h3 className={ROTULO}>Já tenho um savefile</h3>
+              <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                Restaure aqui o perfil, as grades montadas e as preferências levadas de outro navegador.
               </p>
+              <label className="mt-3 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm font-medium text-zinc-800 transition-colors focus-within:ring-2 focus-within:ring-utfpr-500 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
+                <IconUpload className="h-4 w-4 shrink-0" />
+                <span>{processandoSavefile ? "Verificando o arquivo" : "Importar savefile"}</span>
+                <input
+                  type="file"
+                  accept="application/json,.json,.oasis"
+                  className="sr-only"
+                  onChange={async (e) => {
+                    const arquivo = e.target.files?.[0];
+                    e.currentTarget.value = "";
+                    if (!arquivo) return;
+                    setErroSavefile(null);
+                    setProcessandoSavefile(true);
+                    try {
+                      setSavefilePreview(await props.onAnalisarSavefile(arquivo));
+                    } catch (erro) {
+                      setErroSavefile(
+                        erro instanceof Error
+                          ? erro.message
+                          : "Não foi possível ler o savefile.",
+                      );
+                    } finally {
+                      setProcessandoSavefile(false);
+                    }
+                  }}
+                />
+              </label>
+
+              {erroSavefile && (
+                <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-600 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-400">
+                  <IconWarning className="mr-1 inline h-4 w-4 align-[-0.2em]" /> {erroSavefile}
+                </div>
+              )}
+
+              {savefilePreview && (
+                <div className="mt-3 rounded-lg border border-zinc-300 bg-zinc-50 p-3 text-sm dark:border-zinc-700 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-200">
+                  <p className="font-display font-bold text-zinc-900 dark:text-white">
+                    Confirmar importação
+                  </p>
+                  <p className="mt-1 leading-relaxed">
+                    {savefilePreview.dados.perfil
+                      ? `Perfil de ${savefilePreview.dados.perfil.nome} e `
+                      : "Sem perfil de histórico e "}
+                    {Object.values(savefilePreview.dados.cestasPorSemestre).reduce(
+                      (total, cestas) => total + Object.keys(cestas).length,
+                      0,
+                    )} grade(s) serão carregados neste navegador.
+                  </p>
+                  <div className="mt-3 flex flex-wrap justify-end gap-2">
+                    <Botao variante="sutil" onClick={() => setSavefilePreview(null)}>
+                      Cancelar
+                    </Botao>
+                    <Botao
+                      variante="primario"
+                      onClick={() => {
+                        props.onConfirmarSavefile(savefilePreview);
+                        setSavefilePreview(null);
+                      }}
+                    >
+                      Importar dados
+                    </Botao>
+                  </div>
+                </div>
+              )}
+            </div>
+            <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
+              <h3 className={ROTULO}>Cursos e matrizes disponíveis</h3>
+              <ul className="mt-2 space-y-1.5">
+                {CURSOS_DISPONIVEIS.map((item) => (
+                  <li key={item.nome} className="flex items-baseline justify-between gap-3 text-sm text-zinc-700 dark:text-zinc-300">
+                    <span className="min-w-0">{item.nome}</span>
+                    <span className="flex shrink-0 gap-2 text-zinc-600 dark:text-zinc-400">
+                      {item.matrizes.map((numero) => (
+                        <span key={numero}>{numero}</span>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {CURSOS_DISPONIVEIS.map((item) => (
-              <li
-                key={item.nome}
-                className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-zinc-200/80 bg-white/80 px-3 py-2 dark:border-zinc-800 dark:bg-zinc-950/60"
-              >
-                <span className="min-w-0 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                  {nomeLegivel(item.nome)}
-                </span>
-                <span className="flex shrink-0 flex-wrap justify-end gap-1">
-                  {item.matrizes.map((numero) => (
-                    <Badge key={numero} tom="ok">{numero}</Badge>
-                  ))}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Card>
+        </Card>
+      </div>
 
       <ModalComoGerarHistorico aberto={comoGerarAberto} onFechar={() => setComoGerarAberto(false)} />
-
-      {/* Seção 2: Entrar sem Histórico (Modo Livre) */}
-      <Card titulo="2. Entrar sem Histórico (Modo Livre)" classe="p-6 sm:p-8">
-        <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-6">
-          Acesse imediatamente a plataforma para explorar turmas abertas e simular grades. É necessário <strong>selecionar o curso desejado</strong>.
-        </p>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          {/* Seletor de Câmpus (Dropdown) */}
-          <div className="space-y-2 relative">
-            <label className="flex items-center justify-between text-xs font-bold text-zinc-700 uppercase dark:text-zinc-300">
-              <span className="flex items-center gap-1.5">
-                <IconBuilding className="w-3.5 h-3.5 text-utfpr-600 dark:text-utfpr-500" />
-                <span>Câmpus</span>
-              </span>
-            </label>
-            <button
-              type="button"
-              onClick={() => setOpenCampus(!openCampus)}
-              className="w-full flex items-center justify-between gap-2 rounded-xl border border-zinc-200/90 bg-zinc-50/80 px-3.5 py-2.5 text-left text-xs font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
-            >
-              <span className="truncate font-display font-bold text-sm">
-                {listaCampus.find((c) => c.id === campus)?.nome ?? "Câmpus Curitiba"}
-              </span>
-              <div className="flex items-center gap-2 shrink-0">
-                <Badge tom="acento">Ativo</Badge>
-                <Chevron aberto={openCampus} classe="text-zinc-400" />
-              </div>
-            </button>
-
-            {openCampus && (
-              <div className="absolute left-0 right-0 z-20 mt-1.5 rounded-xl border border-zinc-200/90 bg-white p-2 shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs mb-1.5 dark:border-zinc-800 dark:bg-zinc-800">
-                  <IconSearch className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                  <input
-                    type="text"
-                    placeholder="Pesquisar câmpus..."
-                    value={buscaCampus}
-                    onChange={(e) => setBuscaCampus(e.target.value)}
-                    className="w-full bg-transparent text-zinc-800 placeholder-zinc-400 focus:outline-none dark:text-zinc-200"
-                  />
-                </div>
-                <div className="max-h-36 overflow-y-auto space-y-1">
-                  {listaCampus.map((c) => (
-                    <button
-                      key={c.id}
-                      onClick={() => {
-                        if (c.disponivel) {
-                          setCampus(c.id);
-                          setOpenCampus(false);
-                        }
-                      }}
-                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors ${
-                        campus === c.id
-                          ? "bg-utfpr-500/15 font-bold text-utfpr-700 dark:text-utfpr-400"
-                          : c.disponivel
-                          ? "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                          : "text-zinc-400 opacity-60 cursor-not-allowed dark:text-zinc-600"
-                      }`}
-                    >
-                      <span className="truncate">{nomeLegivel(c.nome)}</span>
-                      {campus === c.id ? (
-                        <Badge tom="acento">Ativo</Badge>
-                      ) : !c.disponivel ? (
-                        <span className="text-[10px] text-zinc-400">Em breve</span>
-                      ) : null}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Seletor de Curso (Dropdown exibindo curto "BSI" por padrão) */}
-          <div className="space-y-2 relative">
-            <label className="flex items-center justify-between text-xs font-bold text-zinc-700 uppercase dark:text-zinc-300">
-              <span className="flex items-center gap-1.5">
-                <IconGraduationCap className="w-3.5 h-3.5 text-utfpr-600 dark:text-utfpr-500" />
-                <span>Curso</span>
-              </span>
-            </label>
-            <button
-              type="button"
-              onClick={() => setOpenCurso(!openCurso)}
-              className="w-full flex items-center justify-between gap-2 rounded-xl border border-zinc-200/90 bg-zinc-50/80 px-3.5 py-2.5 text-left text-xs font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
-            >
-              <span className="truncate font-display font-bold text-sm" title={listaCursos.find((c) => c.id === curso)?.nome}>
-                {listaCursos.find((c) => c.id === curso)?.nomeCurto ?? "BSI"}
-              </span>
-              <div className="flex items-center gap-2 shrink-0">
-                <Badge tom="acento">Ativo</Badge>
-                <Chevron aberto={openCurso} classe="text-zinc-400" />
-              </div>
-            </button>
-
-            {openCurso && (
-              <div className="absolute left-0 right-0 z-20 mt-1.5 rounded-xl border border-zinc-200/90 bg-white p-2 shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs mb-1.5 dark:border-zinc-800 dark:bg-zinc-800">
-                  <IconSearch className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                  <input
-                    type="text"
-                    placeholder="Pesquisar curso (ex: BSI)..."
-                    value={buscaCurso}
-                    onChange={(e) => setBuscaCurso(e.target.value)}
-                    className="w-full bg-transparent text-zinc-800 placeholder-zinc-400 focus:outline-none dark:text-zinc-200"
-                  />
-                </div>
-                <div className="max-h-36 overflow-y-auto space-y-1">
-                  {listaCursos.map((c) => (
-                    <button
-                      key={c.id}
-                      onClick={() => {
-                        if (c.disponivel) {
-                          selecionarCurso(c.id);
-                        }
-                      }}
-                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors ${
-                        curso === c.id
-                          ? "bg-utfpr-500/15 font-bold text-utfpr-700 dark:text-utfpr-400"
-                          : c.disponivel
-                          ? "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                          : "text-zinc-400 opacity-60 cursor-not-allowed dark:text-zinc-600"
-                      }`}
-                    >
-                      <span className="truncate">{nomeLegivel(c.nome)}</span>
-                      {curso === c.id ? (
-                        <Badge tom="acento">Ativo</Badge>
-                      ) : !c.disponivel ? (
-                        <span className="text-[10px] text-zinc-400">Em breve</span>
-                      ) : null}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Seletor de Matriz (Dropdown) */}
-          <div className="space-y-2 relative">
-            <label className="flex items-center justify-between text-xs font-bold text-zinc-700 uppercase dark:text-zinc-300">
-              <span className="flex items-center gap-1.5">
-                <IconBookOpen className="w-3.5 h-3.5 text-utfpr-600 dark:text-utfpr-500" />
-                <span>Matriz Curricular</span>
-              </span>
-            </label>
-            <button
-              type="button"
-              onClick={() => setOpenMatriz(!openMatriz)}
-              className="w-full flex items-center justify-between gap-2 rounded-xl border border-zinc-200/90 bg-zinc-50/80 px-3.5 py-2.5 text-left text-xs font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
-            >
-              <span className="truncate font-display font-bold text-sm">
-                {infoMatriz.rotulo}
-              </span>
-              <div className="flex items-center gap-2 shrink-0">
-                <Badge tom="ok">Disponível</Badge>
-                <Chevron aberto={openMatriz} classe="text-zinc-400" />
-              </div>
-            </button>
-
-            {openMatriz && (
-              <div className="absolute left-0 right-0 z-20 mt-1.5 space-y-1 rounded-xl border border-zinc-200/90 bg-white p-2 shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
-                {matrizesDoCurso.map((opcao) => {
-                  const selecionada = opcao.numero === matriz;
-                  return (
-                    <button
-                      key={opcao.numero}
-                      type="button"
-                      disabled={!opcao.disponivel}
-                      onClick={() => {
-                        if (!opcao.disponivel) return;
-                        setMatriz(opcao.numero);
-                        setOpenMatriz(false);
-                      }}
-                      className={`w-full rounded-lg px-2.5 py-2 text-left transition-colors ${
-                        selecionada
-                          ? "bg-utfpr-500/15 text-utfpr-700 dark:text-utfpr-400"
-                          : opcao.disponivel
-                            ? "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                            : "cursor-not-allowed text-zinc-400 opacity-65 dark:text-zinc-500"
-                      }`}
-                    >
-                      <span className="flex items-center justify-between gap-2">
-                        <span className="font-display text-sm font-bold">
-                          {opcao.rotulo}
-                        </span>
-                        {selecionada ? (
-                          <Badge tom="ok">Disponível</Badge>
-                        ) : !opcao.disponivel ? (
-                          <span className="text-xs font-medium">
-                            Próxima
-                          </span>
-                        ) : null}
-                      </span>
-                      <span className="mt-0.5 block text-[11px] leading-relaxed">
-                        {opcao.nota}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
-
-        <Botao
-          variante="sutil"
-          classe="w-full justify-center"
-          onClick={() => props.onContinuarSemRegistro({ campus, curso, matriz })}
-        >
-          <IconFileText className="w-4 h-4 text-zinc-500 shrink-0" />
-          <span>Entrar sem histórico (Grade na Hora)</span>
-        </Botao>
-
-        {props.erro && (
-          <div className="mt-6 flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-medium text-red-800 dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-200">
-            <IconWarning className="w-4 h-4 shrink-0 text-red-600 dark:text-red-400" />
-            <span>{props.erro}</span>
-          </div>
-        )}
-      </Card>
     </div>
   );
 }
