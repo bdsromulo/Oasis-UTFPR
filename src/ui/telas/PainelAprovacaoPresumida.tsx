@@ -179,7 +179,7 @@ function ListaDeMaterias(
       </ul>
       {props.aprovadas.length > 0 && (
         <details>
-          <summary className="cursor-pointer text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+          <summary className="flex min-h-11 cursor-pointer items-center text-xs font-semibold text-zinc-600 dark:text-zinc-400">
             Ver as {props.aprovadas.length} já aprovadas no histórico
           </summary>
           <ul className="mt-2 space-y-1.5">
@@ -217,7 +217,6 @@ export function PainelAprovacaoPresumida(props: {
     [...ativas, ...reprovadas, ...canceladas].find((m) => m.semestre)?.semestre ?? null;
   const desatualizado = semestreDoPdf !== null && semestreDoPdf !== SEMESTRE_CORRENTE;
   const aprovadas = ativas.filter((m) => props.perfil.aprovadas.has(m.codigo));
-  const marcadas = pendentes.filter((m) => props.presumidas.includes(m.codigo));
   // o denominador inclui as reprovadas e deixa de fora as canceladas
   const total = ativas.length + reprovadas.length;
 
@@ -255,20 +254,22 @@ export function PainelAprovacaoPresumida(props: {
   // data de formatura que ela está olhando é perder o fio.
   if (props.compacto) {
     return (
-      <details className="group rounded-xl border border-emerald-400/60 bg-emerald-50/70 dark:border-emerald-800/70 dark:bg-emerald-950/40">
-        <summary className="flex cursor-pointer list-none items-center gap-2.5 p-3 text-xs">
-          <IconCheck className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
-          <span className="font-semibold text-emerald-900 dark:text-emerald-200">
+      // Moldura neutra: o resumo conta o que falta, e verde sugeriria tudo resolvido.
+      // O verde fica nas linhas marcadas, como no quadro completo.
+      <details className="group rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2.5 p-3 text-xs">
+          <IconCheck className="h-4 w-4 shrink-0 text-zinc-500 dark:text-zinc-400" />
+          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
             {resumo}
           </span>
-          <span className="ml-auto shrink-0 text-xs font-medium text-emerald-900/70 dark:text-emerald-200/70">
+          <span className="ml-auto shrink-0 text-xs font-medium text-zinc-600 dark:text-zinc-400">
             <span className="group-open:hidden">ajustar</span>
             <span className="hidden group-open:inline">ocultar</span>
           </span>
         </summary>
 
         <div className="space-y-3 px-3 pb-3">
-          <p className="text-xs leading-relaxed text-emerald-900/80 dark:text-emerald-200/80">
+          <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
             O histórico ainda não registra estas como finalizadas. Marcadas, a projeção assume que
             você passa nelas e parte de {formatarSemestre(SEMESTRE_PLANEJAMENTO)} já com elas
             cumpridas. Desmarque as que você acha que não vai passar.
@@ -305,7 +306,8 @@ export function PainelAprovacaoPresumida(props: {
             formatura. Desmarque as que você acha que não vai passar.
           </p>
         </div>
-        <Badge tom={marcadas.length > 0 ? "ok" : "neutro"}>{resumo}</Badge>
+        {/* Neutro sempre: o número conta o que falta, e verde sugeriria tudo resolvido. */}
+        <Badge tom="neutro">{resumo}</Badge>
       </div>
 
       {desatualizado && <div className="mt-3">{aviso}</div>}
