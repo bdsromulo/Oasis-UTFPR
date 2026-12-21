@@ -21,7 +21,11 @@ import { escDaCamada, useCamadaHistorico } from "../hooks/useCamadaHistorico";
 import { IconWarning, IconX } from "../icons";
 import type { PropsFichaMateria } from "./FichaMateria";
 
-type AbrirFicha = (codigo: string, origem: TelaOrigem) => void;
+export type AbrirFicha = (
+  codigo: string,
+  origem: TelaOrigem,
+  opcoes?: { avaliar?: boolean },
+) => void;
 
 const ContextoFicha = createContext<AbrirFicha | null>(null);
 

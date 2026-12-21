@@ -26,13 +26,14 @@ import { IconWarning, IconX } from "../icons";
 import { listarSemestres, nomeLegivel } from "../textos";
 import { criarMapaIdentidade } from "../../domain/motor/identidade";
 import { agregar, criarConsulta } from "../../domain/reviews/acervo";
+import { registrarEnviada } from "../../domain/reviews/enviadas";
 import { alvoDaFicha } from "../../domain/reviews/alvos";
 import { avaliacaoAberta } from "../../domain/reviews/config";
 import { construirRoster, idDaUnidade } from "../../domain/reviews/professores";
 import type { AcervoReviews, Review } from "../../domain/reviews/tipos";
 import type { RetornoLogin } from "../../domain/feedback/retornoLogin";
 import type { DisciplinaCursada } from "../../domain/tipos";
-import { BlocoAvaliacoes, contagem, mediasEmLinha } from "./BlocoAvaliacoes";
+import { BlocoAvaliacoes, resumoDaTurma } from "./BlocoAvaliacoes";
 import FormularioReporte from "./FormularioReporte";
 import FormularioReview from "./FormularioReview";
 
@@ -49,6 +50,8 @@ export interface PropsFichaMateria {
   cursadas: DisciplinaCursada[] | null;
   /** Na volta do login do Google, a ficha já abre na avaliação. */
   retornoLogin: RetornoLogin["resultado"] | null;
+  /** A ficha abre direto no formulário de avaliação, quando a matéria tem alvo. */
+  abrirNaAvaliacao: boolean;
   onFechar: () => void;
   /**
    * Avisa quando a ficha entra e sai do formulário de reporte. A gaveta
@@ -58,11 +61,18 @@ export interface PropsFichaMateria {
   aoMudarReporte?: (reportando: boolean) => void;
 }
 
+/** Valor inicial do formulário de avaliação: volta do login ou pedido de abrir nele, sempre com alvo. */
+export function comecaAvaliando(voltouDoLogin: boolean, abrirNaAvaliacao: boolean, temAlvo: boolean): boolean {
+  return temAlvo && (voltouDoLogin || abrirNaAvaliacao);
+}
+
 const CLASSE_ROTULO = "text-zinc-500 dark:text-zinc-400";
 
 interface Leitura {
   reviews: Review[];
   nomes: Map<string, string>;
+  /** Avaliações do professor em todas as matérias, para a alternância da ficha. */
+  doProfessor: (id: string) => Review[];
 }
 
 /**
@@ -76,7 +86,8 @@ function useAvaliacoes(aberta: boolean, curso: DadosCurso, codigo: string): Leit
     let ativo = true;
     void (async () => {
       const acervo = (await import("../../../data/reviews.json")).default as unknown as AcervoReviews;
-      const reviews = criarConsulta(acervo.reviews, criarMapaIdentidade(curso.matriz)).daDisciplina(codigo);
+      const consulta = criarConsulta(acervo.reviews, criarMapaIdentidade(curso.matriz));
+      const reviews = consulta.daDisciplina(codigo);
       const nomes = new Map<string, string>();
       if (reviews.length > 0) {
         await carregarTodasOfertas();
@@ -85,7 +96,7 @@ function useAvaliacoes(aberta: boolean, curso: DadosCurso, codigo: string): Leit
           if (r.professorId) nomes.set(r.professorId, roster.porId(r.professorId)?.nome ?? r.professorId);
         }
       }
-      if (ativo) setLeitura({ reviews, nomes });
+      if (ativo) setLeitura({ reviews, nomes, doProfessor: consulta.doProfessor });
     })().catch(() => {
       // Sem rede, a ficha segue sem o bloco de avaliações.
     });
@@ -168,8 +179,9 @@ export default function FichaMateria(props: PropsFichaMateria) {
   const leitura = useAvaliacoes(aberta, curso, codigo);
   const alvo = aberta ? alvoDaFicha(props.cursadas, codigo, curso) : null;
   const voltouDoLogin = props.retornoLogin !== null && alvo !== null;
-  const [avaliacaoMontada, setAvaliacaoMontada] = useState(voltouDoLogin);
-  const [avaliando, setAvaliando] = useState(voltouDoLogin);
+  const inicioAvaliando = comecaAvaliando(voltouDoLogin, props.abrirNaAvaliacao, alvo !== null);
+  const [avaliacaoMontada, setAvaliacaoMontada] = useState(inicioAvaliando);
+  const [avaliando, setAvaliando] = useState(inicioAvaliando);
   const ehTopoAvaliacao = useCamadaHistorico(avaliando, () => setAvaliando(false), "fichaMateriaReview");
   const reviewRef = useRef<HTMLDivElement>(null);
   const jaAvaliou = useRef(false);
@@ -259,7 +271,7 @@ export default function FichaMateria(props: PropsFichaMateria) {
     const id = idDaUnidade(docentes);
     const dele = leitura?.reviews.filter((r) => r.professorId === id) ?? [];
     if (dele.length === 0) return null;
-    return [contagem(dele.length), mediasEmLinha(agregar(dele))].filter(Boolean).join(" · ");
+    return resumoDaTurma(agregar(dele));
   }
 
   function abrirReporte() {
@@ -315,6 +327,7 @@ export default function FichaMateria(props: PropsFichaMateria) {
             retornoLogin={props.retornoLogin}
             onVoltar={() => sairDaAvaliacao(false)}
             onEnviado={() => {
+              registrarEnviada(alvo.codigo, alvo.semestre);
               setAvaliacaoMontada(false);
               setAvaliando(false);
             }}
@@ -443,7 +456,11 @@ export default function FichaMateria(props: PropsFichaMateria) {
           </section>
 
           {leitura && (
-            <BlocoAvaliacoes reviews={leitura.reviews} nomeDoProfessor={(id) => leitura.nomes.get(id) ?? id} />
+            <BlocoAvaliacoes
+              reviews={leitura.reviews}
+              nomeDoProfessor={(id) => leitura.nomes.get(id) ?? id}
+              todasDoProfessor={leitura.doProfessor}
+            />
           )}
         </div>
 

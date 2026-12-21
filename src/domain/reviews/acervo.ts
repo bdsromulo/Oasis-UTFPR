@@ -9,10 +9,9 @@ import { unidadeInclui } from "./professores";
 import type { AgregadoReviews, Review, SistemaAvaliativo } from "./tipos";
 
 /**
- * Abaixo deste número de avaliações, os comentários aparecem mas as médias não.
- *
- * Com n baixo o agregado mente: uma única avaliação vira "5,0 de didática" e
- * soa como consenso. O valor é calibração de produto; a regra é estrutural.
+ * Abaixo deste número de avaliações, a tela avisa "poucas avaliações ainda".
+ * As médias aparecem mesmo assim, sempre com a contagem ao lado. O valor é
+ * calibração de produto.
  */
 export const LIMIAR_ESTATISTICA = 3;
 
@@ -34,7 +33,7 @@ function media(valores: number[]): number | null {
 /** Calcula médias, contagens e ordenações de um conjunto de avaliações. */
 export function agregar(reviews: Review[], limiar = LIMIAR_ESTATISTICA): AgregadoReviews {
   const n = reviews.length;
-  const exibivel = n >= limiar;
+  const tem = n > 0;
 
   const porSistema = new Map<SistemaAvaliativo, number>();
   const porTag = new Map<Tag, number>();
@@ -45,11 +44,13 @@ export function agregar(reviews: Review[], limiar = LIMIAR_ESTATISTICA): Agregad
 
   return {
     n,
-    estatisticaExibivel: exibivel,
-    personalidade: exibivel ? media(reviews.map((r) => r.personalidade)) : null,
-    didatica: exibivel ? media(reviews.map((r) => r.didatica)) : null,
-    dificuldade: exibivel ? media(reviews.map((r) => r.dificuldade)) : null,
-    cargaTrabalho: exibivel ? media(reviews.map((r) => r.cargaTrabalho)) : null,
+    poucasAvaliacoes: n < limiar,
+    // só as duas notas que têm lado bom entram; dificuldade e carga ficam de fora
+    notaGeral: tem ? media(reviews.flatMap((r) => [r.personalidade, r.didatica])) : null,
+    personalidade: tem ? media(reviews.map((r) => r.personalidade)) : null,
+    didatica: tem ? media(reviews.map((r) => r.didatica)) : null,
+    dificuldade: tem ? media(reviews.map((r) => r.dificuldade)) : null,
+    cargaTrabalho: tem ? media(reviews.map((r) => r.cargaTrabalho)) : null,
     avaliacao: [...porSistema]
       .map(([sistema, qtd]) => ({ sistema, n: qtd }))
       .sort((a, b) => b.n - a.n || a.sistema.localeCompare(b.sistema)),

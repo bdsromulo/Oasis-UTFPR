@@ -108,11 +108,14 @@ describe("leitura na ficha", () => {
   } as const);
   const desenhar = (n: number) => renderToStaticMarkup(createElement(BlocoAvaliacoes, {
     reviews: Array.from({ length: n }, (_, i) => review(i)), nomeDoProfessor: () => "Fulano De Tal",
+    todasDoProfessor: () => Array.from({ length: n }, (_, i) => review(i)),
   }));
-  it("com menos de três não mostra média", () => {
+  it("mostra as médias desde a primeira avaliação e avisa quando são poucas", () => {
     expect(desenhar(2)).toContain("2 avaliações");
-    expect(desenhar(2)).not.toContain("4,0");
-    expect(desenhar(3)).toContain("Didática 4,0");
+    expect(desenhar(2)).toContain("4,0");
+    expect(desenhar(2)).toContain("poucas avaliações ainda");
+    expect(desenhar(3)).toContain("4,0");
+    expect(desenhar(3)).not.toContain("poucas avaliações ainda");
   });
 });
 
