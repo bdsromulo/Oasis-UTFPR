@@ -17,22 +17,29 @@ function renderizarCheckin() {
 }
 
 describe("cursos disponíveis no check-in", () => {
-  it("começa pela escolha do curso, sem nenhum marcado", () => {
+  it("dá o amarelo só ao botão do histórico", () => {
     const html = renderizarCheckin();
-    expect(html.indexOf("Escolha seu curso")).toBeLessThan(html.indexOf("Selecionar arquivo PDF"));
+    expect(html.match(/bg-utfpr-500/g)).toHaveLength(1);
+    expect(html.indexOf("bg-utfpr-500")).toBeLessThan(html.indexOf("Selecionar arquivo PDF"));
+  });
+
+  it("põe o histórico antes da escolha do curso, sem nenhum curso marcado", () => {
+    // Opção A da TASK-96: o histórico continua sendo o primeiro convite da página.
+    const html = renderizarCheckin();
+    expect(html.indexOf("Selecionar arquivo PDF")).toBeLessThan(html.indexOf("Sem histórico"));
+    expect(html.indexOf("Sem histórico")).toBeLessThan(html.indexOf("Entrar sem histórico"));
     expect(html).not.toContain("checked");
     expect(html).toContain("Tecnologia em Radiologia");
     expect(html).toContain("Ponta Grossa (ainda sem turmas)");
     expect(html.match(/Visão completa</g)).toHaveLength(6);
   });
 
-  it("exibe todos os cursos e matrizes cobertos abaixo da importação", () => {
+  it("exibe todos os cursos e matrizes cobertos logo abaixo do botão do histórico", () => {
     const html = renderizarCheckin();
-    const importacao = html.indexOf("Já tenho um savefile");
     const lista = html.indexOf("Cursos e matrizes disponíveis");
 
-    expect(importacao).toBeGreaterThanOrEqual(0);
-    expect(lista).toBeGreaterThan(importacao);
+    expect(lista).toBeGreaterThan(html.indexOf("Selecionar arquivo PDF"));
+    expect(html.indexOf("Já tenho um savefile")).toBeGreaterThan(lista);
     expect(html).toContain("Sistemas de Informação");
     expect(html).toContain("Engenharia de Computação");
     expect(html).toContain("Engenharia Eletrônica");

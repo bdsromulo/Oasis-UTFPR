@@ -451,7 +451,7 @@ export function LinkPrivacidade(props: { classe?: string }) {
 export function Botao(props: {
   children: ReactNode;
   onClick?: (e?: any) => void;
-  variante?: "primario" | "sutil" | "perigo" | "neutro";
+  variante?: "primario" | "sutil" | "perigo" | "neutro" | "escuro";
   desabilitado?: boolean;
   classe?: string;
   title?: string;
@@ -459,6 +459,9 @@ export function Botao(props: {
   const variantes = {
     primario:
       "bg-utfpr-500 text-zinc-950 hover:bg-utfpr-400 font-semibold disabled:opacity-40",
+    // Segunda ação forte de uma tela que já tem o amarelo (um amarelo por tela).
+    escuro:
+      "bg-zinc-900 text-white hover:bg-zinc-700 font-semibold dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-300 disabled:opacity-40",
     sutil:
       "border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white disabled:opacity-40",
     neutro:

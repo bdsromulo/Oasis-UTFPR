@@ -102,3 +102,10 @@ As sedes Ecoville e Neoville só existem em Curitiba. Nos outros câmpus a sede 
 ## 10. Fora do escopo
 
 Histórico lido na Tier 3 para esconder matérias já cursadas (§6 do desenho de 13/12), etiquetas de previsão nas Tiers 1 e 2 e filtro por sede.
+
+## Página inicial, decisão de 21/12/2026
+
+O dono pediu que o histórico volte a ter o destaque da página antiga, com o botão amarelo, sem esconder a entrada dos cursos que só têm turmas.
+
+- **Opção A, adotada agora.** Duas colunas. À esquerda, o cartão do histórico, com o único amarelo da tela, o link de como gerar o PDF, a lista de cursos e matrizes que o histórico lê e o savefile. À direita, o cartão "Sem histórico", com câmpus, busca, lista de cursos e o botão escuro "Entrar sem histórico". No celular o histórico vem primeiro.
+- **Opção B, para depois.** O histórico ocupa a largura toda no topo e a escolha de curso vira uma faixa compacta, com a lista aberta só pela busca. Vale quando todos ou quase todos os cursos da UTFPR tiverem matriz no Oásis, porque aí o uso com histórico passa a ser o principal e o histórico é a primeira coisa pedida.
