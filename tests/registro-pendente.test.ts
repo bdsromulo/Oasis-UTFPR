@@ -9,6 +9,7 @@ import matriz823Json from "../data/eng-mecatronica/matriz-823.json";
 import matriz973Json from "../data/eng-mecatronica/matriz-973.json";
 import matriz976Json from "../data/design/matriz-976.json";
 import { descricaoDoCurso } from "../src/domain/cursos";
+import { matrizVazia } from "../src/domain/dadosCurso";
 import {
   componentesDeRegistro,
   declaradoNoPerfil,
@@ -265,6 +266,17 @@ describe("fim natural da marcação", () => {
     const perfil = perfilFicticio(m844);
     const r = reconciliarMarcacoes({ componentes: ["ICSX51"], extensao: null }, perfil, m844);
     expect(r.mudou).toBe(false);
+  });
+
+  it("não apaga nada enquanto a matriz do curso ainda está chegando (TASK-102)", () => {
+    // Até o chunk da matriz baixar, o App recebe a matriz vazia de dadosCurso.ts.
+    const perfil = perfilFicticio(m981, {
+      aprovadas: new Set(["ICSX51"]),
+      extensao: { chTotal: 330, chCursada: 300, chFaltante: 30 },
+    });
+    const r = reconciliarMarcacoes(marcadas, perfil, matrizVazia(981));
+    expect(r.mudou).toBe(false);
+    expect(r.avisos).toEqual([]);
   });
 });
 

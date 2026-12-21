@@ -36,7 +36,7 @@ import {
   idDaUnidade,
   type Roster,
 } from "../src/domain/reviews/professores";
-import { CURSOS, carregarTodasOfertas } from "../src/domain/dadosCurso";
+import { CURSOS, carregarTodasMatrizes, carregarTodasOfertas } from "../src/domain/dadosCurso";
 
 const CAMINHO_SAIDA = "data/reviews.json";
 const CAMINHO_CONGELADAS = "data/reviews-forms.json";
@@ -357,6 +357,8 @@ async function principal() {
   // 452 — o elenco de Mecatrônica ficava de fora, e as avaliações do curso
   // caíam na rota "Professor Não Ofertado" mesmo com o docente visível na UI.
   await carregarTodasOfertas();
+  // As matrizes também vêm sob demanda (TASK-102), e os códigos conhecidos saem delas.
+  await carregarTodasMatrizes();
 
   // Sem o arquivo das antigas a rodada para aqui, em vez de publicar o site sem elas.
   const congeladas = JSON.parse(readFileSync(CAMINHO_CONGELADAS, "utf-8")) as { reviews: Review[] };

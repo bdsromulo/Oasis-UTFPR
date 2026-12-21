@@ -121,6 +121,35 @@ export const DESCRICAO_TAG: Record<Tag, { rotulo: string; comportamento: string 
   "corrige-devagar": { rotulo: "Corrige devagar", comportamento: "A nota sai perto do fim do semestre" },
 };
 
+export type Polaridade = "positiva" | "negativa" | "neutra";
+
+/**
+ * Lado da etiqueta para quem escolhe turma. Neutra informa o estilo da matéria sem
+ * apontar falha. A tela usa isto para cor e ícone, nunca para filtrar ou pontuar.
+ */
+export const POLARIDADE_TAG: Record<Tag, Polaridade> = {
+  "cobra-so-o-ensinado": "positiva",
+  "prova-com-consulta": "positiva",
+  "da-revisao-antes-da-prova": "positiva",
+  "oferece-substitutiva": "positiva",
+  "slides-bastam": "positiva",
+  "resolve-exercicio-em-aula": "positiva",
+  "aula-gravada": "positiva",
+  "acessivel": "positiva",
+  "trata-com-respeito": "positiva",
+  "aberto-a-rever-nota": "positiva",
+  "chamada-flexivel": "positiva",
+  "aceita-atraso": "positiva",
+  "corrige-rapido": "positiva",
+  "cobra-alem-do-ensinado": "negativa",
+  "trabalho-em-grupo-pesado": "negativa",
+  "pouco-acessivel": "negativa",
+  "corrige-devagar": "negativa",
+  "aula-pratica": "neutra",
+  "chamada-rigorosa": "neutra",
+  "prazos-rigidos": "neutra",
+};
+
 /** Marca ou desmarca. Marcar uma etiqueta tira a oposta. */
 export function alternarEtiqueta(marcadas: readonly Tag[], tag: Tag): Tag[] {
   if (marcadas.includes(tag)) return marcadas.filter((t) => t !== tag);

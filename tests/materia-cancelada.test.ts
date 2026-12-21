@@ -113,16 +113,16 @@ describe("matéria cancelada: o quadro mostra que foi reconhecida", () => {
     expect(linha).not.toContain("emerald");
   });
 
-  it("continua visível quando todas foram canceladas", () => {
+  it("sem pendente, o quadro some mesmo com matéria cancelada", () => {
     const p = perfil();
     p.matriculadas = p.matriculadas.filter((m) => m.codigo === CANCELADA);
 
-    expect(quadro(p)).toContain("Matéria Cancelada");
+    expect(quadro(p)).toBe("");
   });
 
-  it("pede para desmarcar o que foi cancelado depois da emissão do PDF", () => {
-    expect(quadro(perfil())).toContain("Desmarque as que você cancelou");
-    expect(quadro(perfil(), true)).toContain("Desmarque as que você cancelou");
+  it("pede para desmarcar o que a pessoa acha que não vai passar", () => {
+    expect(quadro(perfil())).toContain("Desmarque as que você acha que não vai passar");
+    expect(quadro(perfil(), true)).toContain("Desmarque as que você acha que não vai passar");
   });
 });
 

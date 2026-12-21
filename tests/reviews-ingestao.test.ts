@@ -294,6 +294,8 @@ describe("roster completo: ofertas carregadas sob demanda", () => {
 
     // o roster do script precisa nascer completo, sem depender de quem o chama
     expect(fonte).toContain("await carregarTodasOfertas()");
+    // e as matrizes, que também chegam sob demanda desde a TASK-102
+    expect(fonte).toContain("await carregarTodasMatrizes()");
   });
 
   it("o elenco de Mecatrônica entra no roster depois do carregamento", async () => {

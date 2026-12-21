@@ -332,3 +332,50 @@ describe("histórico só pela pilha", () => {
     expect(fora).toEqual([]);
   });
 });
+
+describe("depoisDoHistorico", () => {
+  it("roda na hora quando não há nada pendente", () => {
+    const { pilha } = historicoFalso();
+    const rodou: string[] = [];
+    pilha.depoisDoHistorico(() => rodou.push("a"));
+    expect(rodou).toEqual(["a"]);
+  });
+
+  it("espera o popstate da volta pedida pela pilha e roda logo depois dele", async () => {
+    const { pilha, popstate, voltas } = historicoFalso();
+    const rodou: string[] = [];
+    const ficha = pilha.abrir("tutorial", () => undefined);
+    pilha.fechar(ficha);
+    // Decisão ainda agendada: a ação espera.
+    pilha.depoisDoHistorico(() => rodou.push("a"));
+    expect(rodou).toEqual([]);
+    await depoisDoCommit();
+    expect(voltas()).toEqual(["voltar:1"]);
+    expect(rodou).toEqual([]);
+    popstate();
+    expect(rodou).toEqual(["a"]);
+  });
+
+  it("com a volta já pedida, também espera o popstate", async () => {
+    const { pilha, popstate } = historicoFalso();
+    const rodou: string[] = [];
+    pilha.fechar(pilha.abrir("x", () => undefined));
+    await depoisDoCommit();
+    pilha.depoisDoHistorico(() => rodou.push("b"));
+    expect(rodou).toEqual([]);
+    popstate();
+    expect(rodou).toEqual(["b"]);
+  });
+
+  it("roda logo depois da decisão quando ela não gera volta", async () => {
+    const { pilha } = historicoFalso();
+    const rodou: string[] = [];
+    const baixo = pilha.abrir("baixo", () => undefined);
+    pilha.abrir("cima", () => undefined);
+    pilha.fechar(baixo);
+    pilha.depoisDoHistorico(() => rodou.push("c"));
+    expect(rodou).toEqual([]);
+    await depoisDoCommit();
+    expect(rodou).toEqual(["c"]);
+  });
+});

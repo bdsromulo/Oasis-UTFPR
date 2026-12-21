@@ -1,8 +1,4 @@
 import type { Matriz, PerfilAluno } from "./tipos";
-import matriz968Json from "../../data/eng-eletronica/matriz-968.json";
-import matriz978Json from "../../data/eng-controle/matriz-978.json";
-import matriz973Json from "../../data/eng-mecatronica/matriz-973.json";
-import matriz823Json from "../../data/eng-mecatronica/matriz-823.json";
 
 /**
  * Descrição das categorias curriculares de cada curso.
@@ -143,7 +139,13 @@ export interface DescricaoCurso {
 }
 
 /** filho -> pai, a partir do campo `pai` que o parser da matriz grava. */
-function hierarquiaDe(
+/**
+ * Mapa conjunto → conjunto-pai, tirado da legenda da matriz. As descrições abaixo
+ * trazem o mapa já escrito, para que este módulo não puxe as matrizes para o
+ * JavaScript inicial (TASK-102). `tests/matrizes-sob-demanda.test.ts` confere que
+ * cada mapa escrito continua igual ao da matriz.
+ */
+export function hierarquiaDe(
   conjuntos: Record<string, { pai?: string | number | null }>,
 ): Record<number, number> {
   const mapa: Record<number, number> = {};
@@ -285,7 +287,11 @@ export const ENG_ELETRONICA_968: DescricaoCurso = {
     1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1211, 1212,
   ],
   rotuloOpcoes: "Opções do Curso",
-  hierarquia: hierarquiaDe(matriz968Json.conjuntos),
+  hierarquia: {
+    1213: 1174, 1214: 1174, 1215: 1174, 1216: 1174, 1217: 1174, 1181: 1180, 1182: 1180, 1183: 1180,
+    1184: 1180, 1185: 1180, 1186: 1180, 1226: 1180, 1188: 1187, 1189: 1187, 1191: 1190, 1192: 1190,
+    1227: 1226, 1228: 1226, 1229: 1226, 1230: 1228, 1231: 1228, 1232: 1228, 1233: 1228,
+  },
 };
 
 /**
@@ -324,7 +330,7 @@ export const ENG_CONTROLE_978: DescricaoCurso = {
   gruposOpcao: [1136, 1137, 1138, 1139, 1140],
   rotuloOpcoes: "Trilhas de Formação",
   extensaoSoObrigatorias: true,
-  hierarquia: hierarquiaDe(matriz978Json.conjuntos),
+  hierarquia: { 1146: 1140, 1147: 1140, 1148: 1140, 1149: 1140 },
 };
 
 /**
@@ -348,7 +354,7 @@ export const ENG_MECATRONICA_823: DescricaoCurso = {
   sufixoTrilha: "",
   naoValidaveis: [],
   trilhas: [],
-  hierarquia: hierarquiaDe(matriz823Json.conjuntos),
+  hierarquia: {},
 };
 
 /**
@@ -375,7 +381,7 @@ export const ENG_MECATRONICA_973: DescricaoCurso = {
   trilhas: [],
   gruposOpcao: [1120, 1121],
   rotuloOpcoes: "Trilhas Formativas",
-  hierarquia: hierarquiaDe(matriz973Json.conjuntos),
+  hierarquia: { 1135: 1122, 1222: 1122 },
 };
 
 /**
