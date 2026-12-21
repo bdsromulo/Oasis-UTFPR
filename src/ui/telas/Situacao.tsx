@@ -15,6 +15,10 @@ import {
 } from "../../domain/cursos";
 import { nomeLegivel } from "../textos";
 import { useAbrirFicha } from "../feedback/abrirFicha";
+import { declaradoNoPerfil, estagiosDaMatriz } from "../../domain/motor/componentesRegistro";
+import { cumpre } from "../../domain/motor/elegiveis";
+import { criarMapaIdentidade } from "../../domain/motor/identidade";
+import { SeloAguardandoRegistro } from "./PainelRegistrosPendentes";
 
 export function renderizarTextoComCodigos(texto: string, matriz: Matriz) {
   const partes = texto.split(/([A-Z]{2,5}\d{1,4}[A-Z]?)/g);
@@ -152,24 +156,21 @@ export function TelaSituacao(props: {
   }, [perfil, matriz]);
 
   // Os estágios variam por curso: BSI tem dois de 200h, Eng. Comp. um de 400h.
+  // Lidos da matriz. O declarado pelo aluno (TASK-64) conta como feito, mas
+  // aparece separado do que o Portal registrou.
   const estagios = useMemo(() => {
-    const doCurso = descricaoDoCurso(matriz).estagios;
-    const concluida = (c: { situacao: string }) =>
-      c.situacao === "aprovado" || c.situacao === "consignado" || c.situacao === "dispensado";
-    return doCurso.map((e) => ({
-      ...e,
-      feito: Boolean(
-        perfil?.cursadas.some(
-          (c) =>
-            (c.codigo === e.codigo ||
-              c.nome.toLowerCase().includes(e.rotulo.toLowerCase())) &&
-            concluida(c),
-        ),
-      ),
+    const mapa = criarMapaIdentidade(matriz);
+    return estagiosDaMatriz(matriz).map((e) => ({
+      codigo: e.codigo,
+      rotulo: nomeLegivel(e.rotulo),
+      ch: e.horas,
+      feito: cumpre(e.codigo, perfil, mapa),
+      declarado: declaradoNoPerfil(e.codigo, perfil),
     }));
   }, [perfil, matriz]);
 
   const qtdEstagio = estagios.filter((e) => e.feito).length;
+  const estagiosDeclarados = estagios.filter((e) => e.declarado);
 
   // Régua única, compartilhada com o Simulador de Formatura: as duas telas
   // respondem "quanto do curso já fiz" e precisam do mesmo número.
@@ -401,7 +402,19 @@ export function TelaSituacao(props: {
             concluidas={concluidasMapa.extensao}
             categoria="extensao"
             onAbrirCatalogo={onAbrirCatalogo}
-            rodape="Atividades extensionistas registradas no histórico"
+            rodape={
+              (perfil.extensao?.chDeclarada ?? 0) > 0 ? (
+                <span className="flex flex-wrap items-center gap-1.5">
+                  <span>
+                    {painel.extensao.cumprido - perfil.extensao!.chDeclarada!}h registradas no histórico e{" "}
+                    {perfil.extensao!.chDeclarada}h declaradas por você
+                  </span>
+                  <SeloAguardandoRegistro />
+                </span>
+              ) : (
+                "Atividades extensionistas registradas no histórico"
+              )
+            }
           />
         )}
         <LinhaProgresso
@@ -410,7 +423,16 @@ export function TelaSituacao(props: {
           exigido={estagios.length}
           categoria="todas"
           onAbrirCatalogo={onAbrirCatalogo}
-          rodape={estagios.map((e) => `${e.rotulo} (${e.ch}h)`).join(" e ") + ", obrigatórios para concluir o curso"}
+          rodape={
+            estagiosDeclarados.length > 0 ? (
+              <span className="flex flex-wrap items-center gap-1.5">
+                <span>{estagiosDeclarados.map((e) => e.rotulo).join(" e ")}</span>
+                <SeloAguardandoRegistro />
+              </span>
+            ) : (
+              estagios.map((e) => `${e.rotulo} (${e.ch}h)`).join(" e ") + ", obrigatórios para concluir o curso"
+            )
+          }
           valor={
             <>
               {qtdEstagio}
@@ -423,8 +445,16 @@ export function TelaSituacao(props: {
               {estagios.map((e) => (
                 <span
                   key={e.codigo}
-                  title={`${e.rotulo} (${e.ch}h)${e.feito ? ", feito" : ""}`}
-                  className={`h-2 flex-1 rounded-full ${e.feito ? "bg-utfpr-500" : "bg-zinc-200/80 dark:bg-zinc-800/80"}`}
+                  title={`${e.rotulo} (${e.ch}h)${
+                    e.declarado ? ", concluído, aguardando registro" : e.feito ? ", feito" : ""
+                  }`}
+                  className={`h-2 flex-1 rounded-full ${
+                    e.declarado
+                      ? "bg-zinc-400 dark:bg-zinc-500"
+                      : e.feito
+                        ? "bg-utfpr-500"
+                        : "bg-zinc-200/80 dark:bg-zinc-800/80"
+                  }`}
                 />
               ))}
             </span>

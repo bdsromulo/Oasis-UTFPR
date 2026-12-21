@@ -11,6 +11,7 @@ import {
   simularFormatura,
   type DisciplinaPlanejada,
   type IdCategoria,
+  type PendenciaForaDaGrade,
   type Requisito,
   type TipoExclusao,
 } from "../../domain/motor/simuladorFormatura";
@@ -45,6 +46,8 @@ import {
 } from "../../domain/semestres";
 import { useToasts } from "../toasts/contexto";
 import { PainelAprovacaoPresumida } from "./PainelAprovacaoPresumida";
+import { PainelRegistrosPendentes, SeloAguardandoRegistro } from "./PainelRegistrosPendentes";
+import { declaradoNoPerfil, type MarcacoesRegistro } from "../../domain/motor/componentesRegistro";
 import { avisarProjecao, avisarRemocao } from "../toasts/avisos";
 import { Barra, Botao, Card, Chevron } from "../componentes";
 import {
@@ -212,6 +215,66 @@ const ROTULO_PEDIDO: Record<TipoExclusao, string> = {
   "semestre-fixado": "semestre escolhido",
 };
 
+/**
+ * Uma pendência fora da grade (TASK-22). Diz a situação em palavras e, quando o
+ * aluno declarou a conclusão (TASK-64), mostra o selo próprio em vez do
+ * "concluído" do Portal.
+ */
+function LinhaPendencia(props: { pendencia: PendenciaForaDaGrade; perfil: PerfilAluno | null }) {
+  const p = props.pendencia;
+  const declarado =
+    p.tipo === "estagio"
+      ? p.codigo !== null && declaradoNoPerfil(p.codigo, props.perfil)
+      : (props.perfil?.extensao?.chDeclarada ?? 0) > 0;
+  const declaradas = props.perfil?.extensao?.chDeclarada ?? 0;
+
+  let situacao: string;
+  if (p.tipo === "estagio") {
+    situacao =
+      p.situacao === "cumprida"
+        ? "concluído"
+        : p.situacao === "na-projecao"
+          ? `em ${formatarSemestre(p.semestre!)}, a vaga é você que procura`
+          : "ainda sem semestre na projeção";
+  } else {
+    situacao =
+      p.situacao === "cumprida"
+        ? "concluída"
+        : p.situacao === "na-projecao"
+          ? "as disciplinas da projeção cobrem o que falta"
+          : `faltam ${p.faltante}h além do que as disciplinas creditam`;
+  }
+
+  return (
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3 text-sm">
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold text-zinc-900 dark:text-zinc-100">{nomeLegivel(p.rotulo)}</span>
+        <span className="block text-xs text-zinc-500 dark:text-zinc-400">
+          {p.tipo === "extensao"
+            ? declaradas > 0
+              ? `${p.cumprido - declaradas}h registradas no histórico e ${declaradas}h declaradas por você, de ${p.exigido}h`
+              : `${p.cumprido}h de ${p.exigido}h registradas no histórico`
+            : `${p.exigido}h na matriz`}
+        </span>
+      </span>
+      {declarado && p.situacao === "cumprida" ? (
+        <SeloAguardandoRegistro />
+      ) : (
+        <span
+          className={`inline-flex items-center gap-1 text-xs ${
+            p.situacao === "cumprida"
+              ? "font-medium text-emerald-700 dark:text-emerald-400"
+              : "text-zinc-600 dark:text-zinc-300"
+          }`}
+        >
+          {p.situacao === "cumprida" && <IconCheck className="h-3.5 w-3.5" />}
+          {situacao}
+        </span>
+      )}
+    </li>
+  );
+}
+
 function CardRequisito(props: { req: Requisito }) {
   const { req } = props;
   const total = req.cumprido + req.planejado;
@@ -282,6 +345,9 @@ export function TelaSimuladorFormatura(props: {
   perfilReal?: PerfilAluno | null;
   presumidas?: string[];
   onMudarPresumidas?: (presumidas: string[]) => void;
+  /** o que o aluno declarou como concluído e ainda não registrado (TASK-64) */
+  marcacoesRegistro?: MarcacoesRegistro;
+  onMudarMarcacoesRegistro?: (m: MarcacoesRegistro) => void;
   /** carga das matérias em curso de fora da matriz, para o painel da premissa */
   cargasDoCampus?: CargasDoCampus | null;
 }) {
@@ -644,6 +710,18 @@ export function TelaSimuladorFormatura(props: {
         />
       )}
 
+      {/* A outra premissa que mexe na data: o que o aluno já concluiu e o
+          histórico ainda não registra (TASK-64). Editável aqui pelo mesmo
+          motivo da presunção. */}
+      {props.perfilReal && props.marcacoesRegistro && (
+        <PainelRegistrosPendentes
+          perfil={props.perfilReal}
+          matriz={matriz}
+          marcacoes={props.marcacoesRegistro}
+          onMudar={props.onMudarMarcacoesRegistro ?? (() => undefined)}
+        />
+      )}
+
       {!perfil && (
         <div className="flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-white p-4 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
           <IconWarning className="text-amber-600 dark:text-amber-400 mt-0.5 h-4 w-4 shrink-0" />
@@ -868,11 +946,18 @@ export function TelaSimuladorFormatura(props: {
               ? formatarSemestre(resultado.semestreFormatura)
               : resultado.cursoIntegralizado
                 ? "Integralizado"
-                : "—"}
+                : resultado.disciplinasIntegralizadas
+                  ? "Falta extensão"
+                  : "—"}
           </div>
           {resultado.cursoIntegralizado && (
             <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
               Todas as exigências cumpridas
+            </span>
+          )}
+          {resultado.disciplinasIntegralizadas && !resultado.cursoIntegralizado && (
+            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+              Disciplinas cumpridas, veja o que é fora da grade
             </span>
           )}
           {resultado.semestreFormatura && (
@@ -994,6 +1079,24 @@ export function TelaSimuladorFormatura(props: {
         </div>
       </section>
 
+      {/* Estágio e extensão (TASK-22): pendências que o motor avisa sem contar
+          como hora de grade nem mexer na data de formatura. */}
+      {resultado.pendencias.length > 0 && (
+        <section aria-labelledby="titulo-fora-da-grade">
+          <h3
+            id="titulo-fora-da-grade"
+            className="mb-3 font-display text-sm font-medium text-zinc-500 dark:text-zinc-400"
+          >
+            Fora da grade
+          </h3>
+          <ul className="divide-y divide-zinc-100 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+            {resultado.pendencias.map((p) => (
+              <LinhaPendencia key={p.codigo ?? p.tipo} pendencia={p} perfil={perfil} />
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Linha do tempo */}
       <section>
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
@@ -1011,6 +1114,14 @@ export function TelaSimuladorFormatura(props: {
             <Card>
               <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
                 Nenhum semestre a projetar. O histórico já cumpre todas as exigências da matriz.
+              </p>
+            </Card>
+          )}
+          {resultado.disciplinasIntegralizadas && !resultado.cursoIntegralizado && (
+            <Card>
+              <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
+                Nenhum semestre a projetar. As disciplinas estão cumpridas, e falta o que se cumpre fora
+                da grade.
               </p>
             </Card>
           )}
@@ -1245,7 +1356,14 @@ export function TelaSimuladorFormatura(props: {
                           ? "Optativa isolada"
                           : ROTULO_CURTO[d.categoria]}
                       </span>
-                      <span className="text-[11px] text-zinc-400">{d.horas}h</span>
+                      {/* O estágio é pendência, não carga (TASK-22): sem número de horas. */}
+                      {d.pendencia ? (
+                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                          pendência, a vaga é você que procura
+                        </span>
+                      ) : (
+                        <span className="text-[11px] text-zinc-400">{d.horas}h</span>
+                      )}
                       {(() => {
                         const item = gradePorSemestre.get(s.semestre)?.find((x) => x.codigoMatriz === d.codigo);
                         if (!item) return null;
