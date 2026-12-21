@@ -145,7 +145,7 @@ function DisciplinaGNHItem({
               <Badge tom="alerta">{<IconWarning className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} Pré-req. pendente</Badge>
             </span>
           ) : est.pendente && est.naMatriz ? (
-            <Badge tom="ok"><IconCheck className="inline h-3.5 w-3.5 shrink-0" /> Liberada</Badge>
+            <Badge tom="ok"><IconCheck className="inline h-3.5 w-3.5 shrink-0" /> Pré-requisitos ok</Badge>
           ) : null}
           {/* No cabeçalho do cartão, fora das linhas de turma, que são rótulos
               de caixa de seleção (TASK-65). */}
