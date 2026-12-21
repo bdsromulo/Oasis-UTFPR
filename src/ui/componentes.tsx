@@ -190,7 +190,7 @@ export function Badge(props: {
  * A dica vai para o `body` porque as listas usam `content-visibility`, que
  * recorta o que sai da linha.
  */
-function EtiquetaComOrigem(props: { children: ReactNode; dica: string; classe?: string }) {
+export function EtiquetaComOrigem(props: { children: ReactNode; dica: string; classe?: string }) {
   const ref = useRef<HTMLButtonElement>(null);
   const [pos, setPos] = useState<{ left: number; top?: number; bottom?: number } | null>(null);
   const aberta = pos !== null;
@@ -264,7 +264,7 @@ function EtiquetaComOrigem(props: { children: ReactNode; dica: string; classe?: 
 /** Largura máxima da dica de origem, em px. Cabe em 320px com folga. */
 const LARGURA_DICA = 260;
 
-const ROTULO_COM_DICA = "underline decoration-dotted decoration-current/50 underline-offset-2";
+export const ROTULO_COM_DICA = "underline decoration-dotted decoration-current/50 underline-offset-2";
 
 /** "Online" deduzido da sala D-PTO. `classe` segue a etiqueta de sede da tela. */
 export function EtiquetaOnline(props: { fonte?: string; classe?: string; rotulo?: string }) {
