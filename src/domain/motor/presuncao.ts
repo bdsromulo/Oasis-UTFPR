@@ -13,7 +13,7 @@
 // Situação divergiriam.
 import type { DisciplinaCursada, Matriz, PerfilAluno } from "../tipos";
 import type { CargasDoCampus } from "../cargasDoCampus";
-import { chextCreditavel, descricaoDoCurso, exigeExtensao } from "../cursos";
+import { chextCreditavel, conjuntoDeEletivas, descricaoDoCurso, exigeExtensao } from "../cursos";
 import { copiarQuadro, moverExtensao, moverHoras, type Bloco } from "./horasDoQuadro";
 import { disciplinaCanonicaDaOferta } from "./identidade";
 import { matriculasAtivas } from "./matriculas";
@@ -39,7 +39,7 @@ export function origemDaMatricula(
   nome: string,
 ): DisciplinaCursada["origem"] {
   const dm = disciplinaCanonicaDaOferta(matriz, codigo, nome);
-  const cjEletivas = descricaoDoCurso(matriz).categorias.find((c) => c.id === "eletivas")?.conjunto ?? null;
+  const cjEletivas = conjuntoDeEletivas(descricaoDoCurso(matriz));
   const conjunto = dm?.conjunto ?? null;
   if (!dm || (cjEletivas !== null && conjunto === cjEletivas)) return "eletiva";
   return conjunto === null ? "obrigatoria" : "optativa";

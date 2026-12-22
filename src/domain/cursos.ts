@@ -436,6 +436,14 @@ export function descricaoDoCurso(matriz: Matriz | number): DescricaoCurso {
   return CURSOS.find((c) => c.matriz === numero) ?? BSI_981;
 }
 
+/**
+ * Conjunto que a matriz declara para a pool de eletivas, se houver. Só a 981 tem,
+ * e as horas dele contam em eletivas, nunca nas optativas.
+ */
+export function conjuntoDeEletivas(curso: DescricaoCurso): number | null {
+  return curso.categorias.find((c) => c.id === "eletivas")?.conjunto ?? null;
+}
+
 /** true quando o conjunto é uma trilha validável do curso. */
 export function ehTrilha(curso: DescricaoCurso, conjunto: number | string | null): boolean {
   if (conjunto === null) return false;

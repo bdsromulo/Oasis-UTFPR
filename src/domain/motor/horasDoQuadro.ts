@@ -5,7 +5,7 @@
 // as do próprio Portal, conferidas nos históricos do acervo (seção 2 de
 // docs/superpowers/specs/2026-12-22-ajuste-do-historico-design.md).
 import type { DisciplinaCursada, Matriz, PerfilAluno, ResumoConjunto, Situacao } from "../tipos";
-import { contaNoBlocoOptativo, descricaoDoCurso, linhagem } from "../cursos";
+import { conjuntoDeEletivas, contaNoBlocoOptativo, descricaoDoCurso, linhagem } from "../cursos";
 import { disciplinaCanonicaDaOferta } from "./identidade";
 
 /** Onde as horas de uma matéria contam. */
@@ -93,6 +93,14 @@ function moverOptativas(q: QuadroDeHoras, horas: number, creditadas: number): vo
   moverCursado(r, horas);
 }
 
+/** Quanto as horas mudam o total optativo quando o requisito delas não aparece no quadro. */
+function creditoNoTotal(q: QuadroDeHoras, horas: number): number {
+  const r = q.resumoGeral?.optativas;
+  if (!r) return 0;
+  const cursado = r.aprovadaTotal ?? r.aprovada;
+  return Math.min(r.total, somar(cursado, horas)) - Math.min(r.total, cursado);
+}
+
 const linhaDo = (q: QuadroDeHoras, conjunto: number) =>
   q.resumoConjuntos.find((r) => r.conjunto === String(conjunto));
 
@@ -129,6 +137,9 @@ function moverConjunto(q: QuadroDeHoras, matriz: Matriz, conjunto: number, horas
   // Quem credita o total optativo é a linha agregadora para trilha e o topo da
   // linhagem para o resto.
   const requisito = agregador ?? caminho[caminho.length - 1];
+  // Subtrair sem a linha do requisito, como no Resumo Optativas lido pela metade,
+  // desce o total. Sem isso as horas ficariam contadas em dois blocos.
+  const semLinha = horas < 0 && !linhaDo(q, requisito) ? creditoNoTotal(q, horas) : null;
   const antes = aproveitadas(q, requisito);
 
   for (const c of new Set([...caminho, requisito])) {
@@ -144,29 +155,29 @@ function moverConjunto(q: QuadroDeHoras, matriz: Matriz, conjunto: number, horas
       linha.chValidada = 0;
     }
   }
-  moverOptativas(q, horas, aproveitadas(q, requisito) - antes);
+  moverOptativas(q, horas, semLinha ?? aproveitadas(q, requisito) - antes);
 }
 
-/** Sem conjunto conhecido, o requisito é o total optativo do curso. */
-function moverOptativaSemConjunto(q: QuadroDeHoras, horas: number): void {
-  const r = q.resumoGeral?.optativas;
-  if (!r) return;
-  const cursado = r.aprovadaTotal ?? r.aprovada;
-  moverOptativas(q, horas, Math.min(r.total, somar(cursado, horas)) - Math.min(r.total, cursado));
+/** A pool de eletivas que a matriz declara como conjunto conta em eletivas. */
+function blocoDoConjunto(matriz: Matriz, conjunto: number): Bloco {
+  return conjunto === conjuntoDeEletivas(descricaoDoCurso(matriz))
+    ? { tipo: "eletivas" }
+    : { tipo: "conjunto", conjunto };
 }
 
 /** Altera `q`. Horas negativas subtraem. */
 export function moverHoras(q: QuadroDeHoras, matriz: Matriz, bloco: Bloco, horas: number): void {
   if (horas === 0) return;
-  switch (bloco.tipo) {
+  const destino = bloco.tipo === "conjunto" ? blocoDoConjunto(matriz, bloco.conjunto) : bloco;
+  switch (destino.tipo) {
     case "obrigatorias":
       return moverObrigatorias(q, horas);
     case "eletivas":
       return moverEletivas(q, horas);
     case "conjunto":
-      return moverConjunto(q, matriz, bloco.conjunto, horas);
+      return moverConjunto(q, matriz, destino.conjunto, horas);
     case "optativas":
-      return moverOptativaSemConjunto(q, horas);
+      return moverOptativas(q, horas, creditoNoTotal(q, horas));
   }
 }
 
@@ -186,7 +197,7 @@ export function blocoDaLinha(
   if (c.origem === "eletiva") return { tipo: "eletivas" };
   if (c.origem === "obrigatoria") return { tipo: "obrigatorias" };
   const conjunto = disciplinaCanonicaDaOferta(matriz, c.codigo)?.conjunto ?? null;
-  return conjunto === null ? { tipo: "optativas" } : { tipo: "conjunto", conjunto };
+  return conjunto === null ? { tipo: "optativas" } : blocoDoConjunto(matriz, conjunto);
 }
 
 /** Situações em que a carga da matéria conta para o curso. */

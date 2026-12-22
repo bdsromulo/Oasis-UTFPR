@@ -9,6 +9,7 @@ import {
   type Bloco,
   type QuadroDeHoras,
 } from "../src/domain/motor/horasDoQuadro";
+import { progressoGlobalDoCurso } from "../src/domain/motor/situacao";
 import type { Matriz, PerfilAluno, ResumoConjunto } from "../src/domain/tipos";
 import { bsi, NOVE_MATRIZES, perfilBsi } from "./perfilDeAjuste";
 
@@ -136,10 +137,30 @@ describe("conjunto que reabre", () => {
     expect(q.resumoGeral!.optativas).toEqual({ total: 840, aprovada: 0, faltante: 840, cursada: 60, aprovadaTotal: 60 });
   });
 
-  it("subtrair de conjunto sem linha não cria a linha", () => {
-    const q = copiarQuadro(perfilBsi());
-    moverHoras(q, bsi, { tipo: "conjunto", conjunto: 1165 }, -45);
-    expect(q.resumoConjuntos.map((r) => r.conjunto)).toEqual(["1159", "1160", "1161"]);
+  // Resumo Optativas não lido ou lido pela metade, comum em PDF por imagem.
+  describe("sem a linha do requisito no histórico", () => {
+    it("tirar do 2º estrato desce o total optativo e não cria a linha", () => {
+      const q = copiarQuadro({ ...comSegundoEstrato(360, 360), resumoConjuntos: [] });
+      moverHoras(q, bsi, segundoEstrato, -60);
+      expect(q.resumoConjuntos).toEqual([]);
+      expect(q.resumoGeral!.optativas).toEqual({ total: 840, aprovada: 300, faltante: 540, cursada: 300, aprovadaTotal: 300 });
+    });
+
+    it("mover para obrigatórias não aumenta o progresso do curso", () => {
+      const perfil = { ...comSegundoEstrato(360, 360), resumoConjuntos: [] };
+      const q = copiarQuadro(perfil);
+      moverHoras(q, bsi, segundoEstrato, -60);
+      moverHoras(q, bsi, { tipo: "obrigatorias" }, 60);
+      expect(progressoGlobalDoCurso({ ...perfil, ...q }, bsi).cumprido).toBe(progressoGlobalDoCurso(perfil, bsi).cumprido);
+    });
+
+    it("trilha com linha própria e sem a do agregador também desce o total", () => {
+      const q = copiarQuadro({ ...comSegundoEstrato(90, 90), resumoConjuntos: [linhaCom(bsi, "1165", 90)] });
+      moverHoras(q, bsi, { tipo: "conjunto", conjunto: 1165 }, -45);
+      expect(q.resumoConjuntos.map((l) => l.conjunto)).toEqual(["1165"]);
+      expect(linha(q, "1165")).toMatchObject({ chCursadaAprovada: 45, chFaltante: 45, chValidada: 0 });
+      expect(q.resumoGeral!.optativas).toEqual({ total: 840, aprovada: 45, faltante: 795, cursada: 45, aprovadaTotal: 45 });
+    });
   });
 });
 
@@ -152,6 +173,18 @@ describe("optativa de conjunto desconhecido", () => {
     expect(q.resumoConjuntos).toEqual(perfil.resumoConjuntos);
     expect(q.resumoGeral!.obrigatorias).toEqual(perfil.resumoGeral!.obrigatorias);
     expect(q.resumoGeral!.eletivas).toEqual(perfil.resumoGeral!.eletivas);
+  });
+});
+
+describe("pool de eletivas declarada como conjunto", () => {
+  it("o 1199 da 981 move eletivas e não toca nas optativas", () => {
+    const perfil = perfilBsi();
+    const q = copiarQuadro(perfil);
+    moverHoras(q, bsi, { tipo: "conjunto", conjunto: 1199 }, 30);
+    expect(q.eletivas).toEqual({ chTotal: 105, chCursadaAprovada: 90, chFaltante: 15, chValidada: 90 });
+    expect(q.resumoGeral!.eletivas).toEqual({ total: 105, aprovada: 90, faltante: 15, cursada: 90, aprovadaTotal: 90 });
+    expect(q.resumoGeral!.optativas).toEqual(perfil.resumoGeral!.optativas);
+    expect(q.resumoConjuntos).toEqual(perfil.resumoConjuntos);
   });
 });
 
@@ -188,8 +221,13 @@ describe("ida e volta", () => {
         const q = structuredClone(inicial);
         const bloco: Bloco = { tipo: "conjunto", conjunto: Number(conjunto) };
         moverHoras(q, matriz, bloco, 60);
-        for (const c of linhagem(curso, Number(conjunto))) {
-          expect(linha(q, String(c)).chCursadaAprovada).toBe(linha(inicial, String(c)).chCursadaAprovada + 60);
+        if (matriz === bsi && conjunto === "1199") {
+          expect(q.eletivas!.chCursadaAprovada).toBe(inicial.eletivas!.chCursadaAprovada + 60);
+          expect(q.resumoConjuntos).toEqual(inicial.resumoConjuntos);
+        } else {
+          for (const c of linhagem(curso, Number(conjunto))) {
+            expect(linha(q, String(c)).chCursadaAprovada).toBe(linha(inicial, String(c)).chCursadaAprovada + 60);
+          }
         }
         moverHoras(q, matriz, bloco, -60);
         expect(q, `conjunto ${conjunto}`).toEqual(inicial);
@@ -249,6 +287,7 @@ describe("bloco de uma linha do histórico", () => {
     ["obrigatória", "ICSE30", "obrigatoria", { tipo: "obrigatorias" }],
     ["optativa pelo código próprio", "ICSV30", "optativa", segundoEstrato],
     ["optativa pelo código equivalente", "IF69D", "optativa", segundoEstrato],
+    ["optativa da pool de eletivas da matriz", "QB54B", "optativa", { tipo: "eletivas" }],
     ["optativa que a matriz não tem", "XXX999", "optativa", { tipo: "optativas" }],
     ["optativa que a matriz tem como obrigatória", "ICSE30", "optativa", { tipo: "optativas" }],
   ] as const)("%s", (_, codigo, origem, bloco) => {
