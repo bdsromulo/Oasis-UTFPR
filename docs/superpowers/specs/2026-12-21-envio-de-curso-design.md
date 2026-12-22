@@ -41,9 +41,9 @@ Formulário no Google Forms, leitura automática da matriz recebida, envio para 
 
 - **Endereço próprio.** `/enviar-curso/`, com `?curso=<id>` para já vir preenchido. A página inicial e o rodapé levam a ele. O build copia o `index.html` para essa pasta e `src/main.tsx` escolhe a tela.
 - **Escolha do curso.** Quem vem de um curso o encontra preenchido e pode dizer que está enviando outro. Quem chega pelo link escolhe o câmpus e o curso. Se o código do histórico for de outro curso, a tela avisa e deixa enviar.
-- **Histórico do jeito da pessoa.** O PDF vai sem mudança, com autorização própria. O cabeçalho é lido só no aparelho, para avisar se o curso ou o documento parecem trocados (TASK-108), e nada do que foi lido segue. O campo `comoEsta` marca o pedido e `dados` diz que não houve leitura. O receptor publicado em 22/12/2026 já aceita esse pedido, mas guarda o arquivo com o nome antigo até receber a versão nova de `curso.js`.
+- **Histórico do jeito da pessoa.** O PDF vai sem mudança, com autorização própria. O cabeçalho é lido só no aparelho, para avisar se o curso ou o documento parecem trocados (TASK-108), e nada do que foi lido segue. O campo `comoEsta` marca o pedido e `dados` diz que não houve leitura. O arquivo chega ao Drive como "histórico sem cobertura do Oásis".
 - **Espera.** Um aviso fixo mostra a etapa e os segundos. A consulta ao receptor é feita quando a matriz é escolhida.
 
 ## Depende do dono
 
-Colar a versão nova de `curso.js` e promover à produção. O envio real foi testado por ele em 22/12/2026. O dono publicou o Apps Script e aprovou a página de privacidade, com os textos novos, em 22/12/2026.
+Promover à produção. A versão nova de `curso.js` foi publicada por ele em 22/12/2026. O envio real foi testado por ele em 22/12/2026. O dono publicou o Apps Script e aprovou a página de privacidade, com os textos novos, em 22/12/2026.

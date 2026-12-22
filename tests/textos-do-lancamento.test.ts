@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as cursos from "../src/domain/cursos";
 import { TelaSobre } from "../src/ui/telas/TelaSobre";
@@ -43,8 +43,14 @@ describe("os textos citam todas as matrizes atendidas", () => {
 });
 
 describe("roadmap do Sobre no lançamento", () => {
-  it("não anuncia a fase de inclusão", () => {
-    expect(sobre()).not.toMatch(/inclus[ãa]o/i);
+  it("dá como entregue o que saiu do plano em dezembro de 2026", () => {
+    const html = sobre();
+    for (const t of ["Turmas de todos os cursos dos 13 câmpus", "Envio de curso pelo site", "Turma de outro curso na grade", "Componentes que aguardam registro", "Leitura de histórico sem texto"]) {
+      const marco = html.slice(html.indexOf("<li", html.lastIndexOf("<li", html.indexOf(t))), html.indexOf(t));
+      expect(html, t).toContain(t);
+      expect(marco, t).not.toContain("Planejado");
+    }
+    for (const antigo of ["Todas as Turmas Abertas do Câmpus Curitiba", "Componentes cumpridos fora do histórico"]) expect(html).not.toContain(antigo);
   });
 
   it("não deixa nada marcado como em teste", () => {
@@ -59,5 +65,20 @@ describe("roadmap do Sobre no lançamento", () => {
 
   it("mantém a escolha de professor no Simulador como planejada", () => {
     expect(sobre()).toContain("Escolher o professor no Simulador");
+  });
+});
+
+describe("textos sem marca de formatação solta", () => {
+  it("nenhuma tela mostra asteriscos de negrito", () => {
+    const pasta = new URL("../src/ui/", import.meta.url);
+    const soltos = readdirSync(pasta, { recursive: true, encoding: "utf8" })
+      .filter((a) => a.endsWith(".tsx"))
+      .filter((a) => {
+        const semComentarios = readFileSync(new URL(a.replaceAll("\\", "/"), pasta), "utf8")
+          .replace(/\/\*[\s\S]*?\*\//g, "")
+          .replace(/^\s*\/\/.*$/gm, "");
+        return /\*\*[^*\n]*[A-Za-zÀ-ú][^*\n]*\*\*/.test(semComentarios);
+      });
+    expect(soltos).toEqual([]);
   });
 });

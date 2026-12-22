@@ -142,7 +142,7 @@ export function TelaAmigosMatch({
           <Badge tom="ok">P2P Instantâneo</Badge>
         </h2>
         <p className="mt-1 text-sm font-medium text-zinc-600 dark:text-zinc-400">
-          Compartilhe sua prévia de grade com um amigo ou cole o código dele abaixo. O Oásis compara os horários instantaneamente, mostra em quais turmas vocês já estão juntos e aponta **Oportunidades de Ouro** para cursarem a mesma matéria sem conflito de horário!
+          Compartilhe sua prévia de grade com um amigo ou cole o código dele abaixo. O Oásis compara os horários instantaneamente, mostra em quais turmas vocês já estão juntos e aponta <strong className="font-semibold">Oportunidades de Ouro</strong> para cursarem a mesma matéria sem conflito de horário!
         </p>
       </div>
 
@@ -386,7 +386,7 @@ export function TelaAmigosMatch({
               <Badge tom="ok">{resultado.oportunidadesDeOuro.length}</Badge>
             </h3>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-4">
-              Vocês dois colocaram estas disciplinas em suas prévias de grade, mas estão em turmas separadas! As opções abaixo **não geram conflito na grade nem sua nem do {resultado.amigoNome}**:
+              Vocês dois colocaram estas disciplinas em suas prévias de grade, mas estão em turmas separadas! As opções abaixo <strong className="font-semibold">não geram conflito na sua grade nem na de {resultado.amigoNome}</strong>.
             </p>
 
             {resultado.oportunidadesDeOuro.length === 0 ? (

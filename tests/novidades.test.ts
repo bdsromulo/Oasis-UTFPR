@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ModalNovidades } from "../src/ui/telas/ModalNovidades";
 import { NOVIDADES, VERSAO_NOVIDADES } from "../src/ui/novidades";
+import { ROTULO_SO_INCLUSAO } from "../src/domain/motor/faseDaTurma";
 
 function fonte(caminho: string) {
   return readFileSync(new URL(`../${caminho}`, import.meta.url), "utf8");
@@ -23,16 +24,29 @@ describe("conteúdo das novidades", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("anuncia Design, o visual novo, o Simulador, as canceladas e o progresso", () => {
+  it("anuncia o que sobe em dezembro de 2026", () => {
     const html = renderizar();
 
-    expect(html).toContain("Design");
-    expect(html).toContain("976");
-    expect(html).toContain("Desfazer");
-    expect(html).toContain("trocar");
-    expect(html).toContain("Matéria Cancelada");
-    expect(html).toContain("extensão");
-    expect(html).toContain("Ver grade");
+    for (const id of ["outros-campus", "historico-sem-texto", "leitura-corrigida", "turma-de-outro-curso", "aguarda-registro", "grade-do-colega"]) {
+      expect(html, id).toContain(`data-novidade="${id}"`);
+    }
+    expect(html).toContain("13 câmpus");
+  });
+
+  it("leva ao envio de curso por um link", () => {
+    expect(renderizar()).toMatch(/<a [^>]*href="[^"]*enviar-curso\/"[^>]*>Enviar meu curso/);
+  });
+
+  it("usa nas telas citadas os mesmos nomes que aparecem nelas", () => {
+    const html = renderizar();
+    const telas = ["App.tsx", "telas/Checkin.tsx", "telas/PainelRegistrosPendentes.tsx", "feedback/MenuAvaliacaoSemestre.tsx", "telas/TelaAmigosMatch.tsx"]
+      .map((a) => fonte(`src/ui/${a}`)).join("\n");
+
+    for (const nome of ["Turma de outro curso", "Avalie os professores", "Oásis Match"]) {
+      expect(html, nome).toContain(nome);
+      expect(telas, nome).toContain(nome);
+    }
+    expect(html).toContain(ROTULO_SO_INCLUSAO);
   });
 
   it("anuncia a volta das avaliações e tira o aviso de pausa", () => {
@@ -44,7 +58,7 @@ describe("conteúdo das novidades", () => {
   });
 
   it("não anuncia o que ficou de fora do lançamento", () => {
-    expect(renderizar()).not.toMatch(/inclus[ãa]o/i);
+    expect(renderizar()).not.toMatch(/ajuste manual/i);
     expect(renderizar()).not.toContain("virou de semestre");
   });
 
@@ -79,6 +93,7 @@ describe("a versão dispara o modal de novo", () => {
     expect(VERSAO_NOVIDADES).not.toBe("cursos_matrizes_2026_08_v1");
     expect(VERSAO_NOVIDADES).not.toBe("redesign_design_2026_12_v1");
     expect(VERSAO_NOVIDADES).not.toBe("reviews_pausa_2026_12_v1");
+    expect(VERSAO_NOVIDADES).not.toBe("avaliar_professor_2026_12_v1");
   });
 
   it("a chave do App interpola a versão, em vez de repetir o slug à mão", () => {

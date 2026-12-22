@@ -5,6 +5,8 @@
 // nova invisível ou a antiga reaparecendo — por isso a versão mora aqui, ao lado
 // do conteúdo que ela descreve.
 
+import { linkDeEnvio } from "./rotaDeEnvio";
+
 export type IconeNovidade = "aviso" | "calendario" | "check" | "download" | "estrela" | "arquivo";
 
 export interface ItemNovidade {
@@ -16,6 +18,8 @@ export interface ItemNovidade {
   /** bullets; a lista some quando vazia */
   detalhes?: string[];
   icone: IconeNovidade;
+  /** botão que leva a outra página do site */
+  link?: { href: string; texto: string };
   /** mostra o botão que abre o tutorial da ficha */
   tutorial?: boolean;
   /** o item ganha o amarelo UTFPR em vez do cinza neutro */
@@ -26,9 +30,61 @@ export interface ItemNovidade {
  * Trocar isto reacende o ponto de novidade no sino para toda a base. `App.tsx` monta a chave
  * do `localStorage` a partir daqui, e uma chave nova nunca foi lida por ninguém.
  */
-export const VERSAO_NOVIDADES = "avaliar_professor_2026_12_v1";
+export const VERSAO_NOVIDADES = "todos_os_campus_2026_12_v1";
 
 export const NOVIDADES: ItemNovidade[] = [
+  {
+    id: "outros-campus",
+    titulo: "O Oásis agora atende os 13 câmpus",
+    icone: "estrela",
+    destaque: true,
+    resumo:
+      "Alunos de qualquer câmpus já podem montar a grade. Na página inicial, escolha o câmpus e o curso e use as turmas dos semestres anteriores para planejar 2027.1.",
+    detalhes: [
+      "Cada matéria mostra se é provável, possível ou improvável que ela abra no semestre.",
+      "Se o seu curso ainda não tem a visão completa, você pode enviar a matriz e o histórico pelo site.",
+    ],
+    link: { href: linkDeEnvio(), texto: "Enviar meu curso" },
+  },
+  {
+    id: "leitura-corrigida",
+    titulo: "Leitura do histórico corrigida",
+    icone: "aviso",
+    destaque: true,
+    resumo:
+      "Em alguns históricos, a carga horária de certas matérias saía errada. Também havia matéria consignada que aparecia como reprovada.",
+    detalhes: ["Importe o PDF de novo para corrigir. O histórico salvo neste navegador não muda sozinho."],
+  },
+  {
+    id: "historico-sem-texto",
+    titulo: "Histórico escaneado também pode ser lido",
+    icone: "arquivo",
+    resumo:
+      "Se o PDF veio do Microsoft Print to PDF ou de um scanner, o Oásis tenta ler e mostra o resultado para você conferir.",
+    detalhes: ["A leitura pode errar. O caminho mais seguro ainda é salvar o PDF pelo Chrome."],
+  },
+  {
+    id: "turma-de-outro-curso",
+    titulo: "Turma de outro curso na sua grade",
+    icone: "calendario",
+    resumo:
+      "Em Planejamento, o botão Turma de outro curso mostra as turmas dos outros cursos e quantas vagas sobraram nos semestres anteriores.",
+    detalhes: ["O selo Só na inclusão marca a turma que você não consegue pedir na matrícula."],
+  },
+  {
+    id: "aguarda-registro",
+    titulo: "Marque o que o histórico ainda não mostra",
+    icone: "check",
+    resumo:
+      "Concluiu estágio, atividades complementares, ENADE ou extensão e o registro não saiu? Marque em Minha Situação, e o planejamento deixa de cobrar.",
+  },
+  {
+    id: "grade-do-colega",
+    titulo: "Grade do colega junto da sua",
+    icone: "calendario",
+    resumo:
+      "No Oásis Match, cole o código de um colega para ver as duas grades na mesma tabela, com as aulas em comum em destaque.",
+  },
   {
     id: "avaliar-professor",
     titulo: "Avaliações de professores de volta, agora dentro do site",
@@ -39,6 +95,7 @@ export const NOVIDADES: ItemNovidade[] = [
       "Abra a ficha de uma matéria que você concluiu e use Avaliar professor. Entre com a conta Google da UTFPR.",
     detalhes: [
       "A avaliação é assinada com o seu nome como está no histórico. O seu e-mail não é publicado.",
+      "Em Minha Situação, o menu Avalie os professores reúne as matérias do semestre.",
       "Toda avaliação passa por moderação antes de aparecer. As antigas voltaram e estão na ficha da matéria.",
       "Para o curso de Design, as avaliações ainda não estão abertas.",
     ],
@@ -54,57 +111,5 @@ export const NOVIDADES: ItemNovidade[] = [
       "O nome da matéria abre a ficha no Catálogo, em Minha Situação e no Simulador. No Fluxograma, em Matérias abertas e na Grade, use Ver ficha. A busca Ctrl+K também encontra a matéria.",
       "Achou algo errado? Use Reportar um problema na própria ficha. Não precisa de login.",
     ],
-  },
-  {
-    id: "curso-design",
-    titulo: "O Oásis agora atende Design",
-    icone: "estrela",
-    destaque: true,
-    resumo:
-      "O Bacharelado em Design entra com a matriz 976. Importe o histórico para ver sua situação, as matérias abertas e a previsão de formatura.",
-    detalhes: [
-      "Optativas Gerais e de Projeto são contadas como duas exigências separadas.",
-      "Há turmas de 2026.1 e 2026.2.",
-    ],
-  },
-  {
-    id: "visual-novo",
-    titulo: "Visual novo, mais leve no celular e no laboratório",
-    icone: "arquivo",
-    resumo:
-      "As telas ficaram mais limpas e o site abre mais rápido. No celular, a navegação passou para uma barra no rodapé.",
-    detalhes: [
-      "Ctrl+K abre a busca de telas e disciplinas. No Mac, Cmd+K.",
-      "Remover uma turma, limpar a grade ou excluir um cenário agora tem Desfazer.",
-    ],
-  },
-  {
-    id: "simulador-acoes",
-    titulo: "Mais controle sobre cada matéria no Simulador",
-    icone: "calendario",
-    resumo:
-      "Dá para excluir a matéria do plano, tirar só daquele semestre ou trocar por outra. As três ações têm Desfazer.",
-    detalhes: [
-      "Ver grade mostra os horários previstos de cada semestre, com turma, sala e professor.",
-      "A matéria que você pede entra mesmo com a categoria já completa.",
-    ],
-  },
-  {
-    id: "materias-canceladas",
-    titulo: "Matéria cancelada não conta mais como em curso",
-    icone: "aviso",
-    resumo:
-      "Se o histórico mostra o cancelamento, a matéria aparece desmarcada no quadro de matérias em curso, com o texto Matéria Cancelada.",
-    detalhes: [
-      "Confira o quadro em Minha Situação e desmarque o que você cancelou depois de gerar o PDF.",
-      "A matéria que já saiu com aprovação aparece marcada e fixa, e entra na contagem.",
-    ],
-  },
-  {
-    id: "barra-de-progresso",
-    titulo: "Barra de progresso corrigida",
-    icone: "check",
-    resumo:
-      "A barra passou a contar as optativas em andamento e a carga de extensão. O seu percentual pode mudar, e o histórico salvo continua o mesmo.",
   },
 ];

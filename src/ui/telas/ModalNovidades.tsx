@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from "react";
-import { Botao } from "../componentes";
+import { Botao, LinkBotao } from "../componentes";
 import {
   IconCalendar,
   IconCheckCircle,
@@ -56,8 +56,8 @@ export function ModalNovidades(props: { aberto: boolean; onFechar: () => void; o
             Novidades
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-            O site ganhou um visual novo e o curso de Design. Seu histórico e suas grades continuam
-            salvos neste navegador.
+            O Oásis chegou a todos os câmpus da UTFPR. Seu histórico e suas grades continuam salvos
+            neste navegador.
           </p>
         </div>
 
@@ -87,6 +87,11 @@ export function ModalNovidades(props: { aberto: boolean; onFechar: () => void; o
                       <li key={d}>{d}</li>
                     ))}
                   </ul>
+                )}
+                {item.link && (
+                  <div className="mt-3">
+                    <LinkBotao href={item.link.href}>{item.link.texto}</LinkBotao>
+                  </div>
                 )}
                 {item.tutorial && props.onVerTutorial && (
                   <Botao variante="sutil" onClick={props.onVerTutorial} classe="mt-3 min-h-11">

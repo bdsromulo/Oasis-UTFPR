@@ -187,6 +187,48 @@ const ROADMAP: Marco[] = [
     estado: "concluido",
   },
   {
+    data: "20 dez 2026",
+    titulo: "Avaliação de professor dentro do site",
+    descricao:
+      "O aluno entra com a conta Google da UTFPR e avalia pela ficha da matéria. As avaliações passam por moderação, e as antigas voltaram.",
+    estado: "concluido",
+  },
+  {
+    data: "22 dez 2026",
+    titulo: "Turmas de todos os cursos dos 13 câmpus",
+    descricao:
+      "Qualquer aluno da UTFPR escolhe o câmpus e o curso e planeja a grade com as turmas de 2025.1 a 2026.2. Quem estuda em curso sem matriz no site vê a chance de cada matéria abrir no semestre seguinte.",
+    estado: "concluido",
+  },
+  {
+    data: "22 dez 2026",
+    titulo: "Envio de curso pelo site",
+    descricao:
+      "Quem quer a visão completa do próprio curso envia a matriz e, se quiser, o histórico. O histórico vai coberto pelo Oásis ou do jeito que a pessoa escolher.",
+    estado: "concluido",
+  },
+  {
+    data: "22 dez 2026",
+    titulo: "Turma de outro curso na grade",
+    descricao:
+      "As turmas dos outros cursos entram no planejamento, com teste de choque de horário e as vagas que sobraram em semestres anteriores. O site marca a turma que só pode ser pedida na inclusão.",
+    estado: "concluido",
+  },
+  {
+    data: "22 dez 2026",
+    titulo: "Componentes que aguardam registro",
+    descricao:
+      "Estágio, atividades complementares, ENADE e extensão já concluídos podem ser marcados antes de aparecer no histórico, e a previsão de formatura deixa de contar com eles como pendentes.",
+    estado: "concluido",
+  },
+  {
+    data: "22 dez 2026",
+    titulo: "Leitura de histórico sem texto",
+    descricao:
+      "O PDF do Microsoft Print to PDF e o histórico escaneado passam a ser lidos no navegador, com uma conferência do aluno antes do uso.",
+    estado: "concluido",
+  },
+  {
     data: "Etapa 1",
     titulo: "Escolher o professor no Simulador",
     descricao:
@@ -195,30 +237,16 @@ const ROADMAP: Marco[] = [
   },
   {
     data: "Etapa 2",
-    titulo: "Todas as Turmas Abertas do Câmpus Curitiba",
+    titulo: "Visão completa para mais cursos de Curitiba",
     descricao:
-      "Reunir a cada semestre as relações de Turmas Abertas de todos os cursos de Curitiba, que são a base dos próximos cursos.",
-    estado: "aberto",
-  },
-  {
-    data: "Etapa 2",
-    titulo: "Novos cursos do Câmpus Curitiba",
-    descricao:
-      "Adicionar as matrizes dos demais cursos de Curitiba conforme a procura e a existência de um histórico real para conferir cada uma. Entram também as matrizes antigas ainda em uso, como a 708 de Controle e Automação e a 540 de Design.",
+      "Adicionar as matrizes que os alunos enviarem, com um histórico real para conferir cada uma. O curso ganha a situação do aluno, o Simulador de Formatura e a Sugestão de Grade.",
     estado: "aberto",
   },
   {
     data: "Etapa 3",
-    titulo: "Outros câmpus da UTFPR",
+    titulo: "Visão completa nos outros câmpus",
     descricao:
-      "Levar o Oásis aos demais câmpus. Primeiro um câmpus piloto, com a oferta de todos os cursos e uma matriz completa, depois os outros, conforme o acesso às fontes de cada um.",
-    estado: "aberto",
-  },
-  {
-    data: "Ideia",
-    titulo: "Componentes cumpridos fora do histórico",
-    descricao:
-      "Marcar estágio, atividades complementares, ENADE e extensão já cumpridos que ainda não aparecem no histórico, para a previsão de formatura não contar com eles como pendentes.",
+      "Começar por um câmpus piloto, com uma matriz completa, e seguir para os outros conforme os envios dos alunos.",
     estado: "aberto",
   },
   {
