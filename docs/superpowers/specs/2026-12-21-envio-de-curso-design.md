@@ -41,7 +41,7 @@ Formulário no Google Forms, leitura automática da matriz recebida, envio para 
 
 - **Endereço próprio.** `/enviar-curso/`, com `?curso=<id>` para já vir preenchido. A página inicial e o rodapé levam a ele. O build copia o `index.html` para essa pasta e `src/main.tsx` escolhe a tela.
 - **Escolha do curso.** Quem vem de um curso o encontra preenchido e pode dizer que está enviando outro. Quem chega pelo link escolhe o câmpus e o curso. Se o código do histórico for de outro curso, a tela avisa e deixa enviar.
-- **Histórico do jeito da pessoa.** O PDF vai sem leitura e sem mudança, com autorização própria. O campo `comoEsta` marca o pedido e `dados` diz que não houve leitura. O receptor publicado em 22/12/2026 já aceita esse pedido, mas guarda o arquivo com o nome antigo até receber a versão nova de `curso.js`.
+- **Histórico do jeito da pessoa.** O PDF vai sem mudança, com autorização própria. O cabeçalho é lido só no aparelho, para avisar se o curso ou o documento parecem trocados (TASK-108), e nada do que foi lido segue. O campo `comoEsta` marca o pedido e `dados` diz que não houve leitura. O receptor publicado em 22/12/2026 já aceita esse pedido, mas guarda o arquivo com o nome antigo até receber a versão nova de `curso.js`.
 - **Espera.** Um aviso fixo mostra a etapa e os segundos. A consulta ao receptor é feita quando a matriz é escolhida.
 
 ## Depende do dono

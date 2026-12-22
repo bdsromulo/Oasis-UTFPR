@@ -44,7 +44,7 @@ const INFORMACOES: { nome: string; descricao: string }[] = [
   },
   {
     nome: "No PDF do seu jeito",
-    descricao: "O arquivo inteiro, como você escolheu. O Oásis não lê nem altera, e a lista de matérias não vai junto.",
+    descricao: "O arquivo inteiro, sem nenhuma mudança. O cabeçalho é lido só no seu aparelho, para avisar se o curso parece trocado. A lista de matérias não vai junto.",
   },
 ];
 
@@ -180,7 +180,7 @@ export function TelaCompletar(props: { cursoId: string | null }) {
         <h3 className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">O que a gente precisa</h3>
         <div className="grid gap-3 md:grid-cols-2">
           <QuadroDoDocumento tipo="matriz" titulo="Matriz curricular" etiqueta="Necessária">
-            A lista de todas as matérias do curso. Só quem é do curso consegue abrir.
+            A lista de todas as matérias do curso, gerada no seu Portal. O diagrama não serve.
           </QuadroDoDocumento>
           <QuadroDoDocumento tipo="historico" titulo="Histórico completo" etiqueta="Opcional, mas muito importante">
             É ele que mostra se tudo funciona no seu curso. O Oásis cobre nome, RA e notas, ou você envia do seu jeito.
@@ -269,6 +269,7 @@ export function TelaCompletar(props: { cursoId: string | null }) {
         <FormularioCurso
           curso={curso}
           escolhaDoCurso={<EscolhaDoCurso inicial={props.cursoId} valor={cursoId} onMudar={setCursoId} />}
+          onTrocarCurso={setCursoId}
         />
       </section>
 

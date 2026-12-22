@@ -6,7 +6,6 @@ import { describe, expect, it, vi } from "vitest";
 import {
   DADOS_NAO_LIDOS,
   LIMITES_CURSO,
-  avisoDeOutroCurso,
   enviarCurso,
   recusaDoHistoricoPronto,
   validarEnvioCurso,
@@ -81,14 +80,6 @@ describe("escolha do curso", () => {
   });
 
   it("não envia sem curso", () => expect(validarEnvioCurso(envio({ curso: null }))).toEqual(["Escolha o câmpus e o curso."]));
-
-  it("avisa quando o histórico é de outro curso, sem impedir o envio", () => {
-    const c = envio().curso!;
-    expect(avisoDeOutroCurso("39 - Tecnologia Em Radiologia", c)).toBeNull();
-    expect(avisoDeOutroCurso("", c)).toBeNull();
-    expect(avisoDeOutroCurso("236 - Sist De Informação", null)).toBeNull();
-    expect(avisoDeOutroCurso("236 - Sist De Informação", c)).toMatch(/236 - Sist De Informação.*Tecnologia em Radiologia/);
-  });
 
   it("o e-mail sem curso deixa os campos para a pessoa preencher", () => {
     const link = decodeURIComponent(linkDoPedido());

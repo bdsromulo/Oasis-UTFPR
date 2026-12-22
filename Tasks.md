@@ -169,6 +169,14 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-108 — Conferir o arquivo do envio de curso pelo cabeçalho:**
+  - **Pedido do dono (22/12/2026).** O leitor de PDF sem texto serve, no envio de curso, para ver se o histórico e a matriz são os documentos certos. Se o curso do arquivo for outro, a tela pergunta "Você escolheu tal curso. Quis dizer tal outro?". A pessoa continua livre para enviar, e o dono corrige depois. A matriz é a lista de matérias gerada no Portal da própria pessoa, e não o diagrama.
+  - **Feito.** `src/domain/feedback/cabecalho.ts` lê o cabeçalho e compara com o catálogo. A pergunta fica em `src/ui/feedback/DuvidaDeCurso.tsx`, com trocar, manter e desfazer. Matriz e histórico de números diferentes geram aviso. O diagrama é recusado com explicação. A troca muda a escolha de curso criada na TASK-106, e a pergunta substitui o `avisoDeOutroCurso` daquela tarefa.
+  - **Sem texto.** A matriz passa a ser aceita, e a tela pede a versão com texto se der. O histórico continua recusado quando é o Oásis que cobre os dados, porque a cobertura precisa do texto. Em "Quero enviar do meu jeito" ele segue, com aviso se o documento ou o curso parecerem trocados.
+  - **Testado.** Os 34 arquivos do acervo, com texto e como imagem, a suíte e o Chrome com receptor simulado, em 390 e 1366 pixels, claro e escuro. Os arquivos reais são todos de Curitiba.
+  - **Falta.** O aval do dono para a frase que mudou na política de privacidade, em "Se você enviar o PDF do seu jeito". Ela dizia que o Oásis não lia esse arquivo, e agora o cabeçalho é lido no aparelho.
+  - **Descartado.** Ler as 17 colunas da lista de matérias por OCR para gerar matriz. O dono esclareceu que não é esse o uso.
+
 - **TASK-107 — Ler histórico em PDF sem texto:**
   - **Pedido do dono (22/12/2026).** Reconhecer o PDF sem texto, avisar que a leitura pode errar, pedir que o aluno concorde e oferecer ao lado o passo a passo do PDF certo. O mais importante é a leitura funcionar muito bem. Desenho e medidas em `docs/superpowers/specs/2026-12-22-leitura-pdf-sem-texto-design.md`, branch `task-107-ocr-historico`.
   - **Feito.** O PDF do Microsoft Print to PDF é lido pelo contorno das letras (`contornos.ts`), sem baixar nada além de uma tabela. O PDF em imagem usa OCR no navegador (`ocr/`), com motor e modelo servidos pelo próprio site. O diálogo fica em `src/ui/historico/` e vale na entrada e nas Configurações.
@@ -637,13 +645,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Zona de arquivos.** `src/domain/motor/modalidade.ts`, `src/domain/motor/grade.ts`, `src/domain/motor/grade-magica.ts`, as telas que mostram sede ou sala, `tools/validate_turmas.py`, `tools/validate_optativa.py`, `tools/aplicar_anotacoes.py`, o campo `origem` em `src/domain/tipos.ts`, `data/anotacoes-981.json`, `data/matriz-981.json` e o relatório da revisão.
 
 ### Pendente
-
-- **TASK-108 — Ler sem texto também no envio de curso e na lista de matérias:**
-  - **Pedido do dono (22/12/2026).** O leitor da TASK-107 precisa servir para incorporar histórico de curso novo e a matriz enviada. A matriz é a lista de matérias do curso gerada no Portal da própria pessoa, e não o diagrama.
-  - **Envio de curso.** Aceitar histórico sem texto em `useRevisaoHistorico.ts`. A cobertura de dados pessoais depende da posição das palavras, então o leitor precisa entregá-la. Se a posição não for segura, o envio continua recusando.
-  - **Lista de matérias.** Medir e ajustar o leitor para as 17 colunas e entregar as posições num formato que `tools/parse_matriz.py` aceite. Nenhuma matriz entra sem passar pelos validadores com 0 erros.
-  - **Formulário.** Dizer que o arquivo é a lista de matérias do Portal e explicar como gerá-la. Recusar o diagrama com explicação.
-  - **Primeira medida.** Está no desenho da TASK-107, seção "Cursos novos e matrizes enviadas".
 
 - **TASK-94 — Validar o reporte de verdade antes de integrar o formulário nativo:**
   - **Registrado em 18/12/2026.** O receptor do Apps Script foi publicado no passo D2 e o endereço entrou em `src/domain/feedback/receptor.ts` na branch `task-65-formulario-nativo`. Em 19/12/2026, depois do primeiro envio real, o dono autorizou a integração na `main` do sandbox (merge `def8336`). A produção ainda não tem o formulário.
@@ -1119,7 +1120,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Correção (19/12/2026, branch `bug-12-leitura-pdf-espacado`).** `motivoDaRecusa` (`src/domain/historico/recusa.ts`) reconhece o PDF sem texto, explica o motivo e orienta a usar Salvar como PDF. A varredura do acervo passou a esperar essa recusa.
   - **Não confirmado.** Três relatos antigos, de PDFs gerados no Opera, no Edge e no Chrome do Windows, não têm arquivo guardado. Podem ter sido este caso ou o BUG-02.
   - **Promovida à produção em 20/12/2026.**
-  - **Atualização (22/12/2026).** A TASK-107 passou a ler esse arquivo. A recusa continua no envio de curso.
+  - **Atualização (22/12/2026).** A TASK-107 passou a ler esse arquivo. No envio de curso o histórico sem texto continua recusado (TASK-108).
 
 - **BUG-02 — Histórico com as letras espaçadas não era lido:**
   - **Sintoma.** Um histórico da 962 salvo pelo Chrome no Windows era recusado, porque nenhuma disciplina cursada era encontrada.

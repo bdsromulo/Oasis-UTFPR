@@ -16,6 +16,9 @@ import {
 import type { HistoricoAberto } from "../../domain/historico/cobrir-pdf-browser";
 import { parseHistorico } from "../../domain/historico/parser";
 import { motivoDaRecusa } from "../../domain/historico/recusa";
+import { semTextoIndexavel } from "../../domain/historico/semTexto";
+import { recusaDoHistoricoNoEnvio } from "../../domain/feedback/envioCurso";
+import { lerPrimeiraPagina } from "./lerParaConferir";
 import type { PerfilAluno } from "../../domain/tipos";
 
 const SEM_ESCOLHAS: OpcoesDeCobertura = { identificar: false, termos: [], marcas: [] };
@@ -33,6 +36,7 @@ export function useRevisaoHistorico() {
   const [lendo, setLendo] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const docRef = useRef<HistoricoAberto | null>(null);
+  const corte = useRef<AbortController | null>(null);
 
   const plano = useMemo(() => {
     if (!aberto) return null;
@@ -79,7 +83,10 @@ export function useRevisaoHistorico() {
     };
   }, [aberto, plano]);
 
-  useEffect(() => () => docRef.current?.fechar(), []);
+  useEffect(() => () => {
+    docRef.current?.fechar();
+    corte.current?.abort();
+  }, []);
 
   const tirar = useCallback(() => {
     docRef.current?.fechar();
@@ -98,8 +105,14 @@ export function useRevisaoHistorico() {
       const { abrirHistorico } = await import("../../domain/historico/cobrir-pdf-browser");
       const doc = await abrirHistorico(await arquivo.arrayBuffer());
       const textos = doc.linhas.map((l) => l.texto);
+      if (semTextoIndexavel(doc.linhas)) {
+        doc.fechar();
+        const controle = (corte.current = new AbortController());
+        const { linhas } = await lerPrimeiraPagina(await arquivo.arrayBuffer(), controle.signal);
+        throw new Error(recusaDoHistoricoNoEnvio(linhas, true)!);
+      }
       const perfil = parseHistorico(textos);
-      const recusa = motivoDaRecusa(textos, perfil);
+      const recusa = recusaDoHistoricoNoEnvio(textos, false) ?? motivoDaRecusa(textos, perfil);
       if (recusa) {
         doc.fechar();
         throw new Error(recusa);

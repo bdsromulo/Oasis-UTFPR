@@ -12,14 +12,17 @@ export function EscolhaDoCurso(props: { inicial: string | null; valor: string | 
   const inicial = cursoDoCatalogo(props.inicial);
   const [trocando, setTrocando] = useState(!inicial);
   const [campusId, setCampusId] = useState("");
-  const campus = campusPorId(campusId);
+  // O curso também muda de fora, quando a pessoa aceita o que foi lido no arquivo.
+  const atual = cursoDoCatalogo(props.valor);
+  const campus = atual?.campus ?? campusPorId(campusId);
+  const mostrado = atual ?? inicial;
 
-  if (inicial && !trocando) {
+  if (inicial && mostrado && !trocando) {
     return (
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
         <div className="min-w-0">
           <p>Você está enviando</p>
-          <p className={TITULO}>{inicial.curso.nome}, câmpus {inicial.campus.nome}</p>
+          <p className={TITULO}>{mostrado.curso.nome}, câmpus {mostrado.campus.nome}</p>
         </div>
         <Botao
           classe="min-h-11"
@@ -42,7 +45,7 @@ export function EscolhaDoCurso(props: { inicial: string | null; valor: string | 
           <label htmlFor={`${ids}-campus`} className="mb-1.5 block text-sm">Câmpus</label>
           <select
             id={`${ids}-campus`}
-            value={campusId}
+            value={campus?.id ?? ""}
             onChange={(e) => {
               setCampusId(e.target.value);
               props.onMudar(null);
@@ -59,7 +62,10 @@ export function EscolhaDoCurso(props: { inicial: string | null; valor: string | 
             id={`${ids}-curso`}
             value={props.valor ?? ""}
             disabled={!campus}
-            onChange={(e) => props.onMudar(e.target.value || null)}
+            onChange={(e) => {
+              setCampusId(campus?.id ?? "");
+              props.onMudar(e.target.value || null);
+            }}
             className={`${CLASSE_CAMPO} min-h-11`}
           >
             <option value="">{campus ? "Escolha o curso" : "Escolha o curso depois do câmpus"}</option>
