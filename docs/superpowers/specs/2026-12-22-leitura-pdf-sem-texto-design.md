@@ -66,7 +66,7 @@ O que falta fica na TASK-108.
   pessoais precisa da posição de cada palavra, e hoje ela vem da camada de texto.
 - A lista de matérias tem 17 colunas estreitas, e `tools/parse_matriz.py` separa cada uma pela
   coordenada. O leitor precisa devolver a posição das palavras, além das linhas.
-- Numa primeira medida como imagem, a lista da 976 teve 170 de 171 códigos lidos e a da 981 teve
+- Numa primeira medida como imagem, a lista da 976 teve 170 de 172 códigos lidos e a da 981 teve
   116 de 148. Ainda não serve para gerar matriz.
 - Quando a lista de matérias vier com texto, os códigos dela devem alimentar a leitura do
   histórico do mesmo curso.
