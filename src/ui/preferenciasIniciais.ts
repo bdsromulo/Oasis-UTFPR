@@ -1,3 +1,4 @@
+import { dadosDoCurso } from "../domain/dadosCurso";
 import { SEMESTRE_CORRENTE, SEMESTRE_PLANEJAMENTO } from "../domain/semestres";
 import type { Preferencias } from "./telas/Configuracoes";
 
@@ -36,6 +37,14 @@ export function lerPreferencias(memoria: Pick<Storage, "getItem">): Preferencias
   } catch {
     return padrao;
   }
+}
+
+/**
+ * Falso quando o curso guardado saiu do catálogo, como os idiomas que apareciam na lista.
+ * `dadosDoCurso` devolveria Sistemas de Informação, e a pessoa veria outro curso sem aviso.
+ */
+export function cursoSalvoExiste({ curso }: Preferencias): boolean {
+  return !curso || dadosDoCurso(curso).id === curso;
 }
 
 /** Grava as preferências e a marca da virada juntas, com a tela já aberta. */

@@ -10,7 +10,7 @@ Junta duas fontes e grava ``data/catalogo/cursos.json``.
   onde vem o nome por extenso. O código do curso só é único dentro do câmpus.
 - ``data/ofertas/<câmpus>/<semestre>/``, as Turmas Abertas já publicadas, que dizem em
   quais semestres cada curso tem turma e trazem cursos que a lista pública não tem
-  (as línguas do centro de idiomas, por exemplo).
+  (o técnico integrado de Campo Mourão, por exemplo).
 
 Regras:
   - num câmpus já coletado, curso sem turma em nenhum semestre fica fora e é listado na
@@ -19,6 +19,7 @@ Regras:
     câmpus sai sem nenhum semestre. O site mostra isso com todas as letras;
   - ``semestres`` do câmpus são os já coletados, e os do curso, os que têm turma dele. A
     diferença importa na previsão, porque curso sem turma em 2026/1 é informação;
+  - código de ``NAO_SAO_CURSOS`` fica fora, mesmo com turma. São os idiomas do CALEM;
   - curso coletado sem nome por extenso precisa de uma linha em ``NOMES``. Sem ela o
     script para, para o nome abreviado do Portal não chegar à tela sem ninguém ver.
 
@@ -43,9 +44,16 @@ CONECTIVOS = {"a", "à", "ao", "com", "da", "das", "de", "do", "dos", "e", "em",
 
 # Cursos coletados que a lista pública não traz, e correções de grafia da fonte.
 NOMES: dict[tuple[str, str], str] = {
+    ("campo-mourao", "59"): "Técnico Integrado em Informática para Internet",
+    ("dois-vizinhos", "46"): "Tecnologia em Inteligência Artificial",
+}
+
+# O Portal dá código de curso às turmas de idioma do CALEM e às atividades extracurriculares.
+# Elas aparecem no seletor de Turmas Abertas, mas ninguém se forma nelas e a lista pública de
+# cursos não as traz. As turmas continuam em data/ofertas, só não viram opção na página inicial.
+NAO_SAO_CURSOS: dict[tuple[str, str], str] = {
     ("apucarana", "20"): "Língua Inglesa",
     ("campo-mourao", "24"): "Inglês",
-    ("campo-mourao", "59"): "Técnico Integrado em Informática para Internet",
     ("cornelio-procopio", "12"): "Inglês",
     ("dois-vizinhos", "16"): "Inglês 1",
     ("dois-vizinhos", "42"): "Português para Estrangeiros",
@@ -66,7 +74,6 @@ NOMES: dict[tuple[str, str], str] = {
     ("curitiba", "36"): "Francês",
     ("curitiba", "37"): "Inglês",
     ("curitiba", "317"): "Português para Falantes de Outras Línguas",
-    ("dois-vizinhos", "46"): "Tecnologia em Inteligência Artificial",
 }
 
 
@@ -113,6 +120,8 @@ def montar_campus(
     coletados = sorted({s for semestres in contagem.values() for s in semestres})
     cursos, vazios = [], []
     for codigo in sorted({*nomes, *contagem}, key=int):
+        if (campus.id, codigo) in NAO_SAO_CURSOS:
+            continue
         semestres = sorted(s for s, n in contagem.get(codigo, {}).items() if n > 0)
         nome = NOMES.get((campus.id, codigo), nomes.get(codigo))
         if coletados and not semestres:

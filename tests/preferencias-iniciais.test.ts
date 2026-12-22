@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SEMESTRE_CORRENTE, SEMESTRE_PLANEJAMENTO } from "../src/domain/semestres";
-import { CHAVE_PREFS, CHAVE_VIRADA, lerPreferencias, salvarPreferencias } from "../src/ui/preferenciasIniciais";
+import { CHAVE_PREFS, CHAVE_VIRADA, cursoSalvoExiste, lerPreferencias, salvarPreferencias } from "../src/ui/preferenciasIniciais";
 
 function memoria(inicial: Record<string, string> = {}) {
   const dados = new Map(Object.entries(inicial));
@@ -52,5 +52,19 @@ describe("semestre de abertura", () => {
     const app = readFileSync("src/ui/App.tsx", "utf8");
     const iniciais = app.match(/useState(?:<[^(]*>)?\(\(\) => \{[\s\S]*?\n {2}\}\);/g) ?? [];
     expect(iniciais.filter((t) => /\.(setItem|removeItem)\(/.test(t))).toEqual([]);
+  });
+});
+
+describe("curso salvo que saiu do catálogo", () => {
+  const com = (curso?: string) => cursoSalvoExiste({ tema: "sistema", layout: "oasis", curso });
+
+  it("pede a escolha de novo, em vez de abrir outro curso no lugar", () => {
+    expect(com("curitiba-34")).toBe(false);
+  });
+
+  it("mantém quem está num curso que existe ou nunca escolheu", () => {
+    expect(com("curitiba-39")).toBe(true);
+    expect(com("bsi-981")).toBe(true);
+    expect(com()).toBe(true);
   });
 });
