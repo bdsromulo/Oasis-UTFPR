@@ -17,7 +17,7 @@ Curso sem matriz fica só com as turmas (Tier 3). A matriz só aparece para quem
 
 ## O que é coberto
 
-- **Cabeçalho.** Tudo, menos os rótulos, o curso, o período, o turno e a matriz. Campo novo que o Portal criar nasce coberto.
+- **Cabeçalho.** Um bloco da largura da tabela cobre tudo, menos o curso e a matriz. Campo novo que o Portal criar nasce coberto.
 - **No documento inteiro.** Nome, nome civil, RA, identidade, números com vírgula, percentuais, datas, endereços, códigos de validação e imagens.
 - **Reprovações.** A linha inteira da matéria reprovada, cancelada ou trancada, a seção Dependências e as horas cursadas do quadro resumo, que revelariam a diferença para as aprovadas.
 - Depois da cobertura, uma segunda conferência compara o que ficou visível com o que o leitor do Oásis extraiu do original. Se algo sobrar, o envio do histórico é barrado.
