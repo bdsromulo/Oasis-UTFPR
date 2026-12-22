@@ -599,7 +599,7 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
 
           <div>
             <label htmlFor={idEmail} className="mb-2 block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-              E-mail para resposta (opcional)
+              E-mail para resposta
             </label>
             <input
               id={idEmail}
@@ -608,6 +608,7 @@ export default function FormularioReporte(props: PropsFormularioReporte) {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              aria-required="true"
               aria-describedby={idDicaEmail}
               className={CLASSE_CAMPO}
             />

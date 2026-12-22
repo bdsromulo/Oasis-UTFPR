@@ -89,8 +89,10 @@ export function validarReporte(e: EnvioReporte): string[] {
   }
 
   const email = (e.email ?? "").trim();
-  if (email !== "" && !emailValido(email)) {
-    erros.push("O e-mail parece incompleto. Confira ou deixe o campo em branco.");
+  if (email === "") {
+    erros.push("Informe o seu e-mail para resposta.");
+  } else if (!emailValido(email)) {
+    erros.push("O e-mail parece incompleto. Confira se ele tem o @ e o domínio.");
   }
 
   if (e.anexos.length > LIMITES.anexos) {

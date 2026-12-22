@@ -316,7 +316,8 @@ export function TelaComoUsar(props: { onVerTutorial?: () => void }) {
             Se algo na ficha estiver errado, use Reportar um problema. Não precisa de login.
             Você escolhe o tipo do problema, descreve o que viu e pode anexar até 3 arquivos
             (imagem ou PDF, de até 5 MB cada). Se quiser, anexa também uma cópia limpa do
-            seu perfil, sem nome, RA, CR nem notas. O e-mail é opcional e nunca é publicado.
+            seu perfil, sem nome, RA, CR nem notas. O e-mail é obrigatório, serve
+            só para responder você e nunca é publicado.
           </p>
           {props.onVerTutorial && (
             <Botao variante="sutil" onClick={props.onVerTutorial} classe="mt-3 min-h-11">

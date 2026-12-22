@@ -104,7 +104,7 @@ function envio(contexto: ContextoReporte, extra: Partial<EnvioReporte> = {}): En
     contexto,
     categoria: categorias[0].id,
     comentario: "O pré-requisito mostrado não bate com o que a coordenação informou.",
-    email: null,
+    email: "aluno@alunos.utfpr.edu.br",
     anexos: [],
     savefile: null,
     isca: "",
