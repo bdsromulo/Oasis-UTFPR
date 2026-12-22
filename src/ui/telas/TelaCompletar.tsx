@@ -13,9 +13,11 @@ import { EMAIL_CONTATO, useCopiarEmail } from "./Contato";
 const PRINTS = `${import.meta.env.BASE_URL}ajuda/`;
 
 const REGRAS = [
-  "Só a matriz é necessária. O histórico é opcional.",
+  "A matriz é obrigatória. O histórico é opcional, mas é extremamente importante. Sem ele, não dá para garantir que o Oásis funcione direito no curso.",
   "Os dados da matriz ficam públicos no Oásis, como os dos outros cursos.",
   "O histórico só sai do seu aparelho depois de coberto e conferido por você.",
+  "Você pode censurar mais trechos, menos os dados que usamos para conferir o curso, como matriz, trilhas, códigos e carga.",
+  "O Oásis não se responsabiliza por dado sensível que você envie sem querer. Se algum passar, nós nos comprometemos a não usar nem trabalhar com ele de forma alguma.",
   "O histórico coberto não é publicado nem repassado. Quando a conferência termina, ele vai para a lixeira do Google Drive, que o apaga em 30 dias.",
   "Envie só o seu histórico, nunca o de outra pessoa.",
   "O Oásis é feito por estudantes, sem vínculo com a UTFPR, e por isso não promete prazo.",
@@ -170,8 +172,8 @@ export function TelaCompletar(props: { cursoId: string }) {
           <QuadroDoDocumento tipo="matriz" titulo="Matriz curricular" etiqueta="Necessária">
             A lista de todas as matérias do curso. Só quem é do curso consegue abrir.
           </QuadroDoDocumento>
-          <QuadroDoDocumento tipo="historico" titulo="Histórico completo" etiqueta="Opcional">
-            Ajuda a conferir as contas. Nome, RA e notas vão cobertos.
+          <QuadroDoDocumento tipo="historico" titulo="Histórico completo" etiqueta="Opcional, mas muito importante">
+            É ele que mostra se tudo funciona no seu curso. Nome, RA e notas vão cobertos.
           </QuadroDoDocumento>
         </div>
         <Botao

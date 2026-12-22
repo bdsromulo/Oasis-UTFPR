@@ -5,9 +5,11 @@ import {
   cobrirLinhas,
   conferirCobertura,
   gruposDeTarja,
+  resolverToque,
+  resultadoDoTermo,
   retangulosDaPagina,
   textoVisivel,
-  type Marca,
+  type AvisoDoToque,
   type OpcoesDeCobertura,
   type Retangulo,
 } from "../../domain/historico/cobertura";
@@ -23,14 +25,10 @@ interface Tela {
   canvas: HTMLCanvasElement;
 }
 
-const mesmaMarca = (a: Marca, b: Marca) => a.linha === b.linha && a.inicio === b.inicio && a.fim === b.fim;
-
 export function useRevisaoHistorico() {
   const [aberto, setAberto] = useState<{ doc: HistoricoAberto; perfil: PerfilAluno } | null>(null);
   const [opcoes, setOpcoes] = useState(SEM_ESCOLHAS);
   const [telas, setTelas] = useState<Record<number, Tela>>({});
-  const [pagina, setPagina] = useState(1);
-  const [vistas, setVistas] = useState<ReadonlySet<number>>(new Set());
   const [conferido, setConferido] = useState(false);
   const [lendo, setLendo] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -47,22 +45,21 @@ export function useRevisaoHistorico() {
       tarjas[n] = { chave: JSON.stringify(retangulos), retangulos };
     }
     const visiveis = linhas.map((l, i) => textoVisivel(l, mascaras[i]));
-    return { mascaras, tarjas, motivos: conferirCobertura(visiveis, aberto.perfil, opcoes.identificar) };
+    return { tarjas, motivos: conferirCobertura(visiveis, aberto.perfil, opcoes.identificar) };
   }, [aberto, opcoes]);
 
   const total = aberto?.doc.paginas ?? 0;
-  const emDia = plano !== null && Array.from({ length: total }, (_, i) => i + 1).every((n) => telas[n]?.chave === plano.tarjas[n].chave);
-  const telaAtual = plano && telas[pagina]?.chave === plano.tarjas[pagina].chave ? telas[pagina].canvas : null;
+  const paginaEmDia = (n: number) => plano !== null && telas[n]?.chave === plano.tarjas[n].chave;
+  const emDia = plano !== null && Array.from({ length: total }, (_, i) => i + 1).every(paginaEmDia);
 
-  // Desenha o que mudou, com a página aberta na frente.
+  // Desenha só o que mudou.
   const telasRef = useRef(telas);
   telasRef.current = telas;
   useEffect(() => {
     if (!aberto || !plano) return;
     let vale = true;
-    const ordem = [pagina, ...Array.from({ length: aberto.doc.paginas }, (_, i) => i + 1).filter((n) => n !== pagina)];
     void (async () => {
-      for (const n of ordem) {
+      for (let n = 1; n <= aberto.doc.paginas; n++) {
         const { chave, retangulos } = plano.tarjas[n];
         if (telasRef.current[n]?.chave === chave) continue;
         try {
@@ -80,13 +77,7 @@ export function useRevisaoHistorico() {
     return () => {
       vale = false;
     };
-    // `pagina` só define a ordem. Trocar de página não redesenha nada.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [aberto, plano]);
-
-  useEffect(() => {
-    if (telaAtual) setVistas((v) => (v.has(pagina) ? v : new Set(v).add(pagina)));
-  }, [telaAtual, pagina]);
 
   useEffect(() => () => docRef.current?.fechar(), []);
 
@@ -96,8 +87,6 @@ export function useRevisaoHistorico() {
     setAberto(null);
     setOpcoes(SEM_ESCOLHAS);
     setTelas({});
-    setPagina(1);
-    setVistas(new Set());
     setConferido(false);
     setErro(null);
   }, []);
@@ -131,38 +120,34 @@ export function useRevisaoHistorico() {
   }
 
   return {
-    aberto, opcoes, pagina, total, vistas, conferido, lendo, erro, emDia, telaAtual,
+    aberto, opcoes, telas, total, conferido, lendo, erro, emDia, paginaEmDia,
     motivos: plano?.motivos ?? [],
     abrir,
     tirar,
-    setPagina,
     setConferido,
 
-    identificar(ligar: boolean) {
-      mudar((o) => ({ ...o, identificar: ligar }));
-      // O nome fica na primeira página, e é ela que a pessoa precisa ver mudar.
-      setPagina(1);
-    },
+    identificar: (ligar: boolean) => mudar((o) => ({ ...o, identificar: ligar })),
 
-    /** Cobre a palavra tocada, ou desfaz a tarja que a própria pessoa pôs. */
-    tocar(fx: number, fy: number) {
+    /** Censura a palavra tocada ou remove a censura dela. Devolve o motivo quando nada muda. */
+    tocar(pagina: number, fx: number, fy: number, modo: "censurar" | "remover"): AvisoDoToque | null {
       const marca = aberto?.doc.palavra(pagina, fx, fy);
-      if (!marca || !plano) return;
-      const jaMarcada = opcoes.marcas.some((m) => mesmaMarca(m, marca));
-      const coberta = plano.mascaras[marca.linha].slice(marca.inicio, marca.fim).every(Boolean);
-      if (!jaMarcada && coberta) return;
-      mudar((o) => ({ ...o, marcas: jaMarcada ? o.marcas.filter((m) => !mesmaMarca(m, marca)) : [...o.marcas, marca] }));
+      if (!aberto || !marca) return null;
+      const r = resolverToque(aberto.doc.linhas, opcoes, marca, modo, aberto.doc.reguas);
+      if (!r) return null;
+      if ("aviso" in r) return r.aviso;
+      mudar(() => r.opcoes);
+      return null;
     },
 
-    /** Devolve falso quando o texto não aparece à mostra em lugar nenhum. */
-    cobrirTexto(termo: string): boolean {
-      if (!aberto || !plano) return false;
-      const antes = plano.mascaras.flat().filter(Boolean).length;
-      const novas = { ...opcoes, termos: [...opcoes.termos, termo] };
-      if (cobrirLinhas(aberto.doc.linhas, novas, aberto.doc.reguas).flat().filter(Boolean).length === antes) return false;
-      mudar(() => novas);
-      return true;
+    cobrirTexto(termo: string): "cobriu" | "essencial" | "ausente" {
+      if (!aberto) return "ausente";
+      const resultado = resultadoDoTermo(aberto.doc.linhas, opcoes, termo, aberto.doc.reguas);
+      if (resultado === "cobriu") mudar((o) => ({ ...o, termos: [...o.termos, termo] }));
+      return resultado;
     },
+
+    /** Volta às tarjas que o Oásis põe sozinho. */
+    removerTudo: () => mudar((o) => ({ ...o, termos: [], marcas: [] })),
 
     descobrirTexto: (termo: string) => mudar((o) => ({ ...o, termos: o.termos.filter((t) => t !== termo) })),
 

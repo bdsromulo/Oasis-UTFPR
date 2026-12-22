@@ -154,7 +154,8 @@ describe("ficha, reporte e página de completar", () => {
       expect(alt.length).toBeGreaterThan(20);
     }
     expect(tela).toContain("Escolher a matriz");
-    expect(tela).toContain("Histórico completo (opcional)");
+    expect(tela).toContain("Histórico completo (opcional, mas muito importante)");
+    expect(tela).toContain("Sem ele, não dá para garantir que o Oásis funcione direito no curso");
     expect(tela).toContain("O PDF original não é enviado");
     // Só o botão de enviar leva o amarelo.
     expect(tela.match(/bg-utfpr-500/g)).toHaveLength(1);
