@@ -295,7 +295,7 @@ export default function FichaMateria(props: PropsFichaMateria) {
   const resumoLinha = resumo?.naMatriz
     ? [
         // rotuloDoConjunto devolve "obrigatória" em minúscula. Aqui abre a linha.
-        resumo.categoria ? resumo.categoria.charAt(0).toUpperCase() + resumo.categoria.slice(1) : null,
+        resumo.categoria ? resumo.categoria.charAt(0).toUpperCase() + nomeLegivel(resumo.categoria).slice(1) : null,
         resumo.periodo ? `${resumo.periodo}º período` : null,
         resumo.cargaHoraria !== null ? `${resumo.cargaHoraria}h` : null,
       ].filter((p): p is string => !!p)

@@ -14,6 +14,7 @@ import {
 } from "../../domain/semestres";
 import { Badge, Card } from "../componentes";
 import { IconCheck, IconWarning } from "../icons";
+import { nomeLegivel } from "../textos";
 
 /**
  * As matérias pendentes, com a escolha de contá-las ou não como aprovadas.
@@ -79,7 +80,7 @@ function LinhaComCaixa(props: PropsDasLinhas & { m: Matricula; onAlternar: (codi
                 : "text-zinc-500 line-through dark:text-zinc-500"
             }`}
           >
-            {dm?.nome ?? m.nome}
+            {nomeLegivel(dm?.nome ?? m.nome)}
           </span>
           {aprovada && (
             <span className="block font-semibold text-emerald-700 dark:text-emerald-400">
@@ -118,7 +119,7 @@ function LinhaTravada(props: PropsDasLinhas & { m: Matricula; rotulo: string; ar
           checked={false}
           disabled
           readOnly
-          aria-label={`${dm?.nome ?? m.nome}: ${props.aria}`}
+          aria-label={`${nomeLegivel(dm?.nome ?? m.nome)}: ${props.aria}`}
           className="h-4 w-4 shrink-0"
         />
         <span className="font-mono text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
@@ -126,7 +127,7 @@ function LinhaTravada(props: PropsDasLinhas & { m: Matricula; rotulo: string; ar
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-semibold text-zinc-500 line-through">
-            {dm?.nome ?? m.nome}
+            {nomeLegivel(dm?.nome ?? m.nome)}
           </span>
           <span className="block font-semibold text-red-700 dark:text-red-400">{props.rotulo}</span>
         </span>

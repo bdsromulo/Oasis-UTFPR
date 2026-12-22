@@ -63,6 +63,9 @@ export function TelaConfiguracoes(props: {
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-configuracoes"
       className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 animate-in fade-in duration-150"
       onClick={(e) => {
         if (e.target === e.currentTarget) props.onFechar();
@@ -72,7 +75,7 @@ export function TelaConfiguracoes(props: {
         {/* Cabeçalho do Modal */}
         <div className="flex items-center justify-between border-b border-zinc-200/80 pb-5 dark:border-zinc-800">
           <div>
-            <h2 className="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            <h2 id="titulo-configuracoes" className="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
               Configurações da Plataforma
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -83,6 +86,7 @@ export function TelaConfiguracoes(props: {
           </div>
           <button
             onClick={props.onFechar}
+            aria-label="Fechar configurações"
             className="rounded-xl p-2 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 transition-colors"
           >
             <IconX className="w-5 h-5" />
@@ -185,6 +189,8 @@ export function TelaConfiguracoes(props: {
             </div>
             <button
               type="button"
+              aria-label="Filtrar horários que não encaixam na grade"
+              aria-pressed={!!preferencias.filtrarConflitos}
               onClick={() =>
                 onSalvarPreferencias({
                   ...preferencias,
@@ -288,6 +294,7 @@ export function TelaConfiguracoes(props: {
                 </div>
                 <button
                   type="button"
+                  aria-label="Modo privado"
                   aria-pressed={!!preferencias.privado}
                   onClick={() =>
                     onSalvarPreferencias({ ...preferencias, privado: !preferencias.privado })
@@ -334,6 +341,7 @@ export function TelaConfiguracoes(props: {
                     </div>
                     <button
                       onClick={() => setPerfilPreview(null)}
+                      aria-label="Descartar o histórico lido"
                       className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
                       title="Descartar preview"
                     >

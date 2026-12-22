@@ -1,5 +1,6 @@
 import { lazy, Suspense, use, useCallback, useEffect, useMemo, useState } from "react";
 import { useCamadaHistorico } from "./hooks/useCamadaHistorico";
+import { useCamadaModal } from "./hooks/useCamadaModal";
 import { LeituraCancelada, semTextoIndexavel } from "../domain/historico/semTexto";
 import { useLeituraSemTexto } from "./historico/useLeituraSemTexto";
 import { pilhaDeCamadas } from "./hooks/pilhaCamadas";
@@ -233,7 +234,7 @@ const CAPSULA_SEMESTRE: Record<EstadoSemestre, string> = {
   planejamento:
     "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 dark:text-emerald-300",
   corrente:
-    "border-orange-500/40 bg-orange-500/15 text-orange-700 hover:bg-orange-500/25 dark:text-orange-300",
+    "border-orange-500/40 bg-orange-500/15 text-orange-800 hover:bg-orange-500/25 dark:text-orange-300",
   passado:
     "border-zinc-400/40 bg-zinc-500/10 text-zinc-600 hover:bg-zinc-500/20 dark:text-zinc-300",
 };
@@ -783,13 +784,12 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   );
 
   // Histórico para navegação com o botão voltar nativo do Android:
-  useCamadaHistorico(modalConfigAberto, () => setModalConfigAberto(false), "modalConfigAberto");
+  useCamadaModal(modalConfigAberto, () => setModalConfigAberto(false), "modalConfigAberto");
   useCamadaHistorico(menuMobileAberto, () => setMenuMobileAberto(false), "menuMobileAberto");
   useCamadaHistorico(giAberta, () => setGiAberta(false), "giAberta");
   useCamadaHistorico(sobreAberta, () => setSobreAberta(false), "sobreAberta");
   useCamadaHistorico(comoUsarAberta, () => setComoUsarAberta(false), "comoUsarAberta");
-  useCamadaHistorico(mobileGradeDrawerAberto, () => setMobileGradeDrawerAberto(false), "mobileGradeDrawerAberto");
-  useCamadaHistorico(modalGradeMagica, () => setModalGradeMagica(false), "modalGradeMagica");
+  useCamadaModal(mobileGradeDrawerAberto, () => setMobileGradeDrawerAberto(false), "mobileGradeDrawerAberto");
   useCamadaHistorico(menuComandosAberto, () => setMenuComandosAberto(false), "menuComandosAberto");
 
   // Medição no GoatCounter (TASK-92). O endereço não muda ao trocar de tela,
@@ -1205,6 +1205,33 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     window.addEventListener("keydown", aoTeclar);
     return () => window.removeEventListener("keydown", aoTeclar);
   }, []);
+
+  /** Tira tudo da grade pela prévia, na hora e com volta, como na aba Minha grade. */
+  const limparPrevia = () => {
+    const anterior = selecao;
+    const exclusoes = cestaExclusoes[gradeAtiva];
+    setSelecao([]);
+    setCestaExclusoes((prev: any) => ({ ...prev, [gradeAtiva]: { disciplinas: [], professores: [] } }));
+    if (anterior.length === 0) return;
+    avisarRemocao(toasts, {
+      chave: "limpar-grade",
+      titulo: `Grade ${gradeAtiva} limpa`,
+      descricao: `${anterior.length} ${anterior.length === 1 ? "turma removida" : "turmas removidas"}.`,
+      desfazer: () => {
+        setSelecao(anterior);
+        if (exclusoes) setCestaExclusoes((prev: any) => ({ ...prev, [gradeAtiva]: exclusoes }));
+      },
+    });
+  };
+  const removerDaPrevia = (codigo: string) => {
+    const anterior = selecao;
+    setSelecao((s) => s.filter((item) => item.codDisciplina !== codigo));
+    avisarRemocao(toasts, {
+      chave: "remover-turma",
+      titulo: `${codigo} saiu da grade`,
+      desfazer: () => setSelecao(anterior),
+    });
+  };
 
   const dentroDaPlataforma = !!perfil || checkinConcluido;
   const comandos = useMemo<Comando[]>(() => {
@@ -2031,21 +2058,13 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                 preview={preview}
                 perfil={perfilEfetivo}
                 matriz={matriz}
-                onLimpar={() => {
-                  setSelecao([]);
-                  setCestaExclusoes((prev: any) => {
-                    const n = { ...prev, [gradeAtiva]: { disciplinas: [], professores: [] } };
-                    return n;
-                  });
-                }}
+                onLimpar={limparPrevia}
                 cestaGrades={cestaGrades}
                 gradeAtiva={gradeAtiva}
                 onMudarGradeAtiva={handleMudarGradeAtiva}
                 onNovaGrade={handleNovaGrade}
                 onRemoverGrade={handleRemoverGrade}
-                onRemoverTurma={(codigo) =>
-                  setSelecao((s) => s.filter((item) => item.codDisciplina !== codigo))
-                }
+                onRemoverTurma={removerDaPrevia}
                 exclusoesSugestao={exclusoesAtivas}
                 onLimparExclusoes={() => {
                   setCestaExclusoes((prev: any) => {
@@ -2158,7 +2177,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                     {<IconEye className="inline h-4 w-4 shrink-0 align-[-0.2em]" />} Espiando {preview.turma.codigo} ({preview.disciplina.codigo})
                   </span>
                 ) : (
-                  <span className="truncate text-xs text-zinc-400">
+                  <span className="truncate text-xs text-zinc-300">
                     Toque para inspecionar grade
                   </span>
                 )}
@@ -2174,7 +2193,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           </div>
 
           {mobileGradeDrawerAberto && (
-            <div className="fixed inset-0 z-50 flex flex-col justify-end lg:hidden">
+            <div role="dialog" aria-modal="true" aria-label="Mini-grade" className="fixed inset-0 z-50 flex flex-col justify-end lg:hidden">
               <div
                 className="fixed inset-0 bg-black/60 transition-opacity"
                 onClick={() => {
@@ -2214,21 +2233,13 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                     preview={preview}
                     perfil={perfilEfetivo}
                     matriz={matriz}
-                    onLimpar={() => {
-                      setSelecao([]);
-                      setCestaExclusoes((prev: any) => {
-                        const n = { ...prev, [gradeAtiva]: { disciplinas: [], professores: [] } };
-                        return n;
-                      });
-                    }}
+                    onLimpar={limparPrevia}
                     cestaGrades={cestaGrades}
                     gradeAtiva={gradeAtiva}
                     onMudarGradeAtiva={handleMudarGradeAtiva}
                     onNovaGrade={handleNovaGrade}
                     onRemoverGrade={handleRemoverGrade}
-                    onRemoverTurma={(codigo) =>
-                      setSelecao((s) => s.filter((item) => item.codDisciplina !== codigo))
-                    }
+                    onRemoverTurma={removerDaPrevia}
                     exclusoesSugestao={exclusoesAtivas}
                     onLimparExclusoes={() => {
                       setCestaExclusoes((prev: any) => {

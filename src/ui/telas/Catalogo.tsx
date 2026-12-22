@@ -833,7 +833,7 @@ export function TelaCatalogo(props: {
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     <Badge tom="neutro">{classificacao.categoria}</Badge>
                     {classificacao.trilha && (
-                      <Badge tom="acento">{classificacao.trilha}</Badge>
+                      <Badge tom="acento">{nomeLegivel(classificacao.trilha)}</Badge>
                     )}
                   </div>
 
