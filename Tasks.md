@@ -174,7 +174,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Feito.** `src/domain/feedback/cabecalho.ts` lê o cabeçalho e compara com o catálogo. A pergunta fica em `src/ui/feedback/DuvidaDeCurso.tsx`, com trocar, manter e desfazer. Matriz e histórico de números diferentes geram aviso. O diagrama é recusado com explicação. A troca muda a escolha de curso criada na TASK-106, e a pergunta substitui o `avisoDeOutroCurso` daquela tarefa.
   - **Sem texto.** A matriz passa a ser aceita, e a tela pede a versão com texto se der. O histórico continua recusado quando é o Oásis que cobre os dados, porque a cobertura precisa do texto. Em "Quero enviar do meu jeito" ele segue, com aviso se o documento ou o curso parecerem trocados.
   - **Testado.** Os 34 arquivos do acervo, com texto e como imagem, a suíte e o Chrome com receptor simulado, em 390 e 1366 pixels, claro e escuro. Os arquivos reais são todos de Curitiba.
-  - **Falta.** O aval do dono para a frase que mudou na política de privacidade, em "Se você enviar o PDF do seu jeito". Ela dizia que o Oásis não lia esse arquivo, e agora o cabeçalho é lido no aparelho.
+  - **Política de privacidade.** Mudou a frase em "Se você enviar o PDF do seu jeito", que dizia que o Oásis não lia esse arquivo. Agora ela conta que o cabeçalho é lido no aparelho. O dono aprovou em 22/12/2026.
   - **Descartado.** Ler as 17 colunas da lista de matérias por OCR para gerar matriz. O dono esclareceu que não é esse o uso.
 
 - **TASK-107 — Ler histórico em PDF sem texto:**
