@@ -41,7 +41,7 @@ function envio(parcial: Partial<EnvioReporte> = {}): EnvioReporte {
     contexto: contexto(true),
     categoria: "classificacao",
     comentario: "A matéria está marcada como optativa, mas é obrigatória.",
-    email: null,
+    email: "aluno@alunos.utfpr.edu.br",
     anexos: [],
     savefile: null,
     isca: "",
@@ -85,8 +85,12 @@ describe("categorias", () => {
 });
 
 describe("validarReporte", () => {
-  it("aceita e-mail nulo e zero anexos", () => {
+  it("aceita reporte sem anexos", () => {
     expect(validarReporte(envio())).toEqual([]);
+  });
+
+  it.each([null, "", "   "])("exige o e-mail e recusa %j", (email) => {
+    expect(validarReporte(envio({ email }))).toEqual(["Informe o seu e-mail para resposta."]);
   });
 
   it("recusa comentário vazio e acima de 2000 caracteres", () => {
@@ -108,7 +112,6 @@ describe("validarReporte", () => {
     expect(validarReporte(envio({ email: "@dominio.com" }))).not.toEqual([]);
     expect(validarReporte(envio({ email: "a@b@c" }))).not.toEqual([]);
     expect(validarReporte(envio({ email: "aluno@alunos.utfpr.edu.br" }))).toEqual([]);
-    expect(validarReporte(envio({ email: "  " }))).toEqual([]);
   });
 
   it("recusa o quarto anexo", () => {
@@ -145,6 +148,7 @@ describe("validarReporte", () => {
       }),
     );
     expect(erros.length).toBeGreaterThan(3);
+    erros.push(...validarReporte(envio({ email: null })));
     for (const m of erros) expect(m).not.toMatch(/[;:—–]| - /);
   });
 });

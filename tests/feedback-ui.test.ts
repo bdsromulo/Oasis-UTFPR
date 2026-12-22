@@ -79,6 +79,14 @@ describe("formulário de reporte", () => {
     }
   });
 
+  it("apresenta o e-mail como obrigatório no campo e em Como usar", () => {
+    const campo = form.slice(form.indexOf("<label htmlFor={idEmail}"), form.indexOf("<p id={idDicaEmail}"));
+    expect(campo).toContain("E-mail para resposta");
+    expect(campo).not.toContain("opcional");
+    expect(campo).toContain('aria-required="true"');
+    expect(fonte("src/ui/telas/TelaComoUsar.tsx")).not.toMatch(/e-mail é opcional/i);
+  });
+
   it("explica a falha do envio sem jargão", () => {
     const mensagens = form.slice(form.indexOf("const MENSAGEM_FALHA"), form.indexOf("};", form.indexOf("const MENSAGEM_FALHA")));
     expect(mensagens).not.toMatch(/receptor/i);
