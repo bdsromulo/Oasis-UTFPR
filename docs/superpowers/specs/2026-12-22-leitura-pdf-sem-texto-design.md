@@ -64,12 +64,15 @@ Matriz Curricular"). O diagrama da matriz não serve.
   os dados à mostra.
 - **Curso.** `duvidaDeCurso` compara câmpus, número e nome com o catálogo. O nome entra porque o
   número do curso se repete entre câmpus. Quando não bate, a tela pergunta "Quis dizer tal
-  curso?", com um botão para trocar e outro para manter. A pessoa pode ignorar e enviar.
+  curso?", com um botão para trocar e outro para manter. A pessoa pode ignorar e enviar. Trocar
+  muda a escolha de curso da página. Quem ainda não escolheu recebe o curso lido como sugestão, e
+  curso que já tem a visão completa ganha uma frase própria, porque não pode ser escolhido.
 - **Leitura incerta.** O que veio de OCR só vira pergunta quando o catálogo confirma o curso lido.
 - **Número da matriz.** Matriz e histórico de números diferentes geram um aviso, sem travar.
 - **Matriz sem texto** é aceita, com o pedido de gerar de novo se der.
-- **Histórico sem texto** é recusado. A cobertura dos dados pessoais precisa do texto para achar
-  cada um deles.
+- **Histórico sem texto** é recusado no caminho em que o Oásis cobre os dados, porque a cobertura
+  precisa do texto para achar cada um deles. No caminho "Quero enviar do meu jeito" ele segue como
+  está, e a leitura do cabeçalho só gera aviso.
 
 Medido nos 34 arquivos do acervo, com texto, por contorno e como imagem de 150 e 300 DPI. O tipo
 saiu certo em todos. Nos 32 que trazem curso, a sugestão foi a correta e não houve pergunta quando

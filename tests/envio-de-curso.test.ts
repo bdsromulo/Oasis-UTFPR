@@ -17,7 +17,7 @@ const pdf = (nome: string, bytes = 1000) => ({ nome, tipo: "application/pdf", by
 const envio = (extra: Partial<EnvioCurso> = {}): EnvioCurso => ({
   tipo: "curso", id: "id-1", ambiente: "sandbox", versao: "t",
   curso: { id: "curitiba-39", nome: "Tecnologia em Radiologia", campus: "Curitiba", codigo: "39" },
-  matriz: pdf("matriz.pdf"), historico: null, dados: null, revisou: false,
+  matriz: pdf("matriz.pdf"), historico: null, dados: null, revisou: false, comoEsta: false,
   nome: null, agradecer: false, email: "aluna@alunos.utfpr.edu.br", isca: "", abertoEm: 0, enviadoEm: 10_000, ...extra,
 });
 

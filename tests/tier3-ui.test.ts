@@ -164,9 +164,10 @@ describe("ficha, reporte e página de completar", () => {
   it("a vitrine mostra o Oásis completo com imagens do site, claras e escuras", () => {
     const tela = html(createElement(TelaCompletar, { cursoId: "curitiba-39" }));
     const vitrine = tela.slice(tela.indexOf('aria-label="O que o Oásis completo tem"'), tela.indexOf('aria-label="O que a gente precisa"'));
-    for (const titulo of ["Simulador de Formatura", "Sua matriz interativa", "Compartilhe com seus amigos", "Sugestão de Grade", "Minha Situação"]) {
-      expect(vitrine).toContain(`>${titulo}<`);
-    }
+    // Ordem pedida pelo dono em 22/12/2026, do recurso que mais atrai para o que menos atrai.
+    expect([...vitrine.matchAll(/<h4[^>]*>([^<]+)</g)].map((m) => m[1])).toEqual([
+      "Minha Situação", "Sugestão de Grade", "Simulador de Formatura", "Sua matriz interativa", "Compartilhe com seus amigos",
+    ]);
     expect(vitrine).toContain("Saiba quando você se forma.");
     expect(vitrine).toContain("dados fictícios");
     const imagens = [...vitrine.matchAll(/<img src="[^"]*vitrine\/([^"]+)" alt="([^"]*)"/g)];

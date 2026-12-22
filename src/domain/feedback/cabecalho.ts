@@ -2,7 +2,7 @@
 //
 // Serve para avisar, nunca para decidir. Curso diferente do escolhido vira pergunta, e a pessoa
 // pode enviar do mesmo jeito, porque o dono corrige isso na conferência.
-import { CAMPI, type CampusDoCatalogo, type CursoDoCatalogo } from "../catalogo";
+import { CAMPI, CURSOS_MAPEADOS, idDoCurso, type CampusDoCatalogo, type CursoDoCatalogo } from "../catalogo";
 
 export type TipoDeDocumento = "matriz" | "historico" | "diagrama" | "turmas";
 
@@ -68,35 +68,43 @@ export interface CursoAchado {
 
 const mesmo = (a: CursoAchado, b: CursoAchado) => a.campus.id === b.campus.id && a.curso.codigo === b.curso.codigo;
 
-function procurar(cab: Cabecalho, escolhido: CursoAchado, incerto: boolean): CursoAchado | null {
+function procurar(cab: Cabecalho, escolhido: CursoAchado | null, incerto: boolean): CursoAchado | null {
   const { codigo, curso: nome } = cab;
   if (!nome) return null;
   const doArquivo = cab.campus && CAMPI.find((c) => semAcento(c.nome) === semAcento(cab.campus!));
-  const campi = doArquivo ? [doArquivo] : [escolhido.campus, ...CAMPI.filter((c) => c.id !== escolhido.campus.id)];
+  const preferido = doArquivo || escolhido?.campus || null;
+  const campi = doArquivo ? [doArquivo] : [...CAMPI].sort((a, b) => Number(b === preferido) - Number(a === preferido));
   const porCodigo = campi.flatMap((campus) => campus.cursos.filter((c) => c.codigo === codigo).map((curso) => ({ campus, curso })));
   // O número do curso só é único dentro do câmpus, então o nome confirma.
   const confirmados = porCodigo.filter((a) => cabe(nome, a.curso.nome));
-  if (confirmados.length > 0 && (confirmados.length === 1 || confirmados[0].campus.id === campi[0].id)) return confirmados[0];
+  if (confirmados.length > 0 && (confirmados.length === 1 || confirmados[0].campus === preferido)) return confirmados[0];
   if (doArquivo && porCodigo.length === 1 && !incerto) return porCodigo[0];
-  const porNome = campi[0].cursos.filter((c) => cabe(nome, c.nome) && cabe(c.nome, nome));
-  return porNome.length === 1 ? { campus: campi[0], curso: porNome[0] } : null;
+  if (!preferido) return null;
+  const porNome = preferido.cursos.filter((c) => cabe(nome, c.nome) && cabe(c.nome, nome));
+  return porNome.length === 1 ? { campus: preferido, curso: porNome[0] } : null;
 }
 
 export interface DuvidaDeCurso {
   /** Curso do catálogo que o arquivo parece ser. Nulo quando o catálogo não tem. */
   sugerido: CursoAchado | null;
+  /** O sugerido já tem matriz no Oásis e não precisa de envio. */
+  completo: boolean;
   /** O que está escrito no arquivo. */
   lido: string;
 }
 
 /**
- * O arquivo é de outro curso? Nulo quando bate ou quando não dá para saber.
+ * O arquivo é de outro curso? Nulo quando bate ou quando não dá para saber. Sem curso escolhido,
+ * o que foi lido vira sugestão.
  * `incerto` vale para o que veio de OCR, que só vira pergunta quando o catálogo confirma.
  */
-export function duvidaDeCurso(cab: Cabecalho, escolhido: CursoAchado, incerto = false): DuvidaDeCurso | null {
+export function duvidaDeCurso(cab: Cabecalho, escolhido: CursoAchado | null, incerto = false): DuvidaDeCurso | null {
   if (!cab.curso) return null;
   const achado = procurar(cab, escolhido, incerto);
-  if (achado) return mesmo(achado, escolhido) ? null : { sugerido: achado, lido: cab.curso };
-  if (incerto || cab.codigo === escolhido.curso.codigo || cabe(cab.curso, escolhido.curso.nome)) return null;
-  return { sugerido: null, lido: cab.curso };
+  if (achado) {
+    if (escolhido && mesmo(achado, escolhido)) return null;
+    return { sugerido: achado, completo: !!CURSOS_MAPEADOS[idDoCurso(achado.campus.id, achado.curso.codigo)], lido: cab.curso };
+  }
+  if (incerto || !escolhido || cab.codigo === escolhido.curso.codigo || cabe(cab.curso, escolhido.curso.nome)) return null;
+  return { sugerido: null, completo: false, lido: cab.curso };
 }

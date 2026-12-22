@@ -60,9 +60,20 @@ describe("curso do arquivo diferente do escolhido", () => {
     expect(h?.sugerido).toMatchObject({ campus: { id: "toledo" }, curso: { codigo: "7" } });
   });
 
+  it("sem curso escolhido, sugere o do arquivo e só com o número confirmado pelo nome", () => {
+    expect(duvidaDeCurso(lerCabecalho(matriz("Eng Civil", "5", "Guarapuava")), null)?.sugerido?.curso.codigo).toBe("5");
+    expect(duvidaDeCurso(lerCabecalho(historico("Eng Eletrônica", "7")), null)?.sugerido?.campus.id).toBe("toledo");
+    expect(duvidaDeCurso(lerCabecalho(historico("Curso Que Não Existe", "7")), null)).toBeNull();
+  });
+
+  it("marca o curso que o Oásis já tem completo", () => {
+    expect(duvidaDeCurso(lerCabecalho(matriz("Design", "213")), curso("curitiba-274"))?.completo).toBe(true);
+    expect(duvidaDeCurso(lerCabecalho(matriz("Adm", "274")), curso("curitiba-39"))?.completo).toBe(false);
+  });
+
   it("curso fora do catálogo vira aviso sem sugestão, e leitura incerta fica calada", () => {
     const cab = lerCabecalho(matriz("Curso Que Não Existe", "999"));
-    expect(duvidaDeCurso(cab, curso("curitiba-274"))).toEqual({ sugerido: null, lido: "Curso Que Não Existe" });
+    expect(duvidaDeCurso(cab, curso("curitiba-274"))).toEqual({ sugerido: null, completo: false, lido: "Curso Que Não Existe" });
     expect(duvidaDeCurso(cab, curso("curitiba-274"), true)).toBeNull();
     expect(duvidaDeCurso(lerCabecalho(["ilegível"]), curso("curitiba-274"))).toBeNull();
   });

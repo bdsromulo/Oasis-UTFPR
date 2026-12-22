@@ -489,6 +489,18 @@ export function LinkPrivacidade(props: { classe?: string }) {
   );
 }
 
+/** Link com cara de botão neutro, para quando o destino é outra página. */
+export function LinkBotao(props: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={props.href}
+      className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white"
+    >
+      {props.children}
+    </a>
+  );
+}
+
 export function Botao(props: {
   children: ReactNode;
   onClick?: (e?: any) => void;

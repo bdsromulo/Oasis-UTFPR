@@ -105,7 +105,8 @@ Regras de composição:
 - Só cor, opacidade ou o próprio traço/largura. Nada de escala, balanço, pulso ou anel pulsante. Indicador de novidade é um ponto fixo.
 - Troca de aba e sub-aba passa por `comTransicao()` (`src/ui/transicao.ts`, View Transitions). Use-o em navegação nova.
 - Prefira `transition` CSS a `@keyframes` para abrir e fechar, porque a transição pode ser interrompida no meio.
-- **"Reduzir movimento" do sistema é respeitado.** Qualquer animação nova precisa ficar parada sob `prefers-reduced-motion: reduce` (regra global já existe em `src/index.css`; confira que a sua não a contorna).
+- **"Reduzir movimento" do sistema é respeitado.** Qualquer animação nova precisa ficar parada sob `prefers-reduced-motion: reduce` (regra global já existe em `src/index.css`; confira que a sua não a contorna). A exceção é o `CarregadorPontos`, que segue pulsando devagar, só na opacidade. Parado, ele parecia travado (22/12/2026).
+- **Espera longa tem aviso fixo** com a etapa e os segundos passando, como em `AvisoDeEnvio.tsx`.
 
 ## 9. Acessibilidade
 
@@ -139,11 +140,11 @@ Regras de composição:
 
 ## 12. Privacidade e confiança
 
-- O histórico escolar é lido **só no navegador**. Nenhuma feature nova envia dado de aluno a lugar nenhum, nem para log. Há três exceções, todas pedidas pelo aluno. A primeira é a cópia limpa do Oásis no reporte, sem nome, RA, CR nem notas. A segunda, na fase 2, é a review de professor. A terceira é o histórico coberto de curso sem matriz (TASK-106), refeito como imagem e conferido página por página antes do envio. O PDF original nunca sai do aparelho.
+- O histórico escolar é lido **só no navegador**. Nenhuma feature nova envia dado de aluno a lugar nenhum, nem para log. Há três exceções, todas pedidas pelo aluno. A primeira é a cópia limpa do Oásis no reporte, sem nome, RA, CR nem notas. A segunda, na fase 2, é a review de professor. A terceira é o histórico de curso sem matriz (TASK-106). O caminho padrão refaz o PDF como imagem coberta, que a pessoa confere antes do envio. O outro manda o PDF dela como está, só quando ela escolhe esse caminho e autoriza, por decisão do dono em 22/12/2026. Fora desse caso, o PDF original nunca sai do aparelho.
 - Métrica é o GoatCounter, sem cookies. Rastreador novo não entra sem decisão do dono.
 - Nunca commitar PDF de histórico, nem nome de aluno em teste. Use o histórico sintético dos testes.
 
-- A política de privacidade fica em `public/privacidade/index.html`, com texto aprovado pelo dono em 20/12/2026. Feature que mude o que sai do navegador atualiza a página e a data, e o texto novo passa por ele.
+- A política de privacidade fica em `public/privacidade/index.html`, com texto aprovado pelo dono em 22/12/2026. Feature que mude o que sai do navegador atualiza a página e a data, e o texto novo passa por ele.
 
 ## 13. Checklist de PR de interface
 

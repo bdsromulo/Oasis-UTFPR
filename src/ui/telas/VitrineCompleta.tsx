@@ -9,7 +9,20 @@ import { Chevron } from "../componentes";
 
 const PASTA = `${import.meta.env.BASE_URL}vitrine/`;
 
+// A ordem foi escolhida pelo dono, do recurso que mais atrai para o que menos atrai.
 const RECURSOS: { imagem: string; titulo: string; texto: string; alt: string }[] = [
+  {
+    imagem: "situacao",
+    titulo: "Minha Situação",
+    texto: "Veja quanto falta para terminar o curso.",
+    alt: "Painel com o período, os coeficientes e um círculo que marca 47% do curso concluído",
+  },
+  {
+    imagem: "grade",
+    titulo: "Sugestão de Grade",
+    texto: "Uma grade sem conflito, só com matérias que você já pode cursar.",
+    alt: "Grade da tarde preenchida pelo Oásis, com cada matéria em uma cor",
+  },
   {
     imagem: "simulador",
     titulo: "Simulador de Formatura",
@@ -27,18 +40,6 @@ const RECURSOS: { imagem: string; titulo: string; texto: string; alt: string }[]
     titulo: "Compartilhe com seus amigos",
     texto: "Compare as grades e veja as aulas que vocês fazem juntos.",
     alt: "Duas grades na mesma tabela, com as aulas em comum em verde e as da amiga em azul",
-  },
-  {
-    imagem: "grade",
-    titulo: "Sugestão de Grade",
-    texto: "Uma grade sem conflito, só com matérias que você já pode cursar.",
-    alt: "Grade da tarde preenchida pelo Oásis, com cada matéria em uma cor",
-  },
-  {
-    imagem: "situacao",
-    titulo: "Minha Situação",
-    texto: "Veja quanto falta para terminar o curso.",
-    alt: "Painel com o período, os coeficientes e um círculo que marca 47% do curso concluído",
   },
 ];
 

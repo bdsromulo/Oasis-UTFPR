@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
-import { LIMITES_CURSO } from "../src/domain/feedback/envioCurso";
+import { DADOS_NAO_LIDOS, LIMITES_CURSO } from "../src/domain/feedback/envioCurso";
 
 const PDF = Buffer.from("%PDF-1.4 exemplo").toString("base64");
 const arquivo = (nome: string, extra: Record<string, unknown> = {}) => ({ nome, tipo: "application/pdf", bytes: 16, base64: PDF, ...extra });
@@ -92,6 +92,14 @@ describe("rota curso", () => {
     const p = montar();
     p.enviar();
     expect(JSON.stringify(p.criados)).not.toContain("Fictícia");
+  });
+
+  it("o histórico enviado como está tem outro nome e não guarda lista", () => {
+    const { enviar, criados, celula } = montar();
+    expect(enviar({ comoEsta: true, dados: DADOS_NAO_LIDOS })).toMatchObject({ ok: true });
+    expect(criados.map((c) => c.nome).filter((n) => /hist/.test(n))).toEqual([expect.stringContaining("sem cobertura")]);
+    expect(celula(0, "historico")).toContain("https://");
+    expect(celula(0, "dados")).toBe("");
   });
 
   it("aceita só a matriz, sem nome", () => {

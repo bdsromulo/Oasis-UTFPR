@@ -1,24 +1,32 @@
-// Envio da matriz e do histórico coberto de um curso sem matriz (TASK-106).
-// O PDF original do histórico nunca sai do aparelho. O que segue é o PDF de imagens
-// montado das páginas que a pessoa conferiu em RevisaoDoHistorico.
+// Envio da matriz e do histórico de um curso sem matriz (TASK-106).
+// O histórico tem dois caminhos. No primeiro, o PDF original não sai do aparelho e o que segue é
+// o PDF de imagens montado das páginas que a pessoa conferiu em RevisaoDoHistorico. No segundo,
+// que ela escolhe e autoriza, vai o PDF dela, sem mudança. Nos dois, o cabeçalho é lido aqui no
+// aparelho só para avisar se o documento ou o curso parecem trocados (TASK-108).
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { cursoDoCatalogo, idDoCurso } from "../../domain/catalogo";
-import { duvidaDeCurso, lerCabecalho, type Cabecalho, type CursoAchado } from "../../domain/feedback/cabecalho";
+import { cursoDoCatalogo } from "../../domain/catalogo";
+import { duvidaDeCurso, lerCabecalho, type Cabecalho } from "../../domain/feedback/cabecalho";
 import type { AnexoCodificado } from "../../domain/feedback/envio";
 import { LIMITES, ambienteAtual, recusaDoEmail } from "../../domain/feedback/envio";
 import {
+  DADOS_NAO_LIDOS,
   LIMITES_CURSO,
+  consultarEnvioDeCurso,
   dadosDoHistorico,
   enviarCurso,
   recusaDaMatriz,
+  recusaDoHistoricoNoEnvio,
+  recusaDoHistoricoPronto,
   validarEnvioCurso,
   type EnvioCurso,
+  type EstadoDoEnvio,
   type RespostaCurso,
 } from "../../domain/feedback/envioCurso";
 import { Botao, CarregadorPontos, LinkPrivacidade } from "../componentes";
 import { IconDownload, IconFileText, IconWarning } from "../icons";
 import { EMAIL_CONTATO } from "../telas/Contato";
 import { codificarArquivo } from "./arquivos";
+import { AvisoDeEnvio, type EtapaDoEnvio } from "./AvisoDeEnvio";
 import { DuvidaDeCurso } from "./DuvidaDeCurso";
 import { CLASSE_CAMPO, CLASSE_DICA } from "./estilosDeCampo";
 import { lerParaConferir } from "./lerParaConferir";
@@ -106,18 +114,42 @@ function Opcao(props: { marcada: boolean; onMudar: (v: boolean) => void; childre
   );
 }
 
+/** As duas formas de mandar o histórico. */
+function CaminhoDoHistorico(props: { grupo: string; valor: Caminho; atual: Caminho; onMudar: (c: Caminho) => void; titulo: string; children: ReactNode }) {
+  return (
+    <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1.5">
+      <input
+        type="radio"
+        name={props.grupo}
+        value={props.valor}
+        checked={props.atual === props.valor}
+        onChange={() => props.onMudar(props.valor)}
+        className="mt-0.5 h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-100"
+      />
+      <span className="min-w-0">
+        <span className="block font-medium text-zinc-900 dark:text-zinc-100">{props.titulo}</span>
+        {props.children}
+      </span>
+    </label>
+  );
+}
+
+type Caminho = "cobrir" | "direto";
+
 const TITULO = "mb-1 font-medium text-zinc-900 dark:text-zinc-100";
 
-export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
+export function FormularioCurso(props: { curso: EnvioCurso["curso"]; escolhaDoCurso: ReactNode; onTrocarCurso: (id: string | null) => void }) {
   const ids = useId();
   const [id, setId] = useState(novoId);
   const [abertoEm, setAbertoEm] = useState(() => Date.now());
   const [matriz, setMatriz] = useState<MatrizEscolhida | null>(null);
   const [lendoMatriz, setLendoMatriz] = useState(false);
   const [erroMatriz, setErroMatriz] = useState<string | null>(null);
-  /** Curso que a pessoa aceitou no lugar do escolhido na entrada. */
-  const [trocado, setTrocado] = useState<CursoAchado | null>(null);
-  const [manteve, setManteve] = useState(false);
+  const cursoId = props.curso?.id ?? null;
+  /** Troca aceita na pergunta sobre o curso, para poder desfazer. */
+  const [troca, setTroca] = useState<{ de: string | null; para: string } | null>(null);
+  /** Escolha que a pessoa confirmou, mesmo com o arquivo dizendo outra coisa. */
+  const [confirmado, setConfirmado] = useState<{ id: string | null } | null>(null);
   const [identificar, setIdentificar] = useState(false);
   const [nomeDigitado, setNomeDigitado] = useState("");
   const [agradecer, setAgradecer] = useState(false);
@@ -125,12 +157,22 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
   const [isca, setIsca] = useState("");
   const [erros, setErros] = useState<string[]>([]);
   const [falha, setFalha] = useState<Motivo | null>(null);
-  const [enviando, setEnviando] = useState(false);
+  const [etapa, setEtapa] = useState<EtapaDoEnvio | null>(null);
+  const enviando = etapa !== null;
   const [enviado, setEnviado] = useState(false);
   const enviandoRef = useRef(false);
   const corteRef = useRef<AbortController | null>(null);
   useEffect(() => () => corteRef.current?.abort(), []);
   const revisao = useRevisaoHistorico();
+  const [caminho, setCaminho] = useState<Caminho>("cobrir");
+  const [pronto, setPronto] = useState<{ nome: string; anexo: AnexoCodificado } | null>(null);
+  const [erroPronto, setErroPronto] = useState<string | null>(null);
+  /** O que deu para ler do histórico que vai como está. Só serve para avisar. */
+  const [lidoDoPronto, setLidoDoPronto] = useState<{ cabecalho: Cabecalho; incerto: boolean; aviso: string | null } | null>(null);
+  const corteDoPronto = useRef<AbortController | null>(null);
+  useEffect(() => () => corteDoPronto.current?.abort(), []);
+  const [autorizou, setAutorizou] = useState(false);
+  const consulta = useRef<Promise<EstadoDoEnvio> | undefined>(undefined);
   const confirmacaoRef = useRef<HTMLDivElement>(null);
   // O formulário some e a página encurta. Sem isto, no celular a confirmação fica fora da vista.
   useEffect(() => {
@@ -141,28 +183,28 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
   const comHistorico = revisao.aberto !== null;
   const nome = !identificar ? null : comHistorico ? revisao.aberto!.perfil.nome : nomeDigitado.trim() || null;
 
-  const escolhido = trocado ?? cursoDoCatalogo(props.curso.id);
-  const curso: EnvioCurso["curso"] = trocado
-    ? { id: idDoCurso(trocado.campus.id, trocado.curso.codigo), nome: trocado.curso.nome, campus: trocado.campus.nome, codigo: trocado.curso.codigo }
-    : props.curso;
+  const escolhido = cursoDoCatalogo(cursoId);
   const cabecalhoDoHistorico = useMemo(
     () => (revisao.aberto ? lerCabecalho(revisao.aberto.doc.linhas.map((l) => l.texto)) : null),
     [revisao.aberto],
   );
-  const duvidas = escolhido
-    ? ([["matriz", matriz?.cabecalho, matriz?.incerto], ["historico", cabecalhoDoHistorico, false]] as const).flatMap(([documento, c, incerto]) => {
-        const duvida = c && duvidaDeCurso(c, escolhido, incerto);
-        return duvida ? [{ documento, duvida }] : [];
-      })
-    : [];
+  const lidos = [
+    { documento: "matriz" as const, cabecalho: matriz?.cabecalho, incerto: matriz?.incerto },
+    { documento: "historico" as const, cabecalho: cabecalhoDoHistorico ?? lidoDoPronto?.cabecalho, incerto: lidoDoPronto?.incerto },
+  ];
+  const duvidas = lidos.flatMap(({ documento, cabecalho, incerto }) => {
+    const duvida = cabecalho && duvidaDeCurso(cabecalho, escolhido, incerto);
+    return duvida ? [{ documento, duvida }] : [];
+  });
   const daMatriz = matriz && !matriz.incerto ? matriz.cabecalho.matriz : null;
-  const doHistorico = cabecalhoDoHistorico?.matriz ?? null;
-  const matrizesDiferentes = duvidas.length === 0 && daMatriz !== null && doHistorico !== null && daMatriz !== doHistorico;
+  const doHistorico = cabecalhoDoHistorico?.matriz ?? (lidoDoPronto && !lidoDoPronto.incerto ? lidoDoPronto.cabecalho.matriz : null);
+  const matrizesDiferentes =
+    (duvidas.length === 0 || confirmado?.id === cursoId) && daMatriz !== null && doHistorico !== null && daMatriz !== doHistorico;
 
   async function escolherMatriz(arquivo: File) {
     corteRef.current?.abort();
     const controle = (corteRef.current = new AbortController());
-    setManteve(false);
+    setConfirmado(null);
     setMatriz(null);
     setErroMatriz(null);
     setLendoMatriz(true);
@@ -175,6 +217,8 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
       const anexo = await codificarArquivo(new Blob([arquivo], { type: "application/pdf" }), "matriz.pdf");
       setMatriz({ nome: arquivo.name, anexo, cabecalho: lerCabecalho(linhas), semTexto, incerto });
       setErros([]);
+      // Adianta a pergunta que o envio faz ao receptor. Não leva nada da pessoa.
+      consulta.current ??= consultarEnvioDeCurso();
     } catch (e) {
       if (controle.signal.aborted) return;
       setErroMatriz(e instanceof Error ? e.message : "Não deu para ler este PDF.");
@@ -184,10 +228,61 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
   }
 
   function escolherHistorico(arquivo: File) {
-    setManteve(false);
+    setConfirmado(null);
     setIdentificar(false);
     setAgradecer(false);
     void revisao.abrir(arquivo);
+  }
+
+  function esquecerPronto() {
+    corteDoPronto.current?.abort();
+    setLidoDoPronto(null);
+  }
+
+  /** Lê o cabeçalho sem prender a pessoa. Falha de leitura não é problema dela. */
+  async function conferirPronto(arquivo: File) {
+    const controle = (corteDoPronto.current = new AbortController());
+    try {
+      const { linhas, incerto } = await lerParaConferir(arquivo, controle.signal);
+      if (controle.signal.aborted) return;
+      setLidoDoPronto({ cabecalho: lerCabecalho(linhas), incerto, aviso: recusaDoHistoricoNoEnvio(linhas, false) });
+    } catch {
+      // O arquivo segue como está, com ou sem a conferência.
+    }
+  }
+
+  function tirarHistorico() {
+    revisao.tirar();
+    esquecerPronto();
+    setPronto(null);
+    setErroPronto(null);
+    setAutorizou(false);
+    setErros([]);
+  }
+
+  function mudarCaminho(novo: Caminho) {
+    tirarHistorico();
+    setIdentificar(false);
+    setAgradecer(false);
+    setCaminho(novo);
+  }
+
+  async function escolherPronto(arquivo: File) {
+    setConfirmado(null);
+    esquecerPronto();
+    setPronto(null);
+    setErroPronto(null);
+    setAutorizou(false);
+    const recusa = recusaDoHistoricoPronto(new Uint8Array(await arquivo.slice(0, 4).arrayBuffer()), arquivo.size);
+    if (recusa) {
+      setErroPronto(recusa);
+      return;
+    }
+    // O nome do arquivo pode trazer o nome da pessoa, então ele não segue.
+    const anexo = await codificarArquivo(new Blob([arquivo], { type: "application/pdf" }), "historico-como-enviado.pdf");
+    setPronto({ nome: arquivo.name, anexo });
+    void conferirPronto(arquivo);
+    setErros([]);
   }
 
   function mudarIdentificacao(ligar: boolean) {
@@ -200,10 +295,12 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
     if (enviandoRef.current) return;
     setFalha(null);
     const base = {
-      tipo: "curso", id, ambiente: ambienteAtual(), versao: __OASIS_VERSAO__, curso,
+      tipo: "curso", id, ambiente: ambienteAtual(), versao: __OASIS_VERSAO__, curso: props.curso,
       matriz: matriz?.anexo ?? null, nome, agradecer, email: email.trim() || null, isca, abertoEm,
     } as const;
-    const problemas = validarEnvioCurso({ ...base, historico: null, dados: null, revisou: false, enviadoEm: Date.now() });
+    const comoEsta = pronto !== null;
+    const direto = { historico: pronto?.anexo ?? null, dados: comoEsta ? DADOS_NAO_LIDOS : null, revisou: autorizou, comoEsta };
+    const problemas = validarEnvioCurso({ ...base, ...direto, enviadoEm: Date.now() });
     if (comHistorico && (!revisao.conferido || !revisao.emDia || revisao.motivos.length > 0)) {
       problemas.push("Marque que conferiu o histórico coberto, ou tire o histórico do envio.");
     }
@@ -211,33 +308,35 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
     if (problemas.length > 0) return;
 
     enviandoRef.current = true;
-    setEnviando(true);
+    setEtapa("preparando");
     try {
-      const historico = comHistorico ? await codificarArquivo(await revisao.gerarPdf(), "historico-coberto.pdf") : null;
+      const historico = comHistorico
+        ? { historico: await codificarArquivo(await revisao.gerarPdf(), "historico-coberto.pdf"), dados: dadosDoHistorico(revisao.aberto!.perfil), revisou: revisao.conferido, comoEsta: false }
+        : direto;
       const falta = LIMITES.tempoMinimoMs - (Date.now() - abertoEm);
       if (falta > 0) await new Promise((r) => setTimeout(r, falta));
       const envio: EnvioCurso = {
         ...base,
-        historico,
-        dados: comHistorico ? dadosDoHistorico(revisao.aberto!.perfil) : null,
-        revisou: comHistorico && revisao.conferido,
+        ...historico,
         enviadoEm: Date.now(),
       };
       const ultimos = validarEnvioCurso(envio);
       setErros(ultimos);
       if (ultimos.length > 0) return;
-      const resposta = await enviarCurso(envio);
+      setEtapa("enviando");
+      const resposta = await enviarCurso(envio, undefined, undefined, consulta.current);
+      consulta.current = undefined;
       if (!resposta.ok) {
         setFalha(resposta.motivo);
         return;
       }
-      revisao.tirar();
+      tirarHistorico();
       setEnviado(true);
     } catch (e) {
       setErros([e instanceof Error ? e.message : "Não deu para preparar o envio."]);
     } finally {
       enviandoRef.current = false;
-      setEnviando(false);
+      setEtapa(null);
     }
   }
 
@@ -258,8 +357,8 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
     setId(novoId());
     setAbertoEm(Date.now());
     setMatriz(null);
-    setTrocado(null);
-    setManteve(false);
+    setTroca(null);
+    setConfirmado(null);
     setIdentificar(false);
     setAgradecer(false);
     setNomeDigitado("");
@@ -271,7 +370,7 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
   if (enviado) {
     return (
       <div ref={confirmacaoRef} tabIndex={-1} role="status" className="space-y-3">
-        <p className="font-medium text-zinc-900 dark:text-zinc-100">Recebemos a matriz de {curso.nome}. Obrigado pela ajuda.</p>
+        <p className="font-medium text-zinc-900 dark:text-zinc-100">Recebemos a matriz{props.curso && ` de ${props.curso.nome}`}. Obrigado pela ajuda.</p>
         <p>O curso passa pela conferência antes de aparecer aqui, e isso não tem prazo.</p>
         <Botao onClick={recomecar}>Enviar outro arquivo</Botao>
       </div>
@@ -281,6 +380,7 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
   return (
     <div className="relative space-y-6">
       <fieldset disabled={enviando} className="min-w-0 space-y-4 disabled:opacity-60">
+        {props.escolhaDoCurso}
         <div className="grid items-stretch gap-3 md:grid-cols-2">
           <div className={`rounded-xl border-2 p-4 ${COR_DO_DOCUMENTO.matriz.quadro}`}>
             <h4 className={TITULO}>Matriz curricular</h4>
@@ -302,47 +402,49 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
 
           <div className={`rounded-xl border-2 p-4 ${COR_DO_DOCUMENTO.historico.quadro}`}>
             <h4 className={TITULO}>Histórico completo (opcional, mas muito importante)</h4>
-            <p className="mb-3">
-              É com ele que conferimos se tudo funciona no seu curso. Seus dados e notas são cobertos aqui, no seu
-              aparelho. O PDF original não é enviado.
-            </p>
+            <p>É com ele que conferimos se tudo funciona no seu curso.</p>
+            <div role="radiogroup" aria-label="Como enviar o histórico" className="mb-3 mt-1">
+              <CaminhoDoHistorico grupo={`${ids}-caminho`} valor="cobrir" atual={caminho} onMudar={mudarCaminho} titulo="O Oásis cobre meus dados">
+                Nome, RA e notas são cobertos aqui, no seu aparelho. O PDF original não é enviado.
+              </CaminhoDoHistorico>
+              <CaminhoDoHistorico grupo={`${ids}-caminho`} valor="direto" atual={caminho} onMudar={mudarCaminho} titulo="Quero enviar do meu jeito">
+                O PDF vai como está. Cubra antes o que não quiser mostrar.
+              </CaminhoDoHistorico>
+            </div>
             <div className="flex flex-wrap items-center gap-2">
               <EscolherPdf
-                rotulo={comHistorico ? "Trocar o histórico" : "Escolher o histórico"}
+                rotulo={comHistorico || pronto ? "Trocar o histórico" : "Escolher o histórico"}
                 ocupado={revisao.lendo ? "Lendo o histórico" : undefined}
-                onEscolher={escolherHistorico}
+                onEscolher={(a) => (caminho === "cobrir" ? escolherHistorico(a) : void escolherPronto(a))}
               />
-              {comHistorico && (
-                <Botao
-                  classe="min-h-11"
-                  onClick={() => {
-                    revisao.tirar();
-                    setErros([]);
-                  }}
-                >
-                  Tirar o histórico
-                </Botao>
-              )}
+              {(comHistorico || pronto) && <Botao classe="min-h-11" onClick={tirarHistorico}>Tirar o histórico</Botao>}
             </div>
             {revisao.erro && <Aviso>{revisao.erro}</Aviso>}
+            {erroPronto && <Aviso>{erroPronto}</Aviso>}
+            {pronto && <p role="status" className="mt-2 break-words">{pronto.nome} será enviado sem nenhuma mudança.</p>}
           </div>
         </div>
 
-        {escolhido && duvidas.length > 0 && !manteve && (
+        {duvidas.length > 0 && confirmado?.id !== cursoId && (
           <DuvidaDeCurso
             {...duvidas[0]}
             escolhido={escolhido}
-            onTrocar={setTrocado}
-            onManter={() => setManteve(true)}
+            onTrocar={(id) => {
+              setTroca({ de: cursoId, para: id });
+              props.onTrocarCurso(id);
+              setErros([]);
+            }}
+            onManter={() => setConfirmado({ id: cursoId })}
           />
         )}
-        {trocado && (
+        {troca && props.curso && troca.para === cursoId && (
           <div role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span>O envio vai como <span className="font-medium text-zinc-900 dark:text-zinc-100">{curso.nome}, {curso.campus}</span>.</span>
+            <span>O envio vai como <span className="font-medium text-zinc-900 dark:text-zinc-100">{props.curso.nome}, {props.curso.campus}</span>.</span>
             <Botao
               onClick={() => {
-                setTrocado(null);
-                setManteve(true);
+                props.onTrocarCurso(troca.de);
+                setConfirmado({ id: troca.de });
+                setTroca(null);
               }}
               classe="min-h-11"
             >
@@ -360,11 +462,36 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
           </p>
         )}
 
-        {matriz && !comHistorico && !revisao.lendo && (
+        {matriz && !comHistorico && !pronto && !revisao.lendo && (
           <p role="status" className="flex gap-2 font-medium text-zinc-900 dark:text-zinc-100">
             <IconWarning className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
             <span>Falta o histórico. Dá para enviar sem ele, mas aí não temos como garantir que o Oásis funcione direito no seu curso.</span>
           </p>
+        )}
+
+        {pronto && lidoDoPronto?.aviso && (
+          <p role="status" className="flex gap-2 font-medium text-zinc-900 dark:text-zinc-100">
+            <IconWarning className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <span>{lidoDoPronto.aviso} Se for isso mesmo, pode enviar assim.</span>
+          </p>
+        )}
+
+        {pronto && (
+          <div className="space-y-1">
+            <p>
+              Tudo o que estiver escrito no arquivo chega até nós, como nome, RA e notas. Alguns editores de PDF deixam
+              o texto por baixo da tarja. Se algum dado sensível passar, nós não usamos e apagamos assim que percebermos.
+            </p>
+            <Opcao
+              marcada={autorizou}
+              onMudar={(sim) => {
+                setAutorizou(sim);
+                setErros([]);
+              }}
+            >
+              Sei que o Oásis não cobriu nada neste arquivo e autorizo o envio como está.
+            </Opcao>
+          </div>
         )}
 
         {comHistorico && (
@@ -430,6 +557,8 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
         </label>
       </div>
 
+      {etapa && <AvisoDeEnvio etapa={etapa} />}
+
       <div className="space-y-3">
         {erros.length > 0 && (
           <ul role="alert" className="space-y-1 text-sm text-red-700 dark:text-red-300">
@@ -440,7 +569,7 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
           <div role="alert" className="space-y-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 dark:border-zinc-800 dark:bg-zinc-800/40">
             <p>
               {FALHA[falha]} Se preferir, mande a matriz para {EMAIL_CONTATO}
-              {comHistorico ? " e anexe o histórico coberto, nunca o original." : "."}
+              {comHistorico ? " e anexe o histórico coberto." : "."}
             </p>
           </div>
         )}

@@ -38,7 +38,8 @@ function csp(): Plugin {
       const re = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
       let m: RegExpExecArray | null;
       while ((m = re.exec(html)) !== null) {
-        const codigo = m[1];
+        // O navegador lê a quebra do Windows como \n, e o hash precisa bater com o que ele lê.
+        const codigo = m[1].replace(/\r\n/g, "\n");
         if (!codigo.trim()) continue;
         hashes.push(`'sha256-${createHash("sha256").update(codigo, "utf8").digest("base64")}'`);
       }
@@ -179,6 +180,32 @@ function workerPdf(): Plugin {
 }
 
 /**
+ * Publica o envio de curso em endereço próprio (TASK-106). O GitHub Pages não redireciona rota
+ * para o index.html, então a página é uma cópia dele com título e descrição próprios. O script
+ * é o mesmo, e src/main.tsx escolhe a tela pelo endereço.
+ */
+function paginaDeEnvio(): Plugin {
+  const TITULO = "Envie o seu curso para o Oásis UTFPR";
+  const DESCRICAO = "Mande a matriz e o histórico para o seu curso ganhar o Simulador de Formatura, a matriz interativa e a Sugestão de Grade.";
+  return {
+    name: "oasis-pagina-de-envio",
+    apply: "build",
+    enforce: "post",
+    generateBundle(_opcoes, bundle) {
+      const inicio = bundle["index.html"];
+      if (inicio?.type !== "asset") throw new Error("O index.html não foi gerado, e a página de envio depende dele.");
+      const html = String(inicio.source)
+        .replace(/<title>[^<]*<\/title>/, `<title>${BETA ? "Sandbox · " : ""}${TITULO}</title>`)
+        .replace(/(<meta (?:name|property)="(?:og:|twitter:)title" content=")[^"]*/g, `$1${TITULO}`)
+        .replace(/(<meta (?:name|property)="(?:og:|twitter:)?description" content=")[^"]*/g, `$1${DESCRICAO}`)
+        .replace(/(<meta property="og:url" content="[^"]*)"/, '$1enviar-curso/"')
+        .replace(/(<link rel="canonical" href="[^"]*)"/, '$1enviar-curso/"');
+      this.emitFile({ type: "asset", fileName: "enviar-curso/index.html", source: html });
+    },
+  };
+}
+
+/**
  * Serve o motor de OCR e o modelo de português pelo próprio site, em `ocr/` (TASK-107).
  *
  * São quatro arquivos grandes, baixados só quando o aluno manda ler um PDF de imagem. O navegador
@@ -216,7 +243,7 @@ function motorOcr(): Plugin {
 
 export default defineConfig({
   base: BASE,
-  plugins: [react(), tailwindcss(), metadadosPublicos(), csp(), beta(), workerPdf(), motorOcr()],
+  plugins: [react(), tailwindcss(), metadadosPublicos(), csp(), beta(), workerPdf(), motorOcr(), paginaDeEnvio()],
   // A interface precisa saber que está no beta para exibir o aviso de ambiente.
   // Constante trocada no build, e não variável de runtime: na produção o valor
   // vira `false` literal e o bloco inteiro sai do bundle.

@@ -1,7 +1,8 @@
 import { useId, useState } from "react";
 import { buscarCursos, CAMPI, CAMPUS_PADRAO, campusPorId, CURSOS_MAPEADOS, idDoCurso } from "../../domain/catalogo";
 import type { SavefileOasis } from "../../domain/savefile";
-import { Card, Botao, Badge, CarregadorPontos } from "../componentes";
+import { Card, Botao, Badge, CarregadorPontos, LinkBotao } from "../componentes";
+import { linkDeEnvio } from "../rotaDeEnvio";
 import { ModalComoGerarHistorico } from "./ModalComoGerarHistorico";
 import {
   IconFolders,
@@ -228,7 +229,8 @@ export function TelaCheckin(props: Props) {
             <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
               <h3 className={ROTULO}>Cursos e matrizes disponíveis</h3>
               <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
-                O histórico funciona para estes cursos de Curitiba.
+                O histórico funciona para estes cursos de Curitiba. Se o seu não está aqui,{" "}
+                <a href={linkDeEnvio()} className="underline underline-offset-2">envie o seu curso</a>.
               </p>
               <ul className="mt-2 space-y-1">
                 {CURSOS_DISPONIVEIS.map((item) => (
@@ -445,6 +447,19 @@ export function TelaCheckin(props: Props) {
           </div>
         </Card>
       </div>
+
+      <section
+        aria-label="Enviar um curso"
+        className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 dark:border-zinc-800 dark:bg-zinc-900"
+      >
+        <div className="min-w-0">
+          <h3 className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">Seu curso ainda não tem a visão completa?</h3>
+          <p className="mt-0.5 text-sm text-zinc-700 dark:text-zinc-300">
+            Envie a matriz e o histórico para ele ganhar o Simulador de Formatura e a Sugestão de Grade.
+          </p>
+        </div>
+        <LinkBotao href={linkDeEnvio()}>Enviar meu curso</LinkBotao>
+      </section>
 
       <ModalComoGerarHistorico aberto={comoGerarAberto} onFechar={() => setComoGerarAberto(false)} />
     </div>
