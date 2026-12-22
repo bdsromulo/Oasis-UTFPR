@@ -37,6 +37,13 @@ Rota `curso` no Apps Script, em `curso.js`, com aba `Cursos`, pasta e teto próp
 
 Formulário no Google Forms, leitura automática da matriz recebida, envio para cursos que já têm matriz e publicação na produção.
 
+## Mudanças de 22/12/2026, a pedido do dono
+
+- **Endereço próprio.** `/enviar-curso/`, com `?curso=<id>` para já vir preenchido. A página inicial e o rodapé levam a ele. O build copia o `index.html` para essa pasta e `src/main.tsx` escolhe a tela.
+- **Escolha do curso.** Quem vem de um curso o encontra preenchido e pode dizer que está enviando outro. Quem chega pelo link escolhe o câmpus e o curso. Se o código do histórico for de outro curso, a tela avisa e deixa enviar.
+- **Histórico do jeito da pessoa.** O PDF vai sem leitura e sem mudança, com autorização própria. O campo `comoEsta` marca o pedido e `dados` diz que não houve leitura. O receptor publicado em 22/12/2026 já aceita esse pedido, mas guarda o arquivo com o nome antigo até receber a versão nova de `curso.js`.
+- **Espera.** Um aviso fixo mostra a etapa e os segundos. A consulta ao receptor é feita quando a matriz é escolhida.
+
 ## Depende do dono
 
-Aprovar o texto novo da privacidade, colar `curso.js` e as versões novas de `nucleo.js` e `receptor.js`, rodar `configurar()`, publicar nova versão e testar um envio.
+Colar a versão nova de `curso.js` e promover à produção. O envio real foi testado por ele em 22/12/2026. O dono publicou o Apps Script e aprovou a página de privacidade, com os textos novos, em 22/12/2026.

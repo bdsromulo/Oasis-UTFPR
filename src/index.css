@@ -142,6 +142,13 @@ p, li {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* Exceção. Parado, o carregador parece travado. Ele só muda de opacidade, sem deslocar nada,
+     e aqui pulsa mais devagar. */
+  .carregador-ponto {
+    animation-duration: 2.2s !important;
+    animation-iteration-count: infinite !important;
+  }
 }
 
 /* Contraste do modo claro. Os cinzas médios do zinc ficam fracos sobre o

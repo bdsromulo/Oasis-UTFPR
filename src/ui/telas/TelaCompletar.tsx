@@ -1,11 +1,13 @@
-// "Deixe seu Oásis mais completo", a segunda página da Tier 3 (TASK-96).
+// "Deixe seu Oásis mais completo", a segunda página da Tier 3 (TASK-96). A mesma tela tem endereço
+// próprio em PaginaDeEnvio.tsx, onde ela pode abrir sem curso escolhido.
 //
 // Um caminho só, de cima para baixo: o que o curso ganha, os dois arquivos, como baixar cada um com prints do
 // Portal, e o envio (TASK-106). A matriz é sempre azul e o histórico sempre verde, nos
 // quadros, nos prints e no formulário. O que é regra ou detalhe fica recolhido no fim.
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { cursoDoCatalogo } from "../../domain/catalogo";
-import { Badge, Botao, Card, Chevron } from "../componentes";
+import { Badge, Botao, Card, Chevron, LinkBotao } from "../componentes";
+import { EscolhaDoCurso } from "../feedback/EscolhaDoCurso";
 import { COR_DO_DOCUMENTO, FormularioCurso, type Documento } from "../feedback/FormularioCurso";
 import { IconCheck, IconCheckCircle, IconCopy, IconMail, IconX } from "../icons";
 import { EMAIL_CONTATO, useCopiarEmail } from "./Contato";
@@ -16,34 +18,39 @@ const PRINTS = `${import.meta.env.BASE_URL}ajuda/`;
 const REGRAS = [
   "A matriz e o seu e-mail são obrigatórios. O histórico é opcional, mas é extremamente importante. Sem ele, não dá para garantir que o Oásis funcione direito no curso.",
   "Os dados da matriz ficam públicos no Oásis, como os dos outros cursos.",
-  "O histórico só sai do seu aparelho depois de coberto e conferido por você.",
-  "Você pode censurar mais trechos, menos os dados que usamos para conferir o curso, como matriz, trilhas, códigos e carga.",
+  "O histórico só sai do seu aparelho com a sua autorização, coberto pelo Oásis ou do jeito que você escolher.",
+  "Quando o Oásis cobre, você pode censurar mais trechos, menos os dados que usamos para conferir o curso, como matriz, trilhas, códigos e carga.",
+  "Quando você envia o seu próprio PDF, ele vai sem nenhuma mudança. O que estiver escrito nele chega até nós.",
   "O Oásis não se responsabiliza por dado sensível que você envie sem querer. Se algum passar, nós nos comprometemos a não usar nem trabalhar com ele de forma alguma e a apagar assim que percebermos.",
-  "O histórico coberto não é publicado nem repassado. Quando a conferência termina, ele vai para a lixeira do Google Drive, que o apaga em 30 dias.",
+  "O histórico não é publicado nem repassado. Quando a conferência termina, ele vai para a lixeira do Google Drive, que o apaga em 30 dias.",
   "Envie só o seu histórico, nunca o de outra pessoa.",
   "O Oásis é feito por estudantes, sem vínculo com a UTFPR, e por isso não promete prazo.",
 ];
 
 const INFORMACOES: { nome: string; descricao: string }[] = [
   { nome: "Sempre", descricao: "O PDF da matriz, com o nome, o câmpus e o código do curso, e o seu e-mail para resposta." },
-  { nome: "Se você quiser", descricao: "O histórico coberto e o seu nome." },
+  { nome: "Se você quiser", descricao: "O histórico e o seu nome." },
   {
-    nome: "Coberto no histórico",
+    nome: "O que o Oásis cobre",
     descricao: "O bloco com a sua identificação, as notas, a frequência, o coeficiente, as datas de emissão e as reprovações.",
   },
   {
-    nome: "À mostra no histórico",
+    nome: "O que ele deixa à mostra",
     descricao: "Curso, matriz, matérias aprovadas e em curso, com turma, carga, semestre e professor, e o que falta cursar.",
   },
   {
-    nome: "Junto com o histórico",
+    nome: "Junto com o coberto",
     descricao: "Uma lista das matérias aprovadas e em curso, com carga e semestre, e do que falta. Ela não tem notas.",
+  },
+  {
+    nome: "No PDF do seu jeito",
+    descricao: "O arquivo inteiro, como você escolheu. O Oásis não lê nem altera, e a lista de matérias não vai junto.",
   },
 ];
 
-/** Link de e-mail com o curso já escrito, para o pedido chegar com o que é preciso. */
-export function linkDoPedido(nome: string, campus: string, codigo: string): string {
-  const assunto = `Matriz de ${nome}, ${campus} (${codigo})`;
+/** Link de e-mail com o curso já escrito. Sem curso, a pessoa preenche. */
+export function linkDoPedido(nome = "", campus = "", codigo = ""): string {
+  const assunto = nome ? `Matriz de ${nome}, ${campus} (${codigo})` : "Matriz de um curso para o Oásis";
   const corpo = [
     "Olá! Quero deixar meu curso mais completo no Oásis.",
     "",
@@ -151,19 +158,19 @@ function Dobra(props: { titulo: string; children: ReactNode }) {
   );
 }
 
-export function TelaCompletar(props: { cursoId: string }) {
+export function TelaCompletar(props: { cursoId: string | null }) {
   const { copiado, copiar } = useCopiarEmail();
   const envioRef = useRef<HTMLElement>(null);
-  const achado = cursoDoCatalogo(props.cursoId);
-  if (!achado) return null;
-  const { curso, campus } = achado;
+  const [cursoId, setCursoId] = useState(props.cursoId);
+  const achado = cursoDoCatalogo(cursoId);
+  const curso = achado && { id: cursoId!, nome: achado.curso.nome, campus: achado.campus.nome, codigo: achado.curso.codigo };
 
   return (
     <div className="space-y-8 text-sm text-zinc-700 dark:text-zinc-300">
       <header className="space-y-1">
         <h2 className="font-display text-xl font-bold text-zinc-900 dark:text-zinc-100">Deixe seu Oásis mais completo</h2>
         <p className="max-w-2xl">
-          Com a matriz de {curso.nome}, o seu curso ganha tudo isto.
+          Com a matriz{curso && ` de ${curso.nome}`}, o seu curso ganha tudo isto.
         </p>
       </header>
 
@@ -176,7 +183,7 @@ export function TelaCompletar(props: { cursoId: string }) {
             A lista de todas as matérias do curso. Só quem é do curso consegue abrir.
           </QuadroDoDocumento>
           <QuadroDoDocumento tipo="historico" titulo="Histórico completo" etiqueta="Opcional, mas muito importante">
-            É ele que mostra se tudo funciona no seu curso. Nome, RA e notas vão cobertos.
+            É ele que mostra se tudo funciona no seu curso. O Oásis cobre nome, RA e notas, ou você envia do seu jeito.
           </QuadroDoDocumento>
         </div>
         <Botao
@@ -260,8 +267,8 @@ export function TelaCompletar(props: { cursoId: string }) {
       <section ref={envioRef} aria-label="Envie aqui" className="scroll-mt-20 space-y-3">
         <h3 className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">Envie aqui</h3>
         <FormularioCurso
-          key={props.cursoId}
-          curso={{ id: props.cursoId, nome: curso.nome, campus: campus.nome, codigo: curso.codigo }}
+          curso={curso}
+          escolhaDoCurso={<EscolhaDoCurso inicial={props.cursoId} valor={cursoId} onMudar={setCursoId} />}
         />
       </section>
 
@@ -289,13 +296,10 @@ export function TelaCompletar(props: { cursoId: string }) {
         <Dobra titulo="Prefiro enviar por e-mail">
           <p>Anexe a matriz. Se quiser mandar o histórico, cubra os dados no formulário acima e baixe o arquivo coberto.</p>
           <div className="flex flex-wrap items-center gap-2">
-            <a
-              href={linkDoPedido(curso.nome, campus.nome, curso.codigo)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white"
-            >
+            <LinkBotao href={linkDoPedido(curso?.nome, curso?.campus, curso?.codigo)}>
               <IconMail className="h-4 w-4 shrink-0" />
               Escrever o e-mail
-            </a>
+            </LinkBotao>
             <Botao variante="sutil" onClick={copiar} classe="min-h-11">
               {copiado ? <IconCheck className="h-4 w-4 shrink-0" /> : <IconCopy className="h-4 w-4 shrink-0" />}
               <span>{copiado ? "Endereço copiado" : "Copiar o endereço"}</span>

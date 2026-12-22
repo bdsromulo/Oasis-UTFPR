@@ -1,4 +1,5 @@
-// Pedido para um curso ganhar a matriz no Oásis, com histórico coberto opcional (TASK-106).
+// Pedido para um curso ganhar a matriz no Oásis, com histórico opcional (TASK-106). O histórico vai
+// coberto pelo Oásis ou como a pessoa quiser.
 // Validação e envio, sem dependência de tela. O receptor é tools/apps-script/curso.js.
 import type { PerfilAluno } from "../tipos";
 import { postarNoReceptor, recusaDoEmail, type AnexoCodificado, type RespostaReceptor } from "./envio";
@@ -16,13 +17,17 @@ export interface EnvioCurso {
   id: string;
   ambiente: "sandbox" | "producao";
   versao: string;
-  curso: { id: string; nome: string; campus: string; codigo: string };
+  /** Nulo só enquanto a pessoa não escolheu. Não passa na validação. */
+  curso: { id: string; nome: string; campus: string; codigo: string } | null;
   matriz: AnexoCodificado | null;
-  /** PDF de imagens, montado das telas que a pessoa revisou */
+  /** PDF de imagens montado das telas que a pessoa revisou, ou o PDF dela como estava */
   historico: AnexoCodificado | null;
-  /** JSON de dadosDoHistorico, presente só com o histórico */
+  /** JSON de dadosDoHistorico, ou DADOS_NAO_LIDOS. Presente só com o histórico */
   dados: string | null;
+  /** Conferiu a cobertura, ou autorizou o envio do arquivo como está */
   revisou: boolean;
+  /** O histórico é o PDF da própria pessoa, sem cobertura nem leitura do Oásis */
+  comoEsta: boolean;
   nome: string | null;
   /** Aceita aparecer nos agradecimentos. Só vale com o nome. */
   agradecer: boolean;
@@ -91,16 +96,38 @@ export function dadosDoHistorico(p: PerfilAluno): string {
   });
 }
 
+/** Vai no lugar da lista de matérias quando o PDF segue como está, porque o Oásis não o lê. */
+export const DADOS_NAO_LIDOS = JSON.stringify({ historico: "enviado como estava, sem leitura" });
+
+/** Motivo para recusar o PDF que a pessoa quer enviar do jeito dela, ou nulo. O conteúdo não é lido. */
+export function recusaDoHistoricoPronto(inicio: Uint8Array, bytes: number): string | null {
+  if (bytes > LIMITES_CURSO.bytesPorArquivo) return "O PDF do histórico passou de 5 MB.";
+  // O receptor confere os mesmos primeiros bytes.
+  return String.fromCharCode(...inicio.subarray(0, 4)) === "%PDF" ? null : "Este arquivo não é um PDF.";
+}
+
+/** Aviso de que o histórico parece ser de outro curso. Não impede o envio. */
+export function avisoDeOutroCurso(cursoDoHistorico: string, escolhido: EnvioCurso["curso"]): string | null {
+  const codigo = /^\s*(\d+)/.exec(cursoDoHistorico)?.[1];
+  if (!codigo || !escolhido || codigo === escolhido.codigo) return null;
+  return `O histórico é de ${cursoDoHistorico.trim()}, e você está enviando ${escolhido.nome}. Confira o curso antes de enviar.`;
+}
+
 /** Mensagens para a pessoa, lista vazia quando o pedido pode seguir. */
 export function validarEnvioCurso(e: EnvioCurso): string[] {
   const erros: string[] = [];
   const mb = LIMITES_CURSO.bytesPorArquivo / (1024 * 1024);
+  if (!e.curso) erros.push("Escolha o câmpus e o curso.");
   if (!e.matriz) erros.push("Escolha o PDF da matriz curricular.");
   else if (e.matriz.bytes > LIMITES_CURSO.bytesPorArquivo) erros.push(`O PDF da matriz passou de ${mb} MB.`);
   if (e.historico) {
-    if (!e.revisou) erros.push("Revise o histórico coberto e marque que conferiu, ou tire o histórico do envio.");
+    if (!e.revisou) {
+      erros.push(e.comoEsta
+        ? "Marque que autoriza o envio do histórico como está, ou tire o histórico."
+        : "Revise o histórico coberto e marque que conferiu, ou tire o histórico do envio.");
+    }
     if (e.historico.bytes > LIMITES_CURSO.bytesPorArquivo) {
-      erros.push(`O histórico coberto passou de ${mb} MB. Tire o histórico e envie só a matriz.`);
+      erros.push(`O histórico passou de ${mb} MB. Tire o histórico e envie só a matriz.`);
     }
     if (!e.dados || e.dados.length > LIMITES_CURSO.bytesDados) erros.push("Não deu para ler as matérias do histórico. Escolha o arquivo de novo.");
   }
@@ -110,23 +137,29 @@ export function validarEnvioCurso(e: EnvioCurso): string[] {
   return erros;
 }
 
+export type EstadoDoEnvio = "aberto" | "fechado" | "falha";
+
 /** O receptor já sabe receber curso? A pergunta não leva nada da pessoa. */
 export async function consultarEnvioDeCurso(
   url: string = URL_RECEPTOR,
   fetchImpl: typeof fetch = fetch,
-): Promise<"aberto" | "fechado" | "falha"> {
+): Promise<EstadoDoEnvio> {
   const r = await postarNoReceptor({ tipo: "curso", consulta: true }, url, fetchImpl);
   if (r.ok) return "aberto";
   return r.motivo === "invalido" ? "fechado" : "falha";
 }
 
-/** Nunca lança. Só transmite os arquivos depois que o receptor confirma que está aberto. */
+/**
+ * Nunca lança. Só transmite os arquivos depois que o receptor confirma que está aberto. A tela faz
+ * essa pergunta quando a matriz é escolhida, para a pessoa não esperar por ela no fim.
+ */
 export async function enviarCurso(
   e: EnvioCurso,
   url: string = URL_RECEPTOR,
   fetchImpl: typeof fetch = fetch,
+  consulta?: Promise<EstadoDoEnvio>,
 ): Promise<RespostaCurso> {
-  const estado = await consultarEnvioDeCurso(url, fetchImpl);
+  const estado = (await consulta) === "aberto" ? "aberto" : await consultarEnvioDeCurso(url, fetchImpl);
   if (estado === "fechado") return { ok: false, motivo: "fechado" };
   if (estado === "falha") return { ok: false, motivo: "rede" };
   const r = await postarNoReceptor(e, url, fetchImpl);

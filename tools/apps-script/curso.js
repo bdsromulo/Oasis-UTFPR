@@ -1,4 +1,5 @@
-// Rota `curso` do receptor, com a matriz e o histórico coberto de um curso novo (TASK-106).
+// Rota `curso` do receptor, com a matriz e o histórico de um curso novo (TASK-106). O histórico vem
+// coberto pelo site ou, com `comoEsta`, como a pessoa quis enviar.
 // Usa funções de nucleo.js e de receptor.js, que vivem no mesmo escopo no Apps Script.
 // Os testes em tests/apps-script-curso.test.ts rodam os quatro arquivos com o Google simulado.
 
@@ -113,9 +114,9 @@ function receberCurso(corpo) {
       curso: corpo.curso.nome,
       matriz: guardar(Utilities.base64Decode(corpo.matriz.base64), "application/pdf", "matriz.pdf"),
       historico: corpo.historico
-        ? guardar(Utilities.base64Decode(corpo.historico.base64), "application/pdf", "histórico coberto.pdf")
+        ? guardar(Utilities.base64Decode(corpo.historico.base64), "application/pdf", corpo.comoEsta === true ? "histórico sem cobertura do Oásis.pdf" : "histórico coberto.pdf")
         : "",
-      dados: corpo.historico ? guardar(corpo.dados, "application/json", "dados.json") : "",
+      dados: corpo.historico && corpo.comoEsta !== true ? guardar(corpo.dados, "application/json", "dados.json") : "",
       nome: corpo.nome ? corpo.nome.trim() : "",
       agradecer: corpo.agradecer === true ? "sim" : "não",
       email: corpo.email ? corpo.email.trim() : "",
@@ -171,7 +172,7 @@ function blocoDoCurso(linha, i) {
     "Ambiente: " + v("ambiente"),
     "Curso: " + v("curso") + ", " + v("campus") + " (" + v("codigo") + ")",
     "Matriz: " + v("matriz"),
-    "Histórico coberto: " + v("historico"),
+    "Histórico: " + v("historico"),
     "Dados do histórico: " + v("dados"),
     "Nome: " + v("nome"),
     "Aparecer nos agradecimentos: " + v("agradecer"),

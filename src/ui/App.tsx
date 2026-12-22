@@ -119,6 +119,7 @@ import { MenuComandos } from "./MenuComandos";
 import { atalhoAbreMenu, GRUPO_DISCIPLINAS, type Comando } from "./comandos";
 import { nomeLegivel } from "./textos";
 import { comTransicao } from "./transicao";
+import { linkDeEnvio } from "./rotaDeEnvio";
 import { AvisoBeta } from "./telas/AvisoBeta";
 import { TelaTurmasDoCurso } from "./telas/TurmasDoCurso";
 import { preverOferta, VOLTARAM, type OfertaPrevista } from "../domain/motor/previsaoOferta";
@@ -1948,7 +1949,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
 
             {aba === "completar" && (
               <Suspense fallback={<CarregadorPontos classe="text-zinc-400" rotulo="Carregando a página" />}>
-                <TelaCompletar cursoId={dadosCurso.id} />
+                <TelaCompletar key={dadosCurso.id} cursoId={dadosCurso.id} />
               </Suspense>
             )}
 
@@ -2233,6 +2234,9 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       <footer className="mt-20 border-t border-zinc-200/80 pt-6 pb-24 text-center text-xs text-zinc-400 dark:border-zinc-800/80 dark:text-zinc-500">
         Projeto acadêmico independente, feito por e para estudantes da UTFPR. Não é um site oficial, então confira seus dados no Portal do Aluno.
         <div className="mt-1">
+          <a href={linkDeEnvio()} className="inline-flex min-h-11 items-center px-2 text-zinc-600 underline underline-offset-2 dark:text-zinc-300">
+            Enviar um curso
+          </a>
           <LinkPrivacidade classe="inline-flex min-h-11 items-center px-2 text-zinc-600 dark:text-zinc-300" />
         </div>
       </footer>
