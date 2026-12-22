@@ -1,5 +1,5 @@
 // Tier 3 (TASK-96): só planejamento, sem nada que dependa de matriz ou de histórico.
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -159,5 +159,33 @@ describe("ficha, reporte e página de completar", () => {
     expect(tela).toContain("O PDF original não é enviado");
     // Só o botão de enviar leva o amarelo.
     expect(tela.match(/bg-utfpr-500/g)).toHaveLength(1);
+  });
+
+  it("a vitrine mostra o Oásis completo com imagens do site, claras e escuras", () => {
+    const tela = html(createElement(TelaCompletar, { cursoId: "curitiba-39" }));
+    const vitrine = tela.slice(tela.indexOf('aria-label="O que o Oásis completo tem"'), tela.indexOf('aria-label="O que a gente precisa"'));
+    for (const titulo of ["Simulador de Formatura", "Sua matriz interativa", "Compartilhe com seus amigos", "Sugestão de Grade", "Minha Situação"]) {
+      expect(vitrine).toContain(`>${titulo}<`);
+    }
+    expect(vitrine).toContain("Saiba quando você se forma.");
+    expect(vitrine).toContain("dados fictícios");
+    const imagens = [...vitrine.matchAll(/<img src="[^"]*vitrine\/([^"]+)" alt="([^"]*)"/g)];
+    expect(imagens).toHaveLength(10);
+    for (const [, arquivo, alt] of imagens) {
+      expect(existsSync(`public/vitrine/${arquivo}`), arquivo).toBe(true);
+      expect(alt.length).toBeGreaterThan(20);
+    }
+    expect(imagens.filter(([, a]) => a.endsWith("-escuro.webp"))).toHaveLength(5);
+    // Dá para passar pelo teclado e pelos botões.
+    expect(vitrine).toMatch(/tabindex="0"/i);
+    expect(vitrine).toContain('aria-label="Ver o recurso anterior"');
+    expect(vitrine).toContain('aria-label="Ver o próximo recurso"');
+  });
+
+  it("promete não usar e apagar o dado sensível nos três lugares em que fala dele", () => {
+    for (const arquivo of ["src/ui/telas/TelaCompletar.tsx", "src/ui/feedback/RevisaoDoHistorico.tsx", "public/privacidade/index.html"]) {
+      const texto = readFileSync(arquivo, "utf8").replace(/\s+/g, " ");
+      expect(texto, arquivo).toContain("a não usar nem trabalhar com ele de forma alguma e a apagar assim que percebermos.");
+    }
   });
 });

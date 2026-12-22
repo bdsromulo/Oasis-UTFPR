@@ -49,6 +49,7 @@ Não depende de teste, mas vale a mesma disciplina:
 - **Um amarelo por tela.** A única ação principal leva o fundo amarelo. Estado ativo de filtro vai em preto, não em amarelo.
 - **Cor só quando tem função:** erro (vermelho), conflito de horário, status de disciplina, nós do fluxograma, cor por matéria na grade. Aviso comum é neutro ou âmbar pastel.
 - **Matriz é azul e histórico é verde** na tela "Deixe seu Oásis mais completo", nos quadros, nos prints e no formulário. A cor liga cada passo ao documento e vem sempre com o nome escrito. Pedido do dono em 22/12/2026.
+- **Faixa de imagens só na vitrine** de "Deixe seu Oásis mais completo" (`VitrineCompleta.tsx`), pedida pelo dono em 22/12/2026. Ela não anda sozinha, passa por toque, botão e teclado, e usa telas reais com aluno fictício. Conteúdo que a pessoa precisa ler não vai em carrossel.
 - **Texto secundário:** no mínimo `zinc-500` no claro. `zinc-400` sobre branco não passa. Correções de contraste vivem na camada de utilitários de `src/index.css`, para não anular `hover:text-*`.
 
 ## 4. Tipografia e números
