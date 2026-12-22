@@ -151,10 +151,42 @@ export function corretorDeCodigos(conhecidos: Iterable<string>): (token: string)
   };
 }
 
+const LINHAS_DO_QUADRO = { obrig: "Obrigatórias", optat: "Optativas", eleti: "Eletivas" } as const;
+const milhar = (t: string) => Number(t.replace(".", ""));
+
+/**
+ * Linha de horas do Quadro Resumo. São cinco números, e o faltante é o total menos o aprovado. Se
+ * sobrar número na linha, fica a combinação que fecha essa conta. A soma das horas lidas é
+ * conferida contra este quadro, e por isso ele recebe tanto cuidado.
+ */
+export function repararQuadro(linha: string): string {
+  const m = /^\W*C?HT\s+Discip\S*\s+(obrig|optat|eleti)\S*\s+(.*)$/i.exec(linha);
+  if (!m) return linha;
+  const numeros = m[2]
+    .split(/\s+/)
+    .map((t) => (RE_ZERO.test(t) ? "0" : t.replace(/^[^\d]+|[^\d]+$/g, "")))
+    .filter((t) => /^(?:\d{1,3}|\d{1,2}\.\d{3})$/.test(t));
+  if (numeros.length < 5 || numeros.length > 9) return linha;
+  let certos: string[] | null = numeros.length === 5 ? numeros : null;
+  const escolher = (de: number, ate: string[]) => {
+    if (certos) return;
+    if (ate.length === 5) {
+      if (milhar(ate[0]) - milhar(ate[2]) === milhar(ate[3]) && milhar(ate[1]) >= milhar(ate[2])) certos = ate;
+      return;
+    }
+    for (let i = de; i <= numeros.length - (5 - ate.length); i++) escolher(i + 1, [...ate, numeros[i]]);
+  };
+  escolher(0, []);
+  if (!certos) return linha;
+  return `CHT Disciplinas ${LINHAS_DO_QUADRO[m[1].toLowerCase() as keyof typeof LINHAS_DO_QUADRO]} ${(certos as string[]).join(" ")}`;
+}
+
 /** Conserto completo de uma linha, com a lista de códigos que existem. */
 export function criarReparo(conhecidos: ReadonlySet<string>): (texto: string) => string {
   const corrigir = corretorDeCodigos(conhecidos);
   return (texto) => {
+    const quadro = repararQuadro(texto);
+    if (quadro !== texto) return quadro;
     const toks = repararLinha(texto).split(" ");
     for (let i = 0; i < toks.length; i++) {
       // Código partido em pedaços, como "ICSF 1 3".

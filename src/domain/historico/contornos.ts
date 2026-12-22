@@ -19,6 +19,9 @@ export interface CodigosPdf {
   transform: number;
   paintFormXObjectBegin: number;
   paintFormXObjectEnd: number;
+  paintImageXObject: number;
+  paintInlineImageXObject: number;
+  paintImageMaskXObject: number;
   constructPath: number;
   fill: number;
   eoFill: number;
@@ -423,4 +426,29 @@ export function trechosDosContornos(letras: Letra[]): TrechoPosicionado[] {
   }
   terminar();
   return saida;
+}
+
+/**
+ * Escala em que a imagem da página sai pixel a pixel, ou nula quando nenhuma imagem cobre a
+ * largura. O pdf.js amplia imagem sem suavizar, e a letra serrilhada piora a leitura.
+ */
+export function escalaDaImagem({ fnArray, argsArray }: Operacoes, OPS: CodigosPdf, largura: number): number | null {
+  const pilha: Matriz[] = [];
+  let atual: Matriz = [1, 0, 0, 1, 0, 0];
+  let escala: number | null = null;
+  fnArray.forEach((fn, i) => {
+    const args = (argsArray[i] ?? []) as unknown[];
+    if (fn === OPS.save) pilha.push(atual);
+    else if (fn === OPS.restore || fn === OPS.paintFormXObjectEnd) atual = pilha.pop() ?? atual;
+    else if (fn === OPS.transform) atual = compor(atual, args as unknown as Matriz);
+    else if (fn === OPS.paintFormXObjectBegin) {
+      pilha.push(atual);
+      if (args[0]) atual = compor(atual, args[0] as Matriz);
+    } else if (fn === OPS.paintImageXObject || fn === OPS.paintInlineImageXObject || fn === OPS.paintImageMaskXObject) {
+      const pixels = typeof args[1] === "number" ? args[1] : (args[0] as { width?: number } | undefined)?.width;
+      const pontos = Math.hypot(atual[0], atual[1]);
+      if (pixels && pontos > largura * 0.6) escala = Math.max(escala ?? 0, pixels / pontos);
+    }
+  });
+  return escala;
 }

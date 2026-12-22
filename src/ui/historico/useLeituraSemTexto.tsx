@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { PerfilAluno } from "../../domain/tipos";
+import { dadosDoCursoPorMatriz } from "../../domain/dadosCurso";
 import type { Conferencia } from "../../domain/historico/conferencia";
 import { LeituraCancelada, type ProgressoDaLeitura } from "../../domain/historico/semTexto";
 import type { EstadoDaLeitura } from "./DialogoLeituraSemTexto";
@@ -52,14 +53,18 @@ export function useLeituraSemTexto(validar: (textos: string[]) => Promise<Perfil
     };
     setEstado({ passo: "lendo", progresso: null });
     try {
-      const [{ lerSemTexto, codigosConhecidos }, { conferirLeitura }] = await Promise.all([
+      const [{ lerSemTexto, codigosConhecidos }, { ajustarCodigos, conferirLeitura, descartarQuadroIncompleto }] = await Promise.all([
         import("../../domain/historico/ler-sem-texto"),
         import("../../domain/historico/conferencia"),
       ]);
       // O pdf.js fica com o buffer que recebe. A cópia permite tentar de novo.
       const leitura = await lerSemTexto(atual.dados.slice(0), { aoProgredir, sinal: controle.signal });
       const perfil = await validar(leitura.linhas);
-      const conferencia: Conferencia = conferirLeitura(perfil, await codigosConhecidos(), leitura);
+      const conhecidos = await codigosConhecidos();
+      const matriz = dadosDoCursoPorMatriz(perfil.matriz)?.matriz.disciplinas ?? [];
+      const ajustes = ajustarCodigos(perfil, matriz, conhecidos);
+      const conferencia: Conferencia = conferirLeitura(perfil, conhecidos, leitura, ajustes);
+      descartarQuadroIncompleto(perfil);
       if (!controle.signal.aborted) setEstado({ passo: "conferir", perfil, conferencia });
     } catch (e) {
       if (controle.signal.aborted || e instanceof LeituraCancelada) return;

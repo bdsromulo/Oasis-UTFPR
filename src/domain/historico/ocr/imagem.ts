@@ -41,14 +41,43 @@ export function paraCinza(rgba: ArrayLike<number>, largura: number, altura: numb
   return { largura, altura, px };
 }
 
-/** Página do celular em modo escuro. Num histórico claro a tinta não passa de 10%. */
-function inverterSeEscura({ px }: Cinza): boolean {
-  let escuros = 0;
-  for (const v of px) if (v < 128) escuros++;
-  if (escuros / px.length <= 0.4) return false;
-  // A margem branca em volta do corpo escuro continua branca.
-  for (let i = 0; i < px.length; i++) px[i] = px[i] >= 247 ? 255 : 255 - px[i];
-  return true;
+/** Fundo de página em modo escuro. A sombra de uma foto não chega a tanto. */
+const FUNDO_ESCURO = 110;
+/** Altura mínima da região escura. Faixa de título é mais baixa do que isto. */
+const ALTURA_ESCURA = 150;
+
+/**
+ * Histórico gerado em modo escuro. A decisão é por região, porque a última página costuma ser
+ * escura só até onde vai o conteúdo. Num histórico claro a tinta não passa de 10% da linha.
+ */
+function inverterRegioesEscuras({ largura, altura, px }: Cinza): boolean {
+  const escura = new Uint8Array(altura);
+  const soma = new Uint32Array(altura + 1);
+  for (let y = 0; y < altura; y++) {
+    let n = 0;
+    for (let i = y * largura; i < (y + 1) * largura; i++) if (px[i] < FUNDO_ESCURO) n++;
+    escura[y] = n > largura * 0.4 ? 1 : 0;
+    soma[y + 1] = soma[y] + escura[y];
+  }
+  // A maioria na vizinhança decide, para uma faixa clara não cortar a região ao meio.
+  const meia = ALTURA_ESCURA >> 1;
+  const daRegiao = (y: number) => {
+    const de = Math.max(0, y - meia);
+    const ate = Math.min(altura, y + meia);
+    return (soma[ate] - soma[de]) * 2 > ate - de;
+  };
+  let inverteu = false;
+  sequencias(altura, daRegiao, (de, ate) => {
+    while (de < ate && !escura[de]) de++;
+    while (ate > de && !escura[ate - 1]) ate--;
+    while (de > 0 && escura[de - 1]) de--;
+    while (ate < altura && escura[ate]) ate++;
+    if (ate - de < ALTURA_ESCURA) return;
+    inverteu = true;
+    // A margem branca em volta do corpo escuro continua branca.
+    for (let i = de * largura; i < ate * largura; i++) px[i] = px[i] >= 247 ? 255 : 255 - px[i];
+  });
+  return inverteu;
 }
 
 /** Lado do bloco em que o fundo é medido. Várias letras cabem nele, e a sombra da foto muda devagar. */
@@ -135,15 +164,14 @@ function sequencias(n: number, tem: (i: number) => boolean, visitar: (de: number
  * traço de letra e com poucos pixels de espessura. O sublinhado dos links sai junto, e isso
  * ajuda, porque ele encosta na base das letras.
  */
-function apagarGrade({ largura, altura, px }: Cinza): LinhaVertical[] {
-  const minH = Math.round(POLEGADA * 0.2);
+function apagarLinhas({ largura, altura, px }: Cinza, limites: number[], minH: number): LinhaVertical[] {
   const minV = Math.round(POLEGADA * 0.17);
   const espessura = Math.max(3, Math.round(POLEGADA * 0.024));
   const apagar = new Uint8Array(px.length);
   const deCima = new Uint8Array(px.length);
   // A segunda passada só vê tinta escura. Sem ela, a linha preta encostada numa faixa cinza
   // parece grossa demais para ser grade.
-  for (const limite of [LIMITE_DE_TINTA, TINTA_ESCURA]) {
+  for (const limite of limites) {
     const tinta = (i: number) => px[i] < limite;
     const horizontal = new Uint8Array(px.length);
     const vertical = new Uint8Array(px.length);
@@ -189,9 +217,20 @@ function apagarGrade({ largura, altura, px }: Cinza): LinhaVertical[] {
       else colunas.set(x, [nova]);
     });
   }
-  // A borda tem um halo claro. Ele sai junto, menos onde uma letra encosta.
   for (let i = 0; i < px.length; i++) if (apagar[i]) px[i] = 255;
   return [...colunas.values()].flat().filter((l) => l.y1 - l.y0 >= minV / 2);
+}
+
+/** Quase papel. Pega o halo que sobra da linha apagada. */
+const LIMITE_DO_HALO = 245;
+
+function apagarGrade(imagem: Cinza): LinhaVertical[] {
+  const minH = Math.round(POLEGADA * 0.2);
+  const verticais = apagarLinhas(imagem, [LIMITE_DE_TINTA, TINTA_ESCURA], minH);
+  // Em imagem de baixa resolução a linha tem um halo dos dois lados. O que sobra dele é fino e
+  // comprido, e bastaria para engolir a primeira letra da célula ou juntar duas linhas.
+  apagarLinhas(imagem, [LIMITE_DO_HALO], minH * 2);
+  return verticais;
 }
 
 /** Inclinação da página em radianos, positiva quando as linhas descem para a direita. */
@@ -262,7 +301,7 @@ function endireitar({ largura, altura, px }: Cinza, angulo: number): Cinza {
 const INCLINACAO_MINIMA = 0.0006;
 
 export function prepararPagina(original: Cinza): PaginaPreparada {
-  const escura = inverterSeEscura(original);
+  const escura = inverterRegioesEscuras(original);
   normalizarContraste(original);
   const angulo = medirInclinacao(original);
   const imagem = Math.abs(angulo) > INCLINACAO_MINIMA ? endireitar(original, angulo) : original;

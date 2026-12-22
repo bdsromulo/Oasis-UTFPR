@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 import { createWorker, PSM } from "tesseract.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { agruparEmLinhas, extrairLinhas } from "../src/domain/historico/extrair-linhas";
-import { LARGURA_DE_LEITURA, medirInclinacao, paraCinza, type Cinza } from "../src/domain/historico/ocr/imagem";
+import { LARGURA_DE_LEITURA, medirInclinacao, paraCinza, prepararPagina, type Cinza } from "../src/domain/historico/ocr/imagem";
 import { conferirPorVoto, lerPagina, type PaginaLida } from "../src/domain/historico/ocr/leitor";
 import type { PalavraLida } from "../src/domain/historico/ocr/montagem";
 import { criarReparo } from "../src/domain/historico/ocr/reparo";
@@ -58,6 +58,28 @@ async function desenharPaginas(graus: number): Promise<{ cinza: Cinza; pontos: P
   await doc.destroy();
   return saida;
 }
+
+describe("página em modo escuro", () => {
+  it("inverte só a região escura e mantém a faixa de título", () => {
+    const largura = 1200;
+    const altura = 1200;
+    const px = new Uint8Array(largura * altura).fill(255);
+    const pintar = (y0: number, y1: number, x0: number, x1: number, v: number) => {
+      for (let y = y0; y < y1; y++) px.fill(v, y * largura + x0, y * largura + x1);
+    };
+    // Um terço da página é escuro, com letra clara. O resto é branco, com letra preta.
+    pintar(50, 450, 60, 1140, 60);
+    pintar(200, 220, 300, 312, 230);
+    pintar(800, 820, 300, 312, 20);
+    const { imagem, escura } = prepararPagina({ largura, altura, px });
+    expect(escura).toBe(true);
+    const em = (x: number, y: number) => imagem.px[y * largura + x];
+    expect(em(306, 210)).toBeLessThan(100);
+    expect(em(600, 300)).toBeGreaterThan(220);
+    expect(em(306, 810)).toBeLessThan(100);
+    expect(em(600, 1000)).toBeGreaterThan(220);
+  });
+});
 
 describe("OCR do histórico em imagem", () => {
   it("mede a página torta", async () => {

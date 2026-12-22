@@ -6,7 +6,7 @@
  */
 import * as pdfjs from "pdfjs-dist";
 import workerUrl from "virtual:worker-pdf";
-import { prepararTabela, type CodigosPdf, type TabelaBruta } from "./contornos";
+import { escalaDaImagem, prepararTabela, type CodigosPdf, type TabelaBruta } from "./contornos";
 import { agruparEmLinhas, type LinhaPdf } from "./extrair-linhas";
 import { lerPorContorno } from "./porContorno";
 import { LeituraCancelada, type LeituraSemTexto, type ProgressoDaLeitura } from "./semTexto";
@@ -22,6 +22,46 @@ const MAXIMO_DE_PIXELS = 16_700_000;
 export async function codigosConhecidos(): Promise<Set<string>> {
   const { default: lista } = await import("../../../data/codigos-conhecidos.json");
   return new Set(lista.codigos.split(" "));
+}
+
+const OPS = pdfjs.OPS as unknown as CodigosPdf;
+
+function novoCanvas(largura: number, altura: number): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.floor(largura);
+  canvas.height = Math.floor(altura);
+  return canvas;
+}
+
+function contextoDe(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
+  const contexto = canvas.getContext("2d", { willReadFrequently: true });
+  if (!contexto) throw new Error("Este navegador não conseguiu abrir a imagem da página.");
+  return contexto;
+}
+
+/** Devolve a memória na hora. O Safari guarda o canvas até a coleta de lixo. */
+function soltar(canvas: HTMLCanvasElement): void {
+  canvas.width = 0;
+  canvas.height = 0;
+}
+
+async function desenharPagina(pagina: pdfjs.PDFPageProxy, escala: number): Promise<HTMLCanvasElement> {
+  const viewport = pagina.getViewport({ scale: escala });
+  const canvas = novoCanvas(viewport.width, viewport.height);
+  const contexto = contextoDe(canvas);
+  contexto.fillStyle = "#fff";
+  contexto.fillRect(0, 0, canvas.width, canvas.height);
+  await pagina.render({ canvasContext: contexto, viewport }).promise;
+  return canvas;
+}
+
+function ampliar(origem: HTMLCanvasElement, largura: number, altura: number): HTMLCanvasElement {
+  const destino = novoCanvas(largura, altura);
+  const contexto = contextoDe(destino);
+  contexto.imageSmoothingQuality = "high";
+  contexto.drawImage(origem, 0, 0, destino.width, destino.height);
+  soltar(origem);
+  return destino;
 }
 
 export async function lerSemTexto(
@@ -49,7 +89,8 @@ export async function lerSemTexto(
       parar();
       aoProgredir({ etapa: "lendo", pagina: p, paginas });
       const pagina = await doc.getPage(p);
-      const lida = lerPorContorno(p, await pagina.getOperatorList(), pdfjs.OPS as unknown as CodigosPdf, tabela);
+      const operacoes = await pagina.getOperatorList();
+      const lida = lerPorContorno(p, operacoes, OPS, tabela);
       if (lida) {
         porPagina[p - 1] = lida.linhas;
         semLeitura += lida.semLeitura;
@@ -67,19 +108,13 @@ export async function lerSemTexto(
         LARGURA_DE_LEITURA / original.width,
         Math.sqrt(MAXIMO_DE_PIXELS / (original.width * original.height)),
       );
-      const viewport = pagina.getViewport({ scale: escala });
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.floor(viewport.width);
-      canvas.height = Math.floor(viewport.height);
-      const contexto = canvas.getContext("2d", { willReadFrequently: true });
-      if (!contexto) throw new Error("Este navegador não conseguiu abrir a imagem da página.");
-      contexto.fillStyle = "#fff";
-      contexto.fillRect(0, 0, canvas.width, canvas.height);
-      await pagina.render({ canvasContext: contexto, viewport }).promise;
-      const imagem = contexto.getImageData(0, 0, canvas.width, canvas.height);
-      // Devolve a memória na hora. O Safari guarda o canvas até a coleta de lixo.
-      canvas.width = 0;
-      canvas.height = 0;
+      const daImagem = escalaDaImagem(operacoes, OPS, original.width);
+      // Imagem menor do que a leitura precisa sai no tamanho dela e é ampliada com suavização.
+      const desenho = daImagem && daImagem < escala ? Math.max(daImagem, escala / 6) : escala;
+      let canvas = await desenharPagina(pagina, desenho);
+      if (desenho < escala) canvas = ampliar(canvas, original.width * escala, original.height * escala);
+      const imagem = contextoDe(canvas).getImageData(0, 0, canvas.width, canvas.height);
+      soltar(canvas);
       await leitor.lerPagina(imagem, { largura: original.width, altura: original.height });
       deImagem.push(p);
     }
