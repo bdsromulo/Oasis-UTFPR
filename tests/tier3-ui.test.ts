@@ -49,6 +49,13 @@ describe("matérias abertas da Tier 3", () => {
     expect(tela).toContain("Muito provável");
   });
 
+  it("cada etiqueta de previsão traz a explicação, fora do botão que abre o cartão", () => {
+    const tela = lista();
+    expect(tela).toContain("Muito provável porque abriu em 2026.1 e em 2026.2.");
+    // Botão dentro de botão é HTML inválido e tira a etiqueta do teclado.
+    expect(tela).not.toMatch(/<button[^>]*>(?:(?!<\/button>).)*<button/s);
+  });
+
   it("deixa as matérias de outros semestres fora até o filtro ser ligado", () => {
     const extra = oferta.disciplinas.find((d) => ehExtra(previsoes.get(d.codigo)))!;
     expect(extra).toBeDefined();
@@ -64,7 +71,7 @@ describe("matérias abertas da Tier 3", () => {
 
   it("num semestre com oferta própria não há etiqueta de previsão", () => {
     const real = ofertaDoSemestre(curso, "2026-2");
-    expect(lista({ oferta: real, previsoes: new Map() })).not.toMatch(/Muito provável|Incerta/);
+    expect(lista({ oferta: real, previsoes: new Map() })).not.toMatch(/rovável|Possível/);
   });
 
   it("busca por nome, código e professor", () => {

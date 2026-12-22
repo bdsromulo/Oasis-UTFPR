@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { buscarCursos, CAMPI, campusPorId, cursoDoCatalogo, CURSOS_MAPEADOS } from "../src/domain/catalogo";
 import { CURSOS, carregarOfertasDoCurso, dadosDoCurso, ofertaDoSemestre, ofertasProntas, semestresDoCurso } from "../src/domain/dadosCurso";
 import { unirSalasDoMesmoHorario } from "../src/domain/cursosSoOferta";
-import { ehExtra, preverOferta, semestresComMesmoHorario } from "../src/domain/motor/previsaoOferta";
+import { ehExtra, explicarPrevisao, preverOferta, semestresComMesmoHorario } from "../src/domain/motor/previsaoOferta";
 import type { DisciplinaOfertada, OfertaSemestre, Turma } from "../src/domain/tipos";
 import { MATRIZES_DO_CURSO } from "../src/ui/telas/Checkin";
 
@@ -11,6 +11,16 @@ describe("catálogo dos câmpus", () => {
   it("traz os 13 câmpus, com Curitiba coletado", () => {
     expect(CAMPI).toHaveLength(13);
     expect(campusPorId("curitiba")?.semestres).toEqual(["2025-1", "2025-2", "2026-1", "2026-2"]);
+  });
+
+  it("não lista idioma nem atividade como curso", () => {
+    const nomes = CAMPI.flatMap((c) => c.cursos.map((x) => x.nome));
+    for (const nome of nomes) {
+      expect(nome).not.toMatch(/^(Alemão|Espanhol|Francês|Inglês|Italiano|Língua |Português para|Atividades )/);
+    }
+    // Licenciatura em Letras e o técnico integrado são cursos de verdade.
+    expect(nomes).toContain("Licenciatura em Letras Inglês");
+    expect(nomes).toContain("Técnico Integrado em Informática para Internet");
   });
 
   it("todo curso com semestre declarado tem o arquivo publicado", () => {
@@ -102,6 +112,15 @@ describe("previsão de oferta", () => {
       SO252: "pouco-provavel",
       SO251: "pouco-provavel",
     });
+  });
+
+  it("explica cada etiqueta com os semestres que a decidiram", () => {
+    const dica = (codigo: string) => explicarPrevisao(previsoes.get(codigo)!);
+    expect(dica("SEMPRE")).toMatch(/^Muito provável porque abriu em 2026\.1 e em 2026\.2\..*95 de cada 100/);
+    expect(dica("SO261")).toMatch(/^Possível porque abriu em 2026\.1, mas não abriu em 2026\.2\..*29 de cada 100/);
+    expect(dica("IMPAR")).toMatch(/^Provável porque abriu em 2025\.1 e 2026\.1 e em nenhum semestre par/);
+    expect(dica("PAR")).toMatch(/^Possível porque abriu em 2026\.2, mas não em 2026\.1\..*53 de cada 100/);
+    expect(dica("SO252")).toMatch(/^Improvável porque não abriu em 2026\.1 nem em 2026\.2\. A última vez foi em 2025\.2\..*12 de cada 100/);
   });
 
   it("usa as turmas do espelho e, nas extras, as do semestre mais novo", () => {

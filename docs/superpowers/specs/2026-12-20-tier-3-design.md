@@ -50,10 +50,12 @@ A lista de 2027.1 continua sendo a de 2026.1. Cada matéria ganha uma etiqueta p
 | Etiqueta | Regra para 2027.1 |
 |---|---|
 | Muito provável | abriu em 2026.1 e em 2026.2 |
-| Só em semestre ímpar | abriu em 2025.1 e 2026.1 e em nenhum par |
-| Incerta | abriu em 2026.1 e não em 2026.2, fora do caso acima |
-| Pode abrir | não abriu em 2026.1 e abriu em 2026.2 |
-| Pouco provável | só abriu em 2025 |
+| Provável | abriu em 2025.1 e 2026.1 e em nenhum par |
+| Possível | abriu em 2026.1 e não em 2026.2, fora do caso acima |
+| Possível | não abriu em 2026.1 e abriu em 2026.2 |
+| Improvável | só abriu em 2025 |
+
+Cada etiqueta mostra essa regra com os semestres da própria matéria (`explicarPrevisao`), desde 22/12/2026. Os nomes são os que o dono escolheu nesse dia. Antes eram "Só em semestre ímpar", "Incerta", "Pode abrir" e "Pouco provável".
 
 As duas últimas não estão em 2026.1. Elas entram por um filtro desligado por padrão, com as turmas do semestre mais recente em que abriram. Cada turma diz em quais outros semestres o mesmo horário apareceu.
 

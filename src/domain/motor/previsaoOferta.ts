@@ -7,7 +7,7 @@
 // abriu nos dois últimos semestres voltou em 95% dos casos. A que abriu só no de mesma
 // paridade, em 29%. A que abriu só no anterior, em 53%. A que só abriu antes disso, em
 // 12%. Horário que se repetiu nos dois últimos voltou em 74%.
-import { ehSemestrePar } from "../semestres";
+import { ehSemestrePar, formatarSemestre } from "../semestres";
 import type { DisciplinaOfertada, OfertaSemestre, Turma } from "../tipos";
 
 export type NivelPrevisao = "muito-provavel" | "so-na-paridade" | "incerta" | "pode-abrir" | "pouco-provavel";
@@ -18,6 +18,48 @@ export interface PrevisaoMateria {
   abriuEm: string[];
   /** semestre de onde vieram as turmas mostradas */
   origem: string;
+  /** semestre real de mesma paridade, de onde sai a lista */
+  espelho: string;
+  /** semestre mais novo da base, quando vem depois do espelho */
+  anterior: string | undefined;
+}
+
+/** De cada 100 matérias com a mesma história, quantas voltaram a abrir em Curitiba. */
+export const VOLTARAM = {
+  "muito-provavel": 95,
+  incerta: 29,
+  "pode-abrir": 53,
+  "pouco-provavel": 12,
+} as const;
+
+/** Nome da etiqueta na tela. Duas regras dividem "Possível", e a explicação diz qual foi. */
+export const ROTULO_DA_PREVISAO: Record<NivelPrevisao, string> = {
+  "muito-provavel": "Muito provável",
+  "so-na-paridade": "Provável",
+  incerta: "Possível",
+  "pode-abrir": "Possível",
+  "pouco-provavel": "Improvável",
+};
+
+/** A regra que classificou a matéria, com os semestres dela. Espelha `classificar`. */
+export function explicarPrevisao(p: PrevisaoMateria): string {
+  const espelho = formatarSemestre(p.espelho);
+  const anterior = p.anterior && formatarSemestre(p.anterior);
+  const semestres = p.abriuEm.map(formatarSemestre);
+  const lista = new Intl.ListFormat("pt-BR").format(semestres);
+  const par = ehSemestrePar(p.espelho);
+  const motivos: Record<NivelPrevisao, string> = {
+    "muito-provavel": `abriu em ${espelho} e em ${anterior}.`,
+    "so-na-paridade": `abriu em ${lista} e em nenhum semestre ${par ? "ímpar" : "par"}.`,
+    incerta: anterior ? `abriu em ${espelho}, mas não abriu em ${anterior}.` : `só dá para comparar com ${lista}.`,
+    "pode-abrir": `abriu em ${anterior}, mas não em ${espelho}.`,
+    "pouco-provavel": `não abriu em ${espelho}${anterior ? ` nem em ${anterior}` : ""}. A última vez foi em ${semestres.at(-1)}.`,
+  };
+  const medida =
+    p.nivel === "so-na-paridade"
+      ? "Deve voltar, mas há poucos semestres para comparar."
+      : `Nos cursos de Curitiba, ${VOLTARAM[p.nivel]} de cada 100 matérias assim voltaram a abrir.`;
+  return `${ROTULO_DA_PREVISAO[p.nivel]} porque ${motivos[p.nivel]} ${medida}`;
 }
 
 export interface OfertaPrevista {
@@ -70,6 +112,8 @@ export function preverOferta(espelhada: OfertaSemestre, ofertas: Record<string, 
       nivel: classificar(abriuEm, espelho, anterior),
       abriuEm,
       origem: noEspelho ? espelho : origem,
+      espelho,
+      anterior,
     });
     if (!noEspelho) extras.push(disciplina);
   }

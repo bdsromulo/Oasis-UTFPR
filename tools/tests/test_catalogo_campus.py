@@ -81,6 +81,16 @@ def test_campus_sem_coleta_mantem_os_cursos(tmp_path):
     assert entrada["cursos"] == [{"codigo": "39", "nome": "Ciência da Computação", "semestres": []}]
 
 
+def test_idioma_com_turma_nao_vira_curso(tmp_path):
+    gravar_oferta(tmp_path / "2026-1", "34", 3)
+    gravar_oferta(tmp_path / "2026-1", "39", 1)
+    entrada, vazios = catalogo.montar_campus(
+        campus_por_nome("CT"), [["39", "Radiologia"]], catalogo.turmas_por_curso(tmp_path)
+    )
+    assert [c["codigo"] for c in entrada["cursos"]] == ["39"]
+    assert vazios == []
+
+
 def test_curso_coletado_sem_nome_para(tmp_path):
     gravar_oferta(tmp_path / "2026-1", "999", 1)
     with pytest.raises(catalogo.ErroCatalogo, match="999"):
