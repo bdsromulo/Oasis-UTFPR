@@ -59,10 +59,13 @@ export function corrigirOferta(oferta: OfertaSemestre): OfertaSemestre {
 
 /**
  * Carga em horas pelas aulas do cabeçalho, 15 por aula semanal, contando as
- * assíncronas. `null` quando a fonte não traz aulas. Só serve para disciplina
- * fora da matriz, porque dentro dela vale a carga da matriz.
+ * assíncronas. Quando o cabeçalho vem zerado, conta os horários da turma. `null`
+ * quando a fonte não traz nenhum dos dois. Só serve para disciplina fora da
+ * matriz, porque dentro dela vale a carga da matriz.
  */
-export function cargaPelasAulas(d: Partial<Aulas> | null | undefined): number | null {
+export function cargaPelasAulas(d: Partial<AulasETurmas> | null | undefined): number | null {
   const aulas = (d?.aulas_semanais_presenciais ?? 0) + (d?.aulas_semanais_assincronas ?? 0);
-  return aulas > 0 ? Math.round(aulas * 15 * 100) / 100 : null;
+  if (aulas > 0) return Math.round(aulas * 15 * 100) / 100;
+  const horarios = menorNumeroDeHorarios(d?.turmas ?? []);
+  return horarios === null ? null : horarios * 15;
 }

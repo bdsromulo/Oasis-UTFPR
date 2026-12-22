@@ -351,6 +351,21 @@ export function gerarSugestaoGrade(
     return g === null ? null : String(g);
   };
 
+  // A seleção guarda o código da oferta, que pode ser um equivalente. A carga e a
+  // categoria vêm da matéria da matriz a que a turma pertence.
+  const mapaIdentidade = criarMapaIdentidade(matriz);
+  const nomeNaOferta = (codigo: string) => oferta.disciplinas.find((x) => x.codigo === codigo)?.nome;
+  const canonicoDe = (codigo: string) => mapaIdentidade.canonicoDaOferta(codigo, nomeNaOferta(codigo));
+  const disciplinaDaSelecao = (s: SelecaoTurma) => {
+    const canonico = canonicoDe(s.codDisciplina);
+    return matriz.disciplinas.find((x) => x.codigo === canonico);
+  };
+  // Excluir uma matéria vale para qualquer código dela. A tela lista os códigos
+  // da oferta, e a mesma matéria pode aparecer aqui com o código da matriz.
+  const canonicosExcluidos = new Set(
+    (opcoes.disciplinasExcluidas ?? []).map((x) => canonicoDe(typeof x === "string" ? x : x.codigo)),
+  );
+
   // Inicializar seleção e contadores de carga horária a partir da seleção inicial (se houver)
   const selecaoFinal: SelecaoTurma[] = selecaoInicial ? [...selecaoInicial] : [];
   let chTotalAlocada = 0;
@@ -361,7 +376,7 @@ export function gerarSugestaoGrade(
   const chAlocadaPorGrupo = new Map<string, number>();
 
   for (const s of selecaoFinal) {
-    const dm = matriz?.disciplinas.find((x) => x.codigo === s.codDisciplina);
+    const dm = disciplinaDaSelecao(s);
     const dOf = oferta.disciplinas.find((x) => x.codigo === s.codDisciplina);
     const h = dm ? dm.horas.total : (cargaPelasAulas(dOf) ?? 60);
     const c = dm?.conjunto ?? null;
@@ -383,10 +398,7 @@ export function gerarSugestaoGrade(
   // turma. Sem consolidar pelo código canônico, a sugestão punha as duas na
   // grade — o aluno se matricularia duas vezes na mesma matéria, gastando uma
   // vaga do semestre em algo que não avança nada.
-  const mapaIdentidade = criarMapaIdentidade(matriz);
-  const canonicosSelecionados = new Set<string>(
-    selecaoFinal.map((s) => mapaIdentidade.resolver(s.codDisciplina)),
-  );
+  const canonicosSelecionados = new Set<string>(selecaoFinal.map((s) => canonicoDe(s.codDisciplina)));
 
   // 2. Obter todas as disciplinas elegíveis (pendentes/liberadas) respeitando se a categoria já foi concluída
   // Turma sem horário fica fora da sugestão (TASK-91). `listarElegiveis` passou
@@ -402,6 +414,7 @@ export function gerarSugestaoGrade(
       if (e.motivoBloqueio || !e.oferta || e.oferta.turmas.length === 0) return false;
       if (selecaoFinal.some((s) => s.codDisciplina === e.disciplina.codigo)) return false;
       if (disciplinaEstaExcluida(e.disciplina, opcoes.disciplinasExcluidas)) return false;
+      if (canonicosExcluidos.has(canonicoDe(e.disciplina.codigo)) || canonicosExcluidos.has(canonicoDe(e.oferta.codigo))) return false;
       if (ehHumanidades(e.disciplina.conjunto)) {
         if (opcoes.semHumanidades) return false;
         if (chFaltanteHumanidades <= 0) return false;
@@ -555,7 +568,7 @@ export function gerarSugestaoGrade(
     cumpSimuladoPorTrilha.set(t.cod, t.cump);
   }
   for (const s of selecaoFinal) {
-    const dm = matriz?.disciplinas.find((x) => x.codigo === s.codDisciplina);
+    const dm = disciplinaDaSelecao(s);
     if (dm && dm.conjunto !== null && ehTrilha(curso, dm.conjunto)) {
       const cod = String(dm.conjunto);
       cumpSimuladoPorTrilha.set(cod, (cumpSimuladoPorTrilha.get(cod) ?? 0) + dm.horas.total);
@@ -574,7 +587,7 @@ export function gerarSugestaoGrade(
     if (opcoes.estrategia === "balanceado" && selecaoFinal.length >= maxDisc) break;
     if (chTotalAlocada + item.elegivel.disciplina.horas.total > TETO_CH_SEMESTRE) continue;
 
-    const canonicoDoItem = mapaIdentidade.resolver(item.elegivel.disciplina.codigo);
+    const canonicoDoItem = canonicoDe(item.elegivel.disciplina.codigo);
     if (canonicosSelecionados.has(canonicoDoItem)) continue;
 
     const c = item.elegivel.disciplina.conjunto;

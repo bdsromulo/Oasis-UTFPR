@@ -562,13 +562,14 @@ describe.skipIf(!existsSync(HISTORICO_REAL))("histórico real da 968", () => {
       horizonte: 20,
     });
     const por = (id: string) => sim.requisitos.find((r) => r.id === id);
-    expect(por("obrigatorias")).toMatchObject({ exigido: 1710, cumprido: 1095 });
+    expect(por("obrigatorias")).toMatchObject({ exigido: 1350, cumprido: 1095 });
     expect(por("humanidades")).toMatchObject({ exigido: 210, cumprido: 60 });
     expect(por("opcoes")).toMatchObject({ exigido: 1875, cumprido: 735 });
     expect(por("trilhas")).toMatchObject({ exigido: 300, cumprido: 0 });
     // 1095 + 60 + 735 = 1890 = coluna (E) do Quadro Resumo para o curso inteiro
     expect(sim.requisitos.reduce((a, r) => a + r.cumprido, 0)).toBe(1890);
-    expect(sim.requisitos.reduce((a, r) => a + r.exigido, 0)).toBe(4560);
+    // 4560 menos 360h de estágio e 465h de extensão, que são pendência e não carga (TASK-22)
+    expect(sim.requisitos.reduce((a, r) => a + r.exigido, 0)).toBe(3735);
   });
 
   it("lista as oito obrigatórias faltantes e a dependência declaradas", async () => {

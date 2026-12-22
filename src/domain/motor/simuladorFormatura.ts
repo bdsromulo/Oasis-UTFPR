@@ -38,6 +38,7 @@ import {
 import { criarMapaIdentidade, type MapaIdentidade } from "./identidade";
 import { buscarOfertaParaPlanejamento, cumpre } from "./elegiveis";
 import { estagiosDaMatriz } from "./componentesRegistro";
+import { obterCargaHoraria } from "./progressoGrade";
 import { desempatarPorExtensao } from "./desempateExtensao";
 import { liberadoPorDesempenho } from "./prerequisitos";
 import { turmaViolaJanela } from "./grade-magica";
@@ -84,10 +85,7 @@ export function inferirSazonalidade(ofertas: OfertaSemestre[], mapa: MapaIdentid
   for (const o of ofertas) {
     const alvo = ehSemestrePar(o.semestre) ? emPar : emImpar;
     for (const d of o.disciplinas) {
-      const canonicoDaOferta = mapa.resolver(d.codigo);
-      const canonicoPorNome = mapa.resolverPorNome(d.nome);
-      const canonico = (canonicoDaOferta !== d.codigo) ? canonicoDaOferta : (canonicoPorNome || d.codigo);
-      alvo.add(canonico);
+      alvo.add(mapa.canonicoDaOferta(d.codigo, d.nome));
     }
   }
   const viuPar = ofertas.some((o) => ehSemestrePar(o.semestre));
@@ -304,14 +302,7 @@ export function gradeFixadaDaSelecao(
 
   for (const item of itensDaSelecao(oferta, selecao)) {
     const codOferta = item.disciplina.codigo;
-    const canonicoDireto = mapa.resolver(codOferta);
-    const canonicoPorNome = mapa.resolverPorNome(item.disciplina.nome);
-    const canonico =
-      canonicoDireto !== codOferta ? canonicoDireto : (canonicoPorNome ?? codOferta);
-    const dMatriz = porCodigo.get(canonico);
-    const aulas =
-      (item.disciplina.aulas_semanais_presenciais ?? 0) +
-      (item.disciplina.aulas_semanais_assincronas ?? 0);
+    const dMatriz = porCodigo.get(mapa.canonicoDaOferta(codOferta, item.disciplina.nome));
     itens.push({
       codigoMatriz: dMatriz?.codigo ?? null,
       // preserva exatamente o par que o Planejamento guarda, para o caminho de
@@ -319,7 +310,7 @@ export function gradeFixadaDaSelecao(
       codigoOferta: item.selecaoOriginal?.codDisciplina ?? codOferta,
       turma: item.selecaoOriginal?.codTurma ?? item.turma.codigo,
       nome: dMatriz?.nome ?? item.disciplina.nome,
-      horas: dMatriz?.horas.total ?? aulas * 15,
+      horas: obterCargaHoraria(dMatriz ?? item.disciplina, matriz),
     });
   }
 
@@ -1195,7 +1186,77 @@ export function simularFormatura(
   let eletivasPendentes = falta("eletivas");
   let semestresSemProgresso = 0;
 
+  // Prendeu num semestre e não coube: relata e devolve ao pool (TASK-50). Sem
+  // esta devolução a disciplina ficaria reservada para um semestre que já passou
+  // e a projeção deixaria de fechar por causa de um arrasto do aluno. Vale também
+  // para o semestre em que nada foi planejado.
+  const devolverFixacoesQueNaoCouberam = (escolhidasAqui: DisciplinaPlanejada[]) => {
+    const planejadasAqui = new Set(escolhidasAqui.map((d) => d.codigo));
+    for (const [codigo, alvo] of semestreFixadoDe) {
+      if (alvo !== chaveSemestre(semestreAtual)) continue;
+      if (planejadasAqui.has(codigo) || fixacoesLiberadas.has(codigo)) continue;
+      if (!pendentes.has(codigo)) continue; // já cumprida ou fora do plano
+      fixacoesLiberadas.add(codigo);
+      const d = porCodigo.get(codigo);
+      registrarImpossivel(
+        "semestre-fixado",
+        codigo,
+        d ? `${d.codigo} · ${d.nome}` : codigo,
+        `não cabe em ${formatarSemestre(semestreAtual)}: ou o pré-requisito ainda não está ` +
+          `cumprido ali, ou o semestre já estourou o teto de carga, ou não sobrou turma sem ` +
+          `choque. Ela foi realocada no primeiro semestre em que couber.`,
+        codigo,
+      );
+    }
+  };
+
+  /**
+   * Abre caminho para o grupo de escolha que depende de matéria de outro grupo.
+   *
+   * Na 968, "Opções de Estrutura de Dados" exige ELB21, que mora em "Opções de
+   * Programação". Quem fechou Programação com a alternativa ficava com o grupo
+   * seguinte aberto para sempre, porque o plano não cursa além do mínimo. Aqui a
+   * menor cadeia de pré-requisitos que destrava o grupo passa a ser desejada e
+   * entra mesmo com o grupo dela já fechado.
+   */
+  const destravarGrupos = () => {
+    /** Pré-requisitos ainda pendentes de `d`, ou null se algum não tem como ser cursado. */
+    const cadeiaDe = (d: DisciplinaMatriz, vistos = new Set<string>()): Set<string> | null => {
+      for (const p of d.prerequisitos) {
+        if (periodoExigido(p) !== null || vistos.has(p)) continue;
+        if (cumpre(p, perfil, mapa) || liberadoPorDesempenho(p, perfil, mapa)) continue;
+        const pre = porCodigo.get(p);
+        if (!pre || !pendentes.has(p) || saz.de(p) === "sem_oferta") return null;
+        vistos.add(p);
+        if (!cadeiaDe(pre, vistos)) return null;
+      }
+      return vistos;
+    };
+    /** O plano já cursaria esta matéria sem ajuda? */
+    const entraSozinha = (codigo: string) => {
+      const d = porCodigo.get(codigo)!;
+      const grupo = grupoOpcaoDe(cursoDesc, d.conjunto);
+      return desejadas.has(codigo) || d.conjunto === null || (grupo !== null && faltaNoGrupo(grupo) > 0);
+    };
+    for (const g of cursoDesc.gruposOpcao ?? []) {
+      if (faltaNoGrupo(g) === 0) continue;
+      const cadeias = [...pendentes]
+        .map((c) => porCodigo.get(c)!)
+        .filter((d) => grupoOpcaoDe(cursoDesc, d.conjunto) === g && saz.de(d.codigo) !== "sem_oferta")
+        .map((d) => cadeiaDe(d))
+        .filter((c) => c !== null)
+        .map((c) => [...c].filter((x) => !entraSozinha(x)));
+      if (cadeias.length === 0 || cadeias.some((c) => c.length === 0)) continue;
+      cadeias.sort((a, b) => a.length - b.length);
+      for (const codigo of cadeias[0]) desejadas.add(codigo);
+    }
+  };
+  /** Maior período da matriz: depois dele, nenhuma matéria está só esperando a vez. */
+  const ultimoPeriodo = Math.max(...matriz.disciplinas.map((d) => d.periodo));
+  let semestresSemElegivel = 0;
+
   for (let passo = 0; passo < horizonte; passo++) {
+    destravarGrupos();
     const tudoFechado =
       falta("obrigatorias") === 0 &&
       falta("segundoEstrato") === 0 &&
@@ -1263,10 +1324,26 @@ export function simularFormatura(
         });
       });
 
+    // Nenhuma elegível neste semestre: a que falta pode abrir só no outro, estar
+    // presa mais à frente ou esperar o período. Passadas essas esperas, nada mais
+    // vai abrir, e o laço segue para reservar a vaga genérica da categoria mais
+    // abaixo, em vez de encerrar o plano incompleto.
     if (!fixadoAqui && elegiveis.length === 0 && eletivasPendentes === 0) {
-      if (pendentes.size === 0) break;
-      semestreAtual = proximoSemestre(semestreAtual);
-      continue;
+      semestresSemElegivel++;
+      const aindaEspera =
+        periodoNoSemestre < ultimoPeriodo ||
+        semestresSemElegivel <= 2 ||
+        [...semestreFixadoDe].some(
+          ([c, alvo]) => alvo >= chaveSemestre(semestreAtual) && pendentes.has(c) && !fixacoesLiberadas.has(c),
+        );
+      if (pendentes.size > 0 && aindaEspera) {
+        devolverFixacoesQueNaoCouberam([]);
+        semestreAtual = proximoSemestre(semestreAtual);
+        continue;
+      }
+      pendentes.clear();
+    } else {
+      semestresSemElegivel = 0;
     }
 
     const prioridade = (a: DisciplinaMatriz, b: DisciplinaMatriz) => {
@@ -1672,6 +1749,7 @@ export function simularFormatura(
         if (!addedPlaceholder) break;
         semestresSemProgresso = 0;
       } else {
+        devolverFixacoesQueNaoCouberam([]);
         semestreAtual = proximoSemestre(semestreAtual);
         continue;
       }
@@ -1695,27 +1773,7 @@ export function simularFormatura(
       fixadoPeloPlanejamento: fixadoAqui,
     });
 
-    // Prendeu aqui e não coube: relata e devolve ao pool (TASK-50). Sem esta
-    // devolução a disciplina ficaria reservada para um semestre que já passou e
-    // nunca mais seria planejada — a projeção deixaria de fechar por causa de um
-    // arrasto do aluno.
-    const planejadasAqui = new Set(escolhidas.map((d) => d.codigo));
-    for (const [codigo, alvo] of semestreFixadoDe) {
-      if (alvo !== chaveSemestre(semestreAtual)) continue;
-      if (planejadasAqui.has(codigo) || fixacoesLiberadas.has(codigo)) continue;
-      if (!pendentes.has(codigo)) continue; // já cumprida ou fora do plano
-      fixacoesLiberadas.add(codigo);
-      const d = porCodigo.get(codigo);
-      registrarImpossivel(
-        "semestre-fixado",
-        codigo,
-        d ? `${d.codigo} · ${d.nome}` : codigo,
-        `não cabe em ${formatarSemestre(semestreAtual)}: ou o pré-requisito ainda não está ` +
-          `cumprido ali, ou o semestre já estourou o teto de carga, ou não sobrou turma sem ` +
-          `choque. Ela foi realocada no primeiro semestre em que couber.`,
-        codigo,
-      );
-    }
+    devolverFixacoesQueNaoCouberam(escolhidas);
 
     semestreAtual = proximoSemestre(semestreAtual);
   }
@@ -1774,6 +1832,7 @@ export function simularFormatura(
     falta("segundoEstrato") === 0 &&
     falta("humanidades") === 0 &&
     falta("expressaoGrafica") === 0 &&
+    !faltaAlgumGrupoOpcao() &&
     !faltaTerceiroEstrato() &&
     eletivasPendentes === 0;
 

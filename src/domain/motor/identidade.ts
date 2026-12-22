@@ -10,6 +10,13 @@ export interface MapaIdentidade {
   mesmaExigencia(a: string, b: string): boolean;
   /** Tenta encontrar o código canônico pelo nome normalizado. */
   resolverPorNome(nome: string): string | undefined;
+  /**
+   * Matéria da matriz a que uma turma aberta pertence. O código manda quando a
+   * matriz o conhece, próprio ou equivalente declarado. O nome só decide para
+   * código que ela não conhece, porque há matérias diferentes de nome igual
+   * (na 973, MEC7AF e MEC7AP são as duas "Programação de Robôs").
+   */
+  canonicoDaOferta(codigo: string, nome?: string | null): string;
 }
 
 export function normNome(nome: string): string {
@@ -41,9 +48,12 @@ export function criarMapaIdentidade(matriz: Matriz): MapaIdentidade {
   }
 
   // Segundo passo: mapeia os equivalentes declarados na matriz
+  const proprios = new Set(matriz.disciplinas.map((d) => d.codigo));
   for (const d of matriz.disciplinas) {
     for (const eq of d.equivalentes) {
-      resolucoes.set(eq.codigo, d.codigo);
+      // O código próprio da matriz fica com ele mesmo. Na 844, DI84D é matéria da
+      // matriz e também equivalente declarada de CSM44, e virava a outra.
+      if (!proprios.has(eq.codigo)) resolucoes.set(eq.codigo, d.codigo);
       equivalentes.get(d.codigo)!.add(eq.codigo);
     }
   }
@@ -69,7 +79,9 @@ export function criarMapaIdentidade(matriz: Matriz): MapaIdentidade {
     },
     resolverPorNome: (nome: string) => {
       return nomeParaCodigo.get(normNome(nome));
-    }
+    },
+    canonicoDaOferta: (codigo: string, nome?: string | null) =>
+      resolucoes.get(codigo) ?? (nome ? nomeParaCodigo.get(normNome(nome)) : undefined) ?? codigo,
   };
 }
 
