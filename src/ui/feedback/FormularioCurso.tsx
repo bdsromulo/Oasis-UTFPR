@@ -1,7 +1,9 @@
 // Envio da matriz e do histórico coberto de um curso sem matriz (TASK-106).
 // O PDF original do histórico nunca sai do aparelho. O que segue é o PDF de imagens
 // montado das páginas que a pessoa conferiu em RevisaoDoHistorico.
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { cursoDoCatalogo, idDoCurso } from "../../domain/catalogo";
+import { duvidaDeCurso, lerCabecalho, type Cabecalho, type CursoAchado } from "../../domain/feedback/cabecalho";
 import type { AnexoCodificado } from "../../domain/feedback/envio";
 import { LIMITES, ambienteAtual, recusaDoEmail } from "../../domain/feedback/envio";
 import {
@@ -17,7 +19,9 @@ import { Botao, CarregadorPontos, LinkPrivacidade } from "../componentes";
 import { IconDownload, IconFileText, IconWarning } from "../icons";
 import { EMAIL_CONTATO } from "../telas/Contato";
 import { codificarArquivo } from "./arquivos";
+import { DuvidaDeCurso } from "./DuvidaDeCurso";
 import { CLASSE_CAMPO, CLASSE_DICA } from "./estilosDeCampo";
+import { lerParaConferir } from "./lerParaConferir";
 import { novoId } from "./novoId";
 import { RevisaoDoHistorico } from "./RevisaoDoHistorico";
 import { useRevisaoHistorico } from "./useRevisaoHistorico";
@@ -29,6 +33,14 @@ export const COR_DO_DOCUMENTO: Record<Documento, { quadro: string; amostra: stri
   matriz: { quadro: "border-sky-500/50 bg-sky-500/10", amostra: "bg-sky-500" },
   historico: { quadro: "border-emerald-500/50 bg-emerald-500/10", amostra: "bg-emerald-500" },
 };
+
+interface MatrizEscolhida {
+  nome: string;
+  anexo: AnexoCodificado;
+  cabecalho: Cabecalho;
+  semTexto: boolean;
+  incerto: boolean;
+}
 
 type Motivo = Extract<RespostaCurso, { ok: false }>["motivo"];
 
@@ -48,7 +60,12 @@ function EscolherPdf(props: { rotulo: string; ocupado?: string; desabilitado?: b
         <IconFileText className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span>{props.rotulo}</span>
       </Botao>
-      {props.ocupado && <CarregadorPontos rotulo={props.ocupado} classe="text-zinc-500" />}
+      {props.ocupado && (
+        <>
+          <CarregadorPontos rotulo={props.ocupado} classe="text-zinc-500" />
+          <span aria-hidden="true" className={CLASSE_DICA}>{props.ocupado}. Pode levar alguns segundos.</span>
+        </>
+      )}
       <input
         ref={entrada}
         type="file"
@@ -95,9 +112,12 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
   const ids = useId();
   const [id, setId] = useState(novoId);
   const [abertoEm, setAbertoEm] = useState(() => Date.now());
-  const [matriz, setMatriz] = useState<{ nome: string; anexo: AnexoCodificado } | null>(null);
+  const [matriz, setMatriz] = useState<MatrizEscolhida | null>(null);
   const [lendoMatriz, setLendoMatriz] = useState(false);
   const [erroMatriz, setErroMatriz] = useState<string | null>(null);
+  /** Curso que a pessoa aceitou no lugar do escolhido na entrada. */
+  const [trocado, setTrocado] = useState<CursoAchado | null>(null);
+  const [manteve, setManteve] = useState(false);
   const [identificar, setIdentificar] = useState(false);
   const [nomeDigitado, setNomeDigitado] = useState("");
   const [agradecer, setAgradecer] = useState(false);
@@ -108,6 +128,8 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
   const [enviando, setEnviando] = useState(false);
   const [enviado, setEnviado] = useState(false);
   const enviandoRef = useRef(false);
+  const corteRef = useRef<AbortController | null>(null);
+  useEffect(() => () => corteRef.current?.abort(), []);
   const revisao = useRevisaoHistorico();
   const confirmacaoRef = useRef<HTMLDivElement>(null);
   // O formulário some e a página encurta. Sem isto, no celular a confirmação fica fora da vista.
@@ -119,28 +141,50 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
   const comHistorico = revisao.aberto !== null;
   const nome = !identificar ? null : comHistorico ? revisao.aberto!.perfil.nome : nomeDigitado.trim() || null;
 
+  const escolhido = trocado ?? cursoDoCatalogo(props.curso.id);
+  const curso: EnvioCurso["curso"] = trocado
+    ? { id: idDoCurso(trocado.campus.id, trocado.curso.codigo), nome: trocado.curso.nome, campus: trocado.campus.nome, codigo: trocado.curso.codigo }
+    : props.curso;
+  const cabecalhoDoHistorico = useMemo(
+    () => (revisao.aberto ? lerCabecalho(revisao.aberto.doc.linhas.map((l) => l.texto)) : null),
+    [revisao.aberto],
+  );
+  const duvidas = escolhido
+    ? ([["matriz", matriz?.cabecalho, matriz?.incerto], ["historico", cabecalhoDoHistorico, false]] as const).flatMap(([documento, c, incerto]) => {
+        const duvida = c && duvidaDeCurso(c, escolhido, incerto);
+        return duvida ? [{ documento, duvida }] : [];
+      })
+    : [];
+  const daMatriz = matriz && !matriz.incerto ? matriz.cabecalho.matriz : null;
+  const doHistorico = cabecalhoDoHistorico?.matriz ?? null;
+  const matrizesDiferentes = duvidas.length === 0 && daMatriz !== null && doHistorico !== null && daMatriz !== doHistorico;
+
   async function escolherMatriz(arquivo: File) {
+    corteRef.current?.abort();
+    const controle = (corteRef.current = new AbortController());
+    setManteve(false);
     setMatriz(null);
     setErroMatriz(null);
     setLendoMatriz(true);
     try {
       if (arquivo.size > LIMITES_CURSO.bytesPorArquivo) throw new Error("O PDF da matriz passou de 5 MB. Gere de novo com Salvar como PDF.");
-      const { extrairLinhas } = await import("../../domain/historico/extrair-pdf-browser");
-      const linhas = await extrairLinhas(await arquivo.arrayBuffer());
-      const recusa = recusaDaMatriz(linhas.map((l) => l.texto));
+      const { linhas, semTexto, incerto } = await lerParaConferir(arquivo, controle.signal);
+      const recusa = recusaDaMatriz(linhas, semTexto);
       if (recusa) throw new Error(recusa);
       // O nome do arquivo pode trazer o nome da pessoa, então ele não segue.
       const anexo = await codificarArquivo(new Blob([arquivo], { type: "application/pdf" }), "matriz.pdf");
-      setMatriz({ nome: arquivo.name, anexo });
+      setMatriz({ nome: arquivo.name, anexo, cabecalho: lerCabecalho(linhas), semTexto, incerto });
       setErros([]);
     } catch (e) {
+      if (controle.signal.aborted) return;
       setErroMatriz(e instanceof Error ? e.message : "Não deu para ler este PDF.");
     } finally {
-      setLendoMatriz(false);
+      if (!controle.signal.aborted) setLendoMatriz(false);
     }
   }
 
   function escolherHistorico(arquivo: File) {
+    setManteve(false);
     setIdentificar(false);
     setAgradecer(false);
     void revisao.abrir(arquivo);
@@ -156,7 +200,7 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
     if (enviandoRef.current) return;
     setFalha(null);
     const base = {
-      tipo: "curso", id, ambiente: ambienteAtual(), versao: __OASIS_VERSAO__, curso: props.curso,
+      tipo: "curso", id, ambiente: ambienteAtual(), versao: __OASIS_VERSAO__, curso,
       matriz: matriz?.anexo ?? null, nome, agradecer, email: email.trim() || null, isca, abertoEm,
     } as const;
     const problemas = validarEnvioCurso({ ...base, historico: null, dados: null, revisou: false, enviadoEm: Date.now() });
@@ -214,6 +258,8 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
     setId(novoId());
     setAbertoEm(Date.now());
     setMatriz(null);
+    setTrocado(null);
+    setManteve(false);
     setIdentificar(false);
     setAgradecer(false);
     setNomeDigitado("");
@@ -225,7 +271,7 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
   if (enviado) {
     return (
       <div ref={confirmacaoRef} tabIndex={-1} role="status" className="space-y-3">
-        <p className="font-medium text-zinc-900 dark:text-zinc-100">Recebemos a matriz de {props.curso.nome}. Obrigado pela ajuda.</p>
+        <p className="font-medium text-zinc-900 dark:text-zinc-100">Recebemos a matriz de {curso.nome}. Obrigado pela ajuda.</p>
         <p>O curso passa pela conferência antes de aparecer aqui, e isso não tem prazo.</p>
         <Botao onClick={recomecar}>Enviar outro arquivo</Botao>
       </div>
@@ -238,13 +284,19 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
         <div className="grid items-stretch gap-3 md:grid-cols-2">
           <div className={`rounded-xl border-2 p-4 ${COR_DO_DOCUMENTO.matriz.quadro}`}>
             <h4 className={TITULO}>Matriz curricular</h4>
-            <p className="mb-3">O PDF que você salvou, com a matriz inteira.</p>
+            <p className="mb-3">A lista de matérias do curso, salva do Portal. O diagrama da matriz não serve.</p>
             <EscolherPdf
               rotulo={matriz ? "Trocar a matriz" : "Escolher a matriz"}
               ocupado={lendoMatriz ? "Conferindo a matriz" : undefined}
               onEscolher={(a) => void escolherMatriz(a)}
             />
             {matriz && <p role="status" className="mt-2 break-words">{matriz.nome} foi reconhecida como matriz curricular.</p>}
+            {matriz?.semTexto && (
+              <p className="mt-2">
+                Este PDF não tem texto. Dá para enviar assim, mas a conferência fica mais difícil. Se puder, gere de novo
+                com Salvar como PDF.
+              </p>
+            )}
             {erroMatriz && <Aviso>{erroMatriz}</Aviso>}
           </div>
 
@@ -275,6 +327,38 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
             {revisao.erro && <Aviso>{revisao.erro}</Aviso>}
           </div>
         </div>
+
+        {escolhido && duvidas.length > 0 && !manteve && (
+          <DuvidaDeCurso
+            {...duvidas[0]}
+            escolhido={escolhido}
+            onTrocar={setTrocado}
+            onManter={() => setManteve(true)}
+          />
+        )}
+        {trocado && (
+          <div role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>O envio vai como <span className="font-medium text-zinc-900 dark:text-zinc-100">{curso.nome}, {curso.campus}</span>.</span>
+            <Botao
+              onClick={() => {
+                setTrocado(null);
+                setManteve(true);
+              }}
+              classe="min-h-11"
+            >
+              Desfazer
+            </Botao>
+          </div>
+        )}
+        {matrizesDiferentes && (
+          <p role="status" className="flex gap-2">
+            <IconWarning className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <span>
+              A matriz enviada é a {daMatriz}, e o seu histórico é da {doHistorico}. Se puder, mande a matriz com o número
+              do seu histórico. Se não, pode enviar assim mesmo.
+            </span>
+          </p>
+        )}
 
         {matriz && !comHistorico && !revisao.lendo && (
           <p role="status" className="flex gap-2 font-medium text-zinc-900 dark:text-zinc-100">

@@ -48,28 +48,32 @@ não serve de promessa para um histórico novo. O histórico real sem texto da 9
 BUG-01, foi lido com 43 registros e as somas bateram com o Quadro Resumo. No Chrome, o contorno
 leva cerca de 1 segundo e a imagem leva de 5 a 7 segundos por página.
 
-## Cursos novos e matrizes enviadas
+## Envio de curso (TASK-108)
 
-Pedido do dono em 22/12/2026. Este leitor também vai servir para incorporar histórico de curso
-novo e a matriz que a pessoa envia. A matriz é a **lista de matérias do curso gerada no Portal da
-própria pessoa** ("Consulta Curso e Matriz Curricular"). O diagrama da matriz não serve.
+Pedido do dono em 22/12/2026. No envio de curso o leitor só confere o cabeçalho. Ele diz se o
+arquivo é a lista de matérias ou o histórico e se o curso bate com o escolhido. Transformar a
+matriz em dados continua fora do navegador, com o PDF de texto.
 
-O que já vale para isso.
+A matriz é a **lista de matérias do curso gerada no Portal da própria pessoa** ("Consulta Curso e
+Matriz Curricular"). O diagrama da matriz não serve.
 
-- `lerSemTexto` não depende de curso. Devolve as linhas do documento.
-- Código lido com confiança e confirmado pela votação passa a valer mesmo fora da lista de códigos
-  conhecidos. Antes o conserto trocava `ICSF30` por `CSF30`, de outro curso.
+- **Leitura.** PDF com texto usa o texto. Sem texto, `lerSemTexto` lê só a primeira página, pelo
+  contorno ou por OCR (`src/ui/feedback/lerParaConferir.ts`).
+- **Tipo.** `lerCabecalho` separa matriz, histórico, diagrama e Turmas Abertas. Arquivo de outro
+  tipo é recusado com explicação. Histórico no campo da matriz nunca passa, porque seguiria com
+  os dados à mostra.
+- **Curso.** `duvidaDeCurso` compara câmpus, número e nome com o catálogo. O nome entra porque o
+  número do curso se repete entre câmpus. Quando não bate, a tela pergunta "Quis dizer tal
+  curso?", com um botão para trocar e outro para manter. A pessoa pode ignorar e enviar.
+- **Leitura incerta.** O que veio de OCR só vira pergunta quando o catálogo confirma o curso lido.
+- **Número da matriz.** Matriz e histórico de números diferentes geram um aviso, sem travar.
+- **Matriz sem texto** é aceita, com o pedido de gerar de novo se der.
+- **Histórico sem texto** é recusado. A cobertura dos dados pessoais precisa do texto para achar
+  cada um deles.
 
-O que falta fica na TASK-108.
-
-- O envio de curso (`useRevisaoHistorico.ts`) ainda recusa PDF sem texto. A cobertura de dados
-  pessoais precisa da posição de cada palavra, e hoje ela vem da camada de texto.
-- A lista de matérias tem 17 colunas estreitas, e `tools/parse_matriz.py` separa cada uma pela
-  coordenada. O leitor precisa devolver a posição das palavras, além das linhas.
-- Numa primeira medida como imagem, a lista da 976 teve 170 de 172 códigos lidos e a da 981 teve
-  116 de 148. Ainda não serve para gerar matriz.
-- Quando a lista de matérias vier com texto, os códigos dela devem alimentar a leitura do
-  histórico do mesmo curso.
+Medido nos 34 arquivos do acervo, com texto, por contorno e como imagem de 150 e 300 DPI. O tipo
+saiu certo em todos. Nos 32 que trazem curso, a sugestão foi a correta e não houve pergunta quando
+o curso escolhido já era o do arquivo. Todos são de Curitiba. Outros câmpus só têm teste sintético.
 
 ## Fora do escopo
 

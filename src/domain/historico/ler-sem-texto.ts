@@ -66,7 +66,12 @@ function ampliar(origem: HTMLCanvasElement, largura: number, altura: number): HT
 
 export async function lerSemTexto(
   dados: ArrayBuffer,
-  opcoes: { aoProgredir: (p: ProgressoDaLeitura) => void; sinal: AbortSignal },
+  opcoes: {
+    aoProgredir: (p: ProgressoDaLeitura) => void;
+    sinal: AbortSignal;
+    /** Lê só as primeiras páginas. O envio de curso confere apenas o cabeçalho. */
+    ate?: number;
+  },
 ): Promise<LeituraSemTexto> {
   const { aoProgredir, sinal } = opcoes;
   const parar = () => {
@@ -77,7 +82,7 @@ export async function lerSemTexto(
     pdfjs.getDocument({ data: dados }).promise,
   ]);
   const tabela = prepararTabela(bruta as unknown as TabelaBruta);
-  const paginas = doc.numPages;
+  const paginas = Math.min(doc.numPages, opcoes.ate ?? Infinity);
   const porPagina: LinhaPdf[][] = [];
   const deImagem: number[] = [];
   let semLeitura = 0;

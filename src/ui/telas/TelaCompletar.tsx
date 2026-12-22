@@ -173,7 +173,7 @@ export function TelaCompletar(props: { cursoId: string }) {
         <h3 className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">O que a gente precisa</h3>
         <div className="grid gap-3 md:grid-cols-2">
           <QuadroDoDocumento tipo="matriz" titulo="Matriz curricular" etiqueta="Necessária">
-            A lista de todas as matérias do curso. Só quem é do curso consegue abrir.
+            A lista de todas as matérias do curso, gerada no seu Portal. O diagrama não serve.
           </QuadroDoDocumento>
           <QuadroDoDocumento tipo="historico" titulo="Histórico completo" etiqueta="Opcional, mas muito importante">
             É ele que mostra se tudo funciona no seu curso. Nome, RA e notas vão cobertos.

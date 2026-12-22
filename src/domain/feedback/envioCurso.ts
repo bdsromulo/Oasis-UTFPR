@@ -1,6 +1,7 @@
 // Pedido para um curso ganhar a matriz no Oásis, com histórico coberto opcional (TASK-106).
 // Validação e envio, sem dependência de tela. O receptor é tools/apps-script/curso.js.
 import type { PerfilAluno } from "../tipos";
+import { lerCabecalho } from "./cabecalho";
 import { postarNoReceptor, recusaDoEmail, type AnexoCodificado, type RespostaReceptor } from "./envio";
 import { URL_RECEPTOR } from "./receptor";
 
@@ -37,26 +38,46 @@ export type RespostaCurso =
   | { ok: false; motivo: Extract<RespostaReceptor, { ok: false }>["motivo"] | "fechado" };
 
 const COMO_GERAR =
-  "No Portal do Aluno, abra Matrizes Curriculares e use a impressão do navegador com o destino Salvar como PDF.";
+  "Precisamos da lista de matérias do curso. No Portal do Aluno, abra Matrizes Curriculares e use a impressão do navegador com o destino Salvar como PDF.";
 
 /** Códigos diferentes que uma matriz de verdade tem de sobra. A menor do acervo passa de 100. */
 const MINIMO_DE_CODIGOS = 20;
+/** A primeira página sozinha, lida de um PDF sem texto. */
+const MINIMO_NA_PRIMEIRA_PAGINA = 5;
 
 /** Motivo para recusar o PDF da matriz, ou nulo quando ele serve. */
-export function recusaDaMatriz(linhas: string[]): string | null {
+export function recusaDaMatriz(linhas: string[], soPrimeiraPagina = false): string | null {
   if (linhas.length === 0) return `Este PDF não tem texto que o Oásis consiga ler. ${COMO_GERAR}`;
   const texto = linhas.join("\n");
-  if (/Hist[óo]rico Escolar|Aluno:\s*\d|p_pesscodnr/i.test(texto)) {
+  const { tipo } = lerCabecalho(linhas);
+  if (tipo === "historico") {
     return "Este arquivo parece ser um histórico. Ele não foi aceito aqui porque seguiria sem cobrir seus dados. Use o campo do histórico, mais abaixo.";
   }
-  if (linhas.slice(0, 12).some((l) => /Turmas Abertas/i.test(l))) {
+  if (tipo === "turmas") {
     return `Este é o PDF de Turmas Abertas, que o Oásis já tem. ${COMO_GERAR}`;
   }
+  if (tipo === "diagrama") return `Este parece ser o diagrama da matriz, com os períodos lado a lado. ${COMO_GERAR}`;
   const codigos = new Set(texto.match(/\b[A-Z]{1,6}\d[A-Z0-9]{1,5}\b/g));
-  if (!/Matriz Curricular/i.test(texto) || codigos.size < MINIMO_DE_CODIGOS) {
+  if (tipo !== "matriz" || codigos.size < (soPrimeiraPagina ? MINIMO_NA_PRIMEIRA_PAGINA : MINIMO_DE_CODIGOS)) {
     return `Não reconheci a matriz curricular neste PDF. ${COMO_GERAR}`;
   }
   return null;
+}
+
+/**
+ * Motivo para recusar o arquivo escolhido como histórico, ou nulo quando o documento é outro e
+ * não dá para dizer qual. Sem texto o Oásis não acha os dados pessoais, então ele não segue.
+ */
+export function recusaDoHistoricoNoEnvio(linhas: string[], semTexto: boolean): string | null {
+  const { tipo } = lerCabecalho(linhas);
+  if (tipo === "matriz" || tipo === "diagrama") return "Este arquivo parece ser a matriz do curso. Aqui vai o seu histórico completo.";
+  if (tipo === "turmas") return "Este é o PDF de Turmas Abertas. Aqui vai o seu histórico completo.";
+  if (!semTexto) return null;
+  return (
+    `${tipo === "historico" ? "Este é um histórico, mas o" : "Este"} PDF não tem texto. Sem ele, o Oásis não consegue cobrir ` +
+    "seus dados com segurança, e o arquivo não pode seguir. Gere de novo e escolha Salvar como PDF no destino da impressão. " +
+    "Você também pode enviar só a matriz."
+  );
 }
 
 /** O que o Oásis precisa para conferir as contas do curso. Lista fechada, para campo novo do perfil não vazar. */
