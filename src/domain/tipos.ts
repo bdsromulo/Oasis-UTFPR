@@ -48,6 +48,8 @@ export interface DisciplinaMatriz {
     grupo: string | null;
     /** "curadoria" quando a equivalência veio de data/anotacoes-<matriz>.json. Ausente = PDF oficial. */
     origem?: OrigemDado;
+    /** A coordenação credita sem pedido do aluno. Ver `motor/equivalenciaAutomatica.ts`. */
+    automatica?: true;
   }[];
   /** "curadoria" quando a disciplina não está na Consulta e foi acrescentada pela anotação. Ausente = PDF oficial. */
   origem?: OrigemDado;

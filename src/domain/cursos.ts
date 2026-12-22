@@ -156,7 +156,7 @@ export function hierarquiaDe(
 }
 
 /** Ancestrais do conjunto, do próprio até a raiz. */
-function linhagem(curso: DescricaoCurso, conjunto: number): number[] {
+export function linhagem(curso: DescricaoCurso, conjunto: number): number[] {
   const caminho = [conjunto];
   let atual = conjunto;
   // trava contra ciclo: a árvore da 968 tem quatro níveis
@@ -434,6 +434,14 @@ const CURSOS: DescricaoCurso[] = [
 export function descricaoDoCurso(matriz: Matriz | number): DescricaoCurso {
   const numero = typeof matriz === "number" ? matriz : matriz.matriz;
   return CURSOS.find((c) => c.matriz === numero) ?? BSI_981;
+}
+
+/**
+ * Conjunto que a matriz declara para a pool de eletivas, se houver. Só a 981 tem,
+ * e as horas dele contam em eletivas, nunca nas optativas.
+ */
+export function conjuntoDeEletivas(curso: DescricaoCurso): number | null {
+  return curso.categorias.find((c) => c.id === "eletivas")?.conjunto ?? null;
 }
 
 /** true quando o conjunto é uma trilha validável do curso. */

@@ -169,6 +169,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-110 — IF69D conta como ICSV30 depois da nota:**
+  - **Decisão do dono (22/12/2026).** A IF69D é equivalente da ICSV30 por curadoria e conta na categoria dela, sem aviso e sem pedido. A turma continua só na inclusão.
+  - **Feito.** Marca `automatica` na equivalência das matrizes 981 (2º estrato) e 962 (trilha de Processamento Gráfico), e `motor/equivalenciaAutomatica.ts`, que move as horas de eletivas quando o histórico ainda não traz a ICSV30. Vão junto a correção BUG-17 e o módulo `motor/horasDoQuadro.ts`, feito na TASK-109.
+  - **Onde.** Na `main` do sandbox desde 22/12/2026. Falta promover à produção.
+  - **Não coberto.** A linha da IF69D nas eletivas com Validado "Não" e sem a ICSV30 é descartada pelo leitor. Só foi vista junto da ICSV30.
+
 - **TASK-108 — Conferir o arquivo do envio de curso pelo cabeçalho:**
   - **Pedido do dono (22/12/2026).** O leitor de PDF sem texto serve, no envio de curso, para ver se o histórico e a matriz são os documentos certos. Se o curso do arquivo for outro, a tela pergunta "Você escolheu tal curso. Quis dizer tal outro?". A pessoa continua livre para enviar, e o dono corrige depois. A matriz é a lista de matérias gerada no Portal da própria pessoa, e não o diagrama.
   - **Feito.** `src/domain/feedback/cabecalho.ts` lê o cabeçalho e compara com o catálogo. A pergunta fica em `src/ui/feedback/DuvidaDeCurso.tsx`, com trocar, manter e desfazer. Matriz e histórico de números diferentes geram aviso. O diagrama é recusado com explicação. A troca muda a escolha de curso criada na TASK-106, e a pergunta substitui o `avisoDeOutroCurso` daquela tarefa.
@@ -1110,6 +1116,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Conferido.** 1.900 simulações, 262 sugestões e 8.658 casos de integração sem violação.
   - **Testes** em `tests/bateria-logica.test.ts`.
   - **Aguardam o dono.** Equivalência em grupo dá crédito com uma só matéria do grupo na 806, 844, 968, 973 e 823. Matéria equivalente a duas da matriz credita uma. Perfil sem período não passa em requisito de período.
+  - **No sandbox** desde 22/12/2026. **Falta** promover à produção.
+
+- **BUG-17 — Matéria em curso não somava no grupo pai e passava do conjunto completo:**
+  - **Sintoma.** Achado em 22/12/2026. Ao presumir uma matéria de subárea, o painel mostrava 0h no grupo pai (1140 na 978, 1174 e 1187 na 968, 1122 na 973). Presumir matéria de um conjunto já completo ainda aumentava o progresso do curso. Num perfil fictício da 981, o progresso ia de 360h para 420h.
+  - **Causa.** `perfilComPresuncao` (`src/domain/motor/presuncao.ts`) somava só no conjunto direto da matéria e no agregador de trilhas. O total optativo do Quadro Resumo recebia a carga inteira, sem olhar o que o requisito ainda pedia.
+  - **Correção (22/12/2026, branch `bug-17-horas-em-curso`).** As horas sobem por todos os ancestrais, uma vez por linha. O total optativo avança só o que falta no agregador, para trilha, ou no grupo de topo. A carga cursada continua inteira. A linha que o histórico não traz nasce com a carga exigida da matriz. Testes em `tests/presuncao-horas.test.ts`.
   - **No sandbox** desde 22/12/2026. **Falta** promover à produção.
 
 - **BUG-16 — Matéria com crédito consignado lida como reprovada depois do TCC:**

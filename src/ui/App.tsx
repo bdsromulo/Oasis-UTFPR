@@ -11,6 +11,7 @@ import { parseHistorico } from "../domain/historico/parser";
 import { motivoDaRecusa, recusaPorMatrizDesconhecida } from "../domain/historico/recusa";
 import { carregarCargasDoCampus, codigosForaDaMatriz, type CargasDoCampus } from "../domain/cargasDoCampus";
 import { matriculadasPresumiveis, perfilComPresuncao, perfilComRegistros } from "../domain/motor/presuncao";
+import { perfilComEquivalenciasAutomaticas } from "../domain/motor/equivalenciaAutomatica";
 import {
   MARCACOES_VAZIAS,
   normalizarMarcacoes,
@@ -537,7 +538,12 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const perfilEfetivo = useMemo(
     () =>
       perfilComRegistros(
-        perfilComPresuncao(perfil, presumidasEfetivas, matriz, cargasDoCampus),
+        perfilComPresuncao(
+          perfilComEquivalenciasAutomaticas(perfil, matriz),
+          presumidasEfetivas,
+          matriz,
+          cargasDoCampus,
+        ),
         marcacoesRegistro,
         matriz,
       ),

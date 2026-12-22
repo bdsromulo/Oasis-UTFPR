@@ -110,7 +110,7 @@ Respeite os limites arquiteturais: a lógica de domínio (`src/domain/`) não im
 1. **Camada 1 — Dados e Pipeline (`data/` + `tools/`):**
    - Extração posicional por colunas (`COLS`) no `parse_turmas_pdf.py` a partir do PDF oficial.
    - Auditoria rigorosa: `validate_turmas.py` cruza a oferta com PDF; `validate_turmas_estrutura.py` protege qualquer fonte de oferta. O validador de matriz atual ainda é específico da 981; `validate_matriz_equivalencias.py` vale para qualquer matriz e cruza as equivalências com o texto cru do PDF.
-   - **Camada de anotação (`data/anotacoes-981.json`).** A Consulta oficial da 981 não imprime como linha as 11 eletivas do conjunto 1199 (declara só a CH total do conjunto no rodapé) nem ED70U/FCH7XC, e omite 7 equivalências que aparecem nos históricos. Isso vivia editado à mão dentro do JSON, e um `parse_matriz.py` apagava tudo em silêncio. Agora a curadoria fica em arquivo próprio e `aplicar_anotacoes.py` a soma ao parse — a matriz servida à aplicação continua sendo `data/matriz-981.json`, mas voltou a ser reprodutível a partir do PDF. A anotação **só acrescenta**: se a fonte passar a trazer o que ela adiciona, a aplicação falha em vez de duplicar. As matrizes 844 e 962 saem inteiras do PDF, sem anotação.
+   - **Camada de anotação (`data/anotacoes-981.json`).** A Consulta oficial da 981 não imprime como linha as 11 eletivas do conjunto 1199 (declara só a CH total do conjunto no rodapé) nem ED70U/FCH7XC, e omite 7 equivalências que aparecem nos históricos. Isso vivia editado à mão dentro do JSON, e um `parse_matriz.py` apagava tudo em silêncio. Agora a curadoria fica em arquivo próprio e `aplicar_anotacoes.py` a soma ao parse — a matriz servida à aplicação continua sendo `data/matriz-981.json`, mas voltou a ser reprodutível a partir do PDF. A anotação **só acrescenta**: se a fonte passar a trazer o que ela adiciona, a aplicação falha em vez de duplicar. A matriz 962 tem a sua anotação em `data/anotacoes-962.json`, e a 844 sai inteira do PDF. Uma equivalência marcada com `automatica` é creditada pela coordenação sem pedido do aluno, e `motor/equivalenciaAutomatica.ts` conta as horas na matéria da matriz mesmo com o histórico ainda listando a cursada como eletiva.
 
 2. **Camada 2 — Domínio (`src/domain/`):**
    - `historico/parser.ts`: Transforma texto extraído em `PerfilAluno` (identificando matérias aprovadas por equivalência, aproveitamento ou notas).
@@ -173,9 +173,10 @@ python tools/validate_matriz.py
 python tools/validate_matriz_equivalencias.py data/eng-comp/matriz-844.json "matrizengcomp.pdf"
 
 # Reimportar a matriz 981: o parse do PDF passa pela camada de anotação antes de
-# virar o arquivo servido à aplicação (844 e 962 não têm anotação: é só o parse)
+# virar o arquivo servido à aplicação (a 844 não tem anotação, é só o parse)
 python tools/parse_matriz.py "Lista de Matérias Matriz Curricular.pdf" /tmp/base-981.json
 python tools/aplicar_anotacoes.py /tmp/base-981.json data/anotacoes-981.json data/matriz-981.json
+# A 962 segue o mesmo caminho, com data/anotacoes-962.json sobre data/eng-comp/matriz-962.json
 
 # Reimportar a matriz de Engenharia Eletrônica (o 3º argumento traz os conjuntos
 # que a legenda da matriz não declara — ver o cabeçalho do complemento)
