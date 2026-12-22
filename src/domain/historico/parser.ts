@@ -20,6 +20,17 @@ import type { DisciplinaCursada, PerfilAluno, ResumoConjunto, Situacao } from ".
 // aprovada por suficiência desaparecer do sistema sem aviso.
 export const RE_NUCLEO =
   /(?:^|\s)(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})(?:\s+(\d{1,3}))?\s+([\d,.]+|\*)\s+([\d,.]+|\*)\s+([12])\s*(20\d{2})/;
+/**
+ * CHT da linha-núcleo. Com quatro números antes da média há duas leituras possíveis. Ou a
+ * última é a coluna de créditos, ou a primeira é o fim do nome ("Estruturas De Dados 1 3 45 0").
+ * Uma hora semanal vale 15 no semestre, e é isso que decide.
+ */
+function cargaDoNucleo(m: RegExpMatchArray): number {
+  const [chs, cht, seguinte] = [m[1], m[2], m[3]].map(Number);
+  if (m[4] === undefined || cht === chs * 15) return cht;
+  return seguinte === cht * 15 || (cht > 0 && cht < 15 && seguinte >= 15) ? seguinte : cht;
+}
+
 // Forma de um código de disciplina: 2 a 5 letras, o primeiro dígito, e até 3
 // caracteres alfanuméricos de sufixo. O limite anterior de 4 letras rejeitava 44
 // códigos reais — a família ICSHX*/ICSIX*/ICSXG* da 981 e toda a ELT** da Eng.
@@ -451,7 +462,7 @@ export function parseHistorico(linhasIn: string[]): PerfilAluno {
       origem: cursadasLinhas[idx].origem,
       media: num(m[5]),
       frequencia: num(m[6]),
-      cht: parseInt(m[2]),
+      cht: cargaDoNucleo(m),
       semestre: parseInt(m[7]),
       ano: parseInt(m[8]),
       professores: acharProfessores(linhaNucleo, antes, depois),

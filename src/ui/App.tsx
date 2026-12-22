@@ -1,5 +1,7 @@
 import { lazy, Suspense, use, useCallback, useEffect, useMemo, useState } from "react";
 import { useCamadaHistorico } from "./hooks/useCamadaHistorico";
+import { LeituraCancelada, semTextoIndexavel } from "../domain/historico/semTexto";
+import { useLeituraSemTexto } from "./historico/useLeituraSemTexto";
 import { pilhaDeCamadas } from "./hooks/pilhaCamadas";
 import { useContarJanela } from "./hooks/useContarJanela";
 import { caminhoDaTela, medidasDeEntrada, telemetria } from "./telemetria";
@@ -882,19 +884,15 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       }
       confirmarNovoPerfil(p);
     } catch (e) {
+      if (e instanceof LeituraCancelada) return;
       setErro(e instanceof Error ? e.message : String(e));
     } finally {
       setCarregando(false);
     }
   }
 
-  async function analisarPDFParaPreview(arq: File): Promise<PerfilAluno> {
-    // O pdf.js é o maior módulo da aplicação e só é necessário quando o aluno
-    // realmente escolhe um PDF. Mantê-lo fora do carregamento inicial reduz o
-    // custo de abrir o Oásis, sobretudo em redes móveis.
-    const { extrairLinhas } = await import("../domain/historico/extrair-pdf-browser");
-    const linhas = await extrairLinhas(await arq.arrayBuffer());
-    const textos = linhas.map((l) => l.texto);
+  /** Transforma o texto lido em perfil, ou explica por que o arquivo não serve. */
+  async function perfilDoTexto(textos: string[]): Promise<PerfilAluno> {
     const p = parseHistorico(textos);
     const recusa = motivoDaRecusa(textos, p);
     if (recusa) throw new Error(recusa);
@@ -903,6 +901,21 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     // Baixa a matriz durante a prévia, para a troca de curso não esperar por ela.
     if (cursoDoHistorico) await carregarMatrizDoCurso(cursoDoHistorico);
     return p;
+  }
+
+  const leituraSemTexto = useLeituraSemTexto(perfilDoTexto);
+
+  async function analisarPDFParaPreview(arq: File): Promise<PerfilAluno> {
+    // O pdf.js é o maior módulo da aplicação e só é necessário quando o aluno
+    // realmente escolhe um PDF. Mantê-lo fora do carregamento inicial reduz o
+    // custo de abrir o Oásis, sobretudo em redes móveis.
+    const { extrairLinhas } = await import("../domain/historico/extrair-pdf-browser");
+    const dados = await arq.arrayBuffer();
+    const linhas = await extrairLinhas(dados.slice(0));
+    // Microsoft Print to PDF e histórico escaneado não têm texto. O aluno decide se quer que o
+    // Oásis tente ler assim mesmo (TASK-107).
+    if (semTextoIndexavel(linhas)) return leituraSemTexto.pedir(dados);
+    return perfilDoTexto(linhas.map((l) => l.texto));
   }
 
   function confirmarNovoPerfil(p: PerfilAluno) {
@@ -2281,6 +2294,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           onFechar={fecharFicha}
         />
       )}
+
+      {leituraSemTexto.dialogo}
 
       {/* A pilha de avisos fecha a árvore: fica acima de tudo e sobe quando a
           barra de grade flutuante do mobile está na tela. */}
