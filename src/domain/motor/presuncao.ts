@@ -13,7 +13,7 @@
 // Situação divergiriam.
 import type { DisciplinaCursada, Matriz, PerfilAluno, ResumoConjunto } from "../tipos";
 import type { CargasDoCampus } from "../cargasDoCampus";
-import { chextCreditavel, contaNoBlocoOptativo, descricaoDoCurso, exigeExtensao } from "../cursos";
+import { chextCreditavel, contaNoBlocoOptativo, descricaoDoCurso, exigeExtensao, linhagem } from "../cursos";
 import { disciplinaCanonicaDaOferta } from "./identidade";
 import { matriculasAtivas } from "./matriculas";
 import {
@@ -85,22 +85,32 @@ export function perfilComPresuncao(
 
   /** Soma horas numa linha do Resumo Optativas, criando-a se o histórico não a trouxe. */
   function somarNoConjunto(codigo: string, horas: number) {
-    const existente = conjuntos.find((c) => c.conjunto === codigo);
-    if (existente) {
-      existente.chCursadaAprovada += horas;
-      if (typeof existente.chFaltante === "number") {
-        existente.chFaltante = Math.max(0, existente.chFaltante - horas);
-      }
-      return;
+    let linha = conjuntos.find((c) => c.conjunto === codigo);
+    if (!linha) {
+      // Com a carga exigida, o painel mostra as horas da linha criada aqui.
+      const ch = matriz.conjuntos[codigo]?.ch ?? 0;
+      linha = {
+        conjunto: codigo,
+        nome: matriz.conjuntos[codigo]?.nome ?? codigo,
+        chObrigatoria: ch,
+        chCursadaAprovada: 0,
+        chFaltante: ch,
+        chValidada: 0,
+      };
+      conjuntos.push(linha);
     }
-    conjuntos.push({
-      conjunto: codigo,
-      nome: matriz.conjuntos[codigo]?.nome ?? codigo,
-      chObrigatoria: 0,
-      chCursadaAprovada: horas,
-      chFaltante: 0,
-      chValidada: 0,
-    });
+    linha.chCursadaAprovada += horas;
+    if (typeof linha.chFaltante === "number") {
+      linha.chFaltante = Math.max(0, linha.chFaltante - horas);
+    }
+  }
+
+  /** Quanto a linha ainda pede. O Portal escreve "Faltantes" quando não dá o número. */
+  function faltaNoConjunto(codigo: string): number {
+    const linha = conjuntos.find((c) => c.conjunto === codigo);
+    if (typeof linha?.chFaltante === "number") return linha.chFaltante;
+    const exigida = linha?.chObrigatoria || matriz.conjuntos[codigo]?.ch || 0;
+    return Math.max(0, exigida - (linha?.chCursadaAprovada ?? 0));
   }
 
   /**
@@ -169,18 +179,21 @@ export function perfilComPresuncao(
           }
         }
       } else {
-        somarNoConjunto(String(conjunto), horas);
-        // O simulador lê a linha AGREGADORA das trilhas quando o curso tem uma
-        // (o conjunto 1160 da 981, por exemplo) e ignora as linhas por trilha;
-        // a tela de Situação faz o oposto. Alimentar as duas é o que mantém as
-        // duas contas iguais — e não duplica, porque nenhum consumidor soma
-        // agregador e filhas ao mesmo tempo.
-        if (curso.agregadorTrilhas && contaNoBlocoOptativo(curso, conjunto)) {
-          somarNoConjunto(String(curso.agregadorTrilhas), horas);
-        }
+        // O grupo pai recebe junto com a subárea. O simulador lê a linha
+        // AGREGADORA das trilhas quando o curso tem uma (o conjunto 1160 da
+        // 981, por exemplo) e a tela de Situação lê as linhas por trilha. O Set
+        // soma uma vez só quando o agregador também é o pai.
+        const caminho = linhagem(curso, conjunto);
+        const agregador = contaNoBlocoOptativo(curso, conjunto) ? curso.agregadorTrilhas : null;
+        const linhas = new Set(agregador ? [...caminho, agregador] : caminho);
+        // Só avança o total optativo o que o requisito ainda pede. Ele é a
+        // linha agregadora para trilha e o topo da linhagem para o resto.
+        const requisito = agregador ?? caminho[caminho.length - 1];
+        const validas = Math.min(horas, faltaNoConjunto(String(requisito)));
+        linhas.forEach((c) => somarNoConjunto(String(c), horas));
         if (resumoGeral) {
-          resumoGeral.optativas.aprovada += horas;
-          resumoGeral.optativas.faltante = Math.max(0, resumoGeral.optativas.faltante - horas);
+          resumoGeral.optativas.aprovada += validas;
+          resumoGeral.optativas.faltante = Math.max(0, resumoGeral.optativas.faltante - validas);
           if (resumoGeral.optativas.cursada !== undefined) {
             resumoGeral.optativas.cursada += horas;
           }

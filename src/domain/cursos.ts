@@ -156,7 +156,7 @@ export function hierarquiaDe(
 }
 
 /** Ancestrais do conjunto, do próprio até a raiz. */
-function linhagem(curso: DescricaoCurso, conjunto: number): number[] {
+export function linhagem(curso: DescricaoCurso, conjunto: number): number[] {
   const caminho = [conjunto];
   let atual = conjunto;
   // trava contra ciclo: a árvore da 968 tem quatro níveis

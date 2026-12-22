@@ -1112,6 +1112,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Aguardam o dono.** Equivalência em grupo dá crédito com uma só matéria do grupo na 806, 844, 968, 973 e 823. Matéria equivalente a duas da matriz credita uma. Perfil sem período não passa em requisito de período.
   - **No sandbox** desde 22/12/2026. **Falta** promover à produção.
 
+- **BUG-17 — Matéria em curso não somava no grupo pai e passava do conjunto completo:**
+  - **Sintoma.** Achado em 22/12/2026. Ao presumir uma matéria de subárea, o painel mostrava 0h no grupo pai (1140 na 978, 1174 e 1187 na 968, 1122 na 973). Presumir matéria de um conjunto já completo ainda aumentava o progresso do curso. Num perfil fictício da 981, o progresso ia de 360h para 420h.
+  - **Causa.** `perfilComPresuncao` (`src/domain/motor/presuncao.ts`) somava só no conjunto direto da matéria e no agregador de trilhas. O total optativo do Quadro Resumo recebia a carga inteira, sem olhar o que o requisito ainda pedia.
+  - **Correção (22/12/2026, branch `bug-17-horas-em-curso`).** As horas sobem por todos os ancestrais, uma vez por linha. O total optativo avança só o que falta no agregador, para trilha, ou no grupo de topo. A carga cursada continua inteira. A linha que o histórico não traz nasce com a carga exigida da matriz. Testes em `tests/presuncao-horas.test.ts`.
+  - **No sandbox** desde 22/12/2026. **Falta** promover à produção.
+
 - **BUG-16 — Matéria com crédito consignado lida como reprovada depois do TCC:**
   - **Sintoma.** Achado em 21/12/2026, na conferência da TASK-106. Uma matéria consignada saía como reprovada e ficava fora das aprovadas.
   - **Causa.** Uma linha de TCC pode vir sem média nem frequência, e o parser não a reconhece como linha principal. O "Reprovado" dela caía no bloco da matéria seguinte e vencia o "Crédito Consignado" que está logo acima dessa matéria.
