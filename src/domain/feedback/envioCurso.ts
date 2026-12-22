@@ -1,7 +1,7 @@
 // Pedido para um curso ganhar a matriz no Oásis, com histórico coberto opcional (TASK-106).
 // Validação e envio, sem dependência de tela. O receptor é tools/apps-script/curso.js.
 import type { PerfilAluno } from "../tipos";
-import { emailValido, postarNoReceptor, type AnexoCodificado, type RespostaReceptor } from "./envio";
+import { postarNoReceptor, recusaDoEmail, type AnexoCodificado, type RespostaReceptor } from "./envio";
 import { URL_RECEPTOR } from "./receptor";
 
 export const LIMITES_CURSO = {
@@ -105,8 +105,8 @@ export function validarEnvioCurso(e: EnvioCurso): string[] {
     if (!e.dados || e.dados.length > LIMITES_CURSO.bytesDados) erros.push("Não deu para ler as matérias do histórico. Escolha o arquivo de novo.");
   }
   if (e.agradecer && !e.nome?.trim()) erros.push("Escreva o nome que deve aparecer nos agradecimentos.");
-  const email = (e.email ?? "").trim();
-  if (email !== "" && !emailValido(email)) erros.push("O e-mail parece incompleto. Confira ou deixe o campo em branco.");
+  const recusaEmail = recusaDoEmail(e.email);
+  if (recusaEmail) erros.push(recusaEmail);
   return erros;
 }
 

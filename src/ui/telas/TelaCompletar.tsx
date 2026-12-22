@@ -13,7 +13,7 @@ import { EMAIL_CONTATO, useCopiarEmail } from "./Contato";
 const PRINTS = `${import.meta.env.BASE_URL}ajuda/`;
 
 const REGRAS = [
-  "Só a matriz é necessária. O histórico é opcional.",
+  "A matriz e o seu e-mail são necessários. O histórico é opcional.",
   "Os dados da matriz ficam públicos no Oásis, como os dos outros cursos.",
   "O histórico só sai do seu aparelho depois de coberto e conferido por você.",
   "O histórico coberto não é publicado nem repassado. Quando a conferência termina, ele vai para a lixeira do Google Drive, que o apaga em 30 dias.",
@@ -22,8 +22,8 @@ const REGRAS = [
 ];
 
 const INFORMACOES: { nome: string; descricao: string }[] = [
-  { nome: "Sempre", descricao: "O PDF da matriz, com o nome, o câmpus e o código do curso." },
-  { nome: "Se você quiser", descricao: "O histórico coberto, o seu nome e um e-mail para resposta." },
+  { nome: "Sempre", descricao: "O PDF da matriz, com o nome, o câmpus e o código do curso, e o seu e-mail para resposta." },
+  { nome: "Se você quiser", descricao: "O histórico coberto e o seu nome." },
   {
     nome: "Coberto no histórico",
     descricao: "O bloco com a sua identificação, as notas, a frequência, o coeficiente, as datas de emissão e as reprovações.",

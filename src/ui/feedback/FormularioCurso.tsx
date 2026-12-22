@@ -3,7 +3,7 @@
 // montado das páginas que a pessoa conferiu em RevisaoDoHistorico.
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { AnexoCodificado } from "../../domain/feedback/envio";
-import { LIMITES, ambienteAtual, emailValido } from "../../domain/feedback/envio";
+import { LIMITES, ambienteAtual, recusaDoEmail } from "../../domain/feedback/envio";
 import {
   LIMITES_CURSO,
   dadosDoHistorico,
@@ -311,17 +311,22 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
               </Opcao>
             </div>
           )}
-          <label htmlFor={`${ids}-email`} className="mb-1.5 mt-3 block text-sm">E-mail para resposta (opcional)</label>
+          <label htmlFor={`${ids}-email`} className="mb-1.5 mt-3 block text-sm">E-mail para resposta</label>
           <input
             id={`${ids}-email`}
             type="email"
             inputMode="email"
             autoComplete="email"
             value={email}
-            aria-invalid={erros.length > 0 && email.trim() !== "" && !emailValido(email.trim())}
+            aria-required="true"
+            aria-invalid={erros.length > 0 && recusaDoEmail(email) !== null}
+            aria-describedby={`${ids}-dica-email`}
             onChange={(e) => setEmail(e.target.value)}
             className={CLASSE_CAMPO}
           />
+          <p id={`${ids}-dica-email`} className={`mt-1 ${CLASSE_DICA}`}>
+            Serve só para responder você. Nunca é publicado.
+          </p>
         </div>
       </fieldset>
 

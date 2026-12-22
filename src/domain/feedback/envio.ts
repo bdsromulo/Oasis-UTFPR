@@ -84,9 +84,16 @@ export function contextoComAmbiente(
 
 const MB = LIMITES.bytesPorAnexo / (1024 * 1024);
 
-export function emailValido(email: string): boolean {
+function emailValido(email: string): boolean {
   const partes = email.split("@");
   return partes.length === 2 && partes[0].trim() !== "" && partes[1].trim() !== "";
+}
+
+/** Motivo para recusar o e-mail, ou nulo quando ele serve. Vale para o reporte e para o envio de curso. */
+export function recusaDoEmail(valor: string | null): string | null {
+  const email = (valor ?? "").trim();
+  if (email === "") return "Informe o seu e-mail para resposta.";
+  return emailValido(email) ? null : "O e-mail parece incompleto. Confira se ele tem o @ e o domínio.";
 }
 
 /** Mensagens para o aluno, lista vazia quando o reporte está pronto para enviar. */
@@ -105,12 +112,8 @@ export function validarReporte(e: EnvioReporte): string[] {
     erros.push("Escolha o tipo do reporte.");
   }
 
-  const email = (e.email ?? "").trim();
-  if (email === "") {
-    erros.push("Informe o seu e-mail para resposta.");
-  } else if (!emailValido(email)) {
-    erros.push("O e-mail parece incompleto. Confira se ele tem o @ e o domínio.");
-  }
+  const recusaEmail = recusaDoEmail(e.email);
+  if (recusaEmail) erros.push(recusaEmail);
 
   if (e.anexos.length > LIMITES.anexos) {
     erros.push(`Envie no máximo ${LIMITES.anexos} anexos.`);
