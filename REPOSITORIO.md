@@ -73,10 +73,12 @@ oasis-utfpr/
 │   ├── validate_optativa.py  # Cruza a coluna Optativa das ofertas com as matrizes (O1 a O8)
 │   ├── parse_gnh.py          # Leitor secundário de JSON do Grade na Hora
 │   ├── parse_gnh_html.py     # Leitor terciário: página salva do GNH (ofertas passadas)
+│   ├── gerar_formas_letras.py # Medidas das letras do Windows -> data/formas-letras.json
 │   └── publicar_reviews.py   # Roda o fluxo inteiro de reviews (CSV -> validação -> testes -> push)
 ├── scripts/                  # Automação em TypeScript, fora do pipeline Python de dados
 │   ├── ingerir-reviews.ts    # Ingestão diária do CSV de reviews -> data/reviews.json
 │   ├── gerar-indice-global.ts # Docentes e nomes de todos os cursos -> data/indice-global.json
+│   ├── gerar-codigos-conhecidos.mjs # Códigos de disciplina de data/ -> data/codigos-conhecidos.json
 │   ├── semear-reviews.ts     # Gera reviews sintéticas para desenvolvimento local
 │   └── verificar-bundle.mjs  # Reprova o build se o bundle inicial passar do teto gzip
 ├── src/                      # Código fonte da aplicação web (Vite + React 19 + TypeScript)
@@ -262,6 +264,8 @@ Ordem do trabalho:
 
 1. **Antes de tudo**, importar a oferta nova pelo pipeline acima e validar com 0
    erros. Sem ela o semestre que era de planejamento vira corrente sem turmas.
+   Depois rode `node scripts/gerar-codigos-conhecidos.mjs`. A leitura de histórico em imagem
+   usa essa lista para conferir os códigos (TASK-107). Vale também quando entra matriz nova.
 2. Registrar a oferta no chunk do curso: um `import` do JSON e uma chave no
    objeto exportado de `src/domain/ofertas/<curso>.ts` (Mecatrônica em
    `src/domain/ofertasMecatronicaHistoricas.ts`), e a mesma chave em

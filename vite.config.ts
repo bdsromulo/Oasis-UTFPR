@@ -199,6 +199,9 @@ function motorOcr(): Plugin {
     name: "oasis-motor-ocr",
     generateBundle() {
       for (const nome of Object.keys(ARQUIVOS)) this.emitFile({ type: "asset", fileName: `ocr/${nome}`, source: ler(nome) });
+      // A licença Apache 2.0 pede que o texto dela acompanhe os arquivos.
+      const licenca = readFileSync(fileURLToPath(new URL("node_modules/tesseract.js/LICENSE.md", import.meta.url)));
+      this.emitFile({ type: "asset", fileName: "ocr/LICENSE.txt", source: licenca });
     },
     configureServer(servidor) {
       servidor.middlewares.use((req, res, next) => {

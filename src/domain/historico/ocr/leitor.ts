@@ -44,14 +44,27 @@ function ehAsterisco(t: Trecho, linha: LinhaDeTrechos): boolean {
   return altura > 0.3 && altura < 0.56 && proporcao > 0.8 && proporcao < 1.3 && linha.base - t.y1 > linha.corpo * 0.15;
 }
 
-/** Devolve os trechos de cada página, prontos para o agrupamento em linhas. */
-export function conferirPorVoto(paginas: PaginaLida[], conhecidos: ReadonlySet<string>): TrechoPosicionado[][] {
+export interface DocumentoLido {
+  /** Trechos de cada página, prontos para o agrupamento em linhas. */
+  paginas: TrechoPosicionado[][];
+  /**
+   * Códigos que o motor leu com confiança e a votação confirmou. Valem mesmo fora da lista de
+   * conhecidos, porque curso novo tem código que o Oásis nunca viu.
+   */
+  confirmados: string[];
+}
+
+const CONFIANCA_DO_CODIGO = 80;
+const ACORDO_DO_CODIGO = 0.8;
+
+export function conferirPorVoto(paginas: PaginaLida[], conhecidos: ReadonlySet<string>): DocumentoLido {
   const serve = (t: string) => {
     if (RE_CELULA.test(t) || RE_TURMA.test(t)) return 1;
     if (!RE_CODIGO.test(t) || t.length < 5) return 0;
     return conhecidos.has(t) ? 1 : 0.02;
   };
   const votacao = new Votacao();
+  const confirmados = new Set<string>();
   for (const { palavras } of paginas) for (const p of palavras) votacao.votar(p);
   const saida = paginas.map(({ pontos, larguraPx, linhas, palavras }) => {
     const porTrecho = new Map<Trecho, PalavraNaPagina[]>();
@@ -75,6 +88,12 @@ export function conferirPorVoto(paginas: PaginaLida[], conhecidos: ReadonlySet<s
         }
         const boa = serve(lido) > 0;
         const voto = votacao.ler(t, serve);
+        if (
+          voto?.texto === lido && RE_CODIGO.test(lido) && lido.length >= 5 &&
+          voto.acordo >= ACORDO_DO_CODIGO && lidas.every((p) => p.confianca >= CONFIANCA_DO_CODIGO)
+        ) {
+          confirmados.add(lido);
+        }
         if (voto && voto.texto !== lido && (!boa || serve(voto.texto) > serve(lido) || voto.acordo > 0.6)) trocar(voto.texto);
       }
     }
@@ -97,5 +116,5 @@ export function conferirPorVoto(paginas: PaginaLida[], conhecidos: ReadonlySet<s
       str: p.texto.replace(/^[—–]$/, "-"),
     }));
   });
-  return saida;
+  return { paginas: saida, confirmados: [...confirmados] };
 }

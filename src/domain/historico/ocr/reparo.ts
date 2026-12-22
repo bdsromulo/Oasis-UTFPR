@@ -138,7 +138,11 @@ export function corretorDeCodigos(conhecidos: Iterable<string>): (token: string)
     // Palavra comum em maiúsculas e minúsculas ("Banco") não é código.
     if (/^[A-Z]?[a-z]+$/.test(token)) return inteiro;
     const achados = new Set<string>();
+    // Código do tamanho e da forma certos não tem letra sobrando. Tirar uma levaria o código de
+    // um curso novo ao de outra matéria ("ICSF30" viraria "CSF30").
+    const inteiroNaForma = /^[A-Z]{2,5}\d[A-Z0-9]{1,3}$/.test(token) && token.length <= 6;
     const semUma = (n: number) => {
+      if (inteiroNaForma) return;
       for (let i = 0; i < t.length; i++) trocas(t.slice(0, i) + t.slice(i + 1), n, 0, achados);
     };
     // Do conserto menor para o maior, e para no primeiro que achar alguma coisa.

@@ -89,6 +89,13 @@ describe("conserto da linha lida por OCR", () => {
     ["A provado Por Nota/Frequência", "Aprovado Por Nota/Frequência"],
   ])("%s", (lida, certa) => expect(reparar(lida)).toBe(certa));
 
+  it("não troca código de curso novo pelo de uma matéria conhecida e parecida", () => {
+    const deCursoNovo = criarReparo(new Set(["CSF30", "MA7AL"]));
+    const linha = "1 ICSF30 Estruturas S73 R 3 45 0 6,0 100,0 1 2026";
+    expect(deCursoNovo(linha)).toBe(linha);
+    expect(deCursoNovo("2 MAT7AL Álgebra S73 R 4 60 0 8,9 82,1 1 2025")).toContain("MAT7AL");
+  });
+
   it("tira a sujeira do Quadro Resumo pela conta que ele fecha", () => {
     expect(repararQuadro("CHT Disciplinas Obrigatórias - 2.005 645 1 645 1 1.360 645")).toBe("CHT Disciplinas Obrigatórias 2.005 645 645 1.360 645");
     expect(repararQuadro("| CHT Disciplinas Optativas 840 o 0 840 0 1")).toBe("CHT Disciplinas Optativas 840 0 0 840 0");

@@ -120,8 +120,9 @@ export async function lerSemTexto(
     }
     if (leitor) {
       const conhecidos = await codigosConhecidos();
-      const reparar = criarReparo(conhecidos);
-      (await leitor.terminar([...conhecidos])).forEach((trechos, i) => {
+      const lido = await leitor.terminar([...conhecidos]);
+      const reparar = criarReparo(new Set([...conhecidos, ...lido.confirmados]));
+      lido.paginas.forEach((trechos, i) => {
         porPagina[deImagem[i] - 1] = agruparEmLinhas(deImagem[i], trechos).map((l) => ({ ...l, texto: reparar(l.texto) }));
       });
     }

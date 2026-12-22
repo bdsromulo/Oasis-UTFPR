@@ -96,8 +96,9 @@ describe("OCR do histórico em imagem", () => {
     };
     const paginas: PaginaLida[] = [];
     for (const { cinza, pontos } of await desenharPaginas(0)) paginas.push(await lerPagina(cinza, pontos, ler));
-    const reparar = criarReparo(conhecidos);
-    const lidas = conferirPorVoto(paginas, conhecidos).flatMap((t, i) => agruparEmLinhas(i + 1, t).map((l) => reparar(l.texto)));
+    const { paginas: trechos, confirmados } = conferirPorVoto(paginas, conhecidos);
+    const reparar = criarReparo(new Set([...conhecidos, ...confirmados]));
+    const lidas = trechos.flatMap((t, i) => agruparEmLinhas(i + 1, t).map((l) => reparar(l.texto)));
     const certo = parseHistorico((await extrairLinhas(new Uint8Array(readFileSync(PDF)).buffer as ArrayBuffer)).map((l) => l.texto));
     const lido = parseHistorico(lidas);
     const resumo = (p: typeof certo) => p.cursadas.map((c) => [c.codigo, c.situacao, c.media, c.frequencia, c.cht, c.semestre, c.ano].join(" "));

@@ -1,5 +1,5 @@
 // Mensagens entre a página e o worker de preparo do OCR (TASK-107).
-import type { TrechoPosicionado } from "../extrair-linhas";
+import type { DocumentoLido } from "./leitor";
 import type { PalavraLida } from "./montagem";
 
 export type ParaWorker =
@@ -10,5 +10,5 @@ export type ParaWorker =
 export type DoWorker =
   | { tipo: "ler"; id: number; pgm: Uint8Array }
   | { tipo: "pagina-pronta" }
-  | { tipo: "documento"; paginas: TrechoPosicionado[][] }
+  | { tipo: "documento"; lido: DocumentoLido }
   | { tipo: "erro"; mensagem: string };

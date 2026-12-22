@@ -30,7 +30,7 @@ contexto.onmessage = async ({ data }) => {
       paginas.push(await lerPagina(cinza, data.pontos, motor));
       contexto.postMessage({ tipo: "pagina-pronta" });
     } else {
-      contexto.postMessage({ tipo: "documento", paginas: conferirPorVoto(paginas, new Set(data.conhecidos)) });
+      contexto.postMessage({ tipo: "documento", lido: conferirPorVoto(paginas, new Set(data.conhecidos)) });
     }
   } catch (e) {
     contexto.postMessage({ tipo: "erro", mensagem: e instanceof Error ? e.message : String(e) });

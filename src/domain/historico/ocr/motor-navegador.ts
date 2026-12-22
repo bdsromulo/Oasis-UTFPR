@@ -5,7 +5,7 @@
  * O padrão da biblioteca é baixar tudo de uma CDN, e por isso os três caminhos são explícitos.
  */
 import { createWorker, PSM } from "tesseract.js";
-import type { TrechoPosicionado } from "../extrair-linhas";
+import type { DocumentoLido } from "./leitor";
 import type { PalavraLida } from "./montagem";
 import type { DoWorker, ParaWorker } from "./protocolo";
 
@@ -41,7 +41,7 @@ type Motor = Awaited<ReturnType<typeof abrirMotor>>;
 export interface LeitorDeImagens {
   lerPagina(rgba: ImageData, pontos: { largura: number; altura: number }): Promise<void>;
   /** Fecha a votação e devolve os trechos de cada página, na ordem em que entraram. */
-  terminar(conhecidos: string[]): Promise<TrechoPosicionado[][]>;
+  terminar(conhecidos: string[]): Promise<DocumentoLido>;
   encerrar(): void;
 }
 
@@ -97,7 +97,7 @@ export async function abrirLeitorDeImagens(): Promise<LeitorDeImagens> {
       const fim = esperar();
       enviar({ tipo: "terminar", conhecidos });
       const r = await fim;
-      return r.tipo === "documento" ? r.paginas : [];
+      return r.tipo === "documento" ? r.lido : { paginas: [], confirmados: [] };
     },
     encerrar() {
       preparo.terminate();
