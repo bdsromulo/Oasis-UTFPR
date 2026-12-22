@@ -102,11 +102,10 @@ describe("rota curso", () => {
     expect(celula(0, "dados")).toBe("");
   });
 
-  it("aceita só a matriz, sem nome", () => {
+  it("aceita o pedido sem nome", () => {
     const p = montar();
-    expect(p.enviar({ historico: null, dados: null, revisou: false, nome: null, agradecer: false }).ok).toBe(true);
-    expect(p.criados).toHaveLength(1);
-    expect(p.celula(0, "historico")).toBe("");
+    expect(p.enviar({ nome: null, agradecer: false }).ok).toBe(true);
+    expect(p.celula(0, "nome")).toBe("");
     expect(p.celula(0, "agradecer")).toBe("não");
   });
 
@@ -122,6 +121,8 @@ describe("rota curso", () => {
     ["sem matriz", { matriz: null }],
     ["matriz que não é PDF", { matriz: arquivo("m.pdf", { base64: Buffer.from("<html>").toString("base64") }) }],
     ["tipo errado", { matriz: arquivo("m.png", { tipo: "image/png" }) }],
+    ["só a matriz", { historico: null, dados: null, revisou: false }],
+    ["histórico que não é PDF", { historico: arquivo("h.pdf", { base64: Buffer.from("<html>").toString("base64") }) }],
     ["histórico sem revisão", { revisou: false }],
     ["histórico sem dados", { dados: null }],
     ["dados que não são JSON", { dados: "oi" }],

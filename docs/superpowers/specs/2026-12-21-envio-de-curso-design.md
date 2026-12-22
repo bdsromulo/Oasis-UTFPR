@@ -10,7 +10,7 @@ Curso sem matriz fica só com as turmas (Tier 3). A matriz só aparece para quem
 
 1. A página "Deixe seu Oásis mais completo" ganha o formulário no lugar do botão de e-mail. O e-mail continua como alternativa.
 2. A matriz em PDF é obrigatória. O site confere se é mesmo a matriz do Portal e se tem texto. Histórico no lugar da matriz é recusado, porque seguiria sem cobertura.
-3. O histórico é opcional. O navegador desenha cada página, pinta os trechos sensíveis e monta um PDF novo, só de imagens. O PDF original não sai do aparelho.
+3. O histórico é obrigatório desde 22/12/2026. O navegador desenha cada página, pinta os trechos sensíveis e monta um PDF novo, só de imagens. O PDF original não sai do aparelho.
 4. A pessoa revê o documento numa rolagem só, censura mais trechos se quiser, menos os dados do curso, e marca que revisou. O PDF enviado sai das mesmas telas que ela viu.
 5. O nome começa coberto. "Quero me identificar" descobre só o nome e o envia. Aparecer nos agradecimentos é outra escolha.
 6. Junto vai um JSON com matérias, horas e semestres, sem notas e sem reprovações, porque o leitor do Oásis não lê imagem.
@@ -43,6 +43,7 @@ Formulário no Google Forms, leitura automática da matriz recebida, envio para 
 - **Escolha do curso.** Quem vem de um curso o encontra preenchido e pode dizer que está enviando outro. Quem chega pelo link escolhe o câmpus e o curso. Se o código do histórico for de outro curso, a tela avisa e deixa enviar.
 - **Histórico do jeito da pessoa.** O PDF vai sem mudança, com autorização própria. O cabeçalho é lido só no aparelho, para avisar se o curso ou o documento parecem trocados (TASK-108), e nada do que foi lido segue. O campo `comoEsta` marca o pedido e `dados` diz que não houve leitura. O arquivo chega ao Drive como "histórico sem cobertura do Oásis".
 - **Espera.** Um aviso fixo mostra a etapa e os segundos. A consulta ao receptor é feita quando a matriz é escolhida.
+- **Histórico obrigatório.** O PDF da matriz não diz quantas trilhas validar nem que extensão conta. Nas 9 matrizes atendidas, a regra das trilhas está no histórico de 6 e em nenhum PDF de matriz. Basta um histórico por matriz, e pode ser de alguém no começo do curso. Quem só tem a matriz manda por e-mail, e o curso espera um histórico.
 
 ## Depende do dono
 

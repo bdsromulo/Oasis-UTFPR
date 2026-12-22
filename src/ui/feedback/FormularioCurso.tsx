@@ -301,9 +301,9 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"]; escolhaDoCu
     } as const;
     const comoEsta = pronto !== null;
     const direto = { historico: pronto?.anexo ?? null, dados: comoEsta ? DADOS_NAO_LIDOS : null, revisou: autorizou, comoEsta };
-    const problemas = validarEnvioCurso({ ...base, ...direto, enviadoEm: Date.now() });
+    const problemas = validarEnvioCurso({ ...base, ...direto, enviadoEm: Date.now() }, comHistorico);
     if (comHistorico && (!revisao.conferido || !revisao.emDia || revisao.motivos.length > 0)) {
-      problemas.push("Marque que conferiu o histórico coberto, ou tire o histórico do envio.");
+      problemas.push("Marque que conferiu o histórico coberto.");
     }
     setErros(problemas);
     if (problemas.length > 0) return;
@@ -372,7 +372,7 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"]; escolhaDoCu
     return (
       <ConfirmacaoDeEnvio
         ref={confirmacaoRef}
-        titulo={`Recebemos a matriz${props.curso ? ` de ${props.curso.nome}` : ""}. Obrigado pela ajuda.`}
+        titulo={`Recebemos a matriz e o histórico${props.curso ? ` de ${props.curso.nome}` : ""}. Obrigado pela ajuda.`}
         acao={<Botao onClick={recomecar} classe="min-h-11 shrink-0">Enviar outro arquivo</Botao>}
       >
         <p>O curso passa pela conferência antes de aparecer aqui, e isso não tem prazo.</p>
@@ -404,8 +404,8 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"]; escolhaDoCu
           </div>
 
           <div className={`rounded-xl border-2 p-4 ${COR_DO_DOCUMENTO.historico.quadro}`}>
-            <h4 className={TITULO}>Histórico completo (opcional, mas muito importante)</h4>
-            <p>É com ele que conferimos se tudo funciona no seu curso.</p>
+            <h4 className={TITULO}>Histórico completo</h4>
+            <p>Ele traz regras que a matriz não mostra, como quantas trilhas validar.</p>
             <div role="radiogroup" aria-label="Como enviar o histórico" className="mb-3 mt-1">
               <CaminhoDoHistorico grupo={`${ids}-caminho`} valor="cobrir" atual={caminho} onMudar={mudarCaminho} titulo="O Oásis cobre meus dados">
                 Nome, RA e notas são cobertos aqui, no seu aparelho. O PDF original não é enviado.
@@ -468,7 +468,7 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"]; escolhaDoCu
         {matriz && !comHistorico && !pronto && !revisao.lendo && (
           <p role="status" className="flex gap-2 font-medium text-zinc-900 dark:text-zinc-100">
             <IconWarning className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-            <span>Falta o histórico. Dá para enviar sem ele, mas aí não temos como garantir que o Oásis funcione direito no seu curso.</span>
+            <span>Falta o histórico. Sem ele, não dá para montar o seu curso com segurança.</span>
           </p>
         )}
 
@@ -571,8 +571,7 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"]; escolhaDoCu
         {falha && (
           <div role="alert" className="space-y-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 dark:border-zinc-800 dark:bg-zinc-800/40">
             <p>
-              {FALHA[falha]} Se preferir, mande a matriz para {EMAIL_CONTATO}
-              {comHistorico ? " e anexe o histórico coberto." : "."}
+              {FALHA[falha]} Se preferir, mande a matriz e o histórico{comHistorico && " coberto"} para {EMAIL_CONTATO}.
             </p>
           </div>
         )}

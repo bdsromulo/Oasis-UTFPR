@@ -139,7 +139,7 @@ describe("ficha, reporte e página de completar", () => {
     expect(tela.selecao.Tela).toBe("Deixe seu Oásis mais completo");
   });
 
-  it("o pedido leva curso, câmpus e código, e a página recebe a matriz com o histórico opcional", () => {
+  it("o pedido leva curso, câmpus e código, e a página pede a matriz e o histórico", () => {
     const link = decodeURIComponent(linkDoPedido("Tecnologia em Radiologia", "Curitiba", "39"));
     expect(link).toMatch(/^mailto:oasisutfpr@gmail\.com\?/);
     for (const parte of ["Tecnologia em Radiologia", "Curitiba", "39"]) expect(link).toContain(parte);
@@ -154,8 +154,9 @@ describe("ficha, reporte e página de completar", () => {
       expect(alt.length).toBeGreaterThan(20);
     }
     expect(tela).toContain("Escolher a matriz");
-    expect(tela).toContain("Histórico completo (opcional, mas muito importante)");
-    expect(tela).toContain("Sem ele, não dá para garantir que o Oásis funcione direito no curso");
+    expect(tela).toContain("Escolher o histórico");
+    expect(tela).toContain("A matriz, o histórico e o seu e-mail são obrigatórios.");
+    expect(tela).not.toMatch(/Opcional/i);
     expect(tela).toContain("O PDF original não é enviado");
     // Só o botão de enviar leva o amarelo.
     expect(tela.match(/bg-utfpr-500/g)).toHaveLength(1);

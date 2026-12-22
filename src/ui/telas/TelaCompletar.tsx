@@ -16,7 +16,7 @@ import { VitrineCompleta } from "./VitrineCompleta";
 const PRINTS = `${import.meta.env.BASE_URL}ajuda/`;
 
 const REGRAS = [
-  "A matriz e o seu e-mail são obrigatórios. O histórico é opcional, mas é extremamente importante. Sem ele, não dá para garantir que o Oásis funcione direito no curso.",
+  "A matriz, o histórico e o seu e-mail são obrigatórios. O histórico traz regras que a matriz não mostra, como quantas trilhas validar, e confirma se as contas do curso batem.",
   "Os dados da matriz ficam públicos no Oásis, como os dos outros cursos.",
   "O histórico só sai do seu aparelho com a sua autorização, coberto pelo Oásis ou do jeito que você escolher.",
   "Quando o Oásis cobre, você pode censurar mais trechos, menos os dados que usamos para conferir o curso, como matriz, trilhas, códigos e carga.",
@@ -28,8 +28,8 @@ const REGRAS = [
 ];
 
 const INFORMACOES: { nome: string; descricao: string }[] = [
-  { nome: "Sempre", descricao: "O PDF da matriz, com o nome, o câmpus e o código do curso, e o seu e-mail para resposta." },
-  { nome: "Se você quiser", descricao: "O histórico e o seu nome." },
+  { nome: "Sempre", descricao: "Os PDFs da matriz e do histórico, o nome, o câmpus e o código do curso, e o seu e-mail para resposta." },
+  { nome: "Se você quiser", descricao: "O seu nome." },
   {
     nome: "O que o Oásis cobre",
     descricao: "O bloco com a sua identificação, as notas, a frequência, o coeficiente, as datas de emissão e as reprovações.",
@@ -58,7 +58,7 @@ export function linkDoPedido(nome = "", campus = "", codigo = ""): string {
     `Câmpus: ${campus}`,
     `Código no Portal: ${codigo}`,
     "",
-    "Estou anexando o PDF da matriz curricular.",
+    "Estou anexando o PDF da matriz curricular e o do histórico completo.",
     "Li as regras de envio na página do Oásis.",
   ].join("\r\n");
   return `mailto:${EMAIL_CONTATO}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
@@ -170,7 +170,7 @@ export function TelaCompletar(props: { cursoId: string | null }) {
       <header className="space-y-1">
         <h2 className="font-display text-xl font-bold text-zinc-900 dark:text-zinc-100">Deixe seu Oásis mais completo</h2>
         <p className="max-w-2xl">
-          Com a matriz{curso && ` de ${curso.nome}`}, o seu curso ganha tudo isto.
+          Com a matriz e o histórico{curso && ` de ${curso.nome}`}, o seu curso ganha tudo isto.
         </p>
       </header>
 
@@ -182,8 +182,8 @@ export function TelaCompletar(props: { cursoId: string | null }) {
           <QuadroDoDocumento tipo="matriz" titulo="Matriz curricular" etiqueta="Necessária">
             A lista de todas as matérias do curso, gerada no seu Portal. O diagrama não serve.
           </QuadroDoDocumento>
-          <QuadroDoDocumento tipo="historico" titulo="Histórico completo" etiqueta="Opcional, mas muito importante">
-            É ele que mostra se tudo funciona no seu curso. O Oásis cobre nome, RA e notas, ou você envia do seu jeito.
+          <QuadroDoDocumento tipo="historico" titulo="Histórico completo" etiqueta="Necessário">
+            Ele traz regras que a matriz não mostra e confirma se tudo funciona no seu curso. O Oásis cobre nome, RA e notas, ou você envia do seu jeito.
           </QuadroDoDocumento>
         </div>
         <Botao
@@ -290,12 +290,16 @@ export function TelaCompletar(props: { cursoId: string | null }) {
         </Dobra>
         <Dobra titulo="O que acontece depois">
           <p>
-            A matriz vira dados e é conferida com o PDF. Quando não sobra nenhum erro, o curso passa pelo site de teste e
+            A matriz vira dados e é conferida com o PDF e com o histórico. Quando não sobra nenhum erro, o curso passa pelo site de teste e
             entra aqui com a etiqueta Visão completa.
           </p>
         </Dobra>
         <Dobra titulo="Prefiro enviar por e-mail">
-          <p>Anexe a matriz. Se quiser mandar o histórico, cubra os dados no formulário acima e baixe o arquivo coberto.</p>
+          <p>
+            Anexe a matriz e o histórico. Para mandar o histórico coberto, cubra os dados no formulário acima e baixe o
+            arquivo.
+          </p>
+          <p>Se você só puder mandar a matriz, mande assim mesmo. O curso espera até alguém enviar um histórico.</p>
           <div className="flex flex-wrap items-center gap-2">
             <LinkBotao href={linkDoPedido(curso?.nome, curso?.campus, curso?.codigo)}>
               <IconMail className="h-4 w-4 shrink-0" />

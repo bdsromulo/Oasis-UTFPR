@@ -83,6 +83,7 @@ A cópia do Oásis é o arquivo que o aluno pode anexar ao reporte. Ela fica na 
 ## Pedidos de curso
 
 - Cada pedido entra na aba `Cursos` com a situação "novo". Os arquivos ficam na pasta "Oásis UTFPR · Matrizes e históricos".
+- Pedido sem matriz ou sem histórico é recusado.
 - O histórico chega coberto, como imagem, ou como a pessoa quis enviar. Neste caso o nome do arquivo diz "sem cobertura do Oásis", e não há `dados.json`. O arquivo `dados.json` traz matérias, horas e semestres, sem notas, para a conferência automática.
 - Quando terminar a conferência, mude `situacao` para "concluído" ou "descartado". Na madrugada seguinte o histórico e os dados vão para a lixeira do Drive. A matriz fica.
 - A coluna `agradecer` diz se a pessoa aceita ter o nome nos agradecimentos do site. Com "não", o nome serve só para você.

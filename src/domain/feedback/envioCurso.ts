@@ -1,4 +1,4 @@
-// Pedido para um curso ganhar a matriz no Oásis, com histórico opcional (TASK-106). O histórico vai
+// Pedido para um curso ganhar a matriz no Oásis, com a matriz e o histórico (TASK-106). O histórico vai
 // coberto pelo Oásis ou como a pessoa quiser.
 // Validação e envio, sem dependência de tela. O receptor é tools/apps-script/curso.js.
 import type { PerfilAluno } from "../tipos";
@@ -23,7 +23,7 @@ export interface EnvioCurso {
   matriz: AnexoCodificado | null;
   /** PDF de imagens montado das telas que a pessoa revisou, ou o PDF dela como estava */
   historico: AnexoCodificado | null;
-  /** JSON de dadosDoHistorico, ou DADOS_NAO_LIDOS. Presente só com o histórico */
+  /** JSON de dadosDoHistorico, ou DADOS_NAO_LIDOS. */
   dados: string | null;
   /** Conferiu a cobertura, ou autorizou o envio do arquivo como está */
   revisou: boolean;
@@ -81,7 +81,7 @@ export function recusaDoHistoricoNoEnvio(linhas: string[], semTexto: boolean): s
   return (
     `${tipo === "historico" ? "Este é um histórico, mas o" : "Este"} PDF não tem texto. Sem ele, o Oásis não consegue cobrir ` +
     "seus dados com segurança, e o arquivo não pode seguir. Gere de novo e escolha Salvar como PDF no destino da impressão. " +
-    "Você também pode enviar só a matriz, ou cobrir os dados por conta própria e escolher Quero enviar do meu jeito."
+    "Você também pode cobrir os dados por conta própria e escolher Quero enviar do meu jeito."
   );
 }
 
@@ -127,8 +127,12 @@ export function recusaDoHistoricoPronto(inicio: Uint8Array, bytes: number): stri
   return String.fromCharCode(...inicio.subarray(0, 4)) === "%PDF" ? null : "Este arquivo não é um PDF.";
 }
 
-/** Mensagens para a pessoa, lista vazia quando o pedido pode seguir. */
-export function validarEnvioCurso(e: EnvioCurso): string[] {
+/**
+ * Mensagens para a pessoa, lista vazia quando o pedido pode seguir. O histórico é obrigatório porque
+ * traz regras que o PDF da matriz não tem, como quantas trilhas validar. `historicoAGerar` avisa que
+ * o PDF coberto ainda vai ser montado das telas, e aí a falta dele não é problema.
+ */
+export function validarEnvioCurso(e: EnvioCurso, historicoAGerar = false): string[] {
   const erros: string[] = [];
   const mb = LIMITES_CURSO.bytesPorArquivo / (1024 * 1024);
   if (!e.curso) erros.push("Escolha o câmpus e o curso.");
@@ -137,14 +141,14 @@ export function validarEnvioCurso(e: EnvioCurso): string[] {
   if (e.historico) {
     if (!e.revisou) {
       erros.push(e.comoEsta
-        ? "Marque que autoriza o envio do histórico como está, ou tire o histórico."
-        : "Revise o histórico coberto e marque que conferiu, ou tire o histórico do envio.");
+        ? "Marque que autoriza o envio do histórico como está."
+        : "Revise o histórico coberto e marque que conferiu.");
     }
     if (e.historico.bytes > LIMITES_CURSO.bytesPorArquivo) {
-      erros.push(`O histórico passou de ${mb} MB. Tire o histórico e envie só a matriz.`);
+      erros.push(`O histórico passou de ${mb} MB. Gere de novo com Salvar como PDF.`);
     }
     if (!e.dados || e.dados.length > LIMITES_CURSO.bytesDados) erros.push("Não deu para ler as matérias do histórico. Escolha o arquivo de novo.");
-  }
+  } else if (!historicoAGerar) erros.push("Escolha o PDF do histórico completo.");
   if (e.agradecer && !e.nome?.trim()) erros.push("Escreva o nome que deve aparecer nos agradecimentos.");
   const recusaEmail = recusaDoEmail(e.email);
   if (recusaEmail) erros.push(recusaEmail);

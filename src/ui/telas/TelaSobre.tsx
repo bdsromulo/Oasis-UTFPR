@@ -204,7 +204,7 @@ const ROADMAP: Marco[] = [
     data: "22 dez 2026",
     titulo: "Envio de curso pelo site",
     descricao:
-      "Quem quer a visão completa do próprio curso envia a matriz e, se quiser, o histórico. O histórico vai coberto pelo Oásis ou do jeito que a pessoa escolher.",
+      "Quem quer a visão completa do próprio curso envia a matriz e o histórico. O histórico vai coberto pelo Oásis ou do jeito que a pessoa escolher.",
     estado: "concluido",
   },
   {
