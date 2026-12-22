@@ -37,7 +37,7 @@ export interface LinhaPosicionada {
   girada: boolean;
 }
 
-/** Trecho que a pessoa cobriu com um toque. `linha` é o índice na lista do documento inteiro. */
+/** Trecho que a pessoa censurou com um toque. `linha` é o índice na lista do documento inteiro. */
 export interface Marca {
   linha: number;
   inicio: number;
@@ -362,6 +362,72 @@ export function gruposDeTarja(linhas: LinhaPosicionada[], reguas: Regua[]): Grup
   });
 }
 
+/** Código de matéria. Fora de Curitiba chega a 11 caracteres. O traço liga o código ao nome nas eletivas. */
+const CODIGO_DE_MATERIA = /\b(?=[A-Z]+\d)[A-Z][A-Z0-9]{3,10}\b(?:\s*-(?=\s|$))?/g;
+/** Carga, período, semestre, ano, trilha. Número longo, de processo ou documento, fica de fora. */
+const NUMERO_CURTO = /(?<!\S)(?:\d{1,4}|\d{1,3}\.\d{3})(?!\S)/g;
+const SITUACAO_BOA =
+  /(?:Aprovad|Dispensad|Matriculad|Cursando|Consigna|Convalida|Cr[ée]dito\s+Consignad)[^\s]*(?:\s+(?:Por|Em)\b)?(?:\s+Nota\S*|\s+Exame\s+De\s+Sufici[êe]ncia)?|Nota\/Frequ[êe]ncia|\[disciplina\b/gi;
+/** Linha de tabela que o leitor usa inteira. Trilha, resumo, matéria em curso e matéria que falta. */
+const LINHA_DE_DADOS = /^\s*(?:\d{3,4}\s+\S|(?:\d{1,2}\s+)?[A-Z]+\d[A-Z0-9]*\s|Eletiva\s+\d|CH(?:T|EXT)\b)/;
+/** Palavras dos títulos de tabela do Portal. Nenhuma identifica a pessoa. */
+const TITULO_DE_COLUNA =
+  /(?<![\p{L}])(?:CH|CHS|CHT|CHEXT|CCE|Nome\s+do\s+Conjunto|Conjuntos?|Subáreas?|Optativas?|Obrigat[óo]rias?|Eletivas?|Disciplinas?|Atividades?|Componentes|Curriculares|Extens[ãa]o|Extensionistas?|Equivalentes?|Per[íi]odos?|inicial|final|Semestre|Ano|Matriz|Cód(?:igo)?|Faltantes?|Cursadas?|Validadas?|Cumprid[oa]|Integralizada|Carga|Hor[áa]ria|Total|Situa[çc][ãa]o)(?![\p{L}])/giu;
+const SEMESTRE_E_ANO = /\s[12]\s+20\d{2}\b/;
+
+/** Onde acaba a parte de uma linha principal que o Oásis lê. Depois dela vêm situação e professor. */
+function fimDosDados(texto: string): number {
+  if (LINHA_DE_MATRICULA.test(texto)) return texto.length;
+  const m = RE_NUCLEO.exec(texto) ?? RE_NUCLEO_ELETIVA.exec(texto) ?? SEMESTRE_E_ANO.exec(texto);
+  return m ? m.index + m[0].length : 0;
+}
+
+/**
+ * O que a pessoa não consegue cobrir, porque sem isso o histórico não serve para conferir o curso.
+ * Curso, matriz, títulos, trilhas, matérias, carga, semestre, situação e resumos. Professor e texto
+ * solto ficam livres. Quem chama decide o que o Oásis cobre sozinho, que vale mais que esta regra.
+ */
+function essenciais(linhas: LinhaPosicionada[], reguas: Regua[]): boolean[][] {
+  const cabecalho = linhasDoCabecalho(linhas);
+  const saida = linhas.map((l, i) => {
+    const mascara = new Array<boolean>(l.texto.length).fill(false);
+    if (l.girada) return mascara;
+    const guardar = (regra: RegExp) => {
+      for (const m of l.texto.matchAll(regra)) mascara.fill(true, m.index, m.index + m[0].length);
+    };
+    if (cabecalho.has(i)) {
+      guardar(PERMITIDO_NO_CABECALHO);
+      return mascara;
+    }
+    const fim = fimDosDados(l.texto);
+    // Com semestre e ano na linha, o que vem depois deles é situação e professor.
+    if (TITULO_OU_LEGENDA.test(l.texto) || (fim === 0 && LINHA_DE_DADOS.test(l.texto))) mascara.fill(true);
+    mascara.fill(true, 0, fim);
+    if (RE_NUCLEO_ELETIVA.test(l.texto)) guardar(/\b(?:Sim|Não)\s*$/g);
+    for (const regra of [CODIGO_DE_MATERIA, NUMERO_CURTO, SITUACAO_BOA, TITULO_DE_COLUNA]) guardar(regra);
+    // O espaço entre dois dados também fica, para o texto continuar separado.
+    for (const m of l.texto.matchAll(/\s+/g)) {
+      const depois = m.index + m[0].length;
+      if (mascara[m.index - 1] && mascara[depois]) mascara.fill(true, m.index, depois);
+    }
+    return mascara;
+  });
+  // O nome da matéria pode ocupar várias linhas da célula. Fica à esquerda do ano, e o professor à direita.
+  const principais = linhas.flatMap((l, i) => (!cabecalho.has(i) && ehLinhaPrincipal(l.texto) ? [i] : []));
+  for (const p of principais) {
+    const faixa = faixaDaTabela(linhas, principais, reguas, p);
+    const fim = fimDosDados(linhas[p].texto);
+    if (!faixa || fim === 0) continue;
+    const [, limite] = alcance(linhas[p].letras.slice(0, fim));
+    for (const k of linhasNaFaixa(linhas, faixa)) {
+      linhas[k].letras.forEach((c, j) => {
+        if (c && naFaixa(faixa, linhas[k].pagina, c) && c.x + c.largura <= limite + 1) saida[k][j] = true;
+      });
+    }
+  }
+  return saida;
+}
+
 /** Uma máscara por linha, com `true` em cada caractere coberto. */
 export function cobrirLinhas(linhas: LinhaPosicionada[], opcoes: OpcoesDeCobertura, reguas: Regua[] = []): boolean[][] {
   const mascaras = linhas.map((l) => new Array<boolean>(l.texto.length).fill(l.girada));
@@ -397,7 +463,7 @@ export function cobrirLinhas(linhas: LinhaPosicionada[], opcoes: OpcoesDeCobertu
     const resumo = /^((?:CHT|CHEXT)\D*?\s[\d.]+\s+)([\d.]+)(?:\s+[\d.]+){2,}\s*$/.exec(texto);
     if (resumo) cobrir(resumo[1].length, resumo[1].length + resumo[2].length);
 
-    for (const termo of [...pessoais, ...opcoes.termos]) {
+    for (const termo of pessoais) {
       for (const [de, ate] of ocorrencias(texto, termo)) cobrir(de, ate);
     }
   });
@@ -421,14 +487,63 @@ export function cobrirLinhas(linhas: LinhaPosicionada[], opcoes: OpcoesDeCobertu
       mascaras[i].fill(false, inicio - traco, inicio + nome.length);
     }
   }
-  // As marcas vêm por último, para a pessoa poder cobrir até o que o resto deixou à mostra.
-  for (const m of opcoes.marcas) mascaras[m.linha]?.fill(true, m.inicio, m.fim);
-  if (opcoes.identificar) {
+  // As escolhas da pessoa vêm por último e não alcançam os dados do curso.
+  if (opcoes.marcas.length + opcoes.termos.length > 0) {
+    const fixos = essenciais(linhas, reguas);
+    const cobrir = (i: number, de: number, ate: number) => {
+      for (let k = de; k < ate; k++) if (!fixos[i][k]) mascaras[i][k] = true;
+    };
+    for (const m of opcoes.marcas) if (linhas[m.linha]) cobrir(m.linha, m.inicio, Math.min(m.fim, linhas[m.linha].texto.length));
     for (const termo of opcoes.termos) {
-      linhas.forEach((l, i) => ocorrencias(l.texto, termo).forEach(([de, ate]) => mascaras[i].fill(true, de, ate)));
+      linhas.forEach((l, i) => ocorrencias(l.texto, termo).forEach(([de, ate]) => cobrir(i, de, ate)));
     }
   }
   return mascaras;
+}
+
+const mesmaMarca = (a: Marca, b: Marca) => a.linha === b.linha && a.inicio === b.inicio && a.fim === b.fim;
+
+const cobertos = (mascaras: boolean[][]) => mascaras.reduce((soma, m) => soma + m.filter(Boolean).length, 0);
+
+export type AvisoDoToque = "essencial" | "automatica" | "descoberta";
+
+/** O que muda quando a pessoa toca numa palavra, ou o motivo de não mudar nada. */
+export function resolverToque(
+  linhas: LinhaPosicionada[],
+  opcoes: OpcoesDeCobertura,
+  marca: Marca,
+  modo: "censurar" | "remover",
+  reguas: Regua[] = [],
+): { opcoes: OpcoesDeCobertura } | { aviso: AvisoDoToque } | null {
+  const mascaras = cobrirLinhas(linhas, opcoes, reguas);
+  const trecho = (m: boolean[][]) => m[marca.linha].slice(marca.inicio, marca.fim);
+  if (modo === "censurar") {
+    if (trecho(mascaras).every(Boolean)) return null;
+    const novas = { ...opcoes, marcas: [...opcoes.marcas, marca] };
+    return cobertos(cobrirLinhas(linhas, novas, reguas)) > cobertos(mascaras) ? { opcoes: novas } : { aviso: "essencial" };
+  }
+  if (!trecho(mascaras).some(Boolean)) return { aviso: "descoberta" };
+  const { texto } = linhas[marca.linha];
+  const novas = {
+    ...opcoes,
+    marcas: opcoes.marcas.filter((m) => !mesmaMarca(m, marca)),
+    termos: opcoes.termos.filter((t) => !ocorrencias(texto, t).some(([de, ate]) => de < marca.fim && ate > marca.inicio)),
+  };
+  return cobertos(cobrirLinhas(linhas, novas, reguas)) < cobertos(mascaras) ? { opcoes: novas } : { aviso: "automatica" };
+}
+
+/** O que acontece ao pedir para cobrir um texto no documento todo. */
+export function resultadoDoTermo(
+  linhas: LinhaPosicionada[],
+  opcoes: OpcoesDeCobertura,
+  termo: string,
+  reguas: Regua[] = [],
+): "cobriu" | "essencial" | "ausente" {
+  const antes = cobrirLinhas(linhas, opcoes, reguas);
+  const depois = cobrirLinhas(linhas, { ...opcoes, termos: [...opcoes.termos, termo] }, reguas);
+  if (cobertos(depois) > cobertos(antes)) return "cobriu";
+  const aMostra = linhas.some((l, i) => ocorrencias(l.texto, termo).some(([de, ate]) => !antes[i].slice(de, ate).every(Boolean)));
+  return aMostra ? "essencial" : "ausente";
 }
 
 export function textoVisivel(linha: LinhaPosicionada, mascara: boolean[]): string {

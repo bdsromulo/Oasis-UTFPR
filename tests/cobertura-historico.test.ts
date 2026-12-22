@@ -5,6 +5,8 @@ import {
   conferirCobertura,
   montarLinhas,
   palavraEm,
+  resolverToque,
+  resultadoDoTermo,
   retangulosDaPagina,
   gruposDeTarja,
   textoVisivel,
@@ -328,8 +330,8 @@ describe("escolhas da pessoa", () => {
   });
 
   it("cobre toda ocorrência de um termo digitado, sem ligar para acento e caixa", () => {
-    const visivel = ver(tudo, { termos: ["geometria analitica"] }).join("\n");
-    expect(visivel).not.toContain("Geometria");
+    expect(ver(tudo).join("\n")).toContain("Beltrano Docente");
+    expect(ver(tudo, { termos: ["BELTRANO docente"] }).join("\n")).not.toContain("Beltrano");
   });
 
   it("termo vazio não cobre nada a mais", () => {
@@ -338,12 +340,135 @@ describe("escolhas da pessoa", () => {
 
   it("um toque cobre a palavra e fora do texto não faz nada", () => {
     const linhas = pagina(tudo);
-    const i = linhas.findIndex((l) => l.texto.startsWith("ICSS30"));
+    const i = linhas.map((l) => l.texto.startsWith("Beltrano")).lastIndexOf(true);
     const marca = palavraEm(linhas, 1, 42, linhas[i].letras[0]!.y + 2)!;
-    expect(linhas[marca.linha].texto.slice(marca.inicio, marca.fim)).toBe("ICSS30");
+    expect(linhas[marca.linha].texto.slice(marca.inicio, marca.fim)).toBe("Beltrano");
     const m = cobrirLinhas(linhas, { ...NADA, marcas: [marca] });
-    expect(textoVisivel(linhas[i], m[i])).toBe("██████ Sistemas Distribuídos S71 Cursando");
+    expect(textoVisivel(linhas[i], m[i])).toBe("████████ Docente - Doutorado");
     expect(palavraEm(linhas, 1, 590, 5)).toBeNull();
+  });
+});
+
+describe("dados que a pessoa não consegue cobrir", () => {
+  const tudo = [
+    ...CABECALHO,
+    ...CORPO,
+    "Resumo Optativas",
+    "1136 Trilha Em Computação 3 6 24 360 225 135 0",
+    "Detalhamento do Conjunto 1139 - Humanidades",
+    "Resumo Eletiva",
+    "Eletiva 105 4 8 4 60 45 60",
+    "CHEXT geral do curso 330 120 210",
+    "Optativa Nome do Conjunto Período inicial Período final CH Obrigatória",
+    "Observação: conversei com Fulano Colega",
+  ];
+  // Matéria convalidada, com o código cursado na observação, e matéria em curso de código curto.
+  tudo.splice(tudo.indexOf("Disciplinas Obrigatórias Faltantes"), 0,
+    "Crédito Consignado", "4 ICSD30 Estrutura De Dados S71 R 4 60 0 7,0 90,0 2 2025", "[disciplina ICSD21 - Fechamento de Turmas");
+  tudo.splice(tudo.findIndex((t) => t.startsWith("ICSS30")), 0, "ICSHX1 Humanidades S71 Aprovado Por Nota/Frequência");
+  const linhas = pagina(tudo);
+  /** Tenta cobrir o documento inteiro, com um toque em cada linha. */
+  const tentarTudo = (identificar = false) => {
+    const marcas = linhas.map((l, linha) => ({ linha, inicio: 0, fim: l.texto.length }));
+    const m = cobrirLinhas(linhas, { identificar, termos: [], marcas });
+    return linhas.map((l, i) => textoVisivel(l, m[i]));
+  };
+  /** O que o Oásis usa do histórico, sem o professor. */
+  const dados = (textos: string[]) => {
+    const p = parseHistorico(textos);
+    return {
+      matriz: p.matriz,
+      cursadas: p.cursadas.map(({ professores: _, ...c }) => c),
+      faltantes: p.obrigatoriasFaltantes,
+      matriculadas: p.matriculadas,
+      conjuntos: p.resumoConjuntos,
+      eletivas: p.eletivas,
+      extensao: p.extensao,
+    };
+  };
+
+  it("mesmo tentando cobrir tudo, o Oásis lê os mesmos dados do curso", () => {
+    const automatico = ver(tudo);
+    // Só a censura da pessoa. O que o Oásis cobre sozinho volta ao original, senão o leitor não acha matéria nenhuma.
+    const daPessoa = tentarTudo().map((l, i) =>
+      l.split("").map((c, k) => (c === "█" && automatico[i][k] === "█" ? linhas[i].texto[k] : c)).join(""),
+    );
+    expect(daPessoa.join("")).toContain("█");
+    const original = dados(tudo);
+    expect(original.cursadas).toHaveLength(4);
+    expect(original.cursadas.at(-1)?.codigoOriginal).toBe("ICSD21");
+    expect(original.matriculadas).toHaveLength(2);
+    expect(original.conjuntos).toHaveLength(1);
+    expect(original.faltantes).toHaveLength(1);
+    expect(dados(daPessoa)).toEqual(original);
+  });
+
+  it("curso, matriz, trilhas, códigos, nomes, carga e situação continuam à mostra", () => {
+    const visivel = tentarTudo().join("\n");
+    for (const t of [
+      "Curso: 236 - Sistemas De Informação", "Matriz: 981 - Matriz 3", "Disciplinas Obrigatórias Cursadas",
+      "Aprovado Por Nota/Frequência", "ICSF13 Fundamentos De Programação 1 S71 R 6 90 0", "3 ICSB30 Introdução A Banco De Dados",
+      "ICSS30 Sistemas Distribuídos S71 Cursando", "1136 Trilha Em Computação", "Conjunto 1139 - Humanidades",
+      "Optativa Nome do Conjunto Período inicial Período final CH Obrigatória", "Eletiva 105 4 8 4 60 45 60", "CHEXT geral do curso 330 120 210",
+    ]) expect(visivel).toContain(t);
+  });
+
+  it("um texto digitado também não cobre esses dados", () => {
+    for (const termo of ["1136", "1139", "ICSF13", "Sistemas De Informação", "Banco De Dados", "90"]) {
+      expect(ver(tudo, { termos: [termo] }), termo).toEqual(ver(tudo));
+    }
+  });
+
+  it("professor, texto solto e o próprio nome continuam podendo ser cobertos", () => {
+    const visivel = tentarTudo(true).join("\n");
+    for (const t of ["Fulana", "Beltrano", "Fulano Colega", NOME]) expect(visivel).not.toContain(t);
+  });
+
+  it("o que o Oásis cobre sozinho continua coberto", () => {
+    expect(conferirCobertura(tentarTudo(), parseHistorico(tudo), false)).toEqual([]);
+  });
+
+  it("diz por que um texto digitado não foi coberto", () => {
+    expect(resultadoDoTermo(linhas, NADA, "Beltrano")).toBe("cobriu");
+    expect(resultadoDoTermo(linhas, NADA, "1136")).toBe("essencial");
+    expect(resultadoDoTermo(linhas, NADA, "palavra que não existe")).toBe("ausente");
+    // Já coberto pelo Oásis.
+    expect(resultadoDoTermo(linhas, NADA, "Cidade Exemplo")).toBe("ausente");
+  });
+
+  describe("toque", () => {
+    const palavra = (texto: string) => {
+      const linha = linhas.findIndex((l) => l.texto.includes(texto));
+      const inicio = linhas[linha].texto.indexOf(texto);
+      return { linha, inicio, fim: inicio + texto.length };
+    };
+    const tocar = (texto: string, modo: "censurar" | "remover", opcoes = NADA) => resolverToque(linhas, opcoes, palavra(texto), modo);
+
+    it("censura a palavra livre e avisa quando o dado é essencial", () => {
+      expect(tocar("Colega", "censurar")).toEqual({ opcoes: { ...NADA, marcas: [palavra("Colega")] } });
+      expect(tocar("ICSF13", "censurar")).toEqual({ aviso: "essencial" });
+      expect(tocar("Sistemas", "censurar")).toEqual({ aviso: "essencial" });
+    });
+
+    it("remove a censura da palavra tocada e a do texto digitado que a cobriu", () => {
+      const marcada = { ...NADA, marcas: [palavra("Colega"), palavra("conversei")] };
+      expect(tocar("Colega", "remover", marcada)).toEqual({ opcoes: { ...NADA, marcas: [palavra("conversei")] } });
+      expect(tocar("conversei", "remover", { ...NADA, termos: ["conversei com", "colega"] })).toEqual({ opcoes: { ...NADA, termos: ["colega"] } });
+    });
+
+    it("não remove a tarja que o Oásis pôs, e diz isso", () => {
+      expect(tocar(RA, "remover")).toEqual({ aviso: "automatica" });
+      expect(tocar("Colega", "remover")).toEqual({ aviso: "descoberta" });
+    });
+  });
+
+  it("nome de matéria em várias linhas fica, e o professor ao lado pode ser coberto", () => {
+    const t = tabela();
+    const marcas = t.linhas.map((l, linha) => ({ linha, inicio: 0, fim: l.texto.length }));
+    const m = cobrirLinhas(t.linhas, { ...NADA, marcas }, t.reguas);
+    const visivel = t.linhas.map((l, i) => textoVisivel(l, m[i])).join("\n");
+    for (const x of ["Anatomia", "Humana", "Aplicada Ao", "Diagnóstico", "Projeto De", "Integração 1", "Aprovado Por"]) expect(visivel).toContain(x);
+    for (const x of ["Docente Um", "Docente Três", "RADB20"]) expect(visivel).not.toContain(x);
   });
 });
 

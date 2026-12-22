@@ -161,7 +161,7 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
     } as const;
     const problemas = validarEnvioCurso({ ...base, historico: null, dados: null, revisou: false, enviadoEm: Date.now() });
     if (comHistorico && (!revisao.conferido || !revisao.emDia || revisao.motivos.length > 0)) {
-      problemas.push("Confira todas as páginas do histórico e marque que conferiu, ou tire o histórico do envio.");
+      problemas.push("Marque que conferiu o histórico coberto, ou tire o histórico do envio.");
     }
     setErros(problemas);
     if (problemas.length > 0) return;
@@ -249,9 +249,10 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
           </div>
 
           <div className={`rounded-xl border-2 p-4 ${COR_DO_DOCUMENTO.historico.quadro}`}>
-            <h4 className={TITULO}>Histórico completo (opcional)</h4>
+            <h4 className={TITULO}>Histórico completo (opcional, mas muito importante)</h4>
             <p className="mb-3">
-              Seus dados e notas são cobertos aqui, no seu aparelho. O PDF original não é enviado.
+              É com ele que conferimos se tudo funciona no seu curso. Seus dados e notas são cobertos aqui, no seu
+              aparelho. O PDF original não é enviado.
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <EscolherPdf
@@ -274,6 +275,13 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
             {revisao.erro && <Aviso>{revisao.erro}</Aviso>}
           </div>
         </div>
+
+        {matriz && !comHistorico && !revisao.lendo && (
+          <p role="status" className="flex gap-2 font-medium text-zinc-900 dark:text-zinc-100">
+            <IconWarning className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <span>Falta o histórico. Dá para enviar sem ele, mas aí não temos como garantir que o Oásis funcione direito no seu curso.</span>
+          </p>
+        )}
 
         {comHistorico && (
           <div className="space-y-3">
