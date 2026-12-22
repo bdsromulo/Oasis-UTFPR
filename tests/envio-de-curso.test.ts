@@ -17,7 +17,7 @@ const pdf = (nome: string, bytes = 1000) => ({ nome, tipo: "application/pdf", by
 const envio = (extra: Partial<EnvioCurso> = {}): EnvioCurso => ({
   tipo: "curso", id: "id-1", ambiente: "sandbox", versao: "t",
   curso: { id: "curitiba-39", nome: "Tecnologia em Radiologia", campus: "Curitiba", codigo: "39" },
-  matriz: pdf("matriz.pdf"), historico: null, dados: null, revisou: false, comoEsta: false,
+  matriz: pdf("matriz.pdf"), historico: pdf("historico-coberto.pdf"), dados: "{}", revisou: true, comoEsta: false,
   nome: null, agradecer: false, email: "aluna@alunos.utfpr.edu.br", isca: "", abertoEm: 0, enviadoEm: 10_000, ...extra,
 });
 
@@ -78,15 +78,27 @@ describe("dados que vão junto do histórico", () => {
 });
 
 describe("validação", () => {
-  it("aceita a matriz e o e-mail, sem histórico", () => expect(validarEnvioCurso(envio())).toEqual([]));
+  it("aceita a matriz, o e-mail e o histórico revisado com os dados", () => expect(validarEnvioCurso(envio())).toEqual([]));
 
-  it("aceita histórico revisado com os dados", () => {
-    expect(validarEnvioCurso(envio({ historico: pdf("historico-coberto.pdf"), dados: "{}", revisou: true }))).toEqual([]);
+  it("exige o histórico, menos quando ele ainda vai ser montado das telas", () => {
+    const sem = envio({ historico: null, dados: null, revisou: false });
+    expect(validarEnvioCurso(sem)).toEqual(["Escolha o PDF do histórico completo."]);
+    expect(validarEnvioCurso(sem, true)).toEqual([]);
+  });
+
+  it("nenhum texto do envio trata o histórico como opcional", () => {
+    for (const c of [
+      "src/domain/feedback/envioCurso.ts", "src/ui/feedback/FormularioCurso.tsx", "src/ui/feedback/RevisaoDoHistorico.tsx",
+      "src/ui/telas/TelaCompletar.tsx", "src/ui/telas/TelaSobre.tsx", "public/privacidade/index.html",
+    ]) {
+      const texto = readFileSync(new URL(`../${c}`, import.meta.url), "utf8").replace(/\s+/g, " ");
+      expect(texto, c).not.toMatch(/histórico (?:é )?\(?opcional|enviar? só a matriz|se quiser, o histórico|tire o histórico/i);
+    }
   });
 
   it("pede a matriz e a revisão do histórico", () => {
     expect(validarEnvioCurso(envio({ matriz: null }))).toHaveLength(1);
-    expect(validarEnvioCurso(envio({ historico: pdf("h.pdf"), dados: "{}" })).join()).toMatch(/Revise/);
+    expect(validarEnvioCurso(envio({ revisou: false })).join()).toMatch(/Revise/);
   });
 
   it("barra arquivo grande e e-mail incompleto", () => {

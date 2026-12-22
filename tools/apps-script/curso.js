@@ -42,16 +42,14 @@ function validarEnvioCurso(corpo) {
   }
   var recusa = recusaDoPdf(corpo.matriz);
   if (recusa) return invalido("matriz: " + recusa);
-  if (corpo.historico) {
-    recusa = recusaDoPdf(corpo.historico);
-    if (recusa) return invalido("histórico: " + recusa);
-    if (corpo.revisou !== true) return invalido("histórico sem revisão");
-    if (!textoAte(corpo.dados, LIMITES_CURSO.bytesDados)) return invalido("dados inválidos");
-    try {
-      JSON.parse(corpo.dados);
-    } catch (erro) {
-      return invalido("dados inválidos");
-    }
+  recusa = recusaDoPdf(corpo.historico);
+  if (recusa) return invalido("histórico: " + recusa);
+  if (corpo.revisou !== true) return invalido("histórico sem revisão");
+  if (!textoAte(corpo.dados, LIMITES_CURSO.bytesDados)) return invalido("dados inválidos");
+  try {
+    JSON.parse(corpo.dados);
+  } catch (erro) {
+    return invalido("dados inválidos");
   }
   if (corpo.nome !== null && !textoAte(corpo.nome, LIMITES_CURSO.nome)) return invalido("nome inválido");
   if (corpo.agradecer === true && (!corpo.nome || corpo.nome.trim() === "")) return invalido("agradecimento sem nome");
@@ -113,10 +111,8 @@ function receberCurso(corpo) {
       codigo: corpo.curso.codigo,
       curso: corpo.curso.nome,
       matriz: guardar(Utilities.base64Decode(corpo.matriz.base64), "application/pdf", "matriz.pdf"),
-      historico: corpo.historico
-        ? guardar(Utilities.base64Decode(corpo.historico.base64), "application/pdf", corpo.comoEsta === true ? "histórico sem cobertura do Oásis.pdf" : "histórico coberto.pdf")
-        : "",
-      dados: corpo.historico && corpo.comoEsta !== true ? guardar(corpo.dados, "application/json", "dados.json") : "",
+      historico: guardar(Utilities.base64Decode(corpo.historico.base64), "application/pdf", corpo.comoEsta === true ? "histórico sem cobertura do Oásis.pdf" : "histórico coberto.pdf"),
+      dados: corpo.comoEsta !== true ? guardar(corpo.dados, "application/json", "dados.json") : "",
       nome: corpo.nome ? corpo.nome.trim() : "",
       agradecer: corpo.agradecer === true ? "sim" : "não",
       email: corpo.email ? corpo.email.trim() : "",

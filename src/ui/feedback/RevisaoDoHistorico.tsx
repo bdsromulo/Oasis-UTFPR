@@ -179,7 +179,7 @@ export function RevisaoDoHistorico(props: { revisao: RevisaoHistorico }) {
           <IconWarning className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
           <div>
             <p className="font-medium">O Oásis não conseguiu cobrir tudo, então este histórico não será enviado.</p>
-            <p>{revisao.motivos.join(" ")} Censure o que faltou ou tire o histórico e envie só a matriz.</p>
+            <p>{revisao.motivos.join(" ")} Censure o que faltou. Se não der, cubra os dados por conta própria e escolha Quero enviar do meu jeito.</p>
           </div>
         </div>
       ) : (
