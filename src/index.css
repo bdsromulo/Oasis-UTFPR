@@ -54,6 +54,30 @@
   animation: ponto-acende 1.1s ease-in-out infinite;
 }
 
+/* Confirmação de envio (ConfirmacaoDeEnvio.tsx). O arco dá uma volta, o círculo se fecha e o
+   check é traçado. Passa dos 180ms do guia a pedido do dono, e acontece uma vez só. */
+@keyframes confirmacao-volta {
+  from { stroke-dasharray: 0.25 0.75; stroke-dashoffset: 0; }
+  65% { stroke-dasharray: 0.25 0.75; stroke-dashoffset: -1; }
+  to { stroke-dasharray: 1 0; stroke-dashoffset: -1; }
+}
+@keyframes confirmacao-check {
+  from { opacity: 0; stroke-dashoffset: 1; }
+  1% { opacity: 1; }
+  to { opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes confirmacao-surge {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.confirmacao-volta {
+  animation: confirmacao-volta 1s ease-in-out both;
+}
+.confirmacao-check {
+  stroke-dasharray: 1;
+  animation: confirmacao-check 280ms ease-out 1s both;
+}
+
 /* Troca de aba (comTransicao): só um esmaecer curto entre a tela antiga e a
    nova. O padrão do navegador é 250ms, longo demais para uma troca que a
    pessoa pediu com um clique. */
@@ -148,6 +172,14 @@ p, li {
   .carregador-ponto {
     animation-duration: 2.2s !important;
     animation-iteration-count: infinite !important;
+  }
+
+  /* Na confirmação de envio o círculo já vem fechado e o check só aparece aos poucos, parado. */
+  .confirmacao-volta {
+    animation: none !important;
+  }
+  .confirmacao-check {
+    animation: confirmacao-surge 600ms ease-out 200ms both !important;
   }
 }
 

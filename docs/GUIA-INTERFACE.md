@@ -103,6 +103,7 @@ Regras de composição:
 
 - Animação só quando comunica mudança de estado, e curta: 120 a 180ms.
 - Só cor, opacidade ou o próprio traço/largura. Nada de escala, balanço, pulso ou anel pulsante. Indicador de novidade é um ponto fixo.
+- Exceção pedida pelo dono em 22/12/2026. A confirmação de envio (`ConfirmacaoDeEnvio.tsx`) tem fundo verde e um círculo que vira check em 1,3s. Ela aparece uma vez só, no fim de um envio, e muda apenas traço e opacidade.
 - Troca de aba e sub-aba passa por `comTransicao()` (`src/ui/transicao.ts`, View Transitions). Use-o em navegação nova.
 - Prefira `transition` CSS a `@keyframes` para abrir e fechar, porque a transição pode ser interrompida no meio.
 - **"Reduzir movimento" do sistema é respeitado.** Qualquer animação nova precisa ficar parada sob `prefers-reduced-motion: reduce` (regra global já existe em `src/index.css`; confira que a sua não a contorna). A exceção é o `CarregadorPontos`, que segue pulsando devagar, só na opacidade. Parado, ele parecia travado (22/12/2026).

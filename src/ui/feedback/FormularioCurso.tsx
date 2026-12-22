@@ -27,6 +27,7 @@ import { IconDownload, IconFileText, IconWarning } from "../icons";
 import { EMAIL_CONTATO } from "../telas/Contato";
 import { codificarArquivo } from "./arquivos";
 import { AvisoDeEnvio, type EtapaDoEnvio } from "./AvisoDeEnvio";
+import { ConfirmacaoDeEnvio } from "./ConfirmacaoDeEnvio";
 import { DuvidaDeCurso } from "./DuvidaDeCurso";
 import { CLASSE_CAMPO, CLASSE_DICA } from "./estilosDeCampo";
 import { lerParaConferir } from "./lerParaConferir";
@@ -369,11 +370,13 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"]; escolhaDoCu
 
   if (enviado) {
     return (
-      <div ref={confirmacaoRef} tabIndex={-1} role="status" className="space-y-3">
-        <p className="font-medium text-zinc-900 dark:text-zinc-100">Recebemos a matriz{props.curso && ` de ${props.curso.nome}`}. Obrigado pela ajuda.</p>
+      <ConfirmacaoDeEnvio
+        ref={confirmacaoRef}
+        titulo={`Recebemos a matriz${props.curso ? ` de ${props.curso.nome}` : ""}. Obrigado pela ajuda.`}
+        acao={<Botao onClick={recomecar} classe="min-h-11 shrink-0">Enviar outro arquivo</Botao>}
+      >
         <p>O curso passa pela conferência antes de aparecer aqui, e isso não tem prazo.</p>
-        <Botao onClick={recomecar}>Enviar outro arquivo</Botao>
-      </div>
+      </ConfirmacaoDeEnvio>
     );
   }
 

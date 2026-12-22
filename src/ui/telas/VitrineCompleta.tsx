@@ -89,11 +89,11 @@ export function VitrineCompleta() {
         {RECURSOS.map((r) => (
           <li
             key={r.imagem}
-            className="flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white sm:w-[25rem] dark:border-zinc-800 dark:bg-zinc-900"
+            className="flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-zinc-400 bg-zinc-200 sm:w-[25rem] dark:border-zinc-500 dark:bg-zinc-700"
           >
             <div className="flex-1 space-y-1 p-4">
               <h4 className="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">{r.titulo}</h4>
-              <p>{r.texto}</p>
+              <p className="text-zinc-800 dark:text-zinc-200">{r.texto}</p>
             </div>
             <Imagem arquivo={`${r.imagem}-claro.webp`} alt={r.alt} classe="dark:hidden" />
             <Imagem arquivo={`${r.imagem}-escuro.webp`} alt={r.alt} classe="hidden dark:block" />
@@ -114,7 +114,7 @@ function Imagem(props: { arquivo: string; alt: string; classe: string }) {
       width={960}
       height={720}
       loading="lazy"
-      className={`h-auto w-full border-t border-zinc-200 dark:border-zinc-800 ${props.classe}`}
+      className={`h-auto w-full border-t border-zinc-400 dark:border-zinc-500 ${props.classe}`}
     />
   );
 }
