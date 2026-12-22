@@ -1,3 +1,4 @@
+import { LeituraCancelada } from "../../domain/historico/semTexto";
 import { useState } from "react";
 import type { PerfilAluno } from "../../domain/tipos";
 import type { SavefileOasis } from "../../domain/savefile";
@@ -244,6 +245,8 @@ export function TelaConfiguracoes(props: {
                     onChange={async (e) => {
                       if (e.target.files?.[0]) {
                         const file = e.target.files[0];
+                        // Sem isto, escolher o mesmo arquivo de novo não dispara nada.
+                        e.currentTarget.value = "";
                         if (props.onAnalisarPDF && props.onConfirmarPDF) {
                           setErroPreview(null);
                           setProcessandoPreview(true);
@@ -251,6 +254,8 @@ export function TelaConfiguracoes(props: {
                             const p = await props.onAnalisarPDF(file);
                             setPerfilPreview(p);
                           } catch (err) {
+                            // Fechar a leitura do PDF sem texto é desistência, não erro.
+                            if (err instanceof LeituraCancelada) return;
                             setErroPreview(err instanceof Error ? err.message : String(err));
                           } finally {
                             setProcessandoPreview(false);
