@@ -1060,6 +1060,14 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Validador.** Linha com classe desconhecida agora é erro de leitura, e a cobertura conta a linha de turma sem depender da classe. Página com nome de curso diferente do combo bloqueia a rodada. As divergências entre cursos aparecem no resumo da publicação. As quatro rodadas foram refeitas com 0 erros e saíram iguais ao publicado, fora o campo novo.
   - **Promovida à produção em 20/12/2026.**
 
+- **BUG-16 — Matéria com crédito consignado lida como reprovada depois do TCC:**
+  - **Sintoma.** Achado em 21/12/2026, na conferência da TASK-106. Uma matéria consignada saía como reprovada e ficava fora das aprovadas.
+  - **Causa.** Uma linha de TCC pode vir sem média nem frequência, e o parser não a reconhece como linha principal. O "Reprovado" dela caía no bloco da matéria seguinte e vencia o "Crédito Consignado" que está logo acima dessa matéria.
+  - **Correção (21/12/2026, branch `bug-16-consignada`).** `acharSituacaoAcima` (`src/domain/historico/parser.ts`) usa a situação mais próxima da linha principal. A observação ">>" continua valendo só quando não há outra situação. O teste sintético está em `tests/historico-sintetico.test.ts`.
+  - **Medido no acervo.** Dos 19 históricos com texto, só um mudou, da 976. Uma matéria passou de reprovada a consignada e entrou nas aprovadas. O resto do perfil saiu idêntico em todos.
+  - **Fica como estava.** A tentativa de TCC sem média continua fora das cursadas, porque a linha dela ainda não é lida. A conferência da TASK-106 (`conferirCobertura`) mantém o contorno que fez para este caso.
+  - **Falta** publicar no sandbox e promover à produção.
+
 - **BUG-15 — Quem voltava ao site abria em 2026.2, e não em 2027.1:**
   - **Sintoma.** Na revisão de 21/12/2026, quem tinha 2026.2 guardado de antes da virada continuava nele. Só no sandbox. A produção não tem a TASK-102 e abre certo.
   - **Causa.** O App espera a matriz com `use()` (TASK-102), e o React descarta a primeira montagem. A leitura das preferências gravava a marca da virada nessa passada, e a segunda leitura achava a virada feita.
@@ -1101,9 +1109,6 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Pendente
 
-- **BUG-16 — Matéria com crédito consignado lida como reprovada depois do TCC:**
-  - **Achado em 21/12/2026,** na conferência da TASK-106. Uma linha de TCC pode vir sem média nem frequência, e o parser não a reconhece como linha principal. Se a situação dela for "Reprovado", a palavra passa para a matéria seguinte, que tem "Crédito Consignado" logo acima.
-  - **Efeito.** A matéria consignada fica fora das aprovadas. Corrigir em `src/domain/historico/parser.ts` e reproduzir com histórico sintético.
 - **BUG-05 — Situação e Simulador exibem números diferentes para o mesmo bloco de trilhas (BSI 806):**
   - **Medido (2026-08-16)** com histórico real da 806, na `main` e no sandbox — não é regressão, já está em produção.
   - **O aluno vê três números para a mesma pergunta.** Na tela **Situação**, somando trilha a trilha: **315h** (cada trilha capada no próprio piso de 90h por `prog()`, em `motor/situacao.ts`). No `blocoOptativo` do mesmo painel e no **Simulador**: **450h**, o agregado bruto do conjunto 934. O Portal, por sua vez, valida **345h** das 450h cursadas (`conj 934 exig=345 cursAprov=450 valid=345`).

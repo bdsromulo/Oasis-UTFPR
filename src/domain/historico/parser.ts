@@ -77,6 +77,20 @@ function acharSituacao(linhas: string[]): Situacao | null {
   return situacaoDoTexto(semObservacao.join(" ")) ?? situacaoDoTexto(uteis.join(" "));
 }
 
+/**
+ * Situação nas linhas acima da linha principal. Vale a mais próxima dela. As de cima
+ * podem ser de uma linha que não virou principal, como a de TCC sem média nem frequência.
+ */
+function acharSituacaoAcima(antes: string[]): Situacao | null {
+  for (let i = antes.length - 1; i >= 0; i--) {
+    if (/^\s*>>/.test(antes[i])) continue;
+    const situacao = acharSituacao([antes[i]]);
+    if (situacao) return situacao;
+  }
+  // só sobrou a observação ">>", que decide quando não há outra situação
+  return acharSituacao(antes);
+}
+
 function situacaoDoTexto(txt: string): Situacao | null {
   if (/Reprovado/i.test(txt)) return "reprovado";
   if (/Consigna|Crédito Consignado/i.test(txt)) return "consignado";
@@ -418,7 +432,7 @@ export function parseHistorico(linhasIn: string[]): PerfilAluno {
 
     const codigo = acharCodigo([linhaNucleo, ...antes, ...depois]);
     const situacao =
-      acharSituacao([linhaNucleo]) ?? acharSituacao(antes) ?? acharSituacao(depois);
+      acharSituacao([linhaNucleo]) ?? acharSituacaoAcima(antes) ?? acharSituacao(depois);
     if (!codigo) {
       avisos.push(`cursadas: linha-núcleo sem código identificável: "${linhaNucleo.slice(0, 80)}"`);
       return;
