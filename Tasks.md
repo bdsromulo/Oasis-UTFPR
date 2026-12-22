@@ -169,6 +169,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-110 — IF69D conta como ICSV30 depois da nota:**
+  - **Decisão do dono (22/12/2026).** A IF69D é equivalente da ICSV30 por curadoria e conta na categoria dela, sem aviso e sem pedido. A turma continua só na inclusão.
+  - **Feito.** Marca `automatica` na equivalência das matrizes 981 (2º estrato) e 962 (trilha de Processamento Gráfico), e `motor/equivalenciaAutomatica.ts`, que move as horas de eletivas quando o histórico ainda não traz a ICSV30. Vão junto a correção BUG-17 e o módulo `motor/horasDoQuadro.ts`, feito na TASK-109.
+  - **Onde.** Na `main` do sandbox desde 22/12/2026. Falta promover à produção.
+  - **Não coberto.** A linha da IF69D nas eletivas com Validado "Não" e sem a ICSV30 é descartada pelo leitor. Só foi vista junto da ICSV30.
+
 - **TASK-108 — Conferir o arquivo do envio de curso pelo cabeçalho:**
   - **Pedido do dono (22/12/2026).** O leitor de PDF sem texto serve, no envio de curso, para ver se o histórico e a matriz são os documentos certos. Se o curso do arquivo for outro, a tela pergunta "Você escolheu tal curso. Quis dizer tal outro?". A pessoa continua livre para enviar, e o dono corrige depois. A matriz é a lista de matérias gerada no Portal da própria pessoa, e não o diagrama.
   - **Feito.** `src/domain/feedback/cabecalho.ts` lê o cabeçalho e compara com o catálogo. A pergunta fica em `src/ui/feedback/DuvidaDeCurso.tsx`, com trocar, manter e desfazer. Matriz e histórico de números diferentes geram aviso. O diagrama é recusado com explicação. A troca muda a escolha de curso criada na TASK-106, e a pergunta substitui o `avisoDeOutroCurso` daquela tarefa.
