@@ -1,4 +1,5 @@
 // Tier 3 (TASK-96): só planejamento, sem nada que dependa de matriz ou de histórico.
+import { existsSync } from "node:fs";
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -144,7 +145,14 @@ describe("ficha, reporte e página de completar", () => {
     for (const parte of ["Tecnologia em Radiologia", "Curitiba", "39"]) expect(link).toContain(parte);
     const tela = html(createElement(TelaCompletar, { cursoId: "curitiba-39" }));
     expect(tela).toContain("Simulador de Formatura");
-    expect(tela).toContain("Consulta Curso e Matriz Curricular");
+    expect(tela).toContain("Matrizes Curriculares");
+    // Cada print citado existe e tem descrição para quem não o vê.
+    const prints = [...tela.matchAll(/<img src="[^"]*ajuda\/([^"]+)" alt="([^"]*)"/g)];
+    expect(prints).toHaveLength(4);
+    for (const [, arquivo, alt] of prints) {
+      expect(existsSync(`public/ajuda/${arquivo}`), arquivo).toBe(true);
+      expect(alt.length).toBeGreaterThan(20);
+    }
     expect(tela).toContain("Escolher a matriz");
     expect(tela).toContain("Histórico completo (opcional)");
     expect(tela).toContain("O PDF original não é enviado");
