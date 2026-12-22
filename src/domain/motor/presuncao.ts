@@ -11,9 +11,10 @@
 // nenhum deles precisa saber que a presunção existe. Um interruptor dentro do
 // simulador consertaria só o simulador, e Catálogo, Posso Cursar e o painel de
 // Situação divergiriam.
-import type { DisciplinaCursada, Matriz, PerfilAluno, ResumoConjunto } from "../tipos";
+import type { DisciplinaCursada, Matriz, PerfilAluno } from "../tipos";
 import type { CargasDoCampus } from "../cargasDoCampus";
-import { chextCreditavel, contaNoBlocoOptativo, descricaoDoCurso, exigeExtensao, linhagem } from "../cursos";
+import { chextCreditavel, descricaoDoCurso, exigeExtensao } from "../cursos";
+import { copiarQuadro, moverExtensao, moverHoras, type Bloco } from "./horasDoQuadro";
 import { disciplinaCanonicaDaOferta } from "./identidade";
 import { matriculasAtivas } from "./matriculas";
 import {
@@ -69,70 +70,9 @@ export function perfilComPresuncao(
   );
   if (alvos.length === 0) return perfil;
 
-  const curso = descricaoDoCurso(matriz);
   const aprovadas = new Set(perfil.aprovadas);
   const cursadas = [...perfil.cursadas];
-  const conjuntos: ResumoConjunto[] = perfil.resumoConjuntos.map((r) => ({ ...r }));
-  const resumoGeral = perfil.resumoGeral
-    ? {
-        obrigatorias: { ...perfil.resumoGeral.obrigatorias },
-        optativas: { ...perfil.resumoGeral.optativas },
-        eletivas: { ...perfil.resumoGeral.eletivas },
-      }
-    : null;
-  const eletivas = perfil.eletivas ? { ...perfil.eletivas } : null;
-  const extensao = perfil.extensao ? { ...perfil.extensao } : null;
-
-  /** Soma horas numa linha do Resumo Optativas, criando-a se o histórico não a trouxe. */
-  function somarNoConjunto(codigo: string, horas: number) {
-    let linha = conjuntos.find((c) => c.conjunto === codigo);
-    if (!linha) {
-      // Com a carga exigida, o painel mostra as horas da linha criada aqui.
-      const ch = matriz.conjuntos[codigo]?.ch ?? 0;
-      linha = {
-        conjunto: codigo,
-        nome: matriz.conjuntos[codigo]?.nome ?? codigo,
-        chObrigatoria: ch,
-        chCursadaAprovada: 0,
-        chFaltante: ch,
-        chValidada: 0,
-      };
-      conjuntos.push(linha);
-    }
-    linha.chCursadaAprovada += horas;
-    if (typeof linha.chFaltante === "number") {
-      linha.chFaltante = Math.max(0, linha.chFaltante - horas);
-    }
-  }
-
-  /** Quanto a linha ainda pede. O Portal escreve "Faltantes" quando não dá o número. */
-  function faltaNoConjunto(codigo: string): number {
-    const linha = conjuntos.find((c) => c.conjunto === codigo);
-    if (typeof linha?.chFaltante === "number") return linha.chFaltante;
-    const exigida = linha?.chObrigatoria || matriz.conjuntos[codigo]?.ch || 0;
-    return Math.max(0, exigida - (linha?.chCursadaAprovada ?? 0));
-  }
-
-  /**
-   * Soma horas no bloco de eletivas. O Portal só integraliza até a exigência,
-   * então o que passa dela fica na carga cursada e não vira progresso.
-   */
-  function somarEmEletivas(horas: number) {
-    if (eletivas) {
-      const validas = Math.min(horas, eletivas.chFaltante);
-      eletivas.chCursadaAprovada += horas;
-      eletivas.chValidada += validas;
-      eletivas.chFaltante -= validas;
-    }
-    if (resumoGeral) {
-      const r = resumoGeral.eletivas;
-      const validas = Math.min(horas, r.faltante);
-      r.aprovada += validas;
-      r.faltante -= validas;
-      if (r.cursada !== undefined) r.cursada += horas;
-      if (r.aprovadaTotal !== undefined) r.aprovadaTotal += horas;
-    }
-  }
+  const quadro = copiarQuadro(perfil);
 
   for (const m of alvos) {
     aprovadas.add(m.codigo);
@@ -144,7 +84,6 @@ export function perfilComPresuncao(
     const chext = chextCreditavel(matriz, dm);
     const conjunto = dm?.conjunto ?? null;
     const origem = origemDaMatricula(matriz, m.codigo, m.nome);
-    const ehEletiva = origem === "eletiva";
 
     // Uma cursada sintética para quem lê `perfil.cursadas` em vez de `aprovadas`
     // — o mapa do Catálogo e o fallback de `progressoGlobalDoCurso`.
@@ -161,55 +100,16 @@ export function perfilComPresuncao(
       presumida: true,
     });
 
-    if (horas > 0) {
-      if (ehEletiva) {
-        somarEmEletivas(horas);
-      } else if (conjunto === null) {
-        if (resumoGeral) {
-          resumoGeral.obrigatorias.aprovada += horas;
-          resumoGeral.obrigatorias.faltante = Math.max(
-            0,
-            resumoGeral.obrigatorias.faltante - horas,
-          );
-          if (resumoGeral.obrigatorias.cursada !== undefined) {
-            resumoGeral.obrigatorias.cursada += horas;
-          }
-          if (resumoGeral.obrigatorias.aprovadaTotal !== undefined) {
-            resumoGeral.obrigatorias.aprovadaTotal += horas;
-          }
-        }
-      } else {
-        // O grupo pai recebe junto com a subárea. O simulador lê a linha
-        // AGREGADORA das trilhas quando o curso tem uma (o conjunto 1160 da
-        // 981, por exemplo) e a tela de Situação lê as linhas por trilha. O Set
-        // soma uma vez só quando o agregador também é o pai.
-        const caminho = linhagem(curso, conjunto);
-        const agregador = contaNoBlocoOptativo(curso, conjunto) ? curso.agregadorTrilhas : null;
-        const linhas = new Set(agregador ? [...caminho, agregador] : caminho);
-        // Só avança o total optativo o que o requisito ainda pede. Ele é a
-        // linha agregadora para trilha e o topo da linhagem para o resto.
-        const requisito = agregador ?? caminho[caminho.length - 1];
-        const validas = Math.min(horas, faltaNoConjunto(String(requisito)));
-        linhas.forEach((c) => somarNoConjunto(String(c), horas));
-        if (resumoGeral) {
-          resumoGeral.optativas.aprovada += validas;
-          resumoGeral.optativas.faltante = Math.max(0, resumoGeral.optativas.faltante - validas);
-          if (resumoGeral.optativas.cursada !== undefined) {
-            resumoGeral.optativas.cursada += horas;
-          }
-          if (resumoGeral.optativas.aprovadaTotal !== undefined) {
-            resumoGeral.optativas.aprovadaTotal += horas;
-          }
-        }
-      }
-    }
-
+    const bloco: Bloco =
+      origem === "eletiva"
+        ? { tipo: "eletivas" }
+        : conjunto === null
+          ? { tipo: "obrigatorias" }
+          : { tipo: "conjunto", conjunto };
+    moverHoras(quadro, matriz, bloco, horas);
     // Extensão embutida na disciplina: é carga que o aluno cumpre assistindo à
     // aula, e some da conta de projeto próprio assim que ela é dada por feita.
-    if (chext > 0 && extensao) {
-      extensao.chCursada += chext;
-      extensao.chFaltante = Math.max(0, extensao.chFaltante - chext);
-    }
+    moverExtensao(quadro, chext);
   }
 
   // A obrigatória presumida deixa de ser pendente. Sem isto, o cartão de
@@ -223,12 +123,9 @@ export function perfilComPresuncao(
 
   return {
     ...perfil,
+    ...quadro,
     aprovadas,
     cursadas,
-    resumoConjuntos: conjuntos,
-    resumoGeral,
-    eletivas,
-    extensao,
     obrigatoriasFaltantes,
   };
 }
