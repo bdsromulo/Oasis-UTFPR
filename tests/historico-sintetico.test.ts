@@ -271,6 +271,52 @@ describe("observação de consignação da disciplina vizinha", () => {
   });
 });
 
+// BUG-16: a linha de TCC pode vir sem média nem frequência. Ela não é reconhecida como
+// linha principal, e a situação dela cai no bloco da disciplina seguinte.
+const LINHAS_TCC_SEM_MEDIA = [
+  "Aluno: 9999999 - ALUNO FICTICIO DA SILVA Identidade-UF: 000000000-PR",
+  "Curso: 236 - Sist De Informação Período: 8",
+  "Turno: Integral (T/N) Matriz: 981 - Matriz 3 De Sistemas De Informação Situação: Regular",
+  "Disciplinas Obrigatórias",
+  "Disciplinas Obrigatórias Cursadas",
+  "Per.Disc/Matriz Tipo CHS CHT CHEXT Freq.",
+  "8 ICSW20 Arquitetura S73 R 4 60 0 8,0 90,0 1 2025 Aprovado Por Nota/Frequência",
+  "Docente Exemplo - Doutorado",
+  "9 ICSX90 Tcc 2 S99 2 30 0 2 2025 Reprovado Por Nota",
+  "Docente Orientador - Doutorado",
+  "Crédito Consignado",
+  "2 ICSF20 Estruturas De Dados 1 3 45 0 6,7 100,0 2 2024",
+  "9 ICSX90 Tcc 2 S99 2 30 0 1 2026 Reprovado Por Nota",
+  "Docente Orientador - Doutorado",
+  "Aprovado Por Nota/Frequência",
+  "3 ICSF30 Estruturas De Dados 2 S73 R 3 45 0 8,4 100,0 1 2025",
+  "Crédito Consignado",
+  "9 ICSX90 Tcc 2 S99 2 30 0 2 2026",
+  "Reprovado Por Nota",
+  "4 ICSG20 Análise E Projeto De Sistemas S73 R 3 45 0 3,1 100,0 2 2025",
+  "(0) Período da disciplina na matriz (1) Tipo Turma: R - Regular",
+];
+
+describe("TCC sem média nem frequência acima de outra disciplina", () => {
+  const perfil = parseHistorico(LINHAS_TCC_SEM_MEDIA);
+  const situacao = (codigo: string) => perfil.cursadas.find((c) => c.codigo === codigo)?.situacao;
+
+  it("a consignada logo abaixo não herda a reprovação do TCC", () => {
+    expect(situacao("ICSF20")).toBe("consignado");
+    expect(perfil.aprovadas.has("ICSF20")).toBe(true);
+  });
+
+  it("a aprovada logo abaixo não herda a reprovação do TCC", () => {
+    expect(situacao("ICSF30")).toBe("aprovado");
+    expect(perfil.aprovadas.has("ICSF30")).toBe(true);
+  });
+
+  it("a reprovada continua reprovada com um crédito consignado mais acima", () => {
+    expect(situacao("ICSG20")).toBe("reprovado");
+    expect(perfil.aprovadas.has("ICSG20")).toBe(false);
+  });
+});
+
 describe("conjunto optativo sem nome na linha", () => {
   // Na 973 o nome da subárea ("Ciências Humanas") sai na linha de cima.
   it("lê as horas nas colunas certas", () => {
