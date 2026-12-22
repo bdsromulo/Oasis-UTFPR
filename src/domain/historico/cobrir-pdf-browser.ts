@@ -7,7 +7,16 @@
 import * as pdfjs from "pdfjs-dist";
 // Configura o worker do pdf.js.
 import "./extrair-pdf-browser";
-import { montarLinhas, palavraEm, type ItemDeTexto, type LinhaPosicionada, type Marca, type Retangulo } from "./cobertura";
+import {
+  montarLinhas,
+  palavraEm,
+  type ItemDeTexto,
+  type LinhaPosicionada,
+  type Marca,
+  type Regua,
+  type Retangulo,
+} from "./cobertura";
+import { avancosExatos, type Glifo } from "./glifos";
 import { pdfDeImagens } from "./pdfDeImagens";
 
 const LADO_MAXIMO = 2200;
@@ -20,6 +29,8 @@ type Caixa = [number, number, number, number];
 
 export interface HistoricoAberto {
   linhas: LinhaPosicionada[];
+  /** Traços da tabela, que dizem onde uma matéria acaba e a outra começa. */
+  reguas: Regua[];
   paginas: number;
   desenhar(pagina: number, tarjas: Retangulo[]): Promise<HTMLCanvasElement>;
   /** Palavra sob o ponto, dado como fração da largura e da altura da página. */
@@ -29,7 +40,7 @@ export interface HistoricoAberto {
 }
 
 /**
- * Onde começa cada letra, medido com a fonte do próprio PDF. Se a soma não bate com a largura
+ * Plano B de avancosExatos. Mede com a fonte do próprio PDF. Se a soma não bate com a largura
  * que o PDF declara, a medida é tratada como estimativa e a tarja ganha folga.
  */
 function medirAvancos(
@@ -48,32 +59,168 @@ function medirAvancos(
   };
 }
 
-/** Onde ficam as imagens da página. Brasão, assinatura e QR saem cobertos. */
-function caixasDasImagens(ops: { fnArray: number[]; argsArray: unknown[] }, inicial: Matriz): Caixa[] {
+type Operacoes = { fnArray: number[]; argsArray: unknown[] };
+
+/** Percorre a página com a posição corrente em cada operação. */
+function percorrer(
+  ops: Operacoes,
+  inicial: Matriz,
+  visitar: (fn: number, args: never[], atual: Matriz, i: number) => void,
+  estado?: { guardar: () => void; voltar: () => void },
+) {
   const { OPS, Util } = pdfjs;
-  const caixas: Caixa[] = [];
   const pilha: Matriz[] = [];
   let atual = inicial;
-  const guardar = (m: Matriz) => caixas.push(Util.getAxialAlignedBoundingBox([0, 0, 1, 1], m) as Caixa);
   ops.fnArray.forEach((fn, i) => {
     const args = ops.argsArray[i] as never[];
+    if (fn === OPS.save) {
+      pilha.push(atual);
+      estado?.guardar();
+    } else if (fn === OPS.restore || fn === OPS.paintFormXObjectEnd) {
+      atual = pilha.pop() ?? atual;
+      estado?.voltar();
+    } else if (fn === OPS.transform) atual = Util.transform(atual, args as unknown as Matriz);
+    else if (fn === OPS.paintFormXObjectBegin) {
+      pilha.push(atual);
+      estado?.guardar();
+      if (args[0]) atual = Util.transform(atual, args[0]);
+    } else visitar(fn, args, atual, i);
+  });
+}
+
+/** Toda letra que a página desenha, na posição em que é desenhada. */
+function glifosDaPagina(ops: Operacoes, unidadeDaFonte: (nome: string) => number): Glifo[] {
+  const { OPS, Util } = pdfjs;
+  const glifos: Glifo[] = [];
+  let texto: Matriz = [1, 0, 0, 1, 0, 0];
+  let [tamanho, entreLetras, entrePalavras, escala, entrelinha, elevacao] = [0, 0, 0, 1, 0, 0];
+  let [x, y, linhaX, linhaY] = [0, 0, 0, 0];
+  let unidade = 0.001;
+  const mover = (dx: number, dy: number) => {
+    x = linhaX += dx;
+    y = linhaY += dy;
+  };
+  const guardados: number[][] = [];
+  const escrever = (atual: Matriz, desenhos: (number | { width: number; unicode: string; isSpace: boolean })[]) => {
+    const m = Util.transform(atual, texto) as Matriz;
+    let dx = 0;
+    for (const d of desenhos) {
+      if (typeof d === "number") {
+        dx -= (d * tamanho) / 1000;
+        continue;
+      }
+      const corpo = d.width * tamanho * unidade;
+      const [x0, y0] = Util.applyTransform([x + dx * escala, y + elevacao], m) as [number, number];
+      const [x1] = Util.applyTransform([x + (dx + corpo) * escala, y + elevacao], m) as [number, number];
+      // Texto espelhado ou girado fica com a medida estimada.
+      if (x1 > x0 && Math.abs(m[1]) < 0.01) glifos.push({ texto: d.unicode, x0, x1, y: y0 });
+      dx += corpo + entreLetras + (d.isSpace ? entrePalavras : 0);
+    }
+    x += dx * escala;
+  };
+  percorrer(ops, [1, 0, 0, 1, 0, 0], (fn, args, atual) => {
+    const n = args as unknown as number[];
     switch (fn) {
-      case OPS.save:
-        pilha.push(atual);
+      case OPS.beginText:
+        texto = [1, 0, 0, 1, 0, 0];
+        x = y = linhaX = linhaY = 0;
         break;
-      case OPS.restore:
-        atual = pilha.pop() ?? atual;
+      case OPS.setTextMatrix:
+        texto = [...n] as Matriz;
+        x = y = linhaX = linhaY = 0;
         break;
-      case OPS.transform:
-        atual = Util.transform(atual, args as unknown as Matriz);
+      case OPS.setFont:
+        tamanho = n[1];
+        unidade = unidadeDaFonte(args[0]);
         break;
-      case OPS.paintFormXObjectBegin:
-        pilha.push(atual);
-        if (args[0]) atual = Util.transform(atual, args[0]);
+      case OPS.setCharSpacing:
+        entreLetras = n[0];
         break;
-      case OPS.paintFormXObjectEnd:
-        atual = pilha.pop() ?? atual;
+      case OPS.setWordSpacing:
+        entrePalavras = n[0];
         break;
+      case OPS.setHScale:
+        escala = n[0] / 100;
+        break;
+      case OPS.setLeading:
+        entrelinha = -n[0];
+        break;
+      case OPS.setTextRise:
+        elevacao = n[0];
+        break;
+      case OPS.setLeadingMoveText:
+        entrelinha = n[1];
+        mover(n[0], n[1]);
+        break;
+      case OPS.moveText:
+        mover(n[0], n[1]);
+        break;
+      case OPS.nextLine:
+        mover(0, entrelinha);
+        break;
+      case OPS.showText:
+      case OPS.showSpacedText:
+        escrever(atual, args[0]);
+        break;
+    }
+  }, {
+    guardar: () => guardados.push([tamanho, entreLetras, entrePalavras, escala, entrelinha, elevacao, unidade]),
+    voltar: () => {
+      const antes = guardados.pop();
+      if (antes) [tamanho, entreLetras, entrePalavras, escala, entrelinha, elevacao, unidade] = antes;
+    },
+  });
+  return glifos;
+}
+
+/** Mais alto que isto é caixa, e o limite são as bordas de cima e de baixo. */
+const ESPESSURA_DE_TRACO = 2.5;
+
+function reguasDaPagina(ops: Operacoes, pagina: number): Regua[] {
+  const { OPS, Util } = pdfjs;
+  const reguas: Regua[] = [];
+  percorrer(ops, [1, 0, 0, 1, 0, 0], (fn, args, atual, i) => {
+    // Caminho de recorte não é desenhado.
+    if (fn !== OPS.constructPath || ops.fnArray[i + 1] === OPS.clip || ops.fnArray[i + 1] === OPS.eoClip) return;
+    const guardar = (caixa: Caixa) => {
+      const [x0, y0, x1, y1] = Util.getAxialAlignedBoundingBox(caixa, atual) as Caixa;
+      if (x1 - x0 < 3) return;
+      const alturas = y1 - y0 <= ESPESSURA_DE_TRACO ? [(y0 + y1) / 2] : [y0, y1];
+      for (const y of alturas) reguas.push({ pagina, y, x0, x1 });
+    };
+    const [passos, numeros] = args as unknown as [number[], number[]];
+    let k = 0;
+    let px = 0;
+    let py = 0;
+    for (const passo of passos) {
+      if (passo === OPS.rectangle) {
+        const [x, y, l, a] = numeros.slice(k, k + 4);
+        guardar([Math.min(x, x + l), Math.min(y, y + a), Math.max(x, x + l), Math.max(y, y + a)]);
+        k += 4;
+      } else if (passo === OPS.moveTo || passo === OPS.lineTo) {
+        const [x, y] = numeros.slice(k, k + 2);
+        if (passo === OPS.lineTo && Math.abs(y - py) < 0.01) guardar([Math.min(x, px), y, Math.max(x, px), y]);
+        [px, py] = [x, y];
+        k += 2;
+      } else if (passo === OPS.curveTo) {
+        [px, py] = numeros.slice(k + 4, k + 6);
+        k += 6;
+      } else if (passo === OPS.curveTo2 || passo === OPS.curveTo3) {
+        [px, py] = numeros.slice(k + 2, k + 4);
+        k += 4;
+      }
+    }
+  });
+  return reguas;
+}
+
+/** Onde ficam as imagens da página. Brasão, assinatura e QR saem cobertos. */
+function caixasDasImagens(ops: Operacoes, inicial: Matriz): Caixa[] {
+  const { OPS, Util } = pdfjs;
+  const caixas: Caixa[] = [];
+  const guardar = (m: Matriz) => caixas.push(Util.getAxialAlignedBoundingBox([0, 0, 1, 1], m) as Caixa);
+  percorrer(ops, inicial, (fn, args, atual) => {
+    switch (fn) {
       case OPS.paintImageXObject:
       case OPS.paintInlineImageXObject:
       case OPS.paintImageMaskXObject:
@@ -112,14 +259,24 @@ export async function abrirHistorico(dados: ArrayBuffer): Promise<HistoricoAbert
   }
   const ctxMedida = document.createElement("canvas").getContext("2d")!;
   const linhas: LinhaPosicionada[] = [];
+  const reguas: Regua[] = [];
   const paginas: pdfjs.PDFPageProxy[] = [];
   for (let n = 1; n <= doc.numPages; n++) {
     const pagina = await doc.getPage(n);
     paginas.push(pagina);
     // A leitura das operações carrega as fontes da página, que a medida das letras usa.
-    await pagina.getOperatorList({ annotationMode: pdfjs.AnnotationMode.DISABLE });
+    const ops = await pagina.getOperatorList({ annotationMode: pdfjs.AnnotationMode.DISABLE });
+    reguas.push(...reguasDaPagina(ops, n));
+    const glifos = glifosDaPagina(ops, (nome) => {
+      const fonte = pagina.commonObjs.has(nome) ? (pagina.commonObjs.get(nome) as { fontMatrix?: number[] }) : null;
+      return fonte?.fontMatrix?.[0] ?? 0.001;
+    });
     await document.fonts.ready;
     const conteudo = await pagina.getTextContent();
+    const medir = (str: string, x: number, y: number, largura: number) => {
+      const avancos = avancosExatos(str, x, y, largura, glifos);
+      return avancos && { avancos };
+    };
     const itens: ItemDeTexto[] = [];
     for (const it of conteudo.items) {
       if (!("str" in it) || !it.str.trim()) continue;
@@ -130,13 +287,13 @@ export async function abrirHistorico(dados: ArrayBuffer): Promise<HistoricoAbert
         y,
         largura: it.width,
         altura: Math.hypot(c, d) || it.height,
-        ...medirAvancos(
+        ...(medir(it.str, x, y, it.width) ?? medirAvancos(
           ctxMedida,
           it.str,
           `"${it.fontName}", ${conteudo.styles[it.fontName]?.fontFamily ?? "sans-serif"}`,
           it.width,
           Math.hypot(a, b),
-        ),
+        )),
         girado: Math.abs(b) > 0.01,
       });
     }
@@ -150,6 +307,7 @@ export async function abrirHistorico(dados: ArrayBuffer): Promise<HistoricoAbert
 
   return {
     linhas,
+    reguas,
     paginas: doc.numPages,
 
     async desenhar(n, tarjas) {

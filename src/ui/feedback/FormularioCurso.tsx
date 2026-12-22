@@ -242,8 +242,8 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
           <div>
             <h4 className={TITULO}>Histórico completo (opcional)</h4>
             <p className="mb-2">
-              O Oásis cobre seu nome, RA, documentos, notas, frequência, coeficiente e reprovações aqui no seu aparelho.
-              Você confere cada página antes de enviar. O PDF original não é enviado.
+              O Oásis cobre a sua identificação inteira, as notas, a frequência, o coeficiente e as reprovações aqui no seu
+              aparelho. Você confere cada página antes de enviar. O PDF original não é enviado.
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <EscolherPdf

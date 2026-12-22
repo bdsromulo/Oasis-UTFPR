@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   cobrirLinhas,
   conferirCobertura,
+  gruposDeTarja,
   retangulosDaPagina,
   textoVisivel,
   type Marca,
@@ -37,11 +38,12 @@ export function useRevisaoHistorico() {
 
   const plano = useMemo(() => {
     if (!aberto) return null;
-    const { linhas, paginas } = aberto.doc;
-    const mascaras = cobrirLinhas(linhas, opcoes);
+    const { linhas, reguas, paginas } = aberto.doc;
+    const mascaras = cobrirLinhas(linhas, opcoes, reguas);
+    const grupos = gruposDeTarja(linhas, reguas);
     const tarjas: Record<number, { chave: string; retangulos: Retangulo[] }> = {};
     for (let n = 1; n <= paginas; n++) {
-      const retangulos = retangulosDaPagina(linhas, mascaras, n);
+      const retangulos = retangulosDaPagina(linhas, mascaras, n, grupos);
       tarjas[n] = { chave: JSON.stringify(retangulos), retangulos };
     }
     const visiveis = linhas.map((l, i) => textoVisivel(l, mascaras[i]));
@@ -157,7 +159,7 @@ export function useRevisaoHistorico() {
       if (!aberto || !plano) return false;
       const antes = plano.mascaras.flat().filter(Boolean).length;
       const novas = { ...opcoes, termos: [...opcoes.termos, termo] };
-      if (cobrirLinhas(aberto.doc.linhas, novas).flat().filter(Boolean).length === antes) return false;
+      if (cobrirLinhas(aberto.doc.linhas, novas, aberto.doc.reguas).flat().filter(Boolean).length === antes) return false;
       mudar(() => novas);
       return true;
     },

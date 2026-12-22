@@ -6,9 +6,11 @@ import {
   montarLinhas,
   palavraEm,
   retangulosDaPagina,
+  gruposDeTarja,
   textoVisivel,
   type ItemDeTexto,
   type OpcoesDeCobertura,
+  type Regua,
 } from "../src/domain/historico/cobertura";
 import { parseHistorico } from "../src/domain/historico/parser";
 
@@ -68,11 +70,11 @@ function ver(textos: string[], opcoes: Partial<OpcoesDeCobertura> = {}) {
 describe("cabeçalho", () => {
   const visivel = ver([...CABECALHO, ...CORPO]).join("\n");
 
-  it("deixa só os rótulos conhecidos, o curso, o período, o turno e a matriz", () => {
-    for (const t of ["Curso: 236 - Sistemas De Informação", "Período: 5", "Turno: Integral (T/N)", "Matriz: 981 - Matriz 3 De Sistemas De Informação"]) {
+  it("deixa só o curso e a matriz, sem nem os rótulos do resto", () => {
+    for (const t of ["Curso: 236 - Sistemas De Informação", "Matriz: 981 - Matriz 3 De Sistemas De Informação"]) {
       expect(visivel).toContain(t);
     }
-    for (const t of [RA, "Fictícia", "123456789", "Nome Antigo", "Cidade Exemplo", "Brasileira", "Regular", "0,7583", "1/2024"]) {
+    for (const t of ["Aluno:", "Identidade", "Nascimento", "Naturalidade", "Período: 5", "Integral", "Coeficiente absoluto", "Ingresso", RA, "Fictícia", "123456789", "Nome Antigo", "Cidade Exemplo", "Brasileira", "Regular", "0,7583", "1/2024"]) {
       expect(visivel).not.toContain(t);
     }
   });
@@ -114,6 +116,8 @@ describe("resto do documento", () => {
   it("cobre a conta do coeficiente e o horário da emissão, mesmo com números inteiros", () => {
     const visivel = ver([...CORPO, "CR = 1950 / ( 10 x 325 ) = 0,6", "Este documento foi gerado em 21/12/2026 às 09:41"]).join("\n");
     for (const t of ["1950", "325", "09:41"]) expect(visivel).not.toContain(t);
+    // A explicação da fórmula não traz número da pessoa.
+    expect(ver([...CORPO, "CR = média das notas ponderada pela carga"]).join("\n")).toContain("média das notas ponderada");
   });
 
   it("cobre a linha inteira da reprovação, sem tocar na aprovação da mesma matéria", () => {
@@ -151,12 +155,175 @@ describe("resto do documento", () => {
   });
 });
 
+/** Tabela com células de várias linhas, centralizadas na vertical como o Portal faz. */
+const COLUNAS = { cod: 40, nome: 90, resto: 200, situacao: 330 };
+function tabela() {
+  const itens: ItemDeTexto[] = [];
+  const por = (str: string, x: number, y: number) => itens.push({ str, x, y, largura: str.length * 4, altura: 8 });
+  por("Disciplinas Obrigatórias Cursadas", 40, 700);
+  const linha = (y: number, cod: string, nome: string[], resto: string, situacao: string[]) => {
+    por(cod, COLUNAS.cod, y);
+    por(resto, COLUNAS.resto, y);
+    nome.forEach((s, i) => por(s, COLUNAS.nome, y + (nome.length - 1) * 5 - i * 10));
+    situacao.forEach((s, i) => por(s, COLUNAS.situacao, y + (situacao.length - 1) * 5 - i * 10));
+  };
+  linha(660, "1 RADA10", ["Anatomia", "Humana", "Aplicada Ao", "Diagnóstico"], "S71 R 4 60 0 8,4 92,0 1 2025", ["Aprovado Por", "Nota/Frequência", "Docente Um"]);
+  linha(620, "1 RADB20", ["Matéria", "Que Reprovou"], "S71 R 4 60 0 4,2 81,0 1 2025", ["Reprovado Por", "Nota", "Docente Dois", "Doutorado"]);
+  linha(580, "2 RADX20", ["Projeto De", "Integração 1"], "S71 R 4 60 0 7,1 88,0 2 2025", ["Aprovado Por", "Nota/Frequência", "Docente Três", "Mestrado"]);
+  const reguas: Regua[] = [682, 640, 600, 560].map((y) => ({ pagina: 1, y, x0: 35, x1: 480 }));
+  return { linhas: montarLinhas(1, itens), reguas };
+}
+
+describe("tabela com nome de matéria em várias linhas", () => {
+  const { linhas, reguas } = tabela();
+  const visivel = (r: Regua[]) => {
+    const m = cobrirLinhas(linhas, NADA, r);
+    return linhas.map((l, i) => textoVisivel(l, m[i])).join("\n");
+  };
+
+  it("cobre a reprovação inteira e deixa inteiras as matérias vizinhas", () => {
+    const texto = visivel(reguas);
+    for (const t of ["RADB20", "Matéria", "Que Reprovou", "Reprovado", "Docente Dois"]) expect(texto).not.toContain(t);
+    for (const t of ["Anatomia", "Humana", "Aplicada Ao", "Diagnóstico", "Docente Um", "Projeto De", "Integração 1", "Docente Três"]) {
+      expect(texto).toContain(t);
+    }
+  });
+
+  it("sem as linhas da tabela, ou com elas incompletas, prefere cobrir a mais", () => {
+    for (const r of [[], [reguas[0], reguas[3]]]) {
+      const texto = visivel(r);
+      for (const t of ["RADB20", "Que Reprovou", "Docente Dois"]) expect(texto).not.toContain(t);
+    }
+  });
+
+  it("não toma sublinhado curto por linha da tabela", () => {
+    const sublinhado: Regua = { pagina: 1, y: 623, x0: 90, x1: 120 };
+    expect(visivel([...reguas, sublinhado])).toBe(visivel(reguas));
+  });
+
+  it("legenda que cita reprovação não cobre a matéria mais próxima", () => {
+    const itens: ItemDeTexto[] = [
+      { str: "Disciplinas Obrigatórias Cursadas", x: 40, y: 700, largura: 100, altura: 8 },
+      { str: "1 RADA10 Anatomia S71 R 4 60 0 8,4 92,0 1 2025", x: 40, y: 670, largura: 300, altura: 8 },
+      { str: "Não conta matéria com Reprovado Por Falta", x: 40, y: 640, largura: 300, altura: 8 },
+      { str: "1 RADA11 Física S71 R 4 60 0 8,4 92,0 1 2025", x: 40, y: 610, largura: 300, altura: 8 },
+    ];
+    const l = montarLinhas(1, itens);
+    const r = [685, 655, 625, 595].map((y) => ({ pagina: 1, y, x0: 35, x1: 480 }));
+    const m = cobrirLinhas(l, NADA, r);
+    const texto = l.map((x, i) => textoVisivel(x, m[i])).join("\n");
+    expect(texto).toContain("RADA10");
+    expect(texto).toContain("RADA11");
+    expect(texto).not.toContain("Reprovado");
+  });
+
+  it("legenda depois da última matéria não cobre a primeira matéria da página seguinte", () => {
+    const item = (str: string, y: number): ItemDeTexto => ({ str, x: 40, y, largura: 300, altura: 8 });
+    const l = [
+      ...montarLinhas(1, [
+        item("Disciplinas Obrigatórias Cursadas", 700),
+        item("1 RADA10 Anatomia S71 R 4 60 0 8,4 92,0 1 2025", 670),
+        item("(3) Horas de disciplinas Canceladas, Sem Conclusão", 640),
+        item("Observações", 610),
+      ]),
+      ...montarLinhas(2, [item("1 RADA11 Física S71 R 4 60 0 8,4 92,0 1 2025", 670)]),
+    ];
+    const r = [685, 655, 625, 595].flatMap((y) => [1, 2].map((pagina) => ({ pagina, y, x0: 35, x1: 480 })));
+    const m = cobrirLinhas(l, NADA, r);
+    const texto = l.map((x, i) => textoVisivel(x, m[i])).join("\n");
+    expect(texto).toContain("RADA10");
+    expect(texto).toContain("RADA11");
+  });
+
+  it("legenda sem traço em volta cobre só a própria linha", () => {
+    const visivel = ver(["Disciplinas Obrigatórias Cursadas", "1 RADA10 Anatomia S71 R 4 60 0 8,4 92,0 1 2025", "(3) Horas de disciplinas Canceladas, Sem Conclusão ou Reprovadas"]).join("\n");
+    expect(visivel).toContain("RADA10 Anatomia");
+    expect(visivel).not.toContain("Reprovadas");
+  });
+
+  it("cobre a matéria partida entre duas páginas, e só ela", () => {
+    const item = (str: string, y: number, x = 40, largura = 300): ItemDeTexto => ({ str, x, y, largura, altura: 8 });
+    const l = [
+      ...montarLinhas(1, [
+        item("Disciplinas Obrigatórias Cursadas", 700),
+        item("1 RADA10 Anatomia S71 R 4 60 0 8,4 92,0 1 2025", 670),
+        item("Reprovado Por Nota", 640, 330, 80),
+      ]),
+      ...montarLinhas(2, [
+        item("1 RADB20 Física S71 R 4 60 0 4,1 92,0 1 2025", 670),
+        item("Aplicada", 640, 90, 40),
+        item("1 RADC30 Química S71 R 4 60 0 8,1 92,0 1 2025", 630),
+      ]),
+    ];
+    const r = [685, 655, 625].flatMap((y) => [1, 2].map((pagina) => ({ pagina, y, x0: 35, x1: 480 })));
+    const m = cobrirLinhas(l, NADA, r);
+    const texto = l.map((x, i) => textoVisivel(x, m[i])).join("\n");
+    expect(texto).not.toContain("RADB20");
+    for (const t of ["RADA10", "Aplicada", "RADC30"]) expect(texto).toContain(t);
+  });
+
+  it("desenha a reprovação como uma tarja só", () => {
+    const m = cobrirLinhas(linhas, NADA, reguas);
+    const r = retangulosDaPagina(linhas, m, 1, gruposDeTarja(linhas, reguas));
+    const daReprovada = r.filter((t) => t.y > 600 && t.y + t.altura < 645);
+    expect(daReprovada).toHaveLength(1);
+    expect(daReprovada[0].x).toBeLessThan(41);
+    expect(daReprovada[0].x + daReprovada[0].largura).toBeGreaterThan(330 + 9 * 4);
+  });
+});
+
+describe("bloco da identificação", () => {
+  const itens: ItemDeTexto[] = [
+    ["Histórico Escolar", 200, 780], [`Aluno: ${RA} - ${NOME}`, 40, 760], ["Identidade-UF: 123456789-PR", 300, 760],
+    ["Data Nascimento: 01/02/2003", 40, 748], ["Naturalidade: Cidade Exemplo", 300, 748],
+    ["Curso: 236 - Sistemas De Informação", 40, 736], ["Período: 5", 300, 736],
+    ["Coeficiente absoluto: 0,7583", 40, 724], ["Ingresso: 1/2024", 300, 724],
+    ["Disciplinas Obrigatórias Cursadas", 40, 700],
+  ].map(([str, x, y]) => ({ str: str as string, x: x as number, y: y as number, largura: (str as string).length * 5, altura: 8 }));
+  const linhas = montarLinhas(1, itens);
+  const tarjas = (identificar: boolean) => {
+    const m = cobrirLinhas(linhas, { ...NADA, identificar });
+    return { m, r: retangulosDaPagina(linhas, m, 1, gruposDeTarja(linhas, [])) };
+  };
+
+  it("vira uma tarja grande, da largura toda, por cima dos campos pessoais", () => {
+    const { r } = tarjas(false);
+    const grande = r.find((t) => t.y < 750 && t.y + t.altura > 785)!;
+    expect(grande.x).toBeLessThan(41);
+    expect(grande.x + grande.largura).toBeGreaterThan(434);
+    // Bloco de cima, período ao lado do curso e bloco do coeficiente.
+    expect(r).toHaveLength(3);
+  });
+
+  it("estica até a borda da tabela", () => {
+    const reguas: Regua[] = [770, 745, 733, 720].map((y) => ({ pagina: 1, y, x0: 30, x1: 560 }));
+    const m = cobrirLinhas(linhas, NADA, reguas);
+    const r = retangulosDaPagina(linhas, m, 1, gruposDeTarja(linhas, reguas));
+    expect(Math.min(...r.map((t) => t.x))).toBeLessThanOrEqual(30);
+    expect(Math.max(...r.map((t) => t.x + t.largura))).toBeGreaterThanOrEqual(560);
+  });
+
+  it("nunca passa por cima do que ficou à mostra", () => {
+    for (const identificar of [false, true]) {
+      const { m, r } = tarjas(identificar);
+      linhas.forEach((l, i) =>
+        l.letras.forEach((c, k) => {
+          if (!c || m[i][k] || l.texto[k].trim() === "") return;
+          const cx = c.x + c.largura / 2;
+          const cy = c.y + c.altura / 2;
+          expect(r.some((t) => cx > t.x && cx < t.x + t.largura && cy > t.y && cy < t.y + t.altura)).toBe(false);
+        }),
+      );
+    }
+  });
+});
+
 describe("escolhas da pessoa", () => {
   const tudo = [...CABECALHO, ...CORPO];
 
   it("com a identificação, mostra só o nome do campo Aluno", () => {
     const visivel = ver(tudo, { identificar: true }).join("\n");
-    expect(visivel).toMatch(new RegExp(`Aluno:.*${NOME}`));
+    expect(visivel).toContain(NOME);
     for (const t of [RA, "Nome Antigo", NOME.toUpperCase(), "123456789"]) expect(visivel).not.toContain(t);
   });
 

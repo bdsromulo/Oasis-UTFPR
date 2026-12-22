@@ -71,7 +71,6 @@ export function dadosDoHistorico(p: PerfilAluno): string {
   return JSON.stringify({
     curso: p.curso,
     matriz: p.matriz,
-    periodo: p.periodo,
     cursadas: p.cursadas
       .filter((c) => boa(c.situacao))
       .map(({ codigo, codigoOriginal, situacao, origem, cht, ano, semestre }) => ({

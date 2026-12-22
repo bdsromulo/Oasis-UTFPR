@@ -59,6 +59,14 @@ export interface Retangulo {
   altura: number;
 }
 
+/** Traço horizontal desenhado no PDF. São eles que separam uma matéria da outra na tabela. */
+export interface Regua {
+  pagina: number;
+  y: number;
+  x0: number;
+  x1: number;
+}
+
 /** Em alturas de letra. A maior cobre o erro de medir com outra fonte. */
 const FOLGA = 0.12;
 const FOLGA_IMPRECISA = 0.8;
@@ -110,14 +118,11 @@ const FIM_DO_CABECALHO = /Disciplinas\s+(?:Obrigat|Optativ)|Quadro\s+Resumo|Curs
 const CAMPO_DE_CABECALHO =
   /Aluno:\s*\d|Identidade-UF:|Nome Civil:|Data Nascimento:|Naturalidade:|Nacionalidade:|Coeficiente (?:absoluto|normalizado):|Ingresso:|Fundamentação Legal:/i;
 
-/** O que fica à mostra no cabeçalho. Campo que não está aqui sai coberto. */
+/** O que fica à mostra no cabeçalho. O resto sai coberto, com o rótulo junto. */
 const PERMITIDO_NO_CABECALHO = new RegExp(
   [
     String.raw`Curso:.*?(?=\s+(?:Per[íi]odo|Turno|Ingresso|Coeficiente)|$)`,
-    String.raw`Per[íi]odo:\s*\d{1,2}\b`,
-    String.raw`Turno:\s*[^:]*?(?=\s+Matriz|$)`,
     String.raw`Matriz:.*?(?=\s+(?:Situa|Coeficiente)|$)`,
-    String.raw`(?:Aluno|Identidade-UF|Nome Civil|Data Nascimento|Naturalidade|Nacionalidade|Coeficiente absoluto|Coeficiente normalizado|Ingresso|Data da colação|Situação):`,
   ].join("|"),
   "g",
 );
@@ -133,7 +138,7 @@ const COBERTOS_SEMPRE = [
   ENDERECO,
   /\b\d{1,2}:\d{2}(?::\d{2})?\b/g,
   // A fórmula do coeficiente traz as somas que dão o resultado.
-  /(?<=\bCRN?\s*=).*/g,
+  /(?<=\bCRN?\s*=)[^A-Za-zÀ-ú]*\d.*/g,
   /\b\d{7,}\b/g,
   /(?<=valida[çc][ãa]o:?\s).*/gi,
   /\b[A-Z0-9]{4,}(?:-[A-Z0-9]{4,})+\b/g,
@@ -143,6 +148,8 @@ const COBERTOS_SEMPRE = [
 ];
 
 const SITUACAO_SENSIVEL = /Reprovad|Cancelad|Trancad|Desist|Sem\s+Conclus/i;
+/** No plural é texto explicativo. A situação de uma matéria vem no singular. */
+const EXPLICACAO = /(?:Reprovad|Cancelad|Trancad)[ao]s\b/i;
 const TITULO_OU_LEGENDA =
   /^(?:\(\d+\)|\*|Disciplinas |Resumo |Detalh|Quadro |Exame |Dependências|Histórico |Cód\.|Código |Per\.|Período|Totais|Total )/i;
 const LINHA_DE_MATRICULA = /^[A-Z]{1,6}\d[A-Z0-9]{1,5}\s.*\s[A-Z]\d{2}\b/;
@@ -177,8 +184,11 @@ function primeiroGrupo(linhas: LinhaPosicionada[], regra: RegExp): string {
 
 const CAMPO_ALUNO = /Aluno:\s*\d+\s*-\s*(.+?)(?:\s+Identidade|\s+Nome Civil|\s*$)/;
 
-/** Índices das linhas que formam a matéria reprovada citada em `i`, em toda página que ela tocar. */
-function linhasDaMateria(linhas: LinhaPosicionada[], principais: number[], i: number): number[] {
+/**
+ * Linhas da matéria reprovada citada em `i` quando a tabela não ajuda. Vai até encostar nas
+ * matérias vizinhas, então cobre a mais.
+ */
+function linhasPorProximidade(linhas: LinhaPosicionada[], principais: number[], i: number): number[] {
   const { pagina, y } = linhas[i];
   const donos = new Set<number>();
   if (principais.includes(i)) donos.add(i);
@@ -205,19 +215,109 @@ function linhasDaMateria(linhas: LinhaPosicionada[], principais: number[], i: nu
   return [...cobertas];
 }
 
-/** Uma máscara por linha, com `true` em cada caractere coberto. */
-export function cobrirLinhas(linhas: LinhaPosicionada[], opcoes: OpcoesDeCobertura): boolean[][] {
-  const mascaras = linhas.map((l) => new Array<boolean>(l.texto.length).fill(l.girada));
-  const nome = primeiroGrupo(linhas, CAMPO_ALUNO);
-  const pessoais = [
-    nome,
-    primeiroGrupo(linhas, /Aluno:\s*(\d+)/),
-    primeiroGrupo(linhas, /Nome Civil:\s*(.+?)(?:\s+Identidade|\s*$)/),
-    primeiroGrupo(linhas, /Identidade-UF:\s*([\w.-]+)/),
-  ];
-  const principais = linhas.flatMap((l, i) => (ehLinhaPrincipal(l.texto) ? [i] : []));
+/** Um traço da tabela só vale como limite se cruzar quase toda a largura dela. */
+const LARGURA_DE_LIMITE = 0.8;
 
-  // Da segunda página em diante o bloco vai do primeiro ao último campo achado nela.
+const meio = (l: { y: number; altura: number }) => l.y + l.altura * 0.35;
+
+function alcance(letras: (Letra | null)[]): [number, number] {
+  let de = Infinity;
+  let ate = -Infinity;
+  for (const l of letras) {
+    if (!l) continue;
+    de = Math.min(de, l.x);
+    ate = Math.max(ate, l.x + l.largura);
+  }
+  return [de, ate];
+}
+
+/** Alturas em que um traço, inteiro ou em pedaços, cruza de `de` até `ate`. */
+function limites(reguas: Regua[], pagina: number, de: number, ate: number): number[] {
+  const daPagina = reguas.filter((r) => r.pagina === pagina && r.x1 > de && r.x0 < ate).sort((a, b) => a.y - b.y);
+  const saida: number[] = [];
+  for (let i = 0; i < daPagina.length; ) {
+    let f = i;
+    while (f < daPagina.length && daPagina[f].y - daPagina[i].y <= 1.5) f++;
+    const pedacos = daPagina.slice(i, f).sort((a, b) => a.x0 - b.x0);
+    let soma = 0;
+    let fim = de;
+    for (const p of pedacos) {
+      soma += Math.max(0, Math.min(p.x1, ate) - Math.max(p.x0, fim));
+      fim = Math.max(fim, p.x1);
+    }
+    if (soma >= (ate - de) * LARGURA_DE_LIMITE) saida.push((daPagina[i].y + daPagina[f - 1].y) / 2);
+    i = f;
+  }
+  return saida;
+}
+
+interface Faixa {
+  pagina: number;
+  de: number;
+  ate: number;
+}
+
+/** Linha da tabela em que está a linha de texto `i`, ou nulo quando os traços não a delimitam. */
+function faixaDaTabela(linhas: LinhaPosicionada[], principais: number[], reguas: Regua[], i: number): Faixa | null {
+  const { pagina, y } = linhas[i];
+  const letra = linhas[i].letras.find((l) => l !== null);
+  const perto = principais
+    .filter((p) => linhas[p].pagina === pagina)
+    .sort((a, b) => Math.abs(linhas[a].y - y) - Math.abs(linhas[b].y - y))[0];
+  if (!letra || perto === undefined) return null;
+  const [de, ate] = alcance([...linhas[i].letras, ...linhas[perto].letras]);
+  const alturas = limites(reguas, pagina, de, ate);
+  const abaixo = alturas.filter((a) => a < meio(letra)).at(-1);
+  const acima = alturas.find((a) => a > meio(letra));
+  return abaixo === undefined || acima === undefined ? null : { pagina, de: abaixo, ate: acima };
+}
+
+const naFaixa = (f: Faixa, pagina: number, l: Letra) => pagina === f.pagina && meio(l) > f.de && meio(l) < f.ate;
+
+/** Índices das linhas de texto que tocam a faixa. */
+function linhasNaFaixa(linhas: LinhaPosicionada[], f: Faixa): number[] {
+  return linhas.flatMap((l, i) => (l.letras.some((c) => c && naFaixa(f, l.pagina, c)) ? [i] : []));
+}
+
+/** O que o navegador imprime no pé de cada folha. */
+const RODAPE = /https?:|www\.|^\s*\d+\s*\/\s*\d+\s*$/i;
+
+interface Reprovacao {
+  linhas: number[];
+  /** Com a faixa, só as letras dentro dela são cobertas. Sem ela, as linhas inteiras. */
+  faixa: Faixa | null;
+}
+
+/** O que cobrir por causa de cada linha que cita reprovação, cancelamento ou trancamento. */
+function reprovacoes(linhas: LinhaPosicionada[], reguas: Regua[]): Reprovacao[] {
+  const principais = linhas.flatMap((l, i) => (ehLinhaPrincipal(l.texto) ? [i] : []));
+  const saida: Reprovacao[] = [];
+  linhas.forEach((l, i) => {
+    if (!SITUACAO_SENSIVEL.test(l.texto)) return;
+    const faixa = faixaDaTabela(linhas, principais, reguas, i);
+    if (faixa) {
+      const dentro = linhasNaFaixa(linhas, faixa);
+      const donas = dentro.filter((k) => principais.includes(k)).length;
+      // Sem linha principal e com texto embaixo, é legenda ou matéria que o leitor não reconhece. A faixa basta.
+      const temAbaixo = linhas.some((o, k) => k > i && o.pagina === l.pagina && !dentro.includes(k) && !RODAPE.test(o.texto));
+      if (donas === 1 || (donas === 0 && temAbaixo)) return void saida.push({ linhas: dentro, faixa });
+      // A última da página pode ser o começo de uma matéria que continua na seguinte.
+      const proxima = principais.find((p) => p > i);
+      if (donas === 0 && proxima !== undefined && linhas[proxima].pagina === l.pagina + 1) {
+        const outra = faixaDaTabela(linhas, principais, reguas, proxima);
+        const deLa = outra ? linhasNaFaixa(linhas, outra) : [];
+        if (outra && deLa.filter((k) => principais.includes(k)).length === 1) {
+          return void saida.push({ linhas: dentro, faixa }, { linhas: deLa, faixa: outra });
+        }
+      }
+    }
+    saida.push({ linhas: EXPLICACAO.test(l.texto) ? [i] : linhasPorProximidade(linhas, principais, i), faixa: null });
+  });
+  return saida;
+}
+
+/** Da segunda página em diante o bloco vai do primeiro ao último campo achado nela. */
+function linhasDoCabecalho(linhas: LinhaPosicionada[]): Set<number> {
   const blocos = new Map<number, { de: number; ate: number }>();
   linhas.forEach((l, i) => {
     if (!CAMPO_DE_CABECALHO.test(l.texto)) return;
@@ -226,16 +326,60 @@ export function cobrirLinhas(linhas: LinhaPosicionada[], opcoes: OpcoesDeCobertu
     while (linhas[ate + 1]?.pagina === l.pagina && /^[A-ZÀ-Ú][\wÀ-ú ]{2,40}:/.test(linhas[ate + 1].texto)) ate++;
     blocos.set(l.pagina, { de: blocos.get(l.pagina)?.de ?? i, ate });
   });
+  const saida = new Set<number>();
+  const fim = linhas.findIndex((l) => FIM_DO_CABECALHO.test(l.texto));
+  for (let i = 0; i < (fim < 0 ? linhas.length : fim); i++) saida.add(i);
+  for (const { de, ate } of blocos.values()) for (let i = de; i <= ate; i++) saida.add(i);
+  return saida;
+}
 
-  let noCabecalho = true;
+export interface GrupoDeTarjas {
+  linhas: number[];
+  /** Até onde a tarja pode esticar na horizontal. */
+  de: number;
+  ate: number;
+}
+
+/** Linhas cujas tarjas viram blocos grandes, o cabeçalho de cada página e cada reprovação. */
+export function gruposDeTarja(linhas: LinhaPosicionada[], reguas: Regua[]): GrupoDeTarjas[] {
+  const cabecalhos = new Map<number, number[]>();
+  for (const i of linhasDoCabecalho(linhas)) {
+    const p = linhas[i].pagina;
+    cabecalhos.set(p, [...(cabecalhos.get(p) ?? []), i]);
+  }
+  const comFaixa = reprovacoes(linhas, reguas).filter((r) => r.faixa).map((r) => r.linhas);
+  return [...cabecalhos.values(), ...comFaixa].map((indices) => {
+    let [de, ate] = alcance(indices.flatMap((i) => linhas[i].letras));
+    const alturas = indices.map((i) => linhas[i].y);
+    const [baixo, alto] = [Math.min(...alturas), Math.max(...alturas)];
+    // A borda da tabela, quando há uma, dá a largura toda.
+    for (const r of reguas) {
+      if (r.pagina !== linhas[indices[0]].pagina || r.y < baixo - 15 || r.y > alto + 15 || r.x1 < de || r.x0 > ate) continue;
+      de = Math.min(de, r.x0);
+      ate = Math.max(ate, r.x1);
+    }
+    return { linhas: indices, de, ate };
+  });
+}
+
+/** Uma máscara por linha, com `true` em cada caractere coberto. */
+export function cobrirLinhas(linhas: LinhaPosicionada[], opcoes: OpcoesDeCobertura, reguas: Regua[] = []): boolean[][] {
+  const mascaras = linhas.map((l) => new Array<boolean>(l.texto.length).fill(l.girada));
+  const nome = primeiroGrupo(linhas, CAMPO_ALUNO);
+  const pessoais = [
+    nome,
+    primeiroGrupo(linhas, /Aluno:\s*(\d+)/),
+    primeiroGrupo(linhas, /Nome Civil:\s*(.+?)(?:\s+Identidade|\s*$)/),
+    primeiroGrupo(linhas, /Identidade-UF:\s*([\w.-]+)/),
+  ];
+  const cabecalho = linhasDoCabecalho(linhas);
+
   let nasDependencias = false;
   linhas.forEach(({ texto }, i) => {
     const mascara = mascaras[i];
     const cobrir = (de: number, ate: number) => mascara.fill(true, de, ate);
 
-    if (noCabecalho && FIM_DO_CABECALHO.test(texto)) noCabecalho = false;
-    const bloco = blocos.get(linhas[i].pagina);
-    if (noCabecalho || (bloco && i >= bloco.de && i <= bloco.ate)) {
+    if (cabecalho.has(i)) {
       cobrir(0, texto.length);
       if (!linhas[i].girada) {
         for (const m of texto.matchAll(PERMITIDO_NO_CABECALHO)) mascara.fill(false, m.index, m.index + m[0].length);
@@ -258,17 +402,24 @@ export function cobrirLinhas(linhas: LinhaPosicionada[], opcoes: OpcoesDeCobertu
     }
   });
 
-  linhas.forEach((l, i) => {
-    if (!SITUACAO_SENSIVEL.test(l.texto)) return;
-    for (const k of linhasDaMateria(linhas, principais, i)) mascaras[k].fill(true);
-  });
+  for (const { linhas: atingidas, faixa } of reprovacoes(linhas, reguas)) {
+    for (const k of atingidas) {
+      const { letras, pagina } = linhas[k];
+      letras.forEach((l, c) => {
+        // O espaço inserido entre dois trechos acompanha a letra de antes.
+        if (!faixa || (l ? naFaixa(faixa, pagina, l) : mascaras[k][c - 1])) mascaras[k][c] = true;
+      });
+    }
+  }
 
   if (opcoes.identificar && nome !== "") {
     const i = linhas.findIndex((l) => CAMPO_ALUNO.test(l.texto));
     const inicio = linhas[i].texto.indexOf(nome);
     // O traço entre o RA e o nome também aparece, para a folga da tarja do RA não comer a primeira letra.
     const traco = /\s*-\s*$/.exec(linhas[i].texto.slice(0, inicio))?.[0].length ?? 0;
-    if (!linhas[i].girada) mascaras[i].fill(false, inicio - traco, inicio + nome.length);
+    if (!linhas[i].girada) {
+      mascaras[i].fill(false, inicio - traco, inicio + nome.length);
+    }
   }
   // As marcas vêm por último, para a pessoa poder cobrir até o que o resto deixou à mostra.
   for (const m of opcoes.marcas) mascaras[m.linha]?.fill(true, m.inicio, m.fim);
@@ -284,31 +435,89 @@ export function textoVisivel(linha: LinhaPosicionada, mascara: boolean[]): strin
   return linha.texto.split("").map((c, i) => (mascara[i] ? "█" : c)).join("");
 }
 
-export function retangulosDaPagina(linhas: LinhaPosicionada[], mascaras: boolean[][], pagina: number): Retangulo[] {
+/**
+ * Estica cada tarja do grupo até a borda da tabela ou até a letra à mostra mais próxima, e junta
+ * as que ficaram com a mesma largura. O bloco grande também esconde o tamanho do que está embaixo.
+ */
+function juntarTarjas(tarjas: Retangulo[], visiveis: Letra[], de: number, ate: number): Retangulo[] {
+  const naAltura = (l: Letra, r: Retangulo) => l.y + l.altura * 0.7 > r.y && l.y < r.y + r.altura;
   const saida: Retangulo[] = [];
-  linhas.forEach((linha, i) => {
-    if (linha.pagina !== pagina) return;
-    let trecho: Letra[] = [];
-    const fechar = () => {
-      if (trecho.length === 0) return;
-      const alto = Math.max(...trecho.map((l) => l.altura));
-      const x0 = Math.min(...trecho.map((l) => l.x - l.folga[0] * (l === trecho[0] ? l.altura : 0)));
-      const x1 = Math.max(...trecho.map((l) => l.x + l.largura + l.folga[1] * (l === trecho.at(-1) ? l.altura : 0)));
-      const y0 = Math.min(...trecho.map((l) => l.y)) - alto * 0.3;
-      const y1 = Math.max(...trecho.map((l) => l.y)) + alto;
-      saida.push({ x: x0, y: y0, largura: x1 - x0, altura: y1 - y0 });
-      trecho = [];
-    };
-    linha.letras.forEach((letra, k) => {
-      if (!mascaras[i][k]) return fechar();
-      if (!letra || linha.texto[k].trim() === "") return;
-      const anterior = trecho.at(-1);
-      // Vão de coluna. Uma tarja só cortaria a linha da matéria vizinha.
-      if (anterior && letra.x - (anterior.x + anterior.largura) > letra.altura) fechar();
-      trecho.push(letra);
+  for (const t of [...tarjas].sort((a, b) => b.y - a.y || a.x - b.x)) {
+    let x0 = Math.min(de, t.x);
+    let x1 = Math.max(ate, t.x + t.largura);
+    for (const l of visiveis) {
+      if (!naAltura(l, t)) continue;
+      const folga = l.altura * 0.3;
+      if (l.x + l.largura / 2 < t.x + t.largura / 2) x0 = Math.min(t.x, Math.max(x0, l.x + l.largura + folga));
+      else x1 = Math.max(t.x + t.largura, Math.min(x1, l.x - folga));
+    }
+    const larga = { ...t, x: x0, largura: x1 - x0 };
+    const mesma = saida.find((s) => {
+      if (Math.abs(s.x - x0) > 1 || Math.abs(s.x + s.largura - x1) > 1) return false;
+      const junta = { ...larga, y: Math.min(s.y, t.y), altura: Math.max(s.y + s.altura, t.y + t.altura) - Math.min(s.y, t.y) };
+      return !visiveis.some((l) => naAltura(l, junta) && l.x + l.largura > x0 && l.x < x1);
     });
-    fechar();
+    if (!mesma) {
+      saida.push(larga);
+      continue;
+    }
+    const topo = Math.max(mesma.y + mesma.altura, t.y + t.altura);
+    mesma.y = Math.min(mesma.y, t.y);
+    mesma.altura = topo - mesma.y;
+  }
+  return saida;
+}
+
+export function retangulosDaPagina(
+  linhas: LinhaPosicionada[],
+  mascaras: boolean[][],
+  pagina: number,
+  grupos: GrupoDeTarjas[] = [],
+): Retangulo[] {
+  const porLinha = new Map<number, Retangulo[]>();
+  linhas.forEach((linha, i) => {
+    if (linha.pagina === pagina) porLinha.set(i, tarjasDaLinha(linha, mascaras[i]));
   });
+  const daPagina = [...porLinha.keys()];
+  const saida: Retangulo[] = [];
+  for (const grupo of grupos) {
+    const daqui = grupo.linhas.filter((i) => porLinha.has(i));
+    if (daqui.length === 0) continue;
+    const tarjas = daqui.flatMap((i) => porLinha.get(i)!);
+    const altura: [number, number] = [Math.min(...tarjas.map((t) => t.y)), Math.max(...tarjas.map((t) => t.y + t.altura))];
+    const visiveis = daPagina.flatMap((i) =>
+      linhas[i].letras.filter(
+        (l, k): l is Letra => l !== null && !mascaras[i][k] && linhas[i].texto[k].trim() !== "" && l.y + l.altura > altura[0] && l.y < altura[1],
+      ),
+    );
+    saida.push(...juntarTarjas(tarjas, visiveis, grupo.de, grupo.ate));
+    for (const i of daqui) porLinha.delete(i);
+  }
+  return [...saida, ...[...porLinha.values()].flat()];
+}
+
+function tarjasDaLinha(linha: LinhaPosicionada, mascara: boolean[]): Retangulo[] {
+  const saida: Retangulo[] = [];
+  let trecho: Letra[] = [];
+  const fechar = () => {
+    if (trecho.length === 0) return;
+    const alto = Math.max(...trecho.map((l) => l.altura));
+    const x0 = Math.min(...trecho.map((l) => l.x - l.folga[0] * (l === trecho[0] ? l.altura : 0)));
+    const x1 = Math.max(...trecho.map((l) => l.x + l.largura + l.folga[1] * (l === trecho.at(-1) ? l.altura : 0)));
+    const y0 = Math.min(...trecho.map((l) => l.y)) - alto * 0.3;
+    const y1 = Math.max(...trecho.map((l) => l.y)) + alto;
+    saida.push({ x: x0, y: y0, largura: x1 - x0, altura: y1 - y0 });
+    trecho = [];
+  };
+  linha.letras.forEach((letra, k) => {
+    if (!mascara[k]) return fechar();
+    if (!letra || linha.texto[k].trim() === "") return;
+    const anterior = trecho.at(-1);
+    // Vão de coluna. Uma tarja só cortaria a linha da matéria vizinha.
+    if (anterior && letra.x - (anterior.x + anterior.largura) > letra.altura) fechar();
+    trecho.push(letra);
+  });
+  fechar();
   return saida;
 }
 
@@ -341,7 +550,7 @@ export function conferirCobertura(visiveis: string[], perfil: PerfilAluno, ident
   const vezes = nome === "" ? 0 : texto.split(nome).length - 1;
   if (nome === "" || vezes > (identificar ? 1 : 0)) motivos.push("O nome ainda aparece.");
   if (!perfil.matricula || texto.includes(perfil.matricula)) motivos.push("O RA ainda aparece.");
-  if (/\d,\d|\d\s*%|\bcrn?\s*=\s*[^█\s]/.test(texto)) motivos.push("Sobrou uma nota, frequência ou coeficiente.");
+  if (/\d,\d|\d\s*%|\bcrn?\s*=[^a-z█\n]*\d/.test(texto)) motivos.push("Sobrou uma nota, frequência ou coeficiente.");
   if (/\d{1,2}\/\d{1,2}\/\d{2,4}/.test(texto)) motivos.push("Sobrou uma data.");
   if (/https?:|www\./.test(texto)) motivos.push("Sobrou o endereço da página de onde o PDF saiu.");
   // O valor de um campo pessoal precisa estar coberto. Campo vazio é seguido de outro rótulo.
