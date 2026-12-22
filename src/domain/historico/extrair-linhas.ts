@@ -9,7 +9,15 @@ export interface LinhaPdf {
   texto: string;
 }
 
-interface Item {
+/**
+ * Trecho de texto posicionado na página, em pontos PDF.
+ *
+ * `y` cresce para cima, como no PDF: é a linha de base do trecho. Quem produz
+ * trechos por outro caminho (o OCR, em `ocr.ts`) converte para esta convenção
+ * e reaproveita o mesmo agrupamento, para que o parser receba linhas idênticas
+ * em forma, venha o texto da camada do PDF ou da imagem da página.
+ */
+export interface TrechoPosicionado {
   x: number;
   y: number;
   largura: number;
@@ -27,8 +35,11 @@ interface Item {
  */
 const LACUNA_DE_ESPACO = 0.6;
 
+/** Distância vertical, em pontos, até a qual dois trechos estão na mesma linha. */
+const TOLERANCIA_DE_LINHA = 2.5;
+
 /** Junta os trechos de uma linha, inserindo espaço só onde havia lacuna. */
-function juntarTrechos(itens: Item[]): string {
+function juntarTrechos(itens: TrechoPosicionado[]): string {
   let texto = "";
   let fimAnterior: number | null = null;
   for (const item of itens) {
@@ -39,13 +50,37 @@ function juntarTrechos(itens: Item[]): string {
   return texto.replace(/\s+/g, " ").trim();
 }
 
+/** Agrupa os trechos de uma página em linhas, do topo para a base. */
+export function agruparEmLinhas(
+  pagina: number,
+  trechos: TrechoPosicionado[],
+  tolerancia = TOLERANCIA_DE_LINHA,
+): LinhaPdf[] {
+  const itens = trechos.filter((t) => t.str.trim());
+  const linhas: LinhaPdf[] = [];
+  itens.sort((a, b) => b.y - a.y || a.x - b.x);
+  let atual: TrechoPosicionado[] = [];
+  const fecha = () => {
+    if (!atual.length) return;
+    atual.sort((a, b) => a.x - b.x);
+    linhas.push({ pagina, texto: juntarTrechos(atual) });
+    atual = [];
+  };
+  for (const it of itens) {
+    if (atual.length && Math.abs(atual[atual.length - 1].y - it.y) > tolerancia) fecha();
+    atual.push(it);
+  }
+  fecha();
+  return linhas;
+}
+
 export async function extrairLinhas(dados: ArrayBuffer): Promise<LinhaPdf[]> {
   const doc = await pdfjs.getDocument({ data: dados }).promise;
   const linhas: LinhaPdf[] = [];
   for (let p = 1; p <= doc.numPages; p++) {
     const page = await doc.getPage(p);
     const conteudo = await page.getTextContent();
-    const itens: Item[] = [];
+    const itens: TrechoPosicionado[] = [];
     for (const it of conteudo.items) {
       if (!("str" in it) || !it.str.trim()) continue;
       itens.push({
@@ -55,20 +90,7 @@ export async function extrairLinhas(dados: ArrayBuffer): Promise<LinhaPdf[]> {
         str: it.str,
       });
     }
-    // agrupa por y (tolerância 2.5pt), topo da página primeiro
-    itens.sort((a, b) => b.y - a.y || a.x - b.x);
-    let atual: Item[] = [];
-    const fecha = () => {
-      if (!atual.length) return;
-      atual.sort((a, b) => a.x - b.x);
-      linhas.push({ pagina: p, texto: juntarTrechos(atual) });
-      atual = [];
-    };
-    for (const it of itens) {
-      if (atual.length && Math.abs(atual[atual.length - 1].y - it.y) > 2.5) fecha();
-      atual.push(it);
-    }
-    fecha();
+    linhas.push(...agruparEmLinhas(p, itens));
   }
   await doc.destroy();
   return linhas;

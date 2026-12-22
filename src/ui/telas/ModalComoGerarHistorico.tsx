@@ -126,7 +126,7 @@ export function ModalComoGerarHistorico(props: { aberto: boolean; onFechar: () =
                             </p>
                             <p className="mt-0.5 text-sm font-bold">Microsoft Print to PDF</p>
                             <p className="mt-0.5 text-xs leading-relaxed text-red-800/80 dark:text-red-200/75">
-                              Ela pode transformar as páginas em imagens, sem texto que o Oásis consiga ler.
+                              Ela salva as páginas sem texto. O Oásis até tenta ler o arquivo, mas pode errar.
                             </p>
                           </div>
                         </div>

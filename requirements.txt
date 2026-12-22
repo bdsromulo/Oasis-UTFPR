@@ -12,6 +12,9 @@
 # conferida nas duas máquinas, fixe com == no lugar do mínimo.
 pdfplumber>=0.11
 
+# Tabela de medidas das letras (tools/gerar_formas_letras.py, TASK-107). Só para regerar.
+fonttools>=4.60
+
 # Testes Python: python -m pytest tools/tests -q
 pytest>=9
 

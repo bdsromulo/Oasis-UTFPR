@@ -169,6 +169,13 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-107 — Ler histórico em PDF sem texto:**
+  - **Pedido do dono (22/12/2026).** Reconhecer o PDF sem texto, avisar que a leitura pode errar, pedir que o aluno concorde e oferecer ao lado o passo a passo do PDF certo. O mais importante é a leitura funcionar muito bem. Desenho e medidas em `docs/superpowers/specs/2026-12-22-leitura-pdf-sem-texto-design.md`, branch `task-107-ocr-historico`.
+  - **Feito.** O PDF do Microsoft Print to PDF é lido pelo contorno das letras (`contornos.ts`), sem baixar nada além de uma tabela. O PDF em imagem usa OCR no navegador (`ocr/`), com motor e modelo servidos pelo próprio site. O diálogo fica em `src/ui/historico/` e vale na entrada e nas Configurações.
+  - **Conferência.** Antes de usar os dados, o aluno vê a lista lida. O app aponta código desconhecido, média impossível, linha não entendida e soma de horas que não fecha com o Quadro Resumo. Código que não existe e se parece com um só da matriz é ajustado, e a lista mostra o ajuste.
+  - **Parser.** A carga horária vem da coluna CHT mesmo quando há extensão, e cada linha do Quadro Resumo é lida por conta própria.
+  - **Testado.** Suíte completa e Chrome com o build do beta, em 390 e 1366 pixels, tema claro e escuro, teclado, cancelamento e falha de rede. Não foi testado em iPhone, Safari, Firefox nem com foto real de papel.
+  - **Limite conhecido.** Página torta ou com ruído ainda erra perto de uma matéria em dez, e nem todo erro gera aviso.
 - **TASK-105 — Avaliação assinada com o nome do histórico, sem edição:**
   - **Decisão do dono (21/12/2026).** A avaliação não depende mais de a pessoa digitar o nome. Ao concordar, ela concorda em enviar o próprio nome, que já vem preenchido como está no histórico. Branch `task-105-nome-do-historico`.
   - **Feito.** O campo livre "Assinar como" e o botão "Usar nome do histórico" saíram de `src/ui/feedback/FormularioReview.tsx`. No lugar aparece "Assinado como" com o nome do histórico, sem edição. O histórico já traz o nome social de quem tem um. O consentimento diz "assinada com o meu nome, como está no histórico". Se o perfil não trouxer o nome, o formulário explica e pede para importar o PDF de novo, sem abrir o login. O envio manda `autor` igual ao nome do histórico e `nomeConfere` sempre verdadeiro, porque o receptor e a planilha já têm a coluna.
@@ -631,6 +638,13 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Pendente
 
+- **TASK-108 — Ler sem texto também no envio de curso e na lista de matérias:**
+  - **Pedido do dono (22/12/2026).** O leitor da TASK-107 precisa servir para incorporar histórico de curso novo e a matriz enviada. A matriz é a lista de matérias do curso gerada no Portal da própria pessoa, e não o diagrama.
+  - **Envio de curso.** Aceitar histórico sem texto em `useRevisaoHistorico.ts`. A cobertura de dados pessoais depende da posição das palavras, então o leitor precisa entregá-la. Se a posição não for segura, o envio continua recusando.
+  - **Lista de matérias.** Medir e ajustar o leitor para as 17 colunas e entregar as posições num formato que `tools/parse_matriz.py` aceite. Nenhuma matriz entra sem passar pelos validadores com 0 erros.
+  - **Formulário.** Dizer que o arquivo é a lista de matérias do Portal e explicar como gerá-la. Recusar o diagrama com explicação.
+  - **Primeira medida.** Está no desenho da TASK-107, seção "Cursos novos e matrizes enviadas".
+
 - **TASK-94 — Validar o reporte de verdade antes de integrar o formulário nativo:**
   - **Registrado em 18/12/2026.** O receptor do Apps Script foi publicado no passo D2 e o endereço entrou em `src/domain/feedback/receptor.ts` na branch `task-65-formulario-nativo`. Em 19/12/2026, depois do primeiro envio real, o dono autorizou a integração na `main` do sandbox (merge `def8336`). A produção ainda não tem o formulário.
   - **Como testar.** Abrir o beta em https://bdsromulo.github.io/oasisutfpr-sandbox/.
@@ -923,7 +937,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Passo 1 — o detector, sozinho, já vale a pena.** Hoje o `pdf.js` estilhaçado devolve perfil vazio em silêncio (BUG-02). Medir a proporção de espaços dentro do `str` bruto (histórico saudável: 13,8%–14,8%; espécime doente: 20,5%, medidos em seis cursos e um caso patológico) e recusar a importação com mensagem explícita quando o limiar estoura, em vez de deixar `parseHistorico` devolver um perfil sem cursadas. Sem motor novo, sem dependência nova — é a "mitigação barata" já registrada no BUG-02, promovida a primeiro passo desta task porque não depende do resto para entregar valor.
   - **Passo 2 — reescrever `extrair-linhas.ts` sobre `getOperatorList`.** As posições de glifo (`showText`/`moveText`) já estão disponíveis no `pdf.js` sem dependência nova (confirmado em 2026-08-14: 4.730 `showText` no espécime do BUG-02, batendo com a contagem de glifos da causa medida). Só roda quando o detector do Passo 1 dispara — os 6 de 8 históricos saudáveis continuam no caminho rápido de hoje (~0,1s).
   - **Oráculo de validação:** o `markitdown`/`pdfminer.six` já lê o espécime do BUG-02 corretamente (`ELEX10`, notas, situações, sem estilhaço — ver BUG-02). Gerar offline o texto de referência com ele e comparar com a saída da reescrita fecha o maior risco da correção robusta: regredir os 15 históricos que hoje passam.
-  - **Fora de escopo desta task:** motor OCR/WASM para o BUG-01 (arquivo sem nenhuma camada de texto — duas implementações independentes, `pdf.js` e `pdfminer.six`, concordam nisso). Exigiria CSP mais permissiva (`wasm-unsafe-eval`, hoje ausente) e alguns MB auto-hospedados pela política de zero CDN. Fica registrado como extensão futura do detector, não como parte desta correção.
+  - **Fora de escopo desta task:** motor OCR/WASM para o BUG-01 (arquivo sem nenhuma camada de texto — duas implementações independentes, `pdf.js` e `pdfminer.six`, concordam nisso). Exigiria CSP mais permissiva (`wasm-unsafe-eval`, hoje ausente) e alguns MB auto-hospedados pela política de zero CDN. Fica registrado como extensão futura do detector, não como parte desta correção. Feito na TASK-107 em 22/12/2026, sem mudar a CSP.
   - **Não adotar:** o `markitdown` em si no caminho do aluno — é Python, exigiria servidor, e viola de uma vez as regras invioláveis de histórico 100% client-side e de site estático sem backend. Também não muda a flexibilidade com formatos novos de Turmas Abertas: quem absorve variação de formato hoje é o perfil posicional por curso em `tools/parse_turmas_pdf.py`, que já lê `w["x0"]` do `pdfplumber` — nenhuma variação do markitdown expõe coordenada.
 
 - **TASK-51 — Aviso de mudança na oferta oficial (cenário pós-matrícula):**
@@ -1105,6 +1119,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Correção (19/12/2026, branch `bug-12-leitura-pdf-espacado`).** `motivoDaRecusa` (`src/domain/historico/recusa.ts`) reconhece o PDF sem texto, explica o motivo e orienta a usar Salvar como PDF. A varredura do acervo passou a esperar essa recusa.
   - **Não confirmado.** Três relatos antigos, de PDFs gerados no Opera, no Edge e no Chrome do Windows, não têm arquivo guardado. Podem ter sido este caso ou o BUG-02.
   - **Promovida à produção em 20/12/2026.**
+  - **Atualização (22/12/2026).** A TASK-107 passou a ler esse arquivo. A recusa continua no envio de curso.
 
 - **BUG-02 — Histórico com as letras espaçadas não era lido:**
   - **Sintoma.** Um histórico da 962 salvo pelo Chrome no Windows era recusado, porque nenhuma disciplina cursada era encontrada.

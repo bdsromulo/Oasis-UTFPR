@@ -205,9 +205,45 @@ function paginaDeEnvio(): Plugin {
   };
 }
 
+/**
+ * Serve o motor de OCR e o modelo de português pelo próprio site, em `ocr/` (TASK-107).
+ *
+ * São quatro arquivos grandes, baixados só quando o aluno manda ler um PDF de imagem. O navegador
+ * escolhe um dos três núcleos conforme o que o processador suporta. Os nomes não levam hash porque
+ * o `tesseract.js` monta os endereços sozinho.
+ */
+function motorOcr(): Plugin {
+  const NUCLEO = "node_modules/tesseract.js-core";
+  const ARQUIVOS: Record<string, string> = {
+    "worker.min.js": "node_modules/tesseract.js/dist/worker.min.js",
+    "tesseract-core-lstm.wasm.js": `${NUCLEO}/tesseract-core-lstm.wasm.js`,
+    "tesseract-core-simd-lstm.wasm.js": `${NUCLEO}/tesseract-core-simd-lstm.wasm.js`,
+    "tesseract-core-relaxedsimd-lstm.wasm.js": `${NUCLEO}/tesseract-core-relaxedsimd-lstm.wasm.js`,
+    "por.traineddata.gz": "node_modules/@tesseract.js-data/por/4.0.0_best_int/por.traineddata.gz",
+  };
+  const ler = (nome: string) => readFileSync(fileURLToPath(new URL(ARQUIVOS[nome], import.meta.url)));
+  return {
+    name: "oasis-motor-ocr",
+    generateBundle() {
+      for (const nome of Object.keys(ARQUIVOS)) this.emitFile({ type: "asset", fileName: `ocr/${nome}`, source: ler(nome) });
+      // A licença Apache 2.0 pede que o texto dela acompanhe os arquivos.
+      const licenca = readFileSync(fileURLToPath(new URL("node_modules/tesseract.js/LICENSE.md", import.meta.url)));
+      this.emitFile({ type: "asset", fileName: "ocr/LICENSE.txt", source: licenca });
+    },
+    configureServer(servidor) {
+      servidor.middlewares.use((req, res, next) => {
+        const nome = /\/ocr\/([^/?]+)(?:\?|$)/.exec(req.url ?? "")?.[1];
+        if (!nome || !(nome in ARQUIVOS)) return next();
+        res.setHeader("Content-Type", nome.endsWith(".js") ? "text/javascript" : "application/octet-stream");
+        res.end(ler(nome));
+      });
+    },
+  };
+}
+
 export default defineConfig({
   base: BASE,
-  plugins: [react(), tailwindcss(), metadadosPublicos(), csp(), beta(), workerPdf(), paginaDeEnvio()],
+  plugins: [react(), tailwindcss(), metadadosPublicos(), csp(), beta(), workerPdf(), motorOcr(), paginaDeEnvio()],
   // A interface precisa saber que está no beta para exibir o aviso de ambiente.
   // Constante trocada no build, e não variável de runtime: na produção o valor
   // vira `false` literal e o bloco inteiro sai do bundle.
