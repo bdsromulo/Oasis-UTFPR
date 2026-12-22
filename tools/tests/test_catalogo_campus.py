@@ -91,6 +91,35 @@ def test_idioma_com_turma_nao_vira_curso(tmp_path):
     assert vazios == []
 
 
+def test_cadastro_repetido_fica_fora_mesmo_estando_no_portal(tmp_path):
+    gravar_oferta(tmp_path / "2026-1", "62", 5)
+    gravar_oferta(tmp_path / "2026-1", "35", 1)
+    entrada, _ = catalogo.montar_campus(
+        campus_por_nome("CM"), [["62", "IA Aplicada"], ["35", "Ciência Da Computação"]], catalogo.turmas_por_curso(tmp_path)
+    )
+    assert [c["codigo"] for c in entrada["cursos"]] == ["35"]
+
+
+def test_todo_curso_esta_na_lista_do_portal():
+    """O técnico de Campo Mourão é de nível médio e tem página própria no site da UTFPR."""
+    fonte = json.loads(catalogo.FONTE.read_text(encoding="utf-8"))
+    campi = json.loads(catalogo.SAIDA.read_text(encoding="utf-8"))["campi"]
+    fora = {
+        (c.id, x["codigo"])
+        for c, entrada in zip(CAMPI, campi)
+        for x in entrada["cursos"]
+        if x["codigo"] not in {codigo for codigo, _ in fonte[c.sigla]}
+    }
+    assert fora == {("campo-mourao", "59")}
+
+
+def test_polos_da_licenciatura_em_computacao_por_extenso():
+    pg = next(c for c in json.loads(catalogo.SAIDA.read_text(encoding="utf-8"))["campi"] if c["id"] == "ponta-grossa")
+    nomes = [x["nome"] for x in pg["cursos"] if x["nome"].startswith("Licenciatura em Computação")]
+    assert len(nomes) == 12
+    assert all("(EaD, polo " in n for n in nomes)
+
+
 def test_curso_coletado_sem_nome_para(tmp_path):
     gravar_oferta(tmp_path / "2026-1", "999", 1)
     with pytest.raises(catalogo.ErroCatalogo, match="999"):

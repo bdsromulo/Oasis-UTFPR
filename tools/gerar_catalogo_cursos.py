@@ -7,7 +7,8 @@ Uso:
 Junta duas fontes e grava ``data/catalogo/cursos.json``.
 
 - ``data/catalogo/fonte-portal.json``, a lista pública de cursos por câmpus do Portal, de
-  onde vem o nome por extenso. O código do curso só é único dentro do câmpus.
+  onde vem o nome por extenso. O código do curso só é único dentro do câmpus. Ela sai de
+  ``acad00/mpGradeCorpoDocPortal.pcCarregaComboCurso``, que não pede login.
 - ``data/ofertas/<câmpus>/<semestre>/``, as Turmas Abertas já publicadas, que dizem em
   quais semestres cada curso tem turma e trazem cursos que a lista pública não tem
   (o técnico integrado de Campo Mourão, por exemplo).
@@ -19,7 +20,8 @@ Regras:
     câmpus sai sem nenhum semestre. O site mostra isso com todas as letras;
   - ``semestres`` do câmpus são os já coletados, e os do curso, os que têm turma dele. A
     diferença importa na previsão, porque curso sem turma em 2026/1 é informação;
-  - código de ``NAO_SAO_CURSOS`` fica fora, mesmo com turma. São os idiomas do CALEM;
+  - código de ``NAO_SAO_CURSOS`` fica fora, mesmo com turma. São os idiomas do CALEM.
+    O mesmo vale para ``OCULTOS``, que diz o motivo de cada um;
   - curso coletado sem nome por extenso precisa de uma linha em ``NOMES``. Sem ela o
     script para, para o nome abreviado do Portal não chegar à tela sem ninguém ver.
 
@@ -46,6 +48,19 @@ CONECTIVOS = {"a", "à", "ao", "com", "da", "das", "de", "do", "dos", "e", "em",
 NOMES: dict[tuple[str, str], str] = {
     ("campo-mourao", "59"): "Técnico Integrado em Informática para Internet",
     ("dois-vizinhos", "46"): "Tecnologia em Inteligência Artificial",
+    # O Portal traz só três letras do polo. Os nomes são os do Edital 06/2024 da UTFPR EaD, item 3.5.
+    ("ponta-grossa", "91"): "Licenciatura em Computação (EaD, polo Umuarama)",
+    ("ponta-grossa", "94"): "Licenciatura em Computação (EaD, polo Siqueira Campos)",
+    ("ponta-grossa", "95"): "Licenciatura em Computação (EaD, polo Telêmaco Borba)",
+    ("ponta-grossa", "96"): "Licenciatura em Computação (EaD, polo Rio Negro)",
+    ("ponta-grossa", "98"): "Licenciatura em Computação (EaD, polo Pontal do Paraná)",
+    ("ponta-grossa", "99"): "Licenciatura em Computação (EaD, polo Paranaguá)",
+    ("ponta-grossa", "100"): "Licenciatura em Computação (EaD, polo Palmeira)",
+    ("ponta-grossa", "101"): "Licenciatura em Computação (EaD, polo Jacarezinho)",
+    ("ponta-grossa", "102"): "Licenciatura em Computação (EaD, polo Foz do Iguaçu)",
+    ("ponta-grossa", "103"): "Licenciatura em Computação (EaD, polo Ibaiti)",
+    ("ponta-grossa", "104"): "Licenciatura em Computação (EaD, polo Congonhinhas)",
+    ("ponta-grossa", "105"): "Licenciatura em Computação (EaD, polo Campo Largo)",
 }
 
 # O Portal dá código de curso às turmas de idioma do CALEM e às atividades extracurriculares.
@@ -74,6 +89,14 @@ NAO_SAO_CURSOS: dict[tuple[str, str], str] = {
     ("curitiba", "36"): "Francês",
     ("curitiba", "37"): "Inglês",
     ("curitiba", "317"): "Português para Falantes de Outras Línguas",
+}
+
+
+# Cursos que o Portal lista e o Oásis não mostra, por decisão do dono.
+OCULTOS: dict[tuple[str, str], str] = {
+    # O site da UTFPR só reconhece o 63, Inteligência Artificial e Sistemas Autônomos. O 62 só
+    # tem turmas de matérias gerais e parece cadastro antigo. Decidido em 22/12/2026.
+    ("campo-mourao", "62"): "Tecnologia em Inteligência Artificial Aplicada",
 }
 
 
@@ -120,7 +143,7 @@ def montar_campus(
     coletados = sorted({s for semestres in contagem.values() for s in semestres})
     cursos, vazios = [], []
     for codigo in sorted({*nomes, *contagem}, key=int):
-        if (campus.id, codigo) in NAO_SAO_CURSOS:
+        if (campus.id, codigo) in NAO_SAO_CURSOS or (campus.id, codigo) in OCULTOS:
             continue
         semestres = sorted(s for s, n in contagem.get(codigo, {}).items() if n > 0)
         nome = NOMES.get((campus.id, codigo), nomes.get(codigo))

@@ -37,7 +37,7 @@ export type RespostaCurso =
   | { ok: false; motivo: Extract<RespostaReceptor, { ok: false }>["motivo"] | "fechado" };
 
 const COMO_GERAR =
-  "No Portal do Aluno, abra a Consulta Curso e Matriz Curricular e use a impressão do navegador com o destino Salvar como PDF.";
+  "No Portal do Aluno, abra Matrizes Curriculares e use a impressão do navegador com o destino Salvar como PDF.";
 
 /** Códigos diferentes que uma matriz de verdade tem de sobra. A menor do acervo passa de 100. */
 const MINIMO_DE_CODIGOS = 20;

@@ -34,8 +34,8 @@ describe("arquivo da matriz", () => {
   it("recusa PDF sem texto, turmas abertas e documento qualquer, dizendo o que fazer", () => {
     expect(recusaDaMatriz([])).toMatch(/Salvar como PDF/);
     expect(recusaDaMatriz(["Turmas Abertas", "2º Semestre de 2026", "Matriz Curricular", ...CODIGOS])).toMatch(/Turmas Abertas/);
-    expect(recusaDaMatriz(["Um texto qualquer"])).toMatch(/Consulta Curso e Matriz Curricular/);
-    expect(recusaDaMatriz(MATRIZ.slice(0, 6))).toMatch(/Consulta Curso e Matriz Curricular/);
+    expect(recusaDaMatriz(["Um texto qualquer"])).toMatch(/abra Matrizes Curriculares/);
+    expect(recusaDaMatriz(MATRIZ.slice(0, 6))).toMatch(/abra Matrizes Curriculares/);
   });
 });
 

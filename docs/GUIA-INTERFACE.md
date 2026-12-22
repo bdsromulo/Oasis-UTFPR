@@ -48,6 +48,7 @@ Não depende de teste, mas vale a mesma disciplina:
 - **Amarelo UTFPR é acento, não cor de texto.** No tema claro, amarelo sobre branco dá 1,6:1 e reprova. Use-o em fundo de ação principal, ícone ativo e foco. Não derive cores do nome "Oásis" (`CLAUDE.md`).
 - **Um amarelo por tela.** A única ação principal leva o fundo amarelo. Estado ativo de filtro vai em preto, não em amarelo.
 - **Cor só quando tem função:** erro (vermelho), conflito de horário, status de disciplina, nós do fluxograma, cor por matéria na grade. Aviso comum é neutro ou âmbar pastel.
+- **Matriz é azul e histórico é verde** na tela "Deixe seu Oásis mais completo", nos quadros, nos prints e no formulário. A cor liga cada passo ao documento e vem sempre com o nome escrito. Pedido do dono em 22/12/2026.
 - **Texto secundário:** no mínimo `zinc-500` no claro. `zinc-400` sobre branco não passa. Correções de contraste vivem na camada de utilitários de `src/index.css`, para não anular `hover:text-*`.
 
 ## 4. Tipografia e números

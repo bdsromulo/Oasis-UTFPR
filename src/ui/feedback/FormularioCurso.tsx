@@ -22,6 +22,14 @@ import { novoId } from "./novoId";
 import { RevisaoDoHistorico } from "./RevisaoDoHistorico";
 import { useRevisaoHistorico } from "./useRevisaoHistorico";
 
+export type Documento = "matriz" | "historico";
+
+/** Azul é a matriz e verde é o histórico, no passo a passo, nos prints e aqui. */
+export const COR_DO_DOCUMENTO: Record<Documento, { quadro: string; amostra: string }> = {
+  matriz: { quadro: "border-sky-500/50 bg-sky-500/10", amostra: "bg-sky-500" },
+  historico: { quadro: "border-emerald-500/50 bg-emerald-500/10", amostra: "bg-emerald-500" },
+};
+
 type Motivo = Extract<RespostaCurso, { ok: false }>["motivo"];
 
 const FALHA: Record<Motivo, string> = {
@@ -226,24 +234,24 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
 
   return (
     <div className="relative space-y-6">
-      <fieldset disabled={enviando} className="min-w-0 space-y-6 disabled:opacity-60">
-        <div>
-          <h4 className={TITULO}>Matriz curricular</h4>
-          <EscolherPdf
-            rotulo={matriz ? "Trocar a matriz" : "Escolher a matriz"}
-            ocupado={lendoMatriz ? "Conferindo a matriz" : undefined}
-            onEscolher={(a) => void escolherMatriz(a)}
-          />
-          {matriz && <p role="status" className="mt-2 break-words">{matriz.nome} foi reconhecida como matriz curricular.</p>}
-          {erroMatriz && <Aviso>{erroMatriz}</Aviso>}
-        </div>
+      <fieldset disabled={enviando} className="min-w-0 space-y-4 disabled:opacity-60">
+        <div className="grid items-stretch gap-3 md:grid-cols-2">
+          <div className={`rounded-xl border-2 p-4 ${COR_DO_DOCUMENTO.matriz.quadro}`}>
+            <h4 className={TITULO}>Matriz curricular</h4>
+            <p className="mb-3">O PDF que você salvou, com a matriz inteira.</p>
+            <EscolherPdf
+              rotulo={matriz ? "Trocar a matriz" : "Escolher a matriz"}
+              ocupado={lendoMatriz ? "Conferindo a matriz" : undefined}
+              onEscolher={(a) => void escolherMatriz(a)}
+            />
+            {matriz && <p role="status" className="mt-2 break-words">{matriz.nome} foi reconhecida como matriz curricular.</p>}
+            {erroMatriz && <Aviso>{erroMatriz}</Aviso>}
+          </div>
 
-        <div className="space-y-3">
-          <div>
+          <div className={`rounded-xl border-2 p-4 ${COR_DO_DOCUMENTO.historico.quadro}`}>
             <h4 className={TITULO}>Histórico completo (opcional)</h4>
-            <p className="mb-2">
-              O Oásis cobre a sua identificação inteira, as notas, a frequência, o coeficiente e as reprovações aqui no seu
-              aparelho. Você confere cada página antes de enviar. O PDF original não é enviado.
+            <p className="mb-3">
+              Seus dados e notas são cobertos aqui, no seu aparelho. O PDF original não é enviado.
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <EscolherPdf
@@ -265,19 +273,19 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
             </div>
             {revisao.erro && <Aviso>{revisao.erro}</Aviso>}
           </div>
-          {comHistorico && (
-            <>
-              <RevisaoDoHistorico revisao={revisao} />
-              <p className={CLASSE_DICA}>
-                Vai junto uma lista das matérias aprovadas e em curso, com carga horária e semestre, e do que falta no curso.
-                Ela não tem notas. Mesmo sem o nome, essa lista pode permitir que um colega reconheça você.
-              </p>
-            </>
-          )}
         </div>
 
+        {comHistorico && (
+          <div className="space-y-3">
+            <RevisaoDoHistorico revisao={revisao} />
+            <p className={CLASSE_DICA}>
+              Vai junto uma lista das matérias aprovadas e em curso, com carga horária e semestre, e do que falta no curso.
+              Ela não tem notas. Mesmo sem o nome, essa lista pode permitir que um colega reconheça você.
+            </p>
+          </div>
+        )}
+
         <div>
-          <h4 className={TITULO}>Identificação (opcional)</h4>
           <Opcao marcada={identificar} onMudar={mudarIdentificacao}>
             {comHistorico ? "Quero me identificar. Meu nome deixa de ser coberto e vai junto." : "Quero me identificar."}
           </Opcao>
@@ -358,7 +366,7 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"] }) {
           )}
         </div>
         <p className={CLASSE_DICA}>
-          Ao enviar, você concorda com as regras acima e com a <LinkPrivacidade />.
+          Ao enviar, você concorda com as regras do envio, logo abaixo, e com a <LinkPrivacidade />.
         </p>
       </div>
     </div>
