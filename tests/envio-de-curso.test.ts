@@ -1,4 +1,5 @@
 // Pedido de curso com matriz e histórico coberto (TASK-106). Todo dado aqui é inventado.
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import {
   LIMITES_CURSO,
@@ -17,7 +18,7 @@ const envio = (extra: Partial<EnvioCurso> = {}): EnvioCurso => ({
   tipo: "curso", id: "id-1", ambiente: "sandbox", versao: "t",
   curso: { id: "curitiba-39", nome: "Tecnologia em Radiologia", campus: "Curitiba", codigo: "39" },
   matriz: pdf("matriz.pdf"), historico: null, dados: null, revisou: false,
-  nome: null, agradecer: false, email: null, isca: "", abertoEm: 0, enviadoEm: 10_000, ...extra,
+  nome: null, agradecer: false, email: "aluna@alunos.utfpr.edu.br", isca: "", abertoEm: 0, enviadoEm: 10_000, ...extra,
 });
 
 const CODIGOS = Array.from({ length: 30 }, (_, i) => `${i % 8} ICSA${10 + i} Matéria ${i} 60`);
@@ -77,7 +78,7 @@ describe("dados que vão junto do histórico", () => {
 });
 
 describe("validação", () => {
-  it("aceita só a matriz", () => expect(validarEnvioCurso(envio())).toEqual([]));
+  it("aceita a matriz e o e-mail, sem histórico", () => expect(validarEnvioCurso(envio())).toEqual([]));
 
   it("aceita histórico revisado com os dados", () => {
     expect(validarEnvioCurso(envio({ historico: pdf("historico-coberto.pdf"), dados: "{}", revisou: true }))).toEqual([]);
@@ -91,6 +92,20 @@ describe("validação", () => {
   it("barra arquivo grande e e-mail incompleto", () => {
     expect(validarEnvioCurso(envio({ matriz: pdf("m.pdf", LIMITES_CURSO.bytesPorArquivo + 1) })).join()).toMatch(/5 MB/);
     expect(validarEnvioCurso(envio({ email: "a@" })).join()).toMatch(/e-mail/);
+  });
+
+  it.each([null, "", "   "])("exige o e-mail e recusa %j", (email) => {
+    expect(validarEnvioCurso(envio({ email }))).toEqual(["Informe o seu e-mail para resposta."]);
+  });
+
+  it("apresenta o e-mail como obrigatório no campo, na página e na política", () => {
+    const ler = (c: string) => readFileSync(new URL(`../${c}`, import.meta.url), "utf8");
+    const form = ler("src/ui/feedback/FormularioCurso.tsx");
+    const campo = form.slice(form.indexOf("htmlFor={`${ids}-email`}"), form.indexOf("setEmail(e.target.value)"));
+    expect(campo).toContain("E-mail para resposta<");
+    expect(campo).toContain('aria-required="true"');
+    expect(ler("src/ui/telas/TelaCompletar.tsx")).not.toMatch(/Se você quiser", descricao: "[^"]*e-mail/);
+    expect(ler("public/privacidade/index.html")).not.toMatch(/e-mail também é opcional/);
   });
 
   it("pede o nome de quem quer aparecer nos agradecimentos", () => {

@@ -1,6 +1,6 @@
 // "Deixe seu Oásis mais completo", a segunda página da Tier 3 (TASK-96).
 //
-// Um caminho só, de cima para baixo: os dois arquivos, como baixar cada um com prints do
+// Um caminho só, de cima para baixo: o que o curso ganha, os dois arquivos, como baixar cada um com prints do
 // Portal, e o envio (TASK-106). A matriz é sempre azul e o histórico sempre verde, nos
 // quadros, nos prints e no formulário. O que é regra ou detalhe fica recolhido no fim.
 import { useRef, type ReactNode } from "react";
@@ -9,21 +9,24 @@ import { Badge, Botao, Card, Chevron } from "../componentes";
 import { COR_DO_DOCUMENTO, FormularioCurso, type Documento } from "../feedback/FormularioCurso";
 import { IconCheck, IconCheckCircle, IconCopy, IconMail, IconX } from "../icons";
 import { EMAIL_CONTATO, useCopiarEmail } from "./Contato";
+import { VitrineCompleta } from "./VitrineCompleta";
 
 const PRINTS = `${import.meta.env.BASE_URL}ajuda/`;
 
 const REGRAS = [
-  "Só a matriz é necessária. O histórico é opcional.",
+  "A matriz e o seu e-mail são obrigatórios. O histórico é opcional, mas é extremamente importante. Sem ele, não dá para garantir que o Oásis funcione direito no curso.",
   "Os dados da matriz ficam públicos no Oásis, como os dos outros cursos.",
   "O histórico só sai do seu aparelho depois de coberto e conferido por você.",
+  "Você pode censurar mais trechos, menos os dados que usamos para conferir o curso, como matriz, trilhas, códigos e carga.",
+  "O Oásis não se responsabiliza por dado sensível que você envie sem querer. Se algum passar, nós nos comprometemos a não usar nem trabalhar com ele de forma alguma e a apagar assim que percebermos.",
   "O histórico coberto não é publicado nem repassado. Quando a conferência termina, ele vai para a lixeira do Google Drive, que o apaga em 30 dias.",
   "Envie só o seu histórico, nunca o de outra pessoa.",
   "O Oásis é feito por estudantes, sem vínculo com a UTFPR, e por isso não promete prazo.",
 ];
 
 const INFORMACOES: { nome: string; descricao: string }[] = [
-  { nome: "Sempre", descricao: "O PDF da matriz, com o nome, o câmpus e o código do curso." },
-  { nome: "Se você quiser", descricao: "O histórico coberto, o seu nome e um e-mail para resposta." },
+  { nome: "Sempre", descricao: "O PDF da matriz, com o nome, o câmpus e o código do curso, e o seu e-mail para resposta." },
+  { nome: "Se você quiser", descricao: "O histórico coberto e o seu nome." },
   {
     nome: "Coberto no histórico",
     descricao: "O bloco com a sua identificação, as notas, a frequência, o coeficiente, as datas de emissão e as reprovações.",
@@ -160,9 +163,11 @@ export function TelaCompletar(props: { cursoId: string }) {
       <header className="space-y-1">
         <h2 className="font-display text-xl font-bold text-zinc-900 dark:text-zinc-100">Deixe seu Oásis mais completo</h2>
         <p className="max-w-2xl">
-          Com a matriz de {curso.nome}, o curso ganha Catálogo, Minha Situação, Sugestão de Grade e Simulador de Formatura.
+          Com a matriz de {curso.nome}, o seu curso ganha tudo isto.
         </p>
       </header>
+
+      <VitrineCompleta />
 
       <section aria-label="O que a gente precisa" className="space-y-3">
         <h3 className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">O que a gente precisa</h3>
@@ -170,8 +175,8 @@ export function TelaCompletar(props: { cursoId: string }) {
           <QuadroDoDocumento tipo="matriz" titulo="Matriz curricular" etiqueta="Necessária">
             A lista de todas as matérias do curso. Só quem é do curso consegue abrir.
           </QuadroDoDocumento>
-          <QuadroDoDocumento tipo="historico" titulo="Histórico completo" etiqueta="Opcional">
-            Ajuda a conferir as contas. Nome, RA e notas vão cobertos.
+          <QuadroDoDocumento tipo="historico" titulo="Histórico completo" etiqueta="Opcional, mas muito importante">
+            É ele que mostra se tudo funciona no seu curso. Nome, RA e notas vão cobertos.
           </QuadroDoDocumento>
         </div>
         <Botao

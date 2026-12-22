@@ -11,7 +11,7 @@ Curso sem matriz fica só com as turmas (Tier 3). A matriz só aparece para quem
 1. A página "Deixe seu Oásis mais completo" ganha o formulário no lugar do botão de e-mail. O e-mail continua como alternativa.
 2. A matriz em PDF é obrigatória. O site confere se é mesmo a matriz do Portal e se tem texto. Histórico no lugar da matriz é recusado, porque seguiria sem cobertura.
 3. O histórico é opcional. O navegador desenha cada página, pinta os trechos sensíveis e monta um PDF novo, só de imagens. O PDF original não sai do aparelho.
-4. A pessoa revê todas as páginas, cobre mais trechos se quiser e marca que revisou. O PDF enviado sai das mesmas telas que ela viu.
+4. A pessoa revê o documento numa rolagem só, censura mais trechos se quiser, menos os dados do curso, e marca que revisou. O PDF enviado sai das mesmas telas que ela viu.
 5. O nome começa coberto. "Quero me identificar" descobre só o nome e o envia. Aparecer nos agradecimentos é outra escolha.
 6. Junto vai um JSON com matérias, horas e semestres, sem notas e sem reprovações, porque o leitor do Oásis não lê imagem.
 
