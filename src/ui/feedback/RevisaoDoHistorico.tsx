@@ -186,7 +186,7 @@ export function RevisaoDoHistorico(props: { revisao: RevisaoHistorico }) {
         <div className="space-y-1">
           <p className="text-sm text-zinc-700 dark:text-zinc-300">
             O Oásis não se responsabiliza por dado sensível que você envie sem querer. Se algum passar, nós nos comprometemos
-            a não usar nem trabalhar com ele de forma alguma.
+            a não usar nem trabalhar com ele de forma alguma e a apagar assim que percebermos.
           </p>
           <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-sm has-[:disabled]:cursor-default has-[:disabled]:opacity-60">
             <input
