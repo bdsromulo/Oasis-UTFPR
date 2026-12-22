@@ -14,7 +14,7 @@ import {
   reconciliarMarcacoes,
   type MarcacoesRegistro,
 } from "../domain/motor/componentesRegistro";
-import { CHAVE_LAYOUT, lerPreferencias, salvarPreferencias } from "./preferenciasIniciais";
+import { CHAVE_LAYOUT, cursoSalvoExiste, lerPreferencias, salvarPreferencias } from "./preferenciasIniciais";
 import { PainelAprovacaoPresumida } from "./telas/PainelAprovacaoPresumida";
 import { PainelRegistrosPendentes } from "./telas/PainelRegistrosPendentes";
 import { ID_MENU_AVALIACAO, MenuAvaliacaoSemestre } from "./feedback/MenuAvaliacaoSemestre";
@@ -121,7 +121,7 @@ import { nomeLegivel } from "./textos";
 import { comTransicao } from "./transicao";
 import { AvisoBeta } from "./telas/AvisoBeta";
 import { TelaTurmasDoCurso } from "./telas/TurmasDoCurso";
-import { preverOferta, type OfertaPrevista } from "../domain/motor/previsaoOferta";
+import { preverOferta, VOLTARAM, type OfertaPrevista } from "../domain/motor/previsaoOferta";
 import { ProvedorToasts, useToasts } from "./toasts/contexto";
 import { avisarRegistroLancado, avisarRemocao } from "./toasts/avisos";
 import { PilhaToasts } from "./toasts/PilhaToasts";
@@ -195,21 +195,28 @@ function LegendaPrevisao() {
     <dl className="space-y-1.5 px-3.5 pb-3 pl-10 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 [&_dt]:font-semibold [&_dt]:text-zinc-800 dark:[&_dt]:text-zinc-200">
       <div>
         <dt>Muito provável</dt>
-        <dd>Abriu nos dois últimos semestres. Em Curitiba, 95 de cada 100 matérias assim voltaram a abrir.</dd>
+        <dd>Abriu nos dois últimos semestres. Em Curitiba, {VOLTARAM["muito-provavel"]} de cada 100 matérias assim voltaram a abrir.</dd>
       </div>
       <div>
-        <dt>Só em semestre ímpar ou par</dt>
-        <dd>Abre em semestres alternados. Deve voltar, mas só há dois semestres de cada tipo para comparar.</dd>
-      </div>
-      <div>
-        <dt>Incerta</dt>
-        <dd>Abriu no semestre espelhado e não no seguinte. Voltaram 29 de cada 100.</dd>
-      </div>
-      <div>
-        <dt>Pode abrir e Pouco provável</dt>
+        <dt>Provável</dt>
         <dd>
-          Não abriram no semestre espelhado e só aparecem se você ligar o filtro. Das que abriram no
-          semestre mais recente, 53 de cada 100 voltaram. Das que só abriram antes, 12 de cada 100.
+          Só abre em semestre ímpar, ou só em semestre par, como o que você está planejando. Deve voltar,
+          mas só há dois semestres de cada tipo para comparar.
+        </dd>
+      </div>
+      <div>
+        <dt>Possível</dt>
+        <dd>
+          Abriu em só um dos dois últimos semestres. Se foi no semestre espelhado, voltaram{" "}
+          {VOLTARAM.incerta} de cada 100. Se foi no mais recente, voltaram {VOLTARAM["pode-abrir"]} de cada
+          100, e ela só aparece se você ligar o filtro.
+        </dd>
+      </div>
+      <div>
+        <dt>Improvável</dt>
+        <dd>
+          Não abriu em nenhum dos dois últimos semestres e só aparece se você ligar o filtro. Voltaram{" "}
+          {VOLTARAM["pouco-provavel"]} de cada 100.
         </dd>
       </div>
     </dl>
@@ -288,7 +295,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const toasts = useToasts();
   const [perfil, setPerfil] = useState<PerfilAluno | null>(lerPerfil);
   const [checkinConcluido, setCheckinConcluido] = useState<boolean>(
-    () => localStorage.getItem(CHAVE_CHECKIN) === "true",
+    () => localStorage.getItem(CHAVE_CHECKIN) === "true" && cursoSalvoExiste(lerPreferencias(localStorage)),
   );
   const [abaEscolhida, setAba] = useState<AbaPrincipal>(() => (lerPerfil() ? "situacao" : "planejamento"));
   const [abaSituacao, setAbaSituacao] = useState<AbaSituacao>("painel");

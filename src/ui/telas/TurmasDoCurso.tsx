@@ -8,6 +8,8 @@ import { cargaPelasAulas } from "../../domain/motor/aulasOferta";
 import { haveriaConflito, verificarChoqueAoAdicionar } from "../../domain/motor/grade";
 import {
   ehExtra,
+  explicarPrevisao,
+  ROTULO_DA_PREVISAO,
   semestresComMesmoHorario,
   type NivelPrevisao,
   type PrevisaoMateria,
@@ -16,7 +18,16 @@ import { formatarSemestre } from "../../domain/semestres";
 import type { DisciplinaOfertada, OfertaSemestre, Turma } from "../../domain/tipos";
 import type { SelecaoTurma } from "../App";
 import { normalizarBusca } from "../comandos";
-import { Badge, Botao, Card, Chevron, MenuOrdenacao, type OpcaoOrdenacao } from "../componentes";
+import {
+  Badge,
+  Botao,
+  Card,
+  Chevron,
+  EtiquetaComOrigem,
+  MenuOrdenacao,
+  ROTULO_COM_DICA,
+  type OpcaoOrdenacao,
+} from "../componentes";
 import { useAbrirFicha } from "../feedback/abrirFicha";
 import { IconFilter } from "../icons";
 import { itensDaSelecao, type PreviewTurma } from "../MiniGrade";
@@ -33,17 +44,13 @@ const ORDENACOES: OpcaoOrdenacao[] = [
   { id: "ch_asc", rotulo: "Menos horas" },
 ];
 
-function etiquetaDaPrevisao(p: PrevisaoMateria): { rotulo: string; tom: "ok" | "neutro" | "aviso" } {
-  const paridade = p.origem.endsWith("1") ? "ímpar" : "par";
-  const textos: Record<NivelPrevisao, { rotulo: string; tom: "ok" | "neutro" | "aviso" }> = {
-    "muito-provavel": { rotulo: "Muito provável", tom: "ok" },
-    "so-na-paridade": { rotulo: `Só em semestre ${paridade}`, tom: "neutro" },
-    incerta: { rotulo: "Incerta", tom: "aviso" },
-    "pode-abrir": { rotulo: "Pode abrir", tom: "neutro" },
-    "pouco-provavel": { rotulo: "Pouco provável", tom: "aviso" },
-  };
-  return textos[p.nivel];
-}
+const TOM_DA_PREVISAO: Record<NivelPrevisao, "ok" | "neutro" | "aviso"> = {
+  "muito-provavel": "ok",
+  "so-na-paridade": "ok",
+  incerta: "neutro",
+  "pode-abrir": "neutro",
+  "pouco-provavel": "aviso",
+};
 
 /** Busca por nome, código ou professor, sem acento e sem diferença de maiúscula. */
 export function ofertaCorrespondeBusca(d: DisciplinaOfertada, busca: string): boolean {
@@ -79,31 +86,38 @@ function CartaoMateria(props: {
   const [aberta, setAberta] = useState(false);
   const abrirFicha = useAbrirFicha();
   const carga = cargaPelasAulas(d);
-  const etiqueta = previsao && etiquetaDaPrevisao(previsao);
 
   return (
     <Card classe="item-lista-longa overflow-hidden !p-0">
-      <button
-        type="button"
-        aria-expanded={aberta}
-        onClick={() => setAberta(!aberta)}
-        className="flex min-h-11 w-full cursor-pointer items-start gap-3 p-4 text-left transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/40"
-      >
-        <span className="min-w-0 flex-1">
-          <span className="block font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">
+      {/* O botão cobre o cabeçalho inteiro pelo `after`. A etiqueta fica por cima e fora dele,
+          porque também é um botão, com a explicação da previsão. */}
+      <div className="relative flex min-h-11 items-start gap-3 p-4 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
+        <div className="min-w-0 flex-1">
+          <button
+            type="button"
+            aria-expanded={aberta}
+            onClick={() => setAberta(!aberta)}
+            className="block w-full cursor-pointer text-left font-display text-base font-semibold text-zinc-900 after:absolute after:inset-0 after:content-[''] dark:text-zinc-100"
+          >
             <span className="mr-1.5 font-mono text-xs text-zinc-500 dark:text-zinc-400">{d.codigo}</span>
             {nomeLegivel(d.nome)}
-          </span>
-          <span className="mt-2 flex flex-wrap gap-1.5">
-            {etiqueta && <Badge tom={etiqueta.tom}>{etiqueta.rotulo}</Badge>}
+          </button>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {previsao && (
+              <EtiquetaComOrigem dica={explicarPrevisao(previsao)} classe="z-10 inline-flex font-sans">
+                <Badge tom={TOM_DA_PREVISAO[previsao.nivel]}>
+                  <span className={ROTULO_COM_DICA}>{ROTULO_DA_PREVISAO[previsao.nivel]}</span>
+                </Badge>
+              </EtiquetaComOrigem>
+            )}
             <Badge>{d.turmas.length} {d.turmas.length === 1 ? "turma" : "turmas"}</Badge>
             {carga !== null && <Badge>{carga.toLocaleString("pt-BR")}h</Badge>}
             {!!d.horas_semestrais_extensionistas && <Badge>extensionista</Badge>}
             {props.turmaMarcada && <Badge tom="acento">na grade, turma {props.turmaMarcada}</Badge>}
-          </span>
-        </span>
+          </div>
+        </div>
         <Chevron aberto={aberta} classe="mt-1 text-zinc-500 dark:text-zinc-400" />
-      </button>
+      </div>
 
       {aberta && (
         <div className="space-y-2 border-t border-zinc-100 p-4 pt-3 dark:border-zinc-800">
