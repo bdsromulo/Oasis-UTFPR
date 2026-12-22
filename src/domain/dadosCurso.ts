@@ -207,6 +207,9 @@ export function carregarMatrizDoCurso(c: DadosCurso): Promise<void> {
         if (matriz.matriz !== c.matriz.matriz) {
           throw new Error(`O chunk da matriz ${c.matriz.matriz} trouxe a matriz ${matriz.matriz}.`);
         }
+        // Anomalia A1 da 968: ELTD12 e ELTD13 saem no PDF com CHEAD 60 e total 0.
+        // A carga real é a CHEAD. O JSON guarda o publicado e a leitura corrige.
+        for (const d of matriz.disciplinas) if (!d.horas.total && d.horas.chead) d.horas.total = d.horas.chead;
         Object.assign(c.matriz, matriz);
         matrizesProntas.add(c.id);
       })

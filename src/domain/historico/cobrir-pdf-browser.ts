@@ -4,6 +4,7 @@
  * Cada página vira pixels num canvas e a tarja é pintada por cima. O PDF enviado sai desses
  * mesmos canvas, então o texto original não vai junto e a pessoa envia o que viu.
  */
+import { abrirPdf } from "./erro-do-pdf";
 import * as pdfjs from "pdfjs-dist";
 // Configura o worker do pdf.js.
 import "./extrair-pdf-browser";
@@ -252,7 +253,7 @@ function paraJpeg(tela: HTMLCanvasElement): Promise<Uint8Array> {
 }
 
 export async function abrirHistorico(dados: ArrayBuffer): Promise<HistoricoAberto> {
-  const doc = await pdfjs.getDocument({ data: dados }).promise;
+  const doc = await abrirPdf(pdfjs.getDocument({ data: dados }));
   if (doc.numPages > PAGINAS_MAXIMAS) {
     void doc.destroy();
     throw new Error(`Este PDF tem ${doc.numPages} páginas. Um histórico tem menos de ${PAGINAS_MAXIMAS}.`);

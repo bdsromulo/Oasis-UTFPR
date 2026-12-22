@@ -176,6 +176,7 @@ export function TelaAmigosMatch({
             <div className="mt-4">
               <textarea
                 readOnly
+                aria-label="Seu código para compartilhar"
                 rows={3}
                 value={meuCodigo}
                 onClick={(e) => (e.target as HTMLTextAreaElement).select()}
@@ -208,7 +209,8 @@ export function TelaAmigosMatch({
             <div className="mt-4">
               <textarea
                 rows={3}
-                placeholder="Cole aqui o código do amigo(a)... (ex: OASIS-SHARE-v1:...)"
+                aria-label="Código do amigo"
+                placeholder="Cole aqui o código que seu amigo copiou"
                 value={codigoInput}
                 onChange={(e) => setCodigoInput(e.target.value)}
                 className="w-full rounded-xl border border-zinc-300/80 bg-white/90 p-3 font-mono text-xs text-zinc-800 focus:outline-none focus:ring-2 focus:ring-utfpr-400 dark:border-zinc-700/80 dark:bg-zinc-800/90 dark:text-zinc-200 resize-none"

@@ -5,6 +5,7 @@ import { ADIANTAMENTO_MAXIMO_PERIODOS, foraDaJanelaDePeriodo, rotuloDoConjunto }
 import { criarMapaIdentidade, type MapaIdentidade } from "./identidade";
 import { liberadoPorDesempenho } from "./prerequisitos";
 import { matriculasAtivas } from "./matriculas";
+import { cargaPelasAulas } from "./aulasOferta";
 import { codigosDeclarados } from "./faseDaTurma";
 
 export interface Elegivel {
@@ -145,7 +146,7 @@ export function buscarOfertaParaPlanejamento(
   
   const outrasOfertasComMesmoNome: string[] = [];
   for (const [codOf, of] of ofertadas.entries()) {
-    if (mapa.resolverPorNome(of.nome) === d.codigo && codOf !== d.codigo && !equivalentes.includes(codOf)) {
+    if (codOf !== d.codigo && !equivalentes.includes(codOf) && mapa.canonicoDaOferta(codOf, of.nome) === d.codigo) {
       outrasOfertasComMesmoNome.push(codOf);
     }
   }
@@ -225,13 +226,8 @@ export function listarElegiveis(
 
     // Verificar se esta disciplina ofertada é equivalente a alguma disciplina da matriz para herdar categoria, período e bloqueios
     let discRef: DisciplinaMatriz | undefined;
-    const canonicoDaOferta = mapa.resolver(codOf);
-    const canonicoPorNome = mapa.resolverPorNome(of.nome);
-    const canonicoFinal = (canonicoDaOferta !== codOf) ? canonicoDaOferta : (canonicoPorNome || codOf);
-    
-    if (canonicoFinal) {
-      discRef = matriz.disciplinas.find((x) => x.codigo === canonicoFinal);
-    }
+    const canonico = mapa.canonicoDaOferta(codOf, of.nome);
+    discRef = matriz.disciplinas.find((x) => x.codigo === canonico);
 
     if (discRef && cumpre(discRef.codigo, perfil, mapa)) continue;
 
@@ -249,7 +245,7 @@ export function listarElegiveis(
         ad: discRef?.horas.ad ?? (aulasPresenciais * 15),
         chext: chext,
         chead: discRef?.horas.chead ?? (aulasAssincronas * 15),
-        total: cargaNaMatriz(discRef, codOf) || (aulasPresenciais + aulasAssincronas) * 15,
+        total: cargaNaMatriz(discRef, codOf) || (cargaPelasAulas(of) ?? 0),
       },
       aulas_semanais: {
         teoricas: aulasPresenciais,

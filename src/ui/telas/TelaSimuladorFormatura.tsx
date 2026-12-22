@@ -752,7 +752,7 @@ export function TelaSimuladorFormatura(props: {
                 ? "1 aviso desta projeção"
                 : `${totalDeAvisos} avisos desta projeção`}
             </span>
-            <span className="ml-auto text-xs font-medium opacity-70">
+            <span className="ml-auto text-xs font-medium opacity-85">
               <span className="group-open:hidden">ver</span>
               <span className="hidden group-open:inline">ocultar</span>
             </span>
@@ -859,8 +859,8 @@ export function TelaSimuladorFormatura(props: {
           </div>
 
           {gradesPlanejamentoDisponiveis.length === 0 && (
-            <p className="mt-2 text-[11px] font-semibold text-zinc-400">
-              Nenhuma grade de 2026/2 foi montada ainda.
+            <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+              Nenhuma grade de {formatarSemestre(semestreInicial)} foi montada ainda.
             </p>
           )}
 
@@ -918,6 +918,7 @@ export function TelaSimuladorFormatura(props: {
             Começando em
           </label>
           <select
+            aria-label="Começando em"
             value={semestreDePartida}
             disabled={!!gradeFixada}
             onChange={(e) => setSemestreInicial(e.target.value)}
@@ -944,7 +945,7 @@ export function TelaSimuladorFormatura(props: {
           <span className="block font-display text-xs font-medium text-zinc-400 dark:text-zinc-500">
             Formatura estimada
           </span>
-          <div className="mt-1 font-display text-2xl font-bold text-utfpr-600 dark:text-utfpr-400">
+          <div className="mt-1 font-display text-2xl font-bold text-utfpr-700 dark:text-utfpr-400">
             {resultado.semestreFormatura
               ? formatarSemestre(resultado.semestreFormatura)
               : resultado.cursoIntegralizado

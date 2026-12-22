@@ -1,13 +1,13 @@
 // Sidebar de feedback contínuo (inspirada na minigrade do Grade na Hora):
 // grade semanal compacta sempre visível com as turmas escolhidas, preview da
 // turma sob o mouse, contador de aulas e alerta de conflitos.
+import { useCamadaModal } from "./hooks/useCamadaModal";
 import { localDoHorario, ROTULO_ONLINE } from "../domain/motor/modalidade";
 import { useState, useMemo } from "react";
 import {
   IconClipboard,
   IconInfo,
   IconPin,
-  IconTrash,
   IconX,
   IconMaximize,
 } from "./icons";
@@ -127,6 +127,7 @@ export function MiniGrade(props: {
   onLimparExclusoes?: () => void;
 }) {
   const [modalCompletoAberto, setModalCompletoAberto] = useState(false);
+  useCamadaModal(modalCompletoAberto, () => setModalCompletoAberto(false), "gradeAmpliada");
   const [disciplinaHoverId, setDisciplinaHoverId] = useState<string | null>(null);
 
   const iniciarHover = (id: string) => {
@@ -136,7 +137,6 @@ export function MiniGrade(props: {
   const cancelarHover = () => {
     setDisciplinaHoverId(null);
   };
-  const [modalConfirmarLimpar, setModalConfirmarLimpar] = useState(false);
   const [minimizada, setMinimizada] = useState(() => localStorage.getItem("minigrade_minimizada") === "true");
   const [turnoFiltro, setTurnoFiltro] = useState<"TODOS" | "M" | "T" | "N">("TODOS");
 
@@ -309,14 +309,7 @@ export function MiniGrade(props: {
 
               {props.onLimpar && itens.length > 0 && (
                 <button
-                  onClick={() => {
-                    if (itens.length > 1) {
-                      setModalConfirmarLimpar(true);
-                    } else {
-                      props.onLimpar?.();
-                      props.onLimparExclusoes?.();
-                    }
-                  }}
+                  onClick={props.onLimpar}
                   className="text-xs text-zinc-400 underline-offset-2 hover:text-red-500 hover:underline cursor-pointer"
                 >
                   limpar matérias
@@ -328,14 +321,7 @@ export function MiniGrade(props: {
           {!cestaGrades && props.onLimpar && itens.length > 0 && (
             <div className="flex justify-end border-b border-zinc-100 pb-2 dark:border-zinc-800">
               <button
-                onClick={() => {
-                  if (itens.length > 1) {
-                    setModalConfirmarLimpar(true);
-                  } else {
-                    props.onLimpar?.();
-                    props.onLimparExclusoes?.();
-                  }
-                }}
+                onClick={props.onLimpar}
                 className="text-xs text-zinc-400 underline-offset-2 hover:text-red-500 hover:underline cursor-pointer"
               >
                 limpar matérias
@@ -487,8 +473,8 @@ export function MiniGrade(props: {
                   </div>
                 )}
                 {props.exclusoesSugestao.trilhas && props.exclusoesSugestao.trilhas.length > 0 && (
-                  <div className="truncate" title={props.exclusoesSugestao.trilhas.map((t) => t.nome).join("; ")}>
-                    <strong>Trilhas:</strong> {props.exclusoesSugestao.trilhas.map((t) => t.nome).join(", ")}
+                  <div className="truncate" title={props.exclusoesSugestao.trilhas.map((t) => nomeLegivel(t.nome)).join("; ")}>
+                    <strong>Trilhas:</strong> {props.exclusoesSugestao.trilhas.map((t) => nomeLegivel(t.nome)).join(", ")}
                   </div>
                 )}
                 {props.exclusoesSugestao.outrosFiltros && props.exclusoesSugestao.outrosFiltros.length > 0 && (
@@ -574,7 +560,7 @@ export function MiniGrade(props: {
       )}
 
       {modalCompletoAberto && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 sm:p-6 transition-colors">
+        <div role="dialog" aria-modal="true" aria-label="Grade ampliada" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 sm:p-6 transition-colors">
           <div className="relative flex max-h-[90vh] w-full max-w-5xl flex-col rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden text-left">
             <div className="flex items-center justify-between border-b border-zinc-100 pb-4 dark:border-zinc-800 shrink-0">
               <div>
@@ -701,41 +687,6 @@ export function MiniGrade(props: {
         </div>
       )}
 
-      {modalConfirmarLimpar && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-150">
-          <div className="flex max-w-md w-full flex-col rounded-2xl bg-white p-6 shadow-2xl dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-left">
-            <div className="flex items-center gap-3 text-red-600 dark:text-red-400 mb-2">
-              <IconTrash className="h-4 w-4 shrink-0" />
-              <h3 className="font-display text-lg font-bold text-zinc-900 dark:text-white">
-                Tem certeza que deseja limpar a prévia de Matrícula?
-              </h3>
-            </div>
-            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-              Você está prestes a remover todas as <strong className="text-zinc-900 dark:text-white">{itens.length} disciplinas</strong> selecionadas na Grade <strong>{props.gradeAtiva || "A"}</strong>.
-            </p>
-            <div className="mt-6 flex items-center justify-end gap-3">
-              <button
-                type="button"
-                onClick={() => setModalConfirmarLimpar(false)}
-                className="rounded-xl bg-zinc-100 px-4 py-2 font-display text-xs font-bold text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
-              >
-                Cancelar
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  props.onLimpar?.();
-                  props.onLimparExclusoes?.();
-                  setModalConfirmarLimpar(false);
-                }}
-                className="rounded-xl bg-red-600 px-4 py-2 font-display text-xs font-bold text-white hover:bg-red-700 transition-colors cursor-pointer"
-              >
-                Sim, Limpar Grade
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

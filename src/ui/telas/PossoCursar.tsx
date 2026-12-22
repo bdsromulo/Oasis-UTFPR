@@ -217,10 +217,10 @@ function CardDisciplinaPossoCursar({
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
           <Badge tom={e.categoria === "obrigatória" ? "acento" : "neutro"}>
-            {e.categoria}
+            {nomeLegivel(e.categoria)}
           </Badge>
           {e.disciplina.periodo > 0 && <Badge>{e.disciplina.periodo}º período</Badge>}
-          <Badge>{e.disciplina.horas.total}h</Badge>
+          {e.disciplina.horas.total > 0 && <Badge>{e.disciplina.horas.total}h</Badge>}
           {creditaExtensao(matriz, e.disciplina) && (
             <Badge>extensionista</Badge>
           )}

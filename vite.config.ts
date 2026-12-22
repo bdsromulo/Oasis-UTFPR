@@ -63,7 +63,6 @@ function csp(): Plugin {
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'none'",
-        "frame-ancestors 'none'",
       ].join("; ");
       return html.replace(
         "</title>",
@@ -243,6 +242,9 @@ function motorOcr(): Plugin {
 
 export default defineConfig({
   base: BASE,
+  // Fonte pequena não vira data: dentro do CSS. A CSP só aceita fonte do próprio
+  // site, então as embutidas eram recusadas e enchiam o console de erro.
+  build: { assetsInlineLimit: (arquivo: string) => (/\.woff2?$/.test(arquivo) ? false : undefined) },
   plugins: [react(), tailwindcss(), metadadosPublicos(), csp(), beta(), workerPdf(), motorOcr(), paginaDeEnvio()],
   // A interface precisa saber que está no beta para exibir o aviso de ambiente.
   // Constante trocada no build, e não variável de runtime: na produção o valor

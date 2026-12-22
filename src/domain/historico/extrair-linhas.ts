@@ -2,6 +2,7 @@
 // Agrupa itens por coordenada Y (com tolerância) e ordena por X — mesmo método
 // dos parsers Python de tools/, portado para TypeScript.
 //
+import { abrirPdf } from "./erro-do-pdf";
 import * as pdfjs from "pdfjs-dist";
 
 export interface LinhaPdf {
@@ -75,7 +76,7 @@ export function agruparEmLinhas(
 }
 
 export async function extrairLinhas(dados: ArrayBuffer): Promise<LinhaPdf[]> {
-  const doc = await pdfjs.getDocument({ data: dados }).promise;
+  const doc = await abrirPdf(pdfjs.getDocument({ data: dados }));
   const linhas: LinhaPdf[] = [];
   for (let p = 1; p <= doc.numPages; p++) {
     const page = await doc.getPage(p);

@@ -1091,6 +1091,27 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Validador.** Linha com classe desconhecida agora é erro de leitura, e a cobertura conta a linha de turma sem depender da classe. Página com nome de curso diferente do combo bloqueia a rodada. As divergências entre cursos aparecem no resumo da publicação. As quatro rodadas foram refeitas com 0 erros e saíram iguais ao publicado, fora o campo novo.
   - **Promovida à produção em 20/12/2026.**
 
+- **BUG-19 — Falhas de tela achadas na bateria de testes de 22/12/2026:**
+  - **Como foi achado.** 504 telas abertas em Chromium, Firefox e WebKit, nos nove cursos, em computador e celular, claro e escuro. Mais 74 ações com clique em cada navegador e uma passada no Chrome do dono.
+  - **Modais.** Configurações, Sugestão de Grade, "Como o Oásis calcula", importar de outro semestre, grade ampliada e mini-grade do celular não fechavam com Esc nem se anunciavam a leitor de tela. Todos usam `useCamadaModal`. O aviso nativo da Sugestão de Grade virou mensagem dentro do modal.
+  - **Cores.** Seis tons do amarelo eram usados sem existir no tema, e o navegador ignorava a classe. O botão "Importar grade pronta do Planejamento" ficava ilegível no escuro. A escala está completa em `src/index.css`. Os textos das telas varridas passam de 4,5:1, fora o nome "Oásis", que é logotipo.
+  - **Textos.** Arquivo que não é PDF mostrava erro em inglês. "Nenhuma grade de 2026/2" era texto fixo e agora segue o semestre escolhido. Nomes de matéria e trilha saíam com "Da" e "E" em maiúscula em cinco lugares.
+  - **Prévia da grade.** Limpar e remover agem na hora e oferecem "Desfazer", como na aba Minha grade.
+  - **Fontes.** A política de segurança recusava as fontes pequenas que o Vite embutia no CSS. Elas agora saem como arquivo.
+  - **Testes** em `tests/bateria-telas.test.ts`.
+  - **No sandbox** desde 22/12/2026. **Falta** promover à produção.
+
+- **BUG-18 — Falhas de lógica achadas na bateria de testes de 22/12/2026:**
+  - **Como foi achado.** Perfis gerados para as nove matrizes, conferidos por regras independentes do motor. As 867 obrigatórias dos 19 históricos do acervo batem com o Portal.
+  - **Identidade da matéria.** Um código próprio da matriz podia ser trocado pelo de uma equivalente, e turma de outra matéria entrava só por ter o mesmo nome. O código manda quando a matriz o conhece (`canonicoDaOferta`).
+  - **Simulador.** O plano podia fechar com grupo de optativas incompleto, perder matéria fixada que não coube e parar antes da hora quando faltava turma. Na 968, matéria presa atrás de um grupo já fechado nunca entrava. Tudo em `simuladorFormatura.ts`.
+  - **Sugestão de Grade.** Não reconhecia a matéria já escolhida ou excluída quando a turma usava código equivalente.
+  - **Cargas.** O impacto da grade supunha 400h de estágio em todo curso e agora lê da matriz. ELTD12 e ELTD13 da 968 valiam 0h. Turma externa sem aulas no cabeçalho conta pelos horários.
+  - **Conferido.** 1.900 simulações, 262 sugestões e 8.658 casos de integração sem violação.
+  - **Testes** em `tests/bateria-logica.test.ts`.
+  - **Aguardam o dono.** Equivalência em grupo dá crédito com uma só matéria do grupo na 806, 844, 968, 973 e 823. Matéria equivalente a duas da matriz credita uma. Perfil sem período não passa em requisito de período.
+  - **No sandbox** desde 22/12/2026. **Falta** promover à produção.
+
 - **BUG-16 — Matéria com crédito consignado lida como reprovada depois do TCC:**
   - **Sintoma.** Achado em 21/12/2026, na conferência da TASK-106. Uma matéria consignada saía como reprovada e ficava fora das aprovadas.
   - **Causa.** Uma linha de TCC pode vir sem média nem frequência, e o parser não a reconhece como linha principal. O "Reprovado" dela caía no bloco da matéria seguinte e vencia o "Crédito Consignado" que está logo acima dessa matéria.

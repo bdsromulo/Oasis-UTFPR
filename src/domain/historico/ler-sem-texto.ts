@@ -4,6 +4,7 @@
  * Cada página tenta primeiro o contorno das letras, que é exato e rápido. Só a página que não
  * tem letra desenhada baixa o motor de OCR.
  */
+import { abrirPdf } from "./erro-do-pdf";
 import * as pdfjs from "pdfjs-dist";
 import workerUrl from "virtual:worker-pdf";
 import { escalaDaImagem, prepararTabela, type CodigosPdf, type TabelaBruta } from "./contornos";
@@ -79,7 +80,7 @@ export async function lerSemTexto(
   };
   const [{ default: bruta }, doc] = await Promise.all([
     import("../../../data/formas-letras.json"),
-    pdfjs.getDocument({ data: dados }).promise,
+    abrirPdf(pdfjs.getDocument({ data: dados })),
   ]);
   const tabela = prepararTabela(bruta as unknown as TabelaBruta);
   const paginas = Math.min(doc.numPages, opcoes.ate ?? Infinity);

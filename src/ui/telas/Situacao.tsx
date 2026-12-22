@@ -548,7 +548,11 @@ export function TelaSituacao(props: {
                   Horas Excedentes / Saldo Extra:
                 </span>
                 <div className="font-display text-lg font-bold text-emerald-600 dark:text-emerald-400">
-                  +{horasExcedentesTrilhas}h <span className="font-sans text-xs font-normal text-zinc-400">acima do mínimo</span>
+                  {horasExcedentesTrilhas > 0 ? (
+                    <>+{horasExcedentesTrilhas}h <span className="font-sans text-xs font-normal text-zinc-400">acima do mínimo</span></>
+                  ) : (
+                    <span className="font-sans text-sm font-medium text-zinc-500 dark:text-zinc-400">Nenhuma ainda</span>
+                  )}
                 </div>
               </div>
             </div>

@@ -22,11 +22,13 @@ const CONECTIVOS = new Set([
  *
  * A primeira e a última palavra ficam como vieram, porque ali a letra costuma
  * ser parte do nome ("A Engenharia...", "Física A", "Grupo E"). Palavras que
- * já chegam todas em maiúscula, como siglas, também não mudam.
+ * já chegam todas em maiúscula, como siglas, também não mudam. Palavra repetida
+ * em seguida sai uma vez só, porque o Portal registra uma matéria como
+ * "Atividades Complementares Complementares".
  */
 export function nomeLegivel(nome: string | null | undefined): string {
   if (!nome) return "";
-  const palavras = nome.split(" ");
+  const palavras = nome.split(" ").filter((p, i, todas) => p.length < 4 || p !== todas[i - 1]);
   const ultima = palavras.length - 1;
   return palavras
     .map((p, i) => {

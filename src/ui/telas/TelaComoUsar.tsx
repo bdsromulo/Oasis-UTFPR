@@ -557,7 +557,7 @@ export function TelaComoUsar(props: { onVerTutorial?: () => void }) {
             },
           ].map((p) => (
             <Card key={p.titulo}>
-              <div className="flex items-center gap-2 text-utfpr-600 dark:text-utfpr-500">
+              <div className="flex items-center gap-2 text-utfpr-700 dark:text-utfpr-500">
                 {p.icone}
                 <h4 className="font-display text-sm font-bold tracking-tight text-zinc-900 dark:text-white">
                   {p.titulo}

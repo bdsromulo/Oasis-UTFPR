@@ -2,6 +2,8 @@ import { cargaPelasAulas } from "./aulasOferta";
 import type { DisciplinaMatriz, Matriz, PerfilAluno } from "../tipos";
 import { criarMapaIdentidade, disciplinaCanonicaDaOferta, normNome } from "./identidade";
 import { matriculasAtivas } from "./matriculas";
+import { estagiosDaMatriz } from "./componentesRegistro";
+import { cumpre } from "./elegiveis";
 import type { ItemGrade } from "./grade";
 import {
   cargaAprovadaBlocoOptativo,
@@ -115,25 +117,18 @@ export function calcularProgressoMateria(
   let exigido = 1815;
   let cumpridoBase = 0;
 
-  if (codigoDisciplina === "ICSX51" || codigoDisciplina === "ICSX52" || nomeDisciplina.toLowerCase().includes("estágio") || nomeDisciplina.toLowerCase().includes("estagio")) {
+  // O estágio e a carga dele saem da matriz: são 400h em dois na 981 e na 806,
+  // 400h em um na 844 e na 823, e 360h nas demais.
+  const estagios = matriz ? estagiosDaMatriz(matriz) : [];
+  const ehEstagio = d ? estagios.some((e) => e.codigo === d.codigo) : /est[áa]gio/i.test(nomeDisciplina);
+
+  if (ehEstagio) {
     categoriaId = "estagio";
     categoriaNome = "Estágio Curricular";
-    exigido = 400;
-    let est1 = false;
-    let est2 = false;
-    if (perfil) {
-      est1 = perfil.cursadas.some(
-        (c) =>
-          (c.codigo === "ICSX51" || c.nome.toLowerCase().includes("estágio 1") || c.nome.toLowerCase().includes("estagio 1")) &&
-          (c.situacao === "aprovado" || c.situacao === "consignado" || c.situacao === "dispensado")
-      );
-      est2 = perfil.cursadas.some(
-        (c) =>
-          (c.codigo === "ICSX52" || c.nome.toLowerCase().includes("estágio 2") || c.nome.toLowerCase().includes("estagio 2")) &&
-          (c.situacao === "aprovado" || c.situacao === "consignado" || c.situacao === "dispensado")
-      );
-    }
-    cumpridoBase = (est1 ? 200 : 0) + (est2 ? 200 : 0);
+    exigido = estagios.reduce((a, e) => a + e.horas, 0);
+    cumpridoBase = perfil && mapaIdentidade
+      ? estagios.filter((e) => cumpre(e.codigo, perfil, mapaIdentidade)).reduce((a, e) => a + e.horas, 0)
+      : 0;
   } else if (creditaExtensao(matriz, d) && conjunto === cjEletivas) {
     categoriaId = "extensao";
     categoriaNome = "Extensão Universitária";
@@ -392,7 +387,7 @@ export function calcularResumoProgressoGrade(
       if (!categoriasMapa.estagio) {
         categoriasMapa.estagio = {
           nome: "Estágio Curricular",
-          exigido: 400,
+          exigido: info.exigido,
           cumpridoBase: info.cumpridoBase,
           impulsoGrade: 0,
           disciplinas: [],

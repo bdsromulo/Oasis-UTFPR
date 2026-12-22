@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { IconX } from "../icons";
-import { useCamadaHistorico } from "../hooks/useCamadaHistorico";
+import { useCamadaModal } from "../hooks/useCamadaModal";
 import { Card } from "../componentes";
 
 export function ModalExplicacaoCalculos(props: { aberto: boolean; onFechar: () => void; id: string }) {
   const [cursoSimulado, setCursoSimulado] = useState<"bsi" | "comp" | "eletro">("bsi");
 
-  useCamadaHistorico(props.aberto, props.onFechar, props.id);
+  useCamadaModal(props.aberto, props.onFechar, props.id);
 
   if (!props.aberto) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-200">
+    <div role="dialog" aria-modal="true" aria-label="Como o Oásis calcula" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-200">
       <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl dark:bg-zinc-900 sm:p-8 animate-in zoom-in-95 duration-200">
         <button
           onClick={props.onFechar}
@@ -55,7 +55,7 @@ export function ConteudoExplicacaoCalculos(props: {
 
       <div className="space-y-4">
         <Card>
-          <div className="flex items-center gap-2 text-utfpr-600 dark:text-utfpr-500 mb-3">
+          <div className="flex items-center gap-2 text-utfpr-700 dark:text-utfpr-500 mb-3">
             <h4 className="font-display text-base font-bold tracking-tight text-zinc-900 dark:text-white">
               A Grade Inteligente
             </h4>
@@ -108,7 +108,7 @@ export function ConteudoExplicacaoCalculos(props: {
         </Card>
 
         <Card>
-          <div className="flex items-center gap-2 text-utfpr-600 dark:text-utfpr-500 mb-3">
+          <div className="flex items-center gap-2 text-utfpr-700 dark:text-utfpr-500 mb-3">
             <h4 className="font-display text-base font-bold tracking-tight text-zinc-900 dark:text-white">
               O Simulador de Formatura
             </h4>

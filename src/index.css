@@ -4,10 +4,19 @@
 
 @theme {
   /* amarelo UTFPR como acento sobre base neutra */
+  /* Escala completa. Tom usado numa tela e ausente daqui não gera classe, e o
+     texto herda a cor de baixo sem erro nenhum. Os tons de 700 em diante são
+     para texto sobre o amarelo claro e passam de 4,5:1. */
+  --color-utfpr-50: #fffbeb;
+  --color-utfpr-200: #ffe88a;
+  --color-utfpr-300: #ffdc5e;
   --color-utfpr-400: #ffd23f;
   --color-utfpr-500: #fecd0f;
   --color-utfpr-600: #d9ae00;
-  --color-utfpr-700: #a88700;
+  --color-utfpr-700: #7a6200;
+  --color-utfpr-800: #5f4c00;
+  --color-utfpr-900: #463800;
+  --color-utfpr-950: #2b2200;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
@@ -184,7 +193,7 @@ p, li {
 }
 
 /* Contraste do modo claro. Os cinzas médios do zinc ficam fracos sobre o
-   branco, então estes três tons sobem um degrau para manter AA nos textos de
+   branco, então três tons sobem um degrau para manter AA nos textos de
    apoio. Ficam na camada de utilitários e com :where() para pesar o mesmo que
    uma classe comum. Fora da camada eles venciam qualquer hover:text-* e o
    texto parava de reagir ao mouse no tema claro. */
@@ -199,5 +208,20 @@ p, li {
 
   :where(html:not(.dark)) .text-zinc-600 {
     color: #3f3f46; /* zinc-700 */
+  }
+
+  /* Verde e âmbar de texto também sobem um degrau no claro (3,5:1 e 3,1:1). */
+  :where(html:not(.dark)) .text-emerald-600 {
+    color: var(--color-emerald-700);
+  }
+
+  :where(html:not(.dark)) .text-amber-600 {
+    color: var(--color-amber-700);
+  }
+
+  /* No escuro é o contrário. O zinc-500 dava 3,7:1 sobre os cartões zinc-900. */
+  :where(.dark) .text-zinc-500,
+  .dark\:text-zinc-500:where(.dark, .dark *) {
+    color: #92929c; /* 5,7:1 sobre zinc-900 e 4,8:1 sobre zinc-800 */
   }
 }

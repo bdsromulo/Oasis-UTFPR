@@ -1,4 +1,5 @@
-import { cargaPelasAulas } from "../../domain/motor/aulasOferta";
+import { useCamadaModal } from "../hooks/useCamadaModal";
+import { obterCargaHoraria } from "../../domain/motor/progressoGrade";
 import { useMemo, useState } from "react";
 import type { Matriz, OfertaSemestre, PerfilAluno, SelecaoTurma } from "../../domain/tipos";
 import { gerarSugestaoGrade, type OpcoesSugestaoGrade } from "../../domain/motor/grade-magica";
@@ -52,6 +53,7 @@ export function ModalSugestaoGrade({
   selecaoAtual,
   onGerarGrade,
 }: ModalSugestaoGradeProps) {
+  useCamadaModal(aberto, onFechar, "modalGradeMagica");
   const [estrategia, setEstrategia] = useState<OpcoesSugestaoGrade["estrategia"]>("adiantar_maximo");
   const [naoManha, setNaoManha] = useState(false);
   const [naoTarde, setNaoTarde] = useState(false);
@@ -90,6 +92,7 @@ export function ModalSugestaoGrade({
 
   const [confirmacaoExistentesAberta, setConfirmacaoExistentesAberta] = useState(false);
   const [mensagemSemAdicao, setMensagemSemAdicao] = useState<string | null>(null);
+  const [semResultado, setSemResultado] = useState(false);
 
   const discSugestoes = useMemo(() => {
     if (!modoBuscaDisc) return [];
@@ -211,6 +214,7 @@ export function ModalSugestaoGrade({
       return;
     }
 
+    setSemResultado(false);
     const s = gerarSugestaoGrade(
       perfil,
       matriz,
@@ -237,7 +241,7 @@ export function ModalSugestaoGrade({
     );
 
     if (s.length === 0) {
-      alert("Nenhuma disciplina compatível encontrada com os filtros, sedes, turnos e exclusões selecionados.");
+      setSemResultado(true);
       return;
     }
 
@@ -253,9 +257,8 @@ export function ModalSugestaoGrade({
       } else {
         const chAtual = selecaoAtual.reduce(
           (acc, item) => {
-            const dm = matriz?.disciplinas.find((x) => x.codigo === item.codDisciplina);
             const dOf = oferta.disciplinas.find((x) => x.codigo === item.codDisciplina);
-            return acc + (dm ? dm.horas.total : (cargaPelasAulas(dOf) ?? 60));
+            return acc + obterCargaHoraria(dOf, matriz);
           },
           0,
         );
@@ -285,7 +288,7 @@ export function ModalSugestaoGrade({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in">
+    <div role="dialog" aria-modal="true" aria-label="Sugestão de Grade" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in">
       <div className="w-full max-w-lg rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 space-y-5 max-h-[90vh] overflow-y-auto">
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -478,6 +481,7 @@ export function ModalSugestaoGrade({
                   A partir de
                 </span>
                 <select
+                  aria-label="Aulas a partir de"
                   value={aulaInicial}
                   onChange={(e) => setAulaInicial(e.target.value)}
                   className="w-full rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-xs font-bold focus:border-utfpr-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-800/50"
@@ -494,6 +498,7 @@ export function ModalSugestaoGrade({
                   Até
                 </span>
                 <select
+                  aria-label="Aulas até"
                   value={aulaFinal}
                   onChange={(e) => setAulaFinal(e.target.value)}
                   className="w-full rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-xs font-bold focus:border-utfpr-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-800/50"
@@ -988,6 +993,12 @@ export function ModalSugestaoGrade({
             </div>
           )}
         </div>
+
+        {semResultado && (
+          <p role="alert" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm leading-relaxed text-amber-800 dark:text-amber-300">
+            Nenhuma matéria cabe nesses filtros. Libere um turno, uma sede ou uma exclusão e gere de novo.
+          </p>
+        )}
 
         <div className="flex items-center justify-end gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
           <Botao variante="neutro" onClick={onFechar}>

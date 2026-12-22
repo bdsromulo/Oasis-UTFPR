@@ -25,6 +25,7 @@ import { IconCalendar, IconCheck, IconCopy, IconDownload, IconGraduationCap, Ico
 import { ModalGradeMagica } from "./ModalGradeMagica";
 import { useToasts } from "../toasts/contexto";
 import { avisarRemocao } from "../toasts/avisos";
+import { useCamadaModal } from "../hooks/useCamadaModal";
 import { descricaoDoCurso, ehTrilha } from "../../domain/cursos";
 import { nomeLegivel } from "../textos";
 import { useAbrirFicha } from "../feedback/abrirFicha";
@@ -324,6 +325,7 @@ export function TelaGrade(props: {
   const gradeTableRef = useRef<HTMLDivElement>(null);
 
   const [modalImportarAberto, setModalImportarAberto] = useState(false);
+  useCamadaModal(modalImportarAberto, () => setModalImportarAberto(false), "importarOutroSemestre");
   const [semestreOrigemSelecionado, setSemestreOrigemSelecionado] = useState<string | null>(null);
   const [gradeOrigemSelecionada, setGradeOrigemSelecionada] = useState<string>("A");
   const [confirmacaoSobreescreverImportacao, setConfirmacaoSobreescreverImportacao] = useState(false);
@@ -561,7 +563,7 @@ export function TelaGrade(props: {
       )}
 
       {modalImportarAberto && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+        <div role="dialog" aria-modal="true" aria-label="Importar matérias de outro semestre" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 animate-in fade-in zoom-in-95 duration-200">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-zinc-200/80 px-6 py-5 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/50">
@@ -1125,7 +1127,7 @@ export function TelaGrade(props: {
             {props.exclusoesSugestao.trilhas && props.exclusoesSugestao.trilhas.length > 0 && (
               <div className="leading-relaxed">
                 <strong className="font-semibold text-amber-950 dark:text-amber-100">Trilhas excluídas: </strong>
-                {props.exclusoesSugestao.trilhas.map((t) => t.nome).join("; ")}
+                {props.exclusoesSugestao.trilhas.map((t) => nomeLegivel(t.nome)).join("; ")}
               </div>
             )}
             {props.exclusoesSugestao.outrosFiltros && props.exclusoesSugestao.outrosFiltros.length > 0 && (
@@ -1240,7 +1242,7 @@ export function TelaGrade(props: {
                           Turma {item.turma.codigo}
                         </span>
                         {!soOferta && (
-                          <span className="rounded-full bg-utfpr-500/10 px-2 py-0.5 font-sans text-[10px] font-bold text-utfpr-600 dark:bg-utfpr-500/20 dark:text-utfpr-400">
+                          <span className="rounded-full bg-utfpr-500/10 px-2 py-0.5 font-sans text-[10px] font-bold text-utfpr-700 dark:bg-utfpr-500/20 dark:text-utfpr-400">
                             {catNome}
                           </span>
                         )}
