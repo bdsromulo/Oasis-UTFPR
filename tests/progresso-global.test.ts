@@ -140,9 +140,9 @@ describe("o curso inteiro cumprido fecha 100% em toda matriz", () => {
     import: "default",
   }) as Record<string, Matriz>;
 
-  it("cobre as nove matrizes", () => {
+  it("cobre as dez matrizes", () => {
     expect(Object.values(matrizes).map((m) => m.matriz).sort()).toEqual(
-      [806, 823, 844, 962, 968, 973, 976, 978, 981],
+      [806, 823, 844, 962, 968, 970, 973, 976, 978, 981],
     );
   });
 

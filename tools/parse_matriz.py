@@ -11,9 +11,18 @@ não declara, embora as disciplinas os citem. Acontece na 968: a legenda para em
 "1226 Sistemas Iot", mas onze disciplinas apontam para 1227..1233 — subáreas que
 só o Histórico Escolar oficial nomeia. O complemento entra como dado à parte,
 com a própria procedência registrada, em vez de a fonte principal ser adulterada.
+Ele também pode trazer "equivalentes", para a matriz cuja coluna de equivalência
+sai cortada no PDF, como a 970.
+
+PDF sem camada de texto (Microsoft Print to PDF) precisa das palavras lidas pelo
+contorno das letras. Gere o arquivo com tools/palavras_sem_texto.ts e passe
+--palavras=arquivo.json. As bordas da tabela continuam vindo do PDF.
 """
 import pdfplumber, re, json, sys, os, unicodedata
 from material import padrao_ou_sair
+
+PALAVRAS = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--palavras=")), None)
+sys.argv = [a for a in sys.argv if not a.startswith("--palavras=")]
 
 PDF = padrao_ou_sair(sys.argv[1] if len(sys.argv) > 1 else None,
     "Material Referência BSI 981", "Lista de Matérias Matriz Curricular.pdf")
@@ -175,6 +184,30 @@ COLS_976 = [
     ("eq_grupo", 545.5, 568),
 ]
 
+# A matriz 970 de Design Gráfico também saiu em A4 retrato, sem camada de texto.
+# As fronteiras são as bordas da tabela. A coluna de equivalência sai cortada na
+# margem, então não há CHT nem Grupo: o complemento da matriz os traz.
+COLS_970 = [
+    ("periodo",   28,    61.1),
+    ("opt",       61.1,  86.6),
+    ("codigo",    86.6,  116.6),
+    ("nome",     116.6,  170.7),
+    ("modelo",   170.7,  211.9),
+    ("teoricas", 211.9,  250.3),
+    ("praticas", 250.3,  288.9),
+    ("total",    288.9,  327.5),
+    ("aps",      327.5,  350.5),
+    ("apcc",     350.5,  373.5),
+    ("ad",       373.5,  398.1),
+    ("chext",    398.1,  425.6),
+    ("chead",    425.6,  461.7),
+    ("ch",       461.7,  492.2),
+    ("prereq",   492.2,  540.0),
+    ("eq_disc",  540.0,  575.0),
+]
+
+X_TURMAS_970 = 88.1
+
 # Perfil de layout por matriz: âncora de calibração, colunas e a faixa onde vivem
 # os números. A calibração fina por deslocamento continua valendo DENTRO do
 # perfil: ela resolve o mesmo layout impresso com folga diferente, que é o caso
@@ -199,6 +232,7 @@ PERFIS = {
     # A faixa numérica vai da primeira aula teórica (x≈229) à carga total
     # (x≈440) e para antes do pré-requisito, para não ler o CHT da equivalência.
     "976": (79.8, COLS_976, (214, 456)),
+    "970": (X_TURMAS_970, COLS_970, (212, 492)),
 }
 
 # Tolerância vertical da extração de palavras, por matriz. As demais usam o
@@ -215,12 +249,13 @@ Y_TOLERANCIA = {"976": 1}
 # DIN7HT). A borda da célula é a fronteira que o próprio documento desenha. A
 # régua é a coluna Período porque a de Código tem um traço interno entre o código
 # e o "Turmas", que partia o nome ao meio.
-REGUA_POR_CELULA = {"976"}
+REGUA_POR_CELULA = {"976", "970"}
 
 # Palavras de cabeçalho que, na 976, ficam sozinhas numa linha depois da
 # extração fina ("Modelo de", "Pré-", "PER"). Comparadas palavra a palavra e
 # com a grafia exata, porque o conteúdo das células vem em maiúsculas.
-MARCAS_CABECALHO_EXTRAS = {"976": ("Modelo", "Pré-", "PER", "Período", "disciplina", "Total", "Aulas")}
+_CABECALHO_RETRATO = ("Modelo", "Pré-", "PER", "Período", "disciplina", "Total", "Aulas")
+MARCAS_CABECALHO_EXTRAS = {"976": _CABECALHO_RETRATO, "970": _CABECALHO_RETRATO}
 
 COLS = COLS_PADRAO
 FAIXA_NUM = (310, 645)
@@ -253,12 +288,21 @@ def escolher_perfil(texto_pagina1: str):
     return PERFIS.get(numero, PERFIS["padrao"]), numero
 
 
-def calibrar(paginas, x_referencia: float, opcoes_palavras=None) -> float:
+def extrator_de_palavras(opcoes_palavras):
+    """Palavras de cada página, da camada de texto ou do arquivo de --palavras."""
+    if not PALAVRAS:
+        return lambda pagina: pagina.extract_words(**opcoes_palavras)
+    with open(PALAVRAS, encoding="utf-8") as f:
+        lidas = json.load(f)
+    return lambda pagina: lidas[pagina.page_number - 1]
+
+
+def calibrar(paginas, x_referencia: float, palavras_de) -> float:
     """Mede o deslocamento do documento pela posição do âncora 'Turmas'."""
     xs = [
         w["x0"]
         for pagina in paginas
-        for w in pagina.extract_words(**(opcoes_palavras or {}))
+        for w in palavras_de(pagina)
         if w["text"] == "Turmas"
     ]
     if not xs:
@@ -354,19 +398,23 @@ def parse():
     blocks, buf, footer_lines, in_footer = [], [], [], False
     with pdfplumber.open(PDF) as pdf:
         cabecalho_texto = pdf.pages[0].extract_text() or ""
+        if PALAVRAS:
+            primeira = extrator_de_palavras({})(pdf.pages[0])
+            cabecalho_texto = "\n".join(" ".join(w["text"] for w in ws) for ws in group_rows(primeira))
         (x_referencia, COLS, FAIXA_NUM), numero_matriz = escolher_perfil(cabecalho_texto)
         if COLS is not COLS_PADRAO:
             print(f"layout: perfil de colunas próprio da matriz {numero_matriz}", file=sys.stderr)
         opcoes_palavras = {}
         if numero_matriz in Y_TOLERANCIA:
             opcoes_palavras["y_tolerance"] = Y_TOLERANCIA[numero_matriz]
-        _offset = calibrar(pdf.pages, x_referencia, opcoes_palavras)
+        palavras_de = extrator_de_palavras(opcoes_palavras)
+        _offset = calibrar(pdf.pages, x_referencia, palavras_de)
         if abs(_offset) > 0.05:
             print(f"calibração: documento deslocado {_offset:+.1f}pt", file=sys.stderr)
         marcas_extras = MARCAS_CABECALHO_EXTRAS.get(numero_matriz, ())
         por_regua = numero_matriz in REGUA_POR_CELULA
         for page in pdf.pages:
-            palavras = page.extract_words(**opcoes_palavras)
+            palavras = palavras_de(page)
             # Depois que o rodapé começou (ele atravessa a página), tudo é rodapé.
             if por_regua and not in_footer:
                 palavras = disciplinas_por_regua(page, palavras, blocks, marcas_extras)
@@ -443,6 +491,9 @@ def parse():
             # ancorado em Código. O I é o sufixo de ingressante; o restante já
             # pertence ao nome e não pode contaminar o código nem a descrição.
             elif cod_toks == ["ENADE"] and re.fullmatch(r"[IC]ENADE", t):
+                cod_toks.append(t[0])
+            # Nos tecnólogos o código vem como "ENADE I-T" e "ENADE C-T".
+            elif cod_toks == ["ENADE"] and re.fullmatch(r"[IC]-T", t):
                 cod_toks.append(t[0])
             else:
                 nome_extra.append(t)
@@ -590,7 +641,13 @@ def parse():
     if COMPLEMENTO:
         with open(COMPLEMENTO, encoding="utf-8") as f:
             extra = json.load(f)
-        for cod, c in extra["conjuntos"].items():
+        por_codigo = {d["codigo"]: d for d in disciplinas}
+        for cod, lista in extra.get("equivalentes", {}).items():
+            if cod not in por_codigo:
+                print(f"AVISO: complemento traz equivalência de {cod}, ausente da matriz", file=sys.stderr)
+                continue
+            por_codigo[cod]["equivalentes"] = lista
+        for cod, c in extra.get("conjuntos", {}).items():
             if cod in conjuntos:
                 print(f"AVISO: complemento redeclara o conjunto {cod} da legenda", file=sys.stderr)
                 continue

@@ -97,7 +97,7 @@ export const NOVIDADES: ItemNovidade[] = [
       "A avaliação é assinada com o seu nome como está no histórico. O seu e-mail não é publicado.",
       "Em Minha Situação, o menu Avalie os professores reúne as matérias do semestre.",
       "Toda avaliação passa por moderação antes de aparecer. As antigas voltaram e estão na ficha da matéria.",
-      "Para o curso de Design, as avaliações ainda não estão abertas.",
+      "Para os cursos de Design e Design Gráfico, as avaliações ainda não estão abertas.",
     ],
   },
   {

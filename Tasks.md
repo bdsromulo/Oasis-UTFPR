@@ -169,6 +169,14 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-111 — Tecnologia em Design Gráfico, matriz 970 (curso 217):**
+  - **Pedido do dono (23/12/2026).** Incluir o curso no Oásis, porque ele vai entrar na divulgação. O material está em `Material Referência Design Gráfico 970` no acervo. No mesmo dia o dono pediu os créditos de Caroline e Nathan.
+  - **Feito.** Matriz com 57 itens e 0 erros em `validate_matriz_970.py`, turmas de 2025.2 a 2026.2 da coleta do câmpus, descrição do curso, entrada pelo histórico e pelo catálogo, textos e créditos. O PDF da matriz não tem texto, então entrou `tools/palavras_sem_texto.ts` e a opção `--palavras` do parser.
+  - **Equivalências inferidas.** A coluna sai cortada no PDF. `DIN7GS` (de DIN81A) e `DIN7AB` (de DIN84A) foram deduzidos pelo nome na matriz 976 e pela largura do texto. CSM44, DI84D e DIN7AG foram lidos inteiros. Um PDF da matriz em paisagem confirmaria os dois deduzidos.
+  - **Testado.** Suíte completa, build e Chrome sem interface com um histórico real, que bate com o Quadro Resumo, no computador e no celular, nos temas claro e escuro.
+  - **Fora.** Avaliação de professor para o curso e item em Novidades.
+  - **Publicação (23/12/2026).** O dono mandou publicar direto na produção, porque não tinha como testar no beta.
+
 - **TASK-110 — IF69D conta como ICSV30 depois da nota:**
   - **Decisão do dono (22/12/2026).** A IF69D é equivalente da ICSV30 por curadoria e conta na categoria dela, sem aviso e sem pedido. A turma continua só na inclusão.
   - **Feito.** Marca `automatica` na equivalência das matrizes 981 (2º estrato) e 962 (trilha de Processamento Gráfico), e `motor/equivalenciaAutomatica.ts`, que move as horas de eletivas quando o histórico ainda não traz a ICSV30. Vão junto a correção BUG-17 e o módulo `motor/horasDoQuadro.ts`, feito na TASK-109.

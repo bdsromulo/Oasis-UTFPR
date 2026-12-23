@@ -418,6 +418,30 @@ export const DESIGN_976: DescricaoCurso = {
   extensaoSoObrigatorias: true,
 };
 
+/**
+ * Tecnologia em Design Gráfico, matriz 970 (curso 217). Seis períodos.
+ *
+ * As 45h optativas são um conjunto só, o 1117. Como na 976, a extensão (230h)
+ * vem de atividades, e a CHEXT impressa na única optativa que a tem (FCH7XB) não
+ * cumpre exigência: o Quadro Resumo de um histórico real mostra "CHEXT
+ * Disciplinas Optativas 45 / 0 / 0 / OK" e põe as 230h na linha dos componentes
+ * optativos.
+ */
+export const DESIGN_GRAFICO_970: DescricaoCurso = {
+  matriz: 970,
+  agregadorTrilhas: null,
+  trilhasExigidas: 0,
+  categorias: [],
+  estagios: [{ codigo: "DIN80A", rotulo: "Estágio Obrigatório", ch: 360 }],
+  rotuloBlocoTrilhas: "Optativas",
+  sufixoTrilha: "",
+  naoValidaveis: [],
+  trilhas: [],
+  gruposOpcao: [1117],
+  rotuloOpcoes: "Optativas",
+  extensaoSoObrigatorias: true,
+};
+
 const CURSOS: DescricaoCurso[] = [
   BSI_981,
   BSI_806,
@@ -428,6 +452,7 @@ const CURSOS: DescricaoCurso[] = [
   ENG_MECATRONICA_823,
   ENG_MECATRONICA_973,
   DESIGN_976,
+  DESIGN_GRAFICO_970,
 ];
 
 /** Descrição do curso correspondente à matriz, com a BSI como padrão. */

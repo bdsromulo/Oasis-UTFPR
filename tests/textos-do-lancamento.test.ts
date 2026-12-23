@@ -27,8 +27,8 @@ describe("os textos citam todas as matrizes atendidas", () => {
     README: trecho("README.md", "Hoje cobre", "preservando"),
   };
 
-  it("encontra as nove matrizes registradas", () => {
-    expect(matrizes).toHaveLength(9);
+  it("encontra as dez matrizes registradas", () => {
+    expect(matrizes).toHaveLength(10);
   });
 
   for (const [nome, lista] of Object.entries(listas)) {
@@ -38,7 +38,7 @@ describe("os textos citam todas as matrizes atendidas", () => {
   }
 
   it("a contagem de Gestão da Informação acompanha", () => {
-    expect(fonte("src/ui/telas/TelaGestaoInformacao.tsx")).toContain("Nove matrizes de seis cursos");
+    expect(fonte("src/ui/telas/TelaGestaoInformacao.tsx")).toContain("Dez matrizes de sete cursos");
   });
 });
 
