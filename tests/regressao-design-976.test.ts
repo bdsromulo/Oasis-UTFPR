@@ -140,12 +140,12 @@ describe("matriz 976 — integridade da fonte", () => {
 });
 
 describe("descrição e motores da matriz 976", () => {
-  it("liga a matriz às duas ofertas próprias, sem avaliações por enquanto", () => {
+  it("liga a matriz às duas ofertas próprias, com avaliações", () => {
     expect(dadosDoCursoPorMatriz(976)?.id).toBe("design-976");
     expect(descricaoDoCurso(976)).toBe(DESIGN_976);
     expect(semestresReaisDoCurso(DESIGN)).toEqual(["2026-2", "2026-1"]);
     expect(ofertas.map((o) => o.semestre)).toEqual(["2026-2", "2026-1"]);
-    expect(reviewsHabilitadasPara(976)).toBe(false);
+    expect(reviewsHabilitadasPara(976)).toBe(true);
   });
 
   it("modela gerais e projeto como duas exigências, não como trilhas", () => {

@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BSI, DESIGN, type DadosCurso } from "../src/domain/dadosCurso";
+import { BSI, type DadosCurso } from "../src/domain/dadosCurso";
 import { parseHistorico } from "../src/domain/historico/parser";
 import type { DisciplinaCursada, PerfilAluno } from "../src/domain/tipos";
 import { ProvedorFicha } from "../src/ui/feedback/abrirFicha";
@@ -67,7 +67,8 @@ describe("MenuAvaliacaoSemestre", () => {
     expect(html).toContain("dark:bg-zinc-900");
   });
   it("curso sem avaliação aberta não mostra o menu", () => {
-    expect(menu({ aberto: true, curso: DESIGN })).toBe("");
+    const fechado = { ...BSI, matriz: { ...BSI.matriz, matriz: 999 } };
+    expect(menu({ aberto: true, curso: fechado })).toBe("");
   });
 
   it("os botões Avaliar são neutros e o amarelo cheio fica só na estrela", () => {

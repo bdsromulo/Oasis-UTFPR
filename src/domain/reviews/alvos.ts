@@ -59,6 +59,24 @@ export function nomeDaDisciplinaParaAvaliacao(
   return nomeDeEletiva(codigo) ?? undefined;
 }
 
+const semAcento = (palavra: string) => palavra.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+/**
+ * Limpa o docente lido do histórico. O Portal imprime o nome da matéria e o do
+ * docente no mesmo parágrafo, e o fim de um nome longo sai grudado na frente
+ * ("Design Gráfico Fulana De Tal"). Na leitura por contorno o "l" também pode
+ * sair como "I" no meio da palavra.
+ */
+function limparDocente(docente: string, nomeDaMateria: string): string {
+  const palavras = docente.replace(/(?<=\p{Ll})I(?=\p{Ll})/gu, "l").split(" ");
+  const materia = nomeDaMateria.split(/\s+/).map(semAcento);
+  // Sobram pelo menos duas palavras, para nunca reduzir o docente a um nome solto.
+  for (let n = Math.min(materia.length, palavras.length - 2); n > 0; n--) {
+    if (materia.slice(-n).every((p, i) => p === semAcento(palavras[i]))) return palavras.slice(n).join(" ");
+  }
+  return palavras.join(" ");
+}
+
 /**
  * Converte uma linha do histórico no alvo usado pela coleta.
  *
@@ -97,7 +115,7 @@ export function criarAlvoAvaliacao(
     nome,
     semestre: `${cursada.ano}/${cursada.semestre}`,
     situacao: cursada.situacao as "aprovado" | "consignado",
-    professoresHistorico: cursada.professores,
+    professoresHistorico: cursada.professores?.map((p) => limparDocente(p, nome)),
   };
 }
 
