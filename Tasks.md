@@ -174,7 +174,9 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Feito.** Matriz com 57 itens e 0 erros em `validate_matriz_970.py`, turmas de 2025.2 a 2026.2 da coleta do câmpus, descrição do curso, entrada pelo histórico e pelo catálogo, textos e créditos. O PDF da matriz não tem texto, então entrou `tools/palavras_sem_texto.ts` e a opção `--palavras` do parser.
   - **Equivalências inferidas.** A coluna sai cortada no PDF. `DIN7GS` (de DIN81A) e `DIN7AB` (de DIN84A) foram deduzidos pelo nome na matriz 976 e pela largura do texto. CSM44, DI84D e DIN7AG foram lidos inteiros. Um PDF da matriz em paisagem confirmaria os dois deduzidos.
   - **Testado.** Suíte completa, build e Chrome sem interface com um histórico real, que bate com o Quadro Resumo, no computador e no celular, nos temas claro e escuro.
-  - **Fora.** Avaliação de professor para o curso e item em Novidades.
+  - **Avaliação de professor (23/12/2026).** O dono mandou ligar a avaliação no 970 e no Design 976 e publicar.
+  - **Docente do histórico.** O Portal imprime o fim de um nome longo de matéria na frente do nome do docente, e o formulário já vinha preenchido assim. `reviews/alvos.ts` passou a limpar, para todos os cursos.
+  - **Fora.** Item em Novidades sobre o curso.
   - **Publicação (23/12/2026).** O dono mandou publicar direto na produção, porque não tinha como testar no beta.
 
 - **TASK-110 — IF69D conta como ICSV30 depois da nota:**

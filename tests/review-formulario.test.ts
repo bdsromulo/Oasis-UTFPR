@@ -143,7 +143,9 @@ describe("chave de abertura", () => {
     const config = readFileSync(new URL("../src/domain/reviews/config.ts", import.meta.url), "utf8");
     expect(config).not.toContain("__OASIS_BETA__");
     expect(avaliacaoAberta(981)).toBe(true);
-    expect(avaliacaoAberta(976)).toBe(false);
+    expect(avaliacaoAberta(976)).toBe(true);
+    expect(avaliacaoAberta(970)).toBe(true);
+    expect(avaliacaoAberta(999)).toBe(false);
     expect(avaliacaoAberta(null)).toBe(false);
     const ficha = readFileSync(new URL("../src/ui/feedback/FichaMateria.tsx", import.meta.url), "utf8");
     expect(ficha).toContain("avaliacaoAberta(");
