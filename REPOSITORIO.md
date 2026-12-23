@@ -209,6 +209,13 @@ python tools/validate_turmas.py "Turmas Abertas 2026-2 Design.pdf" data/design/t
 python tools/parse_gnh.py "Grade na Hora 2026-1 Design.json" 2026-1 data/design/turmas/2026-1.json
 python tools/validate_matriz_976.py
 
+# Reimportar e validar Design Gráfico 970. O PDF não tem camada de texto, então as
+# palavras são lidas antes pelo contorno das letras. O complemento traz os códigos
+# de equivalência que saem cortados na margem. As ofertas vêm da coleta do câmpus.
+npx tsx tools/palavras_sem_texto.ts "Matriz Curricular Design Gráfico 970.pdf" palavras-970.json
+python tools/parse_matriz.py "Matriz Curricular Design Gráfico 970.pdf" data/design-grafico/matriz-970.json data/design-grafico/complemento-970.json --palavras=palavras-970.json
+python tools/validate_matriz_970.py
+
 # Ingestão diária das avaliações da comunidade (Estrategia.md §6) — roda via Action
 # no repositório de produção; local só para depurar, nunca para publicar direto
 # As avaliações antigas do Forms vêm de data/reviews-forms.json, e só as novas vêm da planilha

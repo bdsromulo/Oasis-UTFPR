@@ -25,11 +25,13 @@ describe("apoiadores na página Sobre", () => {
       ["Yago Augusto Constantino Ribeiro", "Sistemas de Informação (matriz 981)"],
       ["Beatriz Freire Kobayashi", "Engenharia Mecatrônica (matriz 973)"],
       ["Carlos Eduardo Correa Zanon", "Engenharia Eletrônica (matriz 968)"],
+      ["Caroline Kuckla", "Design (matriz 976)"],
       ["Deborah Feijo Pinto", "Engenharia de Computação (matriz 962)"],
       ["Felipe Sledz Ferreira", "Engenharia de Computação (matriz 962)"],
       ["Jezreel Gonzalez Rodriguez", "Sistemas de Informação (matriz 806)"],
       ["Maria Heloisa Barbosa Benthiem", "Engenharia de Controle e Automação (matriz 978)"],
       ["Maria Luiza Cenci Stedile", "Engenharia de Computação (matriz 844)"],
+      ["Nathan Borba de Sales", "Design Gráfico (matriz 970)"],
       ["Rafael Furuyama", "Engenharia Mecatrônica (matriz 823)"],
       ["Victor Hugo Garrett", "Engenharia de Computação (matriz 844)"],
       ["Vitor dos Santos Maximo de Oliveira", "Sistemas de Informação (matriz 806)"],
@@ -39,7 +41,7 @@ describe("apoiadores na página Sobre", () => {
       expect(html).toContain(nome);
       expect(html).toContain(curso);
     }
-    expect(html).toContain("17 pessoas");
+    expect(html).toContain("19 pessoas");
   });
 
   it("mantém revisores e demais apoiadores em ordem alfabética", () => {
@@ -56,11 +58,13 @@ describe("apoiadores na página Sobre", () => {
     esperarOrdem(html, [
       "Beatriz Freire Kobayashi",
       "Carlos Eduardo Correa Zanon",
+      "Caroline Kuckla",
       "Deborah Feijo Pinto",
       "Felipe Sledz Ferreira",
       "Jezreel Gonzalez Rodriguez",
       "Maria Heloisa Barbosa Benthiem",
       "Maria Luiza Cenci Stedile",
+      "Nathan Borba de Sales",
       "Rafael Furuyama",
       "Victor Hugo Garrett",
       "Vitor dos Santos Maximo de Oliveira",

@@ -165,7 +165,7 @@ const SWOT = [
     tom: "bom" as const,
     itens: [
       "Histórico escolar processado inteiro no navegador, sem trânsito de dado pessoal.",
-      "Nove matrizes de seis cursos cobertas pelo mesmo motor de pré-requisitos e equivalências.",
+      "Dez matrizes de sete cursos cobertas pelo mesmo motor de pré-requisitos e equivalências.",
       "Pipeline de dados versionado, com validadores que reprovam a importação diante de qualquer erro.",
       "Avaliações da comunidade já publicadas, com moderação humana antes de irem ao ar.",
       "Custo de operação nulo, por rodar como site estático.",
@@ -421,7 +421,7 @@ const FONTES = [
 
 const AQUISICAO = [
   {
-    info: "Matrizes atendidas (981, 806, 844, 962, 968, 978, 823, 973 e 976)",
+    info: "Matrizes atendidas (981, 806, 844, 962, 968, 978, 823, 973, 976 e 970)",
     dado: "Disciplinas, período, conjunto e categoria, cargas horárias, pré-requisitos e equivalências",
     fonte: (
       <>

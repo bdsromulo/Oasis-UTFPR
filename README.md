@@ -4,8 +4,8 @@ Plataforma para estudantes da UTFPR Câmpus Curitiba acompanharem sua situação
 curricular, o que podem cursar e a grade do semestre. Hoje cobre **Sistemas de
 Informação (matrizes 981 e 806)**, **Engenharia de Computação (844 e 962)**,
 **Engenharia Eletrônica (968)**, **Engenharia de Controle e Automação (978)**,
-**Engenharia Mecatrônica (823 e 973)** e **Design (976)**, preservando as exigências próprias de
-cada matriz.
+**Engenharia Mecatrônica (823 e 973)**, **Design (976)** e **Tecnologia em Design Gráfico (970)**,
+preservando as exigências próprias de cada matriz.
 
 Princípios:
 
@@ -75,6 +75,7 @@ Camada de dados (M1) pronta:
 | `data/eng-mecatronica/turmas/*.json` | Ofertas de Mecatrônica de 2025.2, 2026.1 e 2026.2, compartilhadas pelas duas matrizes | Turmas Abertas e backups do Grade na Hora |
 | `data/design/matriz-976.json` | Matriz de Design, com Optativas Gerais e de Projeto e extensão feita em atividades | Consulta Curso e Matriz Curricular (Portal do Aluno) |
 | `data/design/turmas/*.json` | Ofertas de Design de 2026.1 e 2026.2 | Turmas Abertas e Grade na Hora |
+| `data/design-grafico/matriz-970.json` | Matriz de Design Gráfico. As ofertas vêm de `data/ofertas/curitiba/*/217.json` | Consulta Curso e Matriz Curricular (Portal do Aluno) |
 | `data/reviews.json` | Avaliações de disciplinas e professores da comunidade, únicas e globais entre cursos | Google Forms → ingestão diária (`scripts/ingerir-reviews.ts`) |
 
 ## Pipeline de dados (1× por semestre)
@@ -96,6 +97,8 @@ python tools/validate_matriz.py
 python tools/validate_matriz_978.py
 # Validador específico da matriz 976 (Design)
 python tools/validate_matriz_976.py
+# Validador específico da matriz 970 (Design Gráfico)
+python tools/validate_matriz_970.py
 ```
 
 Leitor secundário (contingência): `tools/parse_gnh.py` converte o backup do

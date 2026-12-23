@@ -42,6 +42,7 @@ const APOIADORES: Pessoa[] = [
   { nome: "Yago Augusto Constantino Ribeiro", curso: "Sistemas de Informação (matriz 981)", revisor: "Revisor" },
   { nome: "Beatriz Freire Kobayashi", curso: "Engenharia Mecatrônica (matriz 973)" },
   { nome: "Carlos Eduardo Correa Zanon", curso: "Engenharia Eletrônica (matriz 968)" },
+  { nome: "Caroline Kuckla", curso: "Design (matriz 976)" },
   { nome: "Deborah Feijo Pinto", curso: "Engenharia de Computação (matriz 962)" },
   { nome: "Felipe Sledz Ferreira", curso: "Engenharia de Computação (matriz 962)" },
   // A matriz 806 entrou na plataforma com estes dois históricos. Sem eles não
@@ -50,6 +51,7 @@ const APOIADORES: Pessoa[] = [
   { nome: "Jezreel Gonzalez Rodriguez", curso: "Sistemas de Informação (matriz 806)" },
   { nome: "Maria Heloisa Barbosa Benthiem", curso: "Engenharia de Controle e Automação (matriz 978)" },
   { nome: "Maria Luiza Cenci Stedile", curso: "Engenharia de Computação (matriz 844)" },
+  { nome: "Nathan Borba de Sales", curso: "Design Gráfico (matriz 970)" },
   { nome: "Rafael Furuyama", curso: "Engenharia Mecatrônica (matriz 823)" },
   { nome: "Victor Hugo Garrett", curso: "Engenharia de Computação (matriz 844)" },
   { nome: "Vitor dos Santos Maximo de Oliveira", curso: "Sistemas de Informação (matriz 806)" },
@@ -226,6 +228,13 @@ const ROADMAP: Marco[] = [
     titulo: "Leitura de histórico sem texto",
     descricao:
       "O PDF do Microsoft Print to PDF e o histórico escaneado passam a ser lidos no navegador, com uma conferência do aluno antes do uso.",
+    estado: "concluido",
+  },
+  {
+    data: "23 dez 2026",
+    titulo: "Tecnologia em Design Gráfico (matriz 970)",
+    descricao:
+      "A matriz 970 entra com as Unidades Curriculares Optativas, a extensão feita em atividades, o estágio de 360h e as turmas de 2025.2 a 2026.2, conferida contra um histórico real.",
     estado: "concluido",
   },
   {

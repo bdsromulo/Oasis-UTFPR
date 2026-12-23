@@ -1,0 +1,12 @@
+{
+ "fonte": "A coluna de equivalência sai cortada no PDF da matriz 970. CSM44, DI84D e DIN7AG foram lidos inteiros pelo contorno das letras. DIN7GS e DIN7AB têm a última letra fora do recorte e foram inferidos pelo nome igual na matriz 976 e pela largura do texto centralizado. A coluna CHT também está cortada, e a carga vem da própria disciplina equivalente nas matrizes 976 e 806.",
+ "equivalentes": {
+  "DIN81A": [{"codigo": "DIN7GS", "cht": 45, "grupo": null}],
+  "DIN83A": [
+   {"codigo": "CSM44", "cht": 90, "grupo": null},
+   {"codigo": "DI84D", "cht": 75, "grupo": null},
+   {"codigo": "DIN7AG", "cht": 60, "grupo": null}
+  ],
+  "DIN84A": [{"codigo": "DIN7AB", "cht": 60, "grupo": null}]
+ }
+}

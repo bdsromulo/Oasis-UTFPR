@@ -33,7 +33,7 @@ describe("cursos disponíveis no check-in", () => {
     // Desde a coleta de 21/12/2026 (TASK-96) os 13 câmpus têm turmas.
     expect(html).toContain(">Ponta Grossa<");
     expect(html).not.toContain("ainda sem turmas");
-    expect(html.match(/Visão completa</g)).toHaveLength(6);
+    expect(html.match(/Visão completa</g)).toHaveLength(7);
   });
 
   it("exibe todos os cursos e matrizes cobertos logo abaixo do botão do histórico", () => {

@@ -90,6 +90,14 @@ export const MATRIZES_DO_CURSO: Record<string, OpcaoMatriz[]> = {
       disponivel: true,
     },
   ],
+  "design-grafico": [
+    {
+      numero: "970",
+      rotulo: "970 (Vigente)",
+      nota: "Implementada com 1.995h obrigatórias, 45h de optativas, 230h de extensão em atividades e estágio curricular de 360h.",
+      disponivel: true,
+    },
+  ],
   design: [
     {
       numero: "976",
@@ -108,6 +116,7 @@ const CURSOS_DISPONIVEIS = [
   { nome: "Engenharia de Controle e Automação", matrizes: ["978"] },
   { nome: "Engenharia Mecatrônica", matrizes: ["823", "973"] },
   { nome: "Design", matrizes: ["976"] },
+  { nome: "Design Gráfico", matrizes: ["970"] },
 ];
 
 interface Props {

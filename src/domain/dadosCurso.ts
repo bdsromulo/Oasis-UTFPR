@@ -64,7 +64,7 @@ export const SEMESTRES_COM_OFERTA = ["2026-2", "2026-1", "2025-2"];
  * Grupos de oferta: matrizes do mesmo curso leem a mesma lista de Turmas
  * Abertas, então compartilham o chunk e os mesmos objetos de oferta.
  */
-type GrupoOferta = "bsi" | "eng-comp" | "eletronica" | "controle" | "mecatronica" | "design";
+type GrupoOferta = "bsi" | "eng-comp" | "eletronica" | "controle" | "mecatronica" | "design" | "design-grafico";
 
 /**
  * Semestres de cada grupo. Design entrou depois e não tem 2025-2: o backup do
@@ -79,6 +79,7 @@ const SEMESTRES_DO_GRUPO: Record<GrupoOferta, string[]> = {
   controle: SEMESTRES_COM_OFERTA,
   mecatronica: SEMESTRES_COM_OFERTA,
   design: ["2026-2", "2026-1"],
+  "design-grafico": SEMESTRES_COM_OFERTA,
 };
 
 const NOME_DO_GRUPO: Record<GrupoOferta, string> = {
@@ -88,6 +89,7 @@ const NOME_DO_GRUPO: Record<GrupoOferta, string> = {
   controle: "ENG CONTROLE E AUTOMAÇÃO",
   mecatronica: "ENG MECATRÔNICA",
   design: "DESIGN",
+  "design-grafico": "TECN DESIGN GRÁFICO",
 };
 
 const CARREGADORES: Record<GrupoOferta, () => Promise<Record<string, OfertaSemestre>>> = {
@@ -97,6 +99,7 @@ const CARREGADORES: Record<GrupoOferta, () => Promise<Record<string, OfertaSemes
   controle: () => import("./ofertas/controle").then((m) => m.OFERTAS_CONTROLE),
   mecatronica: () => import("./ofertasMecatronicaHistoricas").then((m) => m.OFERTAS_MECATRONICA_HISTORICAS),
   design: () => import("./ofertas/design").then((m) => m.OFERTAS_DESIGN),
+  "design-grafico": () => import("./ofertas/designGrafico").then((m) => m.OFERTAS_DESIGN_GRAFICO),
 };
 
 /** Oferta vazia que segura o lugar de cada semestre até o chunk chegar. */
@@ -128,6 +131,7 @@ const CARREGADORES_MATRIZ: Record<string, () => Promise<unknown>> = {
   "eng-mecatronica-973": () => import("../../data/eng-mecatronica/matriz-973.json"),
   "eng-mecatronica-823": () => import("../../data/eng-mecatronica/matriz-823.json"),
   "design-976": () => import("../../data/design/matriz-976.json"),
+  "design-grafico-970": () => import("../../data/design-grafico/matriz-970.json"),
 };
 
 /**
@@ -358,6 +362,18 @@ export const DESIGN = curso(
   "design",
 );
 
+// Tecnologia em Design Gráfico (curso 217) tem oferta própria do Portal, a mesma
+// coletada para o câmpus inteiro.
+export const DESIGN_GRAFICO = curso(
+  {
+    id: "design-grafico-970",
+    rotulo: "Tecnologia em Design Gráfico (970)",
+    rotuloCurto: "Design Gráfico",
+    matriz: matrizVazia(970),
+  },
+  "design-grafico",
+);
+
 function carregarGrupo(grupo: GrupoOferta): Promise<void> {
   if (prontos.has(grupo)) return Promise.resolve();
   const andamento = emAndamento.get(grupo);
@@ -420,6 +436,7 @@ export const CURSOS = [
   ENG_MECATRONICA,
   ENG_MECATRONICA_823,
   DESIGN,
+  DESIGN_GRAFICO,
 ];
 
 /**
