@@ -169,6 +169,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-113 — Tela para o histórico de curso não mapeado:**
+  - **Pedido do dono (29/12/2026).** Quem sobe o histórico de um curso sem matriz não pode bater num erro e largar o site. A tela explica, convida a mapear o curso para si e para os colegas e traz o formulário logo abaixo. Quem não quiser enviar monta só a grade.
+  - **Feito.** `src/ui/telas/TelaCursoNaoMapeado.tsx` abre no lugar do erro, com o curso identificado em `src/domain/historico/cursoNaoMapeado.ts` e o histórico já na conferência do formulário da TASK-106. Vale na página inicial, nas Configurações e no PDF sem texto. Matriz antiga de curso mapeado leva à grade e ao e-mail.
+  - **Desenho.** `docs/superpowers/specs/2026-12-29-curso-nao-mapeado-design.md`.
+  - **Pendência.** Conferência do dono no sandbox.
+
 - **TASK-112 — Google Analytics com consentimento:**
   - **Pedido do dono (29/12/2026).** Ter estatísticas mais completas que as do GoatCounter, sem back-end. Ele criou a propriedade `G-7HCS6RG7LY`. O GoatCounter continua como contagem geral, porque quem recusa ou bloqueia não aparece no Google.
   - **Feito.** `src/ui/analytics.ts` baixa o script do Google só depois do aceite e recebe as mesmas telas e eventos da TASK-92. O aviso e o interruptor das Configurações ficam em `src/ui/telas/AvisoMedicao.tsx`. Recusar depois para o envio e apaga os cookies. Limpar os dados e trocar de usuário voltam a perguntar.

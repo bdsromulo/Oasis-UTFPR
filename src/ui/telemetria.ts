@@ -19,6 +19,8 @@ export type EstadoTela = {
   comoUsarAberta: boolean;
   sobreAberta: boolean;
   giAberta: boolean;
+  /** histórico de curso sem matriz (TASK-113). Vai só o nome da tela, nunca o curso lido */
+  naoMapeadoAberto?: boolean;
   aba: AbaPrincipal;
   abaSituacao: "painel" | "catalogo" | "trilhas";
   abaPlanejamento: "cursar" | "grade";
@@ -29,6 +31,7 @@ export function caminhoDaTela(e: EstadoTela): string {
   if (e.comoUsarAberta) return "/como-usar";
   if (e.sobreAberta) return "/sobre";
   if (e.giAberta) return "/gestao-informacao";
+  if (e.naoMapeadoAberto) return "/curso-nao-mapeado";
   if (e.checkinVisivel) return "/checkin";
   if (e.aba === "situacao") return `/situacao/${e.abaSituacao}`;
   if (e.aba === "planejamento") return `/planejamento/${e.abaPlanejamento}`;

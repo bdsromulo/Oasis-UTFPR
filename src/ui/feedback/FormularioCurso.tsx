@@ -139,7 +139,13 @@ type Caminho = "cobrir" | "direto";
 
 const TITULO = "mb-1 font-medium text-zinc-900 dark:text-zinc-100";
 
-export function FormularioCurso(props: { curso: EnvioCurso["curso"]; escolhaDoCurso: ReactNode; onTrocarCurso: (id: string | null) => void }) {
+export function FormularioCurso(props: {
+  curso: EnvioCurso["curso"];
+  escolhaDoCurso: ReactNode;
+  onTrocarCurso: (id: string | null) => void;
+  /** Histórico que a pessoa já escolheu na importação. Abre na conferência, sem enviar nada. */
+  historicoInicial?: File | null;
+}) {
   const ids = useId();
   const [id, setId] = useState(novoId);
   const [abertoEm, setAbertoEm] = useState(() => Date.now());
@@ -166,6 +172,14 @@ export function FormularioCurso(props: { curso: EnvioCurso["curso"]; escolhaDoCu
   useEffect(() => () => corteRef.current?.abort(), []);
   const revisao = useRevisaoHistorico();
   const [caminho, setCaminho] = useState<Caminho>("cobrir");
+  const abriuInicial = useRef(false);
+  useEffect(() => {
+    if (!props.historicoInicial || abriuInicial.current) return;
+    abriuInicial.current = true;
+    escolherHistorico(props.historicoInicial);
+    // Só na abertura. Depois disso o histórico é o que a pessoa escolher no formulário.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [pronto, setPronto] = useState<{ nome: string; anexo: AnexoCodificado } | null>(null);
   const [erroPronto, setErroPronto] = useState<string | null>(null);
   /** O que deu para ler do histórico que vai como está. Só serve para avisar. */
