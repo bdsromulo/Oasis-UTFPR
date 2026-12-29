@@ -169,6 +169,13 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-112 — Google Analytics com consentimento:**
+  - **Pedido do dono (29/12/2026).** Ter estatísticas mais completas que as do GoatCounter, sem back-end. Ele criou a propriedade `G-7HCS6RG7LY`. O GoatCounter continua como contagem geral, porque quem recusa ou bloqueia não aparece no Google.
+  - **Feito.** `src/ui/analytics.ts` baixa o script do Google só depois do aceite e recebe as mesmas telas e eventos da TASK-92. O aviso e o interruptor das Configurações ficam em `src/ui/telas/AvisoMedicao.tsx`. Recusar depois para o envio e apaga os cookies. Limpar os dados e trocar de usuário voltam a perguntar.
+  - **O que não vai.** O endereço enviado é montado pelo site, com o caminho virtual e as marcas `utm_`, porque a volta do login traz a credencial no endereço real. Sinais do Google e anúncios ficam desligados.
+  - **Limites.** Só mede em `oasisutfpr.com.br`. No beta o aviso não aparece. A página de envio de curso não entra no Google Analytics.
+  - **Pendência.** O texto novo da política de privacidade foi aprovado pelo dono em 29/12/2026. Falta ele registrar as dimensões `curso`, `entrada` (usuário) e `janela` (evento) no painel, promover à produção e conferir o tempo real.
+
 - **TASK-111 — Tecnologia em Design Gráfico, matriz 970 (curso 217):**
   - **Pedido do dono (23/12/2026).** Incluir o curso no Oásis, porque ele vai entrar na divulgação. O material está em `Material Referência Design Gráfico 970` no acervo. No mesmo dia o dono pediu os créditos de Caroline e Nathan.
   - **Feito.** Matriz com 57 itens e 0 erros em `validate_matriz_970.py`, turmas de 2025.2 a 2026.2 da coleta do câmpus, descrição do curso, entrada pelo histórico e pelo catálogo, textos e créditos. O PDF da matriz não tem texto, então entrou `tools/palavras_sem_texto.ts` e a opção `--palavras` do parser.

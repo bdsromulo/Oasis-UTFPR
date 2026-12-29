@@ -17,12 +17,17 @@ function versaoDoSite(): string {
   }
 }
 
-// Únicas exceções de terceiro na CSP: o GoatCounter (analytics sem cookies nem
+// Exceções de medição na CSP. A primeira é o GoatCounter (analytics sem cookies nem
 // dados pessoais). O count.js vem do CDN gc.zgo.at e registra o hit tentando
 // navigator.sendBeacon() (cai em connect-src) com fallback para um <img>
 // (cai em img-src) — por isso o host do painel precisa aparecer nas duas.
 const GC_SCRIPT = "https://gc.zgo.at";
 const GC_ENDPOINT = "https://oasisutfpr.goatcounter.com";
+// A segunda é o Google Analytics, que só baixa depois do aceite (TASK-112).
+// Lista do guia do Google para uso sem anúncios.
+const GA_SCRIPT = "https://www.googletagmanager.com";
+const GA_IMG = `${GA_SCRIPT} https://*.google-analytics.com`;
+const GA_CONNECT = `${GA_IMG} https://*.google.com`;
 
 // Injeta uma Content-Security-Policy restritiva apenas no build de produção
 // (o servidor de dev do Vite usa HMR/eval e seria bloqueado por ela).
@@ -45,9 +50,9 @@ function csp(): Plugin {
       }
       // No beta o GoatCounter é removido do HTML (ver `beta()`), então a CSP
       // não precisa abrir exceção nenhuma para ele.
-      const scriptExtra = BETA ? "" : ` ${GC_SCRIPT}`;
-      const imgExtra = BETA ? "" : ` ${GC_ENDPOINT}`;
-      const connectExtra = BETA ? "" : ` ${GC_ENDPOINT}`;
+      const scriptExtra = BETA ? "" : ` ${GC_SCRIPT} ${GA_SCRIPT}`;
+      const imgExtra = BETA ? "" : ` ${GC_ENDPOINT} ${GA_IMG}`;
+      const connectExtra = BETA ? "" : ` ${GC_ENDPOINT} ${GA_CONNECT}`;
       const politica = [
         "default-src 'self'",
         `script-src 'self'${scriptExtra} ${hashes.join(" ")}`.trim(),

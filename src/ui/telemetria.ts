@@ -1,4 +1,5 @@
 import type { TipoGuia } from "../domain/guias/tipos";
+import { analytics } from "./analytics";
 import type { AbaPrincipal } from "./SidebarNavegacao";
 
 // Medição de telas e cursos no GoatCounter (TASK-92).
@@ -121,7 +122,7 @@ export function criarTelemetria(deps: {
 
 type JanelaComGoat = { goatcounter?: Partial<ContadorGoat> };
 
-export const telemetria = criarTelemetria({
+const goat = criarTelemetria({
   obterContador: () => {
     if (typeof window === "undefined") return undefined;
     const gc = (window as unknown as JanelaComGoat).goatcounter;
@@ -132,3 +133,15 @@ export const telemetria = criarTelemetria({
     if (typeof window !== "undefined") window.setTimeout(fn, ms);
   },
 });
+
+/** As telas chamam só isto. O GoatCounter conta sempre, e o Google só com consentimento. */
+export const telemetria = {
+  tela(caminho: string) {
+    goat.tela(caminho);
+    analytics.tela(caminho);
+  },
+  evento(nome: string) {
+    goat.evento(nome);
+    analytics.evento(nome);
+  },
+};
