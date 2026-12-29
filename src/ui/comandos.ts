@@ -5,6 +5,9 @@
 // logo de cara seria ruído. A busca é tolerante a acento e caixa, como a do
 // Catálogo, e exige todas as palavras digitadas.
 
+import { GUIAS_POR_MATRIZ, TITULO_GUIA } from "../domain/guias/indice";
+import type { TipoGuia } from "../domain/guias/tipos";
+
 export interface Comando {
   id: string;
   /** título da seção onde o item aparece ("Ir para", "Disciplinas", ...) */
@@ -65,6 +68,25 @@ export function filtrarComandos(comandos: Comando[], termo: string, limite = 50)
 /** Ctrl+K no Windows e Linux, Cmd+K no Mac. Sem Alt, para não roubar atalho do sistema. */
 export function atalhoAbreMenu(e: Pick<KeyboardEvent, "key" | "ctrlKey" | "metaKey" | "altKey">): boolean {
   return (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k";
+}
+
+/** Termos que o Ctrl+K aceita além dos comuns, pelo órgão que cuida de cada exigência. */
+const TERMOS_DO_GUIA: Record<TipoGuia, string[]> = {
+  complementares: ["PRAC"],
+  extensao: ["PRAExt"],
+  estagio: ["PRAE"],
+  enade: [],
+};
+
+/** Um item por guia que a matriz tem. */
+export function comandosDosGuias(matriz: number, abrir: (tipo: TipoGuia, matriz: number) => void): Comando[] {
+  return (GUIAS_POR_MATRIZ[matriz]?.tipos ?? []).map((tipo) => ({
+    id: `ajuda:guia:${tipo}`,
+    grupo: "Ajuda",
+    rotulo: `Guia de ${TITULO_GUIA[tipo]}`,
+    termos: ["horas", "certificado", "validar", ...TERMOS_DO_GUIA[tipo]],
+    executar: () => abrir(tipo, matriz),
+  }));
 }
 
 export { GRUPO_DISCIPLINAS };

@@ -93,6 +93,9 @@ import { TelaFluxograma } from "./telas/TelaFluxograma";
 import { TelaSobre } from "./telas/TelaSobre";
 import { TelaComoUsar } from "./telas/TelaComoUsar";
 import { PilulaFaleConosco } from "./telas/Contato";
+import { GuiaSobDemanda } from "./telas/GuiaSobDemanda";
+import { lerLinkDeGuia, TITULO_GUIA } from "../domain/guias/indice";
+import type { TipoGuia } from "../domain/guias/tipos";
 import { PainelMenuMobile } from "./MenuMobile";
 // Direto do módulo de valores, e não das telas: importar dos componentes
 // puxaria o Simulador inteiro para o bundle inicial.
@@ -120,7 +123,7 @@ import {
 } from "./icons";
 import { ModalNovidades } from "./telas/ModalNovidades";
 import { MenuComandos } from "./MenuComandos";
-import { atalhoAbreMenu, GRUPO_DISCIPLINAS, type Comando } from "./comandos";
+import { atalhoAbreMenu, GRUPO_DISCIPLINAS, type Comando, comandosDosGuias } from "./comandos";
 import { nomeLegivel } from "./textos";
 import { comTransicao } from "./transicao";
 import { linkDeEnvio } from "./rotaDeEnvio";
@@ -346,6 +349,10 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const [giAberta, setGiAberta] = useState(false);
   const [sobreAberta, setSobreAberta] = useState(false);
   const [comoUsarAberta, setComoUsarAberta] = useState(false);
+  // Guia de horas aberto (TASK-23). O endereço com `?guia=` abre direto nele.
+  const [guiaAberto, setGuiaAberto] = useState<{ tipo: TipoGuia; matriz: number } | null>(() =>
+    lerLinkDeGuia(window.location.search),
+  );
   // Com histórico carregado, a matriz detectada no próprio PDF é a fonte de
   // verdade do curso. Isso também corrige sessões antigas salvas como BSI por
   // padrão apesar de conterem um histórico da matriz 844.
@@ -371,6 +378,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const avaliarSemestreDoTutorial = useCallback(() => {
     fecharTutorial();
     comTransicao(() => {
+      setGuiaAberto(null);
       setAba("situacao");
       setAbaSituacao("painel");
       setMenuAvaliacaoAberto(true);
@@ -789,12 +797,22 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     [perfil],
   );
 
+  // O link do guia vale uma vez. Antes das camadas, para a entrada que o voltar
+  // alcança ficar sem os parâmetros e um recarregar não reabrir o guia.
+  useEffect(() => {
+    const endereco = new URL(window.location.href);
+    if (!endereco.searchParams.has("guia")) return;
+    endereco.searchParams.delete("guia");
+    endereco.searchParams.delete("matriz");
+    window.history.replaceState(window.history.state, "", endereco.pathname + endereco.search + endereco.hash);
+  }, []);
   // Histórico para navegação com o botão voltar nativo do Android:
   useCamadaModal(modalConfigAberto, () => setModalConfigAberto(false), "modalConfigAberto");
   useCamadaHistorico(menuMobileAberto, () => setMenuMobileAberto(false), "menuMobileAberto");
   useCamadaHistorico(giAberta, () => setGiAberta(false), "giAberta");
   useCamadaHistorico(sobreAberta, () => setSobreAberta(false), "sobreAberta");
   useCamadaHistorico(comoUsarAberta, () => setComoUsarAberta(false), "comoUsarAberta");
+  useCamadaHistorico(!!guiaAberto, () => setGuiaAberto(null), "guiaAberto");
   useCamadaModal(mobileGradeDrawerAberto, () => setMobileGradeDrawerAberto(false), "mobileGradeDrawerAberto");
   useCamadaHistorico(menuComandosAberto, () => setMenuComandosAberto(false), "menuComandosAberto");
 
@@ -1239,12 +1257,29 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     });
   };
 
+  // O guia mostra só o que está no histórico e o que o aluno declarou. As
+  // matérias presumidas do planejamento ficam de fora, porque ainda não são registro.
+  const perfilDoGuia = useMemo(
+    () => perfilComRegistros(perfilComEquivalenciasAutomaticas(perfil, matriz), marcacoesRegistro, matriz),
+    [perfil, matriz, marcacoesRegistro],
+  );
+
+  function abrirGuia(tipo: TipoGuia, matrizDoGuia: number) {
+    setSobreAberta(false);
+    setComoUsarAberta(false);
+    setGiAberta(false);
+    setModalConfigAberto(false);
+    setGuiaAberto({ tipo, matriz: matrizDoGuia });
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
   const dentroDaPlataforma = !!perfil || checkinConcluido;
   const comandos = useMemo<Comando[]>(() => {
     // fecha as telas de material do projeto e o modal de Configurações antes
     // de navegar (o menu abre por cima de tudo), senão a troca de aba acontece
     // atrás deles e parece que nada mudou
     const irPara = (fn: () => void) => () => {
+      setGuiaAberto(null);
       setSobreAberta(false);
       setComoUsarAberta(false);
       setGiAberta(false);
@@ -1367,6 +1402,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         rotulo: "Como usar o site",
         termos: ["ajuda", "tutorial"],
         executar: () => {
+          setGuiaAberto(null);
           setGiAberta(false);
           setSobreAberta(false);
           setComoUsarAberta(true);
@@ -1378,6 +1414,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         rotulo: "Sobre o projeto",
         termos: ["privacidade", "contato"],
         executar: () => {
+          setGuiaAberto(null);
           setGiAberta(false);
           setComoUsarAberta(false);
           setSobreAberta(true);
@@ -1385,6 +1422,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       },
     );
     if (dentroDaPlataforma) {
+      lista.push(...comandosDosGuias(matriz.matriz, abrirGuia));
       for (const d of soOferta ? oferta.disciplinas : matriz.disciplinas) {
         lista.push({
           id: `disc:${d.codigo}`,
@@ -1404,7 +1442,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   // A barra de abas do celular existe sempre que a pessoa está dentro da
   // plataforma. As telas de material do projeto têm o próprio "Voltar".
   const navMobileVisivel =
-    (!!perfil || checkinConcluido) && !sobreAberta && !giAberta && !comoUsarAberta;
+    (!!perfil || checkinConcluido) && !sobreAberta && !giAberta && !comoUsarAberta && !guiaAberto;
 
   const barraGradeMobileVisivel =
     (!!perfil || checkinConcluido) &&
@@ -1412,11 +1450,13 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     abaPlanejamento === "cursar" &&
     !sobreAberta &&
     !giAberta &&
-    !comoUsarAberta;
+    !comoUsarAberta &&
+    !guiaAberto;
 
   /** Contexto do reporte geral, montado quando o formulário abre. Só dado público da tela. */
   function contextoDaTela(): ContextoReporte {
     const { origem, selecao } = telaDoReporte({
+      guia: guiaAberto ? TITULO_GUIA[guiaAberto.tipo] : null,
       dentroDaPlataforma,
       comoUsar: comoUsarAberta,
       sobre: sobreAberta,
@@ -1567,6 +1607,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           <BotaoIconeComDica
             dica="Como usar o site"
             onClick={() => {
+              setGuiaAberto(null);
               setGiAberta(false);
               setSobreAberta(false);
               setComoUsarAberta(true);
@@ -1578,6 +1619,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           <BotaoIconeComDica
             dica="Sobre o projeto"
             onClick={() => {
+              setGuiaAberto(null);
               setGiAberta(false);
               setComoUsarAberta(false);
               setSobreAberta(true);
@@ -1609,7 +1651,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       {/* Uma linha só, com o detalhe sob demanda. A versão anterior ocupava
           um quarto da tela do celular antes de qualquer conteúdo. O essencial
           (planejamento, turmas prováveis, vão mudar) continua sempre visível. */}
-      {dentroDaPlataforma && descritorSemestre.estado === "planejamento" && !sobreAberta && !comoUsarAberta && (
+      {dentroDaPlataforma && descritorSemestre.estado === "planejamento" && !sobreAberta && !comoUsarAberta && !guiaAberto && (
         <details className="group mb-5 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
           <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2.5 px-3.5 py-2.5 [&::-webkit-details-marker]:hidden">
             <IconClipboard className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
@@ -1639,7 +1681,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         </details>
       )}
 
-      {dentroDaPlataforma && descritorSemestre.estado === "corrente" && !sobreAberta && !comoUsarAberta && (
+      {dentroDaPlataforma && descritorSemestre.estado === "corrente" && !sobreAberta && !comoUsarAberta && !guiaAberto && (
         <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
           <IconClipboard className="mt-0.5 h-4 w-4 shrink-0 text-orange-700 dark:text-orange-400" />
           <p className="leading-relaxed">
@@ -1652,7 +1694,15 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
 
       {/* Como Usar, Sobre e Gestão da Informação são material do projeto, não do
           aluno: abrem em qualquer ambiente, sem exigir histórico nem sessão. */}
-      {comoUsarAberta ? (
+      {guiaAberto ? (
+        <div className="space-y-5">
+          <Botao variante="sutil" onClick={() => setGuiaAberto(null)} classe="min-h-11">
+            <Chevron aberto={false} classe="rotate-90" />
+            <span>Voltar</span>
+          </Botao>
+          <GuiaSobDemanda tipo={guiaAberto.tipo} matriz={guiaAberto.matriz} perfil={perfilDoGuia} />
+        </div>
+      ) : comoUsarAberta ? (
         <div className="space-y-5">
           <Botao variante="sutil" onClick={() => setComoUsarAberta(false)}>
             <Chevron aberto={false} classe="rotate-90" />
@@ -2289,11 +2339,13 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         mostrarConfiguracoes={!!perfil || checkinConcluido}
         onAbrirConfiguracoes={() => setModalConfigAberto(true)}
         onAbrirComoUsar={() => {
+          setGuiaAberto(null);
           setGiAberta(false);
           setSobreAberta(false);
           setComoUsarAberta(true);
         }}
         onAbrirSobre={() => {
+          setGuiaAberto(null);
           setGiAberta(false);
           setComoUsarAberta(false);
           setSobreAberta(true);

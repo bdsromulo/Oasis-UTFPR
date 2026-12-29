@@ -19,6 +19,8 @@ import type { PropsFormularioReporte } from "./FormularioReporte";
 
 /** O que está na tela quando o aluno toca em "Reportar ou sugerir". */
 export interface TelaVisivel {
+  /** Título do guia aberto, ou nulo. */
+  guia: string | null;
   dentroDaPlataforma: boolean;
   comoUsar: boolean;
   sobre: boolean;
@@ -47,6 +49,7 @@ const SECAO_PLANEJAMENTO: Record<TelaVisivel["secaoPlanejamento"], string> = {
  * que está na tela, nada do perfil.
  */
 export function telaDoReporte(t: TelaVisivel): { origem: TelaOrigem; selecao: Record<string, string> } {
+  if (t.guia) return { origem: "outra", selecao: { Tela: `Guia de ${t.guia}` } };
   if (t.comoUsar) return { origem: "outra", selecao: { Tela: "Como usar" } };
   if (t.sobre) return { origem: "outra", selecao: { Tela: "Sobre" } };
   if (t.gestaoInformacao) return { origem: "outra", selecao: { Tela: "Gestão da Informação" } };

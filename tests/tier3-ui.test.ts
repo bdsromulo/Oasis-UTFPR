@@ -133,6 +133,7 @@ describe("ficha, reporte e página de completar", () => {
     const c = montarContextoReporte({ origem: "outra", curso, semestre: "2027-1", versao: "x", agora: new Date(0) });
     expect(c).toMatchObject({ cursoId: "curitiba-39", matriz: null });
     const tela = telaDoReporte({
+      guia: null,
       dentroDaPlataforma: true, comoUsar: false, sobre: false, gestaoInformacao: false,
       aba: "completar", secaoSituacao: "painel", secaoPlanejamento: "cursar", semestre: "2027.1",
     });

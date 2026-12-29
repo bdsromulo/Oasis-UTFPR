@@ -48,6 +48,22 @@ export function avisarReporteRecebido(toasts: ApiToasts): void {
   });
 }
 
+/** O link do guia foi para a área de transferência. */
+export function avisarLinkCopiado(toasts: ApiToasts): void {
+  toasts.publicar({ chave: "guia:link", tom: "ok", titulo: "Link copiado", duracaoMs: 8_000 });
+}
+
+/** Sem acesso à área de transferência, o aviso mostra o endereço até a pessoa fechar. */
+export function avisarFalhaAoCopiar(toasts: ApiToasts, endereco: string): void {
+  toasts.publicar({
+    chave: "guia:link",
+    tom: "aviso",
+    titulo: "Não deu para copiar o link",
+    descricao: endereco,
+    duracaoMs: 0,
+  });
+}
+
 /** Confirmação da avaliação de professor. */
 export function avisarAvaliacaoRecebida(toasts: ApiToasts): void {
   toasts.publicar({

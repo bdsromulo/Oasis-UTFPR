@@ -373,6 +373,7 @@ describe("reporte geral pelo botão flutuante", () => {
 
 describe("tela de origem do reporte geral", () => {
   const base = {
+    guia: null,
     dentroDaPlataforma: true,
     comoUsar: false,
     sobre: false,
