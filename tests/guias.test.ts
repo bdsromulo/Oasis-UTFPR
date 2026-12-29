@@ -1,0 +1,205 @@
+import { describe, expect, it } from "vitest";
+import geralReal from "../data/guias/geral.json";
+import siReal from "../data/guias/sistemas-de-informacao.json";
+import ecReal from "../data/guias/engenharia-de-computacao.json";
+import { carregarGuia } from "../src/domain/guias/carregar";
+import { GUIAS_POR_MATRIZ, lerLinkDeGuia, linkDeGuia, temGuia, TITULO_GUIA } from "../src/domain/guias/indice";
+import { hojeLocal, resolverGuia } from "../src/domain/guias/resolver";
+import type { ArquivoGuias, GuiaResolvido } from "../src/domain/guias/tipos";
+import { validarArquivoGuias } from "../src/domain/guias/validar";
+
+const fonte = { nome: "Fonte", url: "https://www.utfpr.edu.br/x", consultadaEm: "2026-12-29" };
+
+const geral: ArquivoGuias = {
+  curso: null,
+  matrizes: [],
+  fontes: { g: fonte, semUso: fonte },
+  guias: {
+    estagio: {
+      passos: [{ texto: "geral", fonte: "g", chave: "pedido" }],
+    },
+    enade: {
+      passos: [
+        { texto: "peça até 05/02", fonte: "g", ate: "2027-02-05", depois: "consulte o cronograma" },
+        { texto: "recurso", fonte: "g", ate: "2027-03-03" },
+      ],
+      contatos: [{ funcao: "Coordenação do curso", fonte: "g" }],
+    },
+  },
+};
+
+const curso: ArquivoGuias = {
+  curso: "Engenharia de Computação",
+  matrizes: [962, 844],
+  fontes: { c: fonte },
+  guias: {
+    estagio: {
+      passos: [{ texto: "do curso", fonte: "c", chave: "pedido" }],
+      erros: [{ texto: "só da 962", fonte: "c", matrizes: [962] }],
+      contatos: [{ funcao: "Estágio", fonte: "c", matrizes: [962] }],
+    },
+  },
+};
+
+function textos(g: GuiaResolvido): string[] {
+  return [g.oQueE, g.conta, g.naoConta, g.conversao, g.passos, g.erros].flat().map((r) => r.texto);
+}
+
+describe("resolver", () => {
+  it("a regra do curso substitui a geral de mesma chave", () => {
+    expect(resolverGuia(geral, curso, "estagio", 962, "2026-12-29").passos.map((r) => r.texto)).toEqual(["do curso"]);
+  });
+
+  it("a substituta ocupa o lugar da geral e o resto do curso vem depois", () => {
+    const g: ArquivoGuias = {
+      ...geral,
+      guias: { estagio: { passos: [{ texto: "um", fonte: "g", chave: "a" }, { texto: "dois", fonte: "g" }] } },
+    };
+    const c: ArquivoGuias = {
+      ...curso,
+      guias: { estagio: { passos: [{ texto: "três", fonte: "c" }, { texto: "um do curso", fonte: "c", chave: "a" }] } },
+    };
+    expect(textos(resolverGuia(g, c, "estagio", 962, "2026-12-29"))).toEqual(["um do curso", "dois", "três"]);
+  });
+
+  it("regra de outra matriz não aparece", () => {
+    expect(textos(resolverGuia(geral, curso, "estagio", 962, "2026-12-29"))).toContain("só da 962");
+    const de844 = resolverGuia(geral, curso, "estagio", 844, "2026-12-29");
+    expect(textos(de844)).not.toContain("só da 962");
+    expect(de844.contatos).toEqual([]);
+  });
+
+  it("o prazo vale no último dia e muda no seguinte", () => {
+    expect(textos(resolverGuia(geral, curso, "enade", 981, "2027-02-05"))).toContain("peça até 05/02");
+    expect(textos(resolverGuia(geral, curso, "enade", 981, "2027-02-06"))).toContain("consulte o cronograma");
+    expect(textos(resolverGuia(geral, curso, "enade", 981, "2027-02-06"))).not.toContain("peça até 05/02");
+  });
+
+  it("a regra vencida sem texto de depois some", () => {
+    expect(textos(resolverGuia(geral, curso, "enade", 981, "2027-03-03"))).toContain("recurso");
+    expect(textos(resolverGuia(geral, curso, "enade", 981, "2027-03-04"))).not.toContain("recurso");
+  });
+
+  it("traz o curso, a matriz e só as fontes citadas", () => {
+    const g = resolverGuia(geral, curso, "estagio", 962, "2026-12-29");
+    expect(g).toMatchObject({ tipo: "estagio", curso: "Engenharia de Computação", matriz: 962 });
+    expect(Object.keys(g.fontes)).toEqual(["c"]);
+    expect(g.conta).toEqual([]);
+  });
+
+  it("a data local não vira o dia antes da meia-noite", () => {
+    expect(hojeLocal(new Date(2027, 1, 5, 23, 30))).toBe("2027-02-05");
+  });
+});
+
+describe("índice", () => {
+  it("link válido, inválido e curso sem guia", () => {
+    expect(lerLinkDeGuia("?guia=enade&matriz=981")).toEqual({ tipo: "enade", matriz: 981 });
+    for (const s of ["", "?guia=xyz&matriz=981", "?guia=enade&matriz=968", "?guia=enade", "?guia=extensao&matriz=806", "?guia=toString&matriz=981"])
+      expect(lerLinkDeGuia(s)).toBeNull();
+  });
+
+  it("monta o link que ele mesmo lê", () => {
+    const link = linkDeGuia("enade", 962);
+    expect(link).toBe(`${import.meta.env.BASE_URL}?guia=enade&matriz=962`);
+    expect(lerLinkDeGuia(link.slice(link.indexOf("?")))).toEqual({ tipo: "enade", matriz: 962 });
+  });
+
+  it("tem título para cada guia e não oferece guia a matriz sem ele", () => {
+    expect(TITULO_GUIA.enade).toBe("Enade");
+    expect(temGuia("enade", 844)).toBe(true);
+    expect(temGuia("enade", 968)).toBe(false);
+    expect(temGuia("extensao", 806)).toBe(false);
+  });
+});
+
+describe("validador", () => {
+  const com = (mudanca: Partial<ArquivoGuias>): string[] => validarArquivoGuias({ ...curso, ...mudanca });
+  const comRegra = (regra: object) =>
+    com({ guias: { enade: { passos: [{ texto: "ok", fonte: "c", ...regra }] } } });
+  const comContato = (contato: object) =>
+    com({ guias: { enade: { contatos: [{ funcao: "Função", fonte: "c", ...contato }] } } });
+
+  it("aceita o arquivo certo", () => {
+    expect(validarArquivoGuias(curso)).toEqual([]);
+    expect(comContato({ email: "x-ct@utfpr.edu.br" })).toEqual([]);
+  });
+
+  it("acusa fonte inexistente", () => {
+    expect(comRegra({ fonte: "nada" })).toHaveLength(1);
+    expect(comRegra({ fonte: "toString" })).toHaveLength(1);
+    expect(comContato({ fonte: "nada" })).toHaveLength(1);
+  });
+
+  it("acusa data de consulta fora de AAAA-MM-DD", () => {
+    expect(com({ fontes: { c: { ...fonte, consultadaEm: "29/12/2026" } } })).toHaveLength(1);
+  });
+
+  it("acusa prazo fora de AAAA-MM-DD", () => {
+    expect(comRegra({ ate: "2027-2-5" })).toHaveLength(1);
+    expect(comRegra({ ate: "2027-13-05" })).toHaveLength(1);
+  });
+
+  it("acusa e-mail de fora da UTFPR", () => {
+    expect(comContato({ email: "x@gmail.com" })).toHaveLength(1);
+    expect(comContato({ email: "x@alunos.utfpr.edu.br.com" })).toHaveLength(1);
+  });
+
+  it("acusa URL sem https", () => {
+    expect(com({ fontes: { c: { ...fonte, url: "http://www.utfpr.edu.br" } } })).toHaveLength(1);
+  });
+
+  it("acusa matriz que o arquivo não declara", () => {
+    expect(comRegra({ matrizes: [981] })).toHaveLength(1);
+    expect(comContato({ matrizes: [981] })).toHaveLength(1);
+  });
+
+  it("acusa texto vazio", () => {
+    expect(comRegra({ texto: "  " })).toHaveLength(1);
+    expect(comRegra({ ate: "2027-02-05", depois: "" })).toHaveLength(1);
+    expect(comContato({ funcao: "" })).toHaveLength(1);
+    expect(com({ fontes: { c: { ...fonte, nome: "" } } })).toHaveLength(1);
+  });
+});
+
+describe("arquivos reais", () => {
+  const geralArquivo = geralReal as ArquivoGuias;
+  const porNome = {
+    "sistemas-de-informacao": siReal as unknown as ArquivoGuias,
+    "engenharia-de-computacao": ecReal as unknown as ArquivoGuias,
+  };
+
+  it("passam no validador", () => {
+    for (const arquivo of [geralArquivo, ...Object.values(porNome)]) expect(validarArquivoGuias(arquivo)).toEqual([]);
+  });
+
+  it("não repetem chave de fonte entre o geral e o curso", () => {
+    for (const arquivo of Object.values(porNome))
+      expect(Object.keys(arquivo.fontes).filter((k) => k in geralArquivo.fontes)).toEqual([]);
+  });
+
+  it("o arquivo de cada matriz do índice declara a matriz", () => {
+    expect(Object.keys(GUIAS_POR_MATRIZ).map(Number).sort()).toEqual([806, 844, 962, 981]);
+    for (const [matriz, { arquivo }] of Object.entries(GUIAS_POR_MATRIZ))
+      expect(porNome[arquivo].matrizes).toContain(Number(matriz));
+  });
+
+  it("o Enade das quatro matrizes traz o prazo da dispensa", async () => {
+    for (const matriz of [981, 806, 962, 844]) {
+      const guia = await carregarGuia("enade", matriz, "2026-12-29");
+      expect(textos(guia).join(" ")).toContain("13/01 a 05/02/2027");
+      expect(guia.contatos).toHaveLength(1);
+      expect(guia.curso).toBe(matriz === 981 || matriz === 806 ? "Sistemas de Informação" : "Engenharia de Computação");
+    }
+  });
+
+  it("depois do prazo troca a dispensa pelo aviso", async () => {
+    const texto = textos(await carregarGuia("enade", 981, "2027-02-06")).join(" ");
+    expect(texto).toContain("O prazo de dispensa do Enade 2026 terminou.");
+    expect(texto).not.toContain("13/01 a 05/02/2027");
+  });
+
+  it("recusa matriz sem guia", async () => {
+    await expect(carregarGuia("enade", 968, "2026-12-29")).rejects.toThrow("968");
+  });
+});

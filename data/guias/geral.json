@@ -1,0 +1,40 @@
+{
+  "curso": null,
+  "matrizes": [],
+  "fontes": {
+    "manual-enade-2026": {
+      "nome": "Manual do Estudante da UTFPR para o Enade 2026",
+      "url": "https://www.utfpr.edu.br/enade/enade-manuais-do-estudante-utfpr/manual-do-estudante-utfpr-enade-2026-bacharelados-e-tecnologias-04.pdf/@@display-file/file",
+      "consultadaEm": "2026-12-29"
+    }
+  },
+  "guias": {
+    "enade": {
+      "oQueE": [
+        { "texto": "O Enade não soma horas.", "fonte": "manual-enade-2026" },
+        { "texto": "Ele é obrigatório só para quem está habilitado, e a pendência impede a colação de grau.", "fonte": "manual-enade-2026" },
+        { "texto": "Em 2026 os cursos de Sistemas de Informação e de Engenharia de Computação foram avaliados.", "fonte": "manual-enade-2026" }
+      ],
+      "passos": [
+        { "texto": "A coordenação do curso faz a sua inscrição.", "fonte": "manual-enade-2026" },
+        { "texto": "Se você está habilitado, preencha o cadastro e o questionário no sistema do Enade.", "fonte": "manual-enade-2026" },
+        { "texto": "No Enade 2026, o ingressante habilitado respondia só ao questionário.", "fonte": "manual-enade-2026" },
+        { "texto": "No Enade 2026, o concluinte habilitado fazia a prova, aplicada em 29/11/2026.", "fonte": "manual-enade-2026" },
+        {
+          "texto": "Se você estava habilitado e faltou à prova, peça dispensa de 13/01 a 05/02/2027, com justificativa.",
+          "fonte": "manual-enade-2026",
+          "ate": "2027-02-05",
+          "depois": "O prazo de dispensa do Enade 2026 terminou. Consulte o cronograma do Enade e a coordenação do curso."
+        },
+        {
+          "texto": "Se o pedido de dispensa for negado, o recurso vai de 17/02 a 03/03/2027.",
+          "fonte": "manual-enade-2026",
+          "ate": "2027-03-03"
+        }
+      ],
+      "contatos": [
+        { "funcao": "Coordenação do curso", "fonte": "manual-enade-2026" }
+      ]
+    }
+  }
+}
