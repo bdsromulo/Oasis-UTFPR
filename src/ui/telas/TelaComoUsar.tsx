@@ -44,6 +44,7 @@ const TELAS: Tela[] = [
     interacoes: [
       "Abrir cada categoria para ver o que já conta e o que ainda falta",
       "Saltar direto para o Catálogo a partir de uma pendência",
+      "Abrir o guia de como cumprir complementares, extensão, estágio e Enade, nos cursos que já têm guia",
     ],
     alimenta:
       "Os quadros-resumo do seu histórico, cruzados com as exigências da sua matriz.",

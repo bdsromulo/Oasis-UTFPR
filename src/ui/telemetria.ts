@@ -1,3 +1,4 @@
+import type { TipoGuia } from "../domain/guias/tipos";
 import { analytics } from "./analytics";
 import type { AbaPrincipal } from "./SidebarNavegacao";
 
@@ -19,6 +20,8 @@ export type EstadoTela = {
   comoUsarAberta: boolean;
   sobreAberta: boolean;
   giAberta: boolean;
+  /** tipo do guia aberto. A matriz fica de fora. */
+  guia: TipoGuia | null;
   /** histórico de curso sem matriz (TASK-113). Vai só o nome da tela, nunca o curso lido */
   naoMapeadoAberto?: boolean;
   aba: AbaPrincipal;
@@ -28,6 +31,7 @@ export type EstadoTela = {
 
 /** Caminho virtual da tela visível. A precedência repete a do `App.tsx`. */
 export function caminhoDaTela(e: EstadoTela): string {
+  if (e.guia) return `/guia/${e.guia}`;
   if (e.comoUsarAberta) return "/como-usar";
   if (e.sobreAberta) return "/sobre";
   if (e.giAberta) return "/gestao-informacao";

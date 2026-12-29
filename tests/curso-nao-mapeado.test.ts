@@ -96,7 +96,7 @@ describe("ligação com o site", () => {
 
   it("a medição leva só o nome da tela", () => {
     const base = {
-      checkinVisivel: true, comoUsarAberta: false, sobreAberta: false, giAberta: false,
+      checkinVisivel: true, comoUsarAberta: false, sobreAberta: false, giAberta: false, guia: null,
       aba: "planejamento", abaSituacao: "painel", abaPlanejamento: "cursar",
     } as const;
     expect(caminhoDaTela({ ...base, naoMapeadoAberto: true })).toBe("/curso-nao-mapeado");

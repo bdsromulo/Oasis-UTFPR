@@ -47,6 +47,7 @@ import {
 import { useToasts } from "../toasts/contexto";
 import { PainelAprovacaoPresumida } from "./PainelAprovacaoPresumida";
 import { PainelRegistrosPendentes, SeloAguardandoRegistro } from "./PainelRegistrosPendentes";
+import type { AbrirGuia } from "./LinkGuia";
 import { declaradoNoPerfil, type MarcacoesRegistro } from "../../domain/motor/componentesRegistro";
 import { avisarProjecao, avisarRemocao } from "../toasts/avisos";
 import { Barra, Botao, Card, Chevron } from "../componentes";
@@ -351,6 +352,8 @@ export function TelaSimuladorFormatura(props: {
   /** o que o aluno declarou como concluído e ainda não registrado (TASK-64) */
   marcacoesRegistro?: MarcacoesRegistro;
   onMudarMarcacoesRegistro?: (m: MarcacoesRegistro) => void;
+  /** abre o guia de como validar, a partir do painel de registros pendentes */
+  onAbrirGuia?: AbrirGuia;
   /** carga das matérias em curso de fora da matriz, para o painel da premissa */
   cargasDoCampus?: CargasDoCampus | null;
 }) {
@@ -722,6 +725,7 @@ export function TelaSimuladorFormatura(props: {
           matriz={matriz}
           marcacoes={props.marcacoesRegistro}
           onMudar={props.onMudarMarcacoesRegistro ?? (() => undefined)}
+          onAbrirGuia={props.onAbrirGuia}
         />
       )}
 

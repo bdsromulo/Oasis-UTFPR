@@ -97,6 +97,9 @@ import { TelaFluxograma } from "./telas/TelaFluxograma";
 import { TelaSobre } from "./telas/TelaSobre";
 import { TelaComoUsar } from "./telas/TelaComoUsar";
 import { PilulaFaleConosco } from "./telas/Contato";
+import { GuiaSobDemanda } from "./telas/GuiaSobDemanda";
+import { lerLinkDeGuia, TITULO_GUIA } from "../domain/guias/indice";
+import type { TipoGuia } from "../domain/guias/tipos";
 import { PainelMenuMobile } from "./MenuMobile";
 // Direto do módulo de valores, e não das telas: importar dos componentes
 // puxaria o Simulador inteiro para o bundle inicial.
@@ -126,7 +129,7 @@ import { ModalNovidades } from "./telas/ModalNovidades";
 import { AvisoMedicao } from "./telas/AvisoMedicao";
 import { analytics } from "./analytics";
 import { MenuComandos } from "./MenuComandos";
-import { atalhoAbreMenu, GRUPO_DISCIPLINAS, type Comando } from "./comandos";
+import { atalhoAbreMenu, GRUPO_DISCIPLINAS, type Comando, comandosDosGuias } from "./comandos";
 import { nomeLegivel } from "./textos";
 import { comTransicao } from "./transicao";
 import { linkDeEnvio } from "./rotaDeEnvio";
@@ -302,6 +305,19 @@ function lerPerfil(): PerfilAluno | null {
   }
 }
 
+/**
+ * Rola a página depois que a pilha de camadas assenta. Fechar uma camada desfaz uma entrada
+ * do histórico, e o navegador restaura a rolagem antiga ao receber esse popstate. O rAF de fora
+ * deixa o commit e a decisão da pilha acontecerem antes de perguntar se há volta pendente.
+ */
+function rolarDepoisDoHistorico(rolar: () => void) {
+  requestAnimationFrame(() => {
+    pilhaDeCamadas.depoisDoHistorico(() => {
+      requestAnimationFrame(rolar);
+    });
+  });
+}
+
 function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const toasts = useToasts();
   const [perfil, setPerfil] = useState<PerfilAluno | null>(lerPerfil);
@@ -352,6 +368,10 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const [giAberta, setGiAberta] = useState(false);
   const [sobreAberta, setSobreAberta] = useState(false);
   const [comoUsarAberta, setComoUsarAberta] = useState(false);
+  // Guia de horas aberto (TASK-23). O endereço com `?guia=` abre direto nele.
+  const [guiaAberto, setGuiaAberto] = useState<{ tipo: TipoGuia; matriz: number } | null>(() =>
+    lerLinkDeGuia(window.location.search),
+  );
   /** Histórico de curso sem matriz (TASK-113). O arquivo fica só na memória, para o formulário. */
   const [naoMapeado, setNaoMapeado] = useState<{ caso: CursoNaoMapeado; arquivo: File | null } | null>(null);
   // Com histórico carregado, a matriz detectada no próprio PDF é a fonte de
@@ -379,19 +399,14 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const avaliarSemestreDoTutorial = useCallback(() => {
     fecharTutorial();
     comTransicao(() => {
+      setGuiaAberto(null);
       setAba("situacao");
       setAbaSituacao("painel");
       setMenuAvaliacaoAberto(true);
-      // O fechamento do tutorial desfaz uma entrada do histórico, e o navegador restaura a rolagem
-      // ao receber esse popstate. Por isso a rolagem espera a pilha assentar. O rAF de fora deixa
-      // o commit e a decisão da pilha acontecerem antes de perguntar se há volta pendente.
-      requestAnimationFrame(() => {
-        pilhaDeCamadas.depoisDoHistorico(() => {
-          requestAnimationFrame(() => {
-            const reduzir = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-            document.getElementById(ID_MENU_AVALIACAO)?.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
-          });
-        });
+      // O fechamento do tutorial desfaz uma entrada do histórico.
+      rolarDepoisDoHistorico(() => {
+        const reduzir = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById(ID_MENU_AVALIACAO)?.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
       });
     });
   }, [fecharTutorial]);
@@ -797,6 +812,15 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     [perfil],
   );
 
+  // O link do guia vale uma vez. Antes das camadas, para a entrada que o voltar
+  // alcança ficar sem os parâmetros e um recarregar não reabrir o guia.
+  useEffect(() => {
+    const endereco = new URL(window.location.href);
+    if (!endereco.searchParams.has("guia")) return;
+    endereco.searchParams.delete("guia");
+    endereco.searchParams.delete("matriz");
+    window.history.replaceState(window.history.state, "", endereco.pathname + endereco.search + endereco.hash);
+  }, []);
   // Histórico para navegação com o botão voltar nativo do Android:
   useCamadaModal(modalConfigAberto, () => setModalConfigAberto(false), "modalConfigAberto");
   useCamadaHistorico(menuMobileAberto, () => setMenuMobileAberto(false), "menuMobileAberto");
@@ -804,6 +828,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   useCamadaHistorico(sobreAberta, () => setSobreAberta(false), "sobreAberta");
   useCamadaHistorico(naoMapeado !== null, () => setNaoMapeado(null), "naoMapeado");
   useCamadaHistorico(comoUsarAberta, () => setComoUsarAberta(false), "comoUsarAberta");
+  useCamadaHistorico(!!guiaAberto, () => setGuiaAberto(null), "guiaAberto");
   useCamadaModal(mobileGradeDrawerAberto, () => setMobileGradeDrawerAberto(false), "mobileGradeDrawerAberto");
   useCamadaHistorico(menuComandosAberto, () => setMenuComandosAberto(false), "menuComandosAberto");
 
@@ -816,13 +841,14 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         comoUsarAberta,
         sobreAberta,
         giAberta,
+        guia: guiaAberto?.tipo ?? null,
         naoMapeadoAberto: naoMapeado !== null,
         aba,
         abaSituacao,
         abaPlanejamento,
       }),
     );
-  }, [perfil, checkinConcluido, comoUsarAberta, sobreAberta, giAberta, naoMapeado, aba, abaSituacao, abaPlanejamento]);
+  }, [perfil, checkinConcluido, comoUsarAberta, sobreAberta, giAberta, guiaAberto, naoMapeado, aba, abaSituacao, abaPlanejamento]);
   const medidas = medidasDeEntrada({
     temPerfil: !!perfil,
     checkinConcluido,
@@ -941,6 +967,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       return await perfilDoTexto(linhas.map((l) => l.texto));
     } catch (e) {
       if (!(e instanceof HistoricoNaoMapeado)) throw e;
+      // O guia tem precedência na tela e esconderia o aviso.
+      setGuiaAberto(null);
       setNaoMapeado({ caso: e.caso, arquivo: semTexto ? null : arq });
       setModalConfigAberto(false);
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -968,6 +996,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     setPresumidas(semearPresumidas(p));
     setCheckinConcluido(true);
     localStorage.setItem(CHAVE_CHECKIN, "true");
+    // O guia tem precedência na tela e esconderia o que mudou.
+    setGuiaAberto(null);
     setAba("situacao");
     setAbaSituacao("painel");
   }
@@ -1057,6 +1087,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       ...MODELAGEM_VAZIA,
       ...((dados.modelagemSimulador as Partial<ValorModelagem> | undefined) ?? {}),
     });
+    setGuiaAberto(null);
     setAba(perfilImportado ? "situacao" : "planejamento");
     setAbaSituacao("painel");
     setAbaPlanejamento("cursar");
@@ -1161,6 +1192,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     setSelecao([]);
     setPreferencias({ tema: "sistema", layout: "oasis", semestreAtivo: SEMESTRE_PLANEJAMENTO });
     setLayout("oasis");
+    setGuiaAberto(null);
     setAba("planejamento");
     setAbaPlanejamento("cursar");
     setRitmoSimulador(5);
@@ -1189,6 +1221,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     setTodasExclusoesPorSemestre({ [semestreAtivo]: { A: { disciplinas: [], professores: [] } } });
     setGradeAtiva("A");
     setSelecao([]);
+    setGuiaAberto(null);
     setAba("planejamento");
     setAbaPlanejamento("cursar");
     setRitmoSimulador(5);
@@ -1221,6 +1254,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       desfazer: () => {
         setPreferencias(anterior.preferencias);
         if (anterior.perfil) salvarPerfil(anterior.perfil, anterior.preferencias.privado);
+        setGuiaAberto(null);
         setPerfil(anterior.perfil);
         setPresumidas(anterior.presumidas);
         setMarcacoesRegistro(anterior.marcacoesRegistro);
@@ -1315,12 +1349,30 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     });
   };
 
+  // O guia mostra só o que está no histórico e o que o aluno declarou. As
+  // matérias presumidas do planejamento ficam de fora, porque ainda não são registro.
+  const perfilDoGuia = useMemo(
+    () => perfilComRegistros(perfilComEquivalenciasAutomaticas(perfil, matriz), marcacoesRegistro, matriz),
+    [perfil, matriz, marcacoesRegistro],
+  );
+
+  function abrirGuia(tipo: TipoGuia, matrizDoGuia: number) {
+    setSobreAberta(false);
+    setComoUsarAberta(false);
+    setGiAberta(false);
+    setModalConfigAberto(false);
+    setGuiaAberto({ tipo, matriz: matrizDoGuia });
+    // Trocar de guia pelo Ctrl+K desfaz a entrada do menu no histórico.
+    rolarDepoisDoHistorico(() => window.scrollTo({ top: 0, behavior: "auto" }));
+  }
+
   const dentroDaPlataforma = !!perfil || checkinConcluido;
   const comandos = useMemo<Comando[]>(() => {
     // fecha as telas de material do projeto e o modal de Configurações antes
     // de navegar (o menu abre por cima de tudo), senão a troca de aba acontece
     // atrás deles e parece que nada mudou
     const irPara = (fn: () => void) => () => {
+      setGuiaAberto(null);
       setSobreAberta(false);
       setComoUsarAberta(false);
       setGiAberta(false);
@@ -1444,6 +1496,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         rotulo: "Como usar o site",
         termos: ["ajuda", "tutorial"],
         executar: () => {
+          setGuiaAberto(null);
           setGiAberta(false);
           setSobreAberta(false);
           setComoUsarAberta(true);
@@ -1455,6 +1508,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         rotulo: "Sobre o projeto",
         termos: ["privacidade", "contato"],
         executar: () => {
+          setGuiaAberto(null);
           setGiAberta(false);
           setComoUsarAberta(false);
           setSobreAberta(true);
@@ -1462,6 +1516,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       },
     );
     if (dentroDaPlataforma) {
+      lista.push(...comandosDosGuias(matriz.matriz, abrirGuia));
       for (const d of soOferta ? oferta.disciplinas : matriz.disciplinas) {
         lista.push({
           id: `disc:${d.codigo}`,
@@ -1481,7 +1536,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   // A barra de abas do celular existe sempre que a pessoa está dentro da
   // plataforma. As telas de material do projeto têm o próprio "Voltar".
   const navMobileVisivel =
-    (!!perfil || checkinConcluido) && !sobreAberta && !giAberta && !comoUsarAberta && !naoMapeado;
+    (!!perfil || checkinConcluido) && !sobreAberta && !giAberta && !comoUsarAberta && !guiaAberto && !naoMapeado;
 
   const barraGradeMobileVisivel =
     (!!perfil || checkinConcluido) &&
@@ -1490,11 +1545,13 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     !sobreAberta &&
     !giAberta &&
     !comoUsarAberta &&
+    !guiaAberto &&
     !naoMapeado;
 
   /** Contexto do reporte geral, montado quando o formulário abre. Só dado público da tela. */
   function contextoDaTela(): ContextoReporte {
     const { origem, selecao } = telaDoReporte({
+      guia: guiaAberto && { titulo: TITULO_GUIA[guiaAberto.tipo], matriz: guiaAberto.matriz },
       dentroDaPlataforma,
       comoUsar: comoUsarAberta,
       sobre: sobreAberta,
@@ -1645,6 +1702,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           <BotaoIconeComDica
             dica="Como usar o site"
             onClick={() => {
+              setGuiaAberto(null);
               setGiAberta(false);
               setSobreAberta(false);
               setComoUsarAberta(true);
@@ -1656,6 +1714,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           <BotaoIconeComDica
             dica="Sobre o projeto"
             onClick={() => {
+              setGuiaAberto(null);
               setGiAberta(false);
               setComoUsarAberta(false);
               setSobreAberta(true);
@@ -1687,7 +1746,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       {/* Uma linha só, com o detalhe sob demanda. A versão anterior ocupava
           um quarto da tela do celular antes de qualquer conteúdo. O essencial
           (planejamento, turmas prováveis, vão mudar) continua sempre visível. */}
-      {dentroDaPlataforma && descritorSemestre.estado === "planejamento" && !sobreAberta && !comoUsarAberta && !naoMapeado && (
+      {dentroDaPlataforma && descritorSemestre.estado === "planejamento" && !sobreAberta && !comoUsarAberta && !guiaAberto && !naoMapeado && (
         <details className="group mb-5 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
           <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2.5 px-3.5 py-2.5 [&::-webkit-details-marker]:hidden">
             <IconClipboard className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
@@ -1717,7 +1776,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         </details>
       )}
 
-      {dentroDaPlataforma && descritorSemestre.estado === "corrente" && !sobreAberta && !comoUsarAberta && !naoMapeado && (
+      {dentroDaPlataforma && descritorSemestre.estado === "corrente" && !sobreAberta && !comoUsarAberta && !guiaAberto && !naoMapeado && (
         <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
           <IconClipboard className="mt-0.5 h-4 w-4 shrink-0 text-orange-700 dark:text-orange-400" />
           <p className="leading-relaxed">
@@ -1730,7 +1789,15 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
 
       {/* Como Usar, Sobre e Gestão da Informação são material do projeto, não do
           aluno: abrem em qualquer ambiente, sem exigir histórico nem sessão. */}
-      {comoUsarAberta ? (
+      {guiaAberto ? (
+        <div className="space-y-5">
+          <Botao variante="sutil" onClick={() => setGuiaAberto(null)} classe="min-h-11">
+            <Chevron aberto={false} classe="rotate-90" />
+            <span>Voltar</span>
+          </Botao>
+          <GuiaSobDemanda tipo={guiaAberto.tipo} matriz={guiaAberto.matriz} perfil={perfilDoGuia} />
+        </div>
+      ) : comoUsarAberta ? (
         <div className="space-y-5">
           <Botao variante="sutil" onClick={() => setComoUsarAberta(false)}>
             <Chevron aberto={false} classe="rotate-90" />
@@ -1874,14 +1941,17 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                     matriz={matriz}
                     marcacoes={marcacoesRegistro}
                     onMudar={setMarcacoesRegistro}
+                    onAbrirGuia={abrirGuia}
                   />
                 )}
 
                 {abaSituacao === "painel" && (
                   <TelaSituacao
                     perfil={perfilEfetivo}
+                    perfilDoGuia={perfilDoGuia}
                     matriz={matriz}
                     onAbrirConfiguracoes={() => setModalConfigAberto(true)}
+                    onAbrirGuia={abrirGuia}
                     onAbrirCatalogo={(cat) => {
                       setCategoriaCatalogo(cat);
                       setAbaSituacao("catalogo");
@@ -2102,6 +2172,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                 onMudarPresumidas={setPresumidas}
                 marcacoesRegistro={marcacoesRegistro}
                 onMudarMarcacoesRegistro={setMarcacoesRegistro}
+                onAbrirGuia={abrirGuia}
                 cargasDoCampus={cargasDoCampus}
                 matriz={matriz}
                 ofertas={semestresDisponiveis.map((sem) => todasOfertas[sem]).filter(Boolean)}
@@ -2383,11 +2454,13 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         mostrarConfiguracoes={!!perfil || checkinConcluido}
         onAbrirConfiguracoes={() => setModalConfigAberto(true)}
         onAbrirComoUsar={() => {
+          setGuiaAberto(null);
           setGiAberta(false);
           setSobreAberta(false);
           setComoUsarAberta(true);
         }}
         onAbrirSobre={() => {
+          setGuiaAberto(null);
           setGiAberta(false);
           setComoUsarAberta(false);
           setSobreAberta(true);

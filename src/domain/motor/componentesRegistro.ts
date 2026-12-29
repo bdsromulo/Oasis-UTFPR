@@ -34,9 +34,9 @@ const RE_ESTAGIO = /est[áa]gio/i;
 const RE_COMPLEMENTARES = /atividades?\s+complementares/i;
 
 function rotuloDoEnade(texto: string): string {
-  if (/concluinte/i.test(texto)) return "ENADE concluinte";
-  if (/ingressante/i.test(texto)) return "ENADE ingressante";
-  return "ENADE";
+  if (/concluinte/i.test(texto)) return "Enade concluinte";
+  if (/ingressante/i.test(texto)) return "Enade ingressante";
+  return "Enade";
 }
 
 /**
@@ -149,11 +149,15 @@ export function extensaoRegistrada(perfil: PerfilAluno | null): number {
   return perfil?.extensao?.chCursada ?? 0;
 }
 
+/** Horas de extensão exigidas do aluno. Vale o histórico, e a matriz quando ele não traz o total. */
+export function extensaoExigida(perfil: PerfilAluno | null, matriz: Matriz): number {
+  return perfil?.extensao?.chTotal || matriz.cargas.extensao;
+}
+
 /** Quanto de extensão o aluno ainda pode declarar sem passar da exigência do curso. */
 export function extensaoDeclaravel(perfil: PerfilAluno | null, matriz: Matriz): number {
   if (!exigeExtensao(matriz)) return 0;
-  const exigida = perfil?.extensao?.chTotal || matriz.cargas.extensao;
-  return Math.max(0, exigida - extensaoRegistrada(perfil));
+  return Math.max(0, extensaoExigida(perfil, matriz) - extensaoRegistrada(perfil));
 }
 
 /** O componente já consta no histórico, sem depender de marcação nenhuma? */

@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
 import type { Matriz, PerfilAluno } from "../../domain/tipos";
 import { exigeExtensao } from "../../domain/cursos";
 import {
   componentesDeRegistro,
   extensaoDeclaravel,
+  extensaoExigida,
   extensaoRegistrada,
   registradoNoHistorico,
   type ComponenteRegistro,
@@ -11,6 +13,7 @@ import {
 import { Badge } from "../componentes";
 import { IconCheck, IconHourglass } from "../icons";
 import { nomeLegivel } from "../textos";
+import { LinkGuia, type AbrirGuia } from "./LinkGuia";
 
 /**
  * O que o aluno concluiu e o histórico ainda não registra (TASK-64).
@@ -51,6 +54,8 @@ function LinhaComponente(props: {
   registrado: boolean;
   marcado: boolean;
   onAlternar: () => void;
+  /** link do guia, fora do rótulo para o clique não marcar a caixa */
+  guia?: ReactNode;
 }) {
   const { componente: c, registrado, marcado } = props;
   return (
@@ -90,6 +95,7 @@ function LinhaComponente(props: {
           )
         )}
       </label>
+      {props.guia}
     </li>
   );
 }
@@ -99,9 +105,10 @@ function LinhaExtensao(props: {
   matriz: Matriz;
   marcacoes: MarcacoesRegistro;
   onMudar: (m: MarcacoesRegistro) => void;
+  onAbrirGuia?: AbrirGuia;
 }) {
   const registradas = extensaoRegistrada(props.perfil);
-  const exigida = props.perfil.extensao?.chTotal || props.matriz.cargas.extensao;
+  const exigida = extensaoExigida(props.perfil, props.matriz);
   const declaravel = extensaoDeclaravel(props.perfil, props.matriz);
   const declaradas = Math.min(props.marcacoes.extensao?.horas ?? 0, declaravel);
 
@@ -114,37 +121,40 @@ function LinhaExtensao(props: {
   }
 
   return (
-    <li className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-zinc-200/90 bg-white/60 p-2.5 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
-      <span className="min-w-0 basis-full sm:basis-auto sm:flex-1">
-        <span className="block font-semibold text-zinc-900 dark:text-zinc-100">Extensão Universitária</span>
-        <span className="block text-zinc-500 dark:text-zinc-400">
-          {registradas}h de {exigida}h registradas no histórico
+    <li>
+      <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-zinc-200/90 bg-white/60 p-2.5 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
+        <span className="min-w-0 basis-full sm:basis-auto sm:flex-1">
+          <span className="block font-semibold text-zinc-900 dark:text-zinc-100">Extensão Universitária</span>
+          <span className="block text-zinc-500 dark:text-zinc-400">
+            {registradas}h de {exigida}h registradas no histórico
+          </span>
         </span>
-      </span>
-      {declaravel === 0 ? (
-        <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
-          <IconCheck className="h-3.5 w-3.5" />
-          Registrada no histórico
-        </span>
-      ) : (
-        <>
-          <label className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
-            <span>Horas feitas e não lançadas</span>
-            <input
-              type="number"
-              inputMode="numeric"
-              min={0}
-              max={declaravel}
-              step={1}
-              value={declaradas || ""}
-              placeholder="0"
-              onChange={(ev) => mudar(ev.target.value)}
-              className="h-11 w-20 rounded-lg border border-zinc-300 bg-white px-2 text-right text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
-            />
-          </label>
-          {declaradas > 0 && <SeloAguardandoRegistro />}
-        </>
-      )}
+        {declaravel === 0 ? (
+          <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
+            <IconCheck className="h-3.5 w-3.5" />
+            Registrada no histórico
+          </span>
+        ) : (
+          <>
+            <label className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
+              <span>Horas feitas e não lançadas</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={declaravel}
+                step={1}
+                value={declaradas || ""}
+                placeholder="0"
+                onChange={(ev) => mudar(ev.target.value)}
+                className="h-11 w-20 rounded-lg border border-zinc-300 bg-white px-2 text-right text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              />
+            </label>
+            {declaradas > 0 && <SeloAguardandoRegistro />}
+          </>
+        )}
+      </div>
+      <LinkGuia tipo="extensao" matriz={props.matriz.matriz} onAbrir={props.onAbrirGuia} noPainel />
     </li>
   );
 }
@@ -155,6 +165,7 @@ export function PainelRegistrosPendentes(props: {
   matriz: Matriz;
   marcacoes: MarcacoesRegistro;
   onMudar: (marcacoes: MarcacoesRegistro) => void;
+  onAbrirGuia?: AbrirGuia;
 }) {
   const componentes = componentesDeRegistro(props.matriz).map((c) => ({
     componente: c,
@@ -184,7 +195,7 @@ export function PainelRegistrosPendentes(props: {
         <IconHourglass className="h-4 w-4 shrink-0 text-zinc-500 dark:text-zinc-400" />
         <span className="font-semibold text-zinc-900 dark:text-zinc-100">
           {marcados === 0
-            ? "Concluiu estágio, atividades complementares, ENADE ou extensão e o histórico ainda não mostra?"
+            ? "Concluiu estágio, atividades complementares, Enade ou extensão e o histórico ainda não mostra?"
             : `${marcados} ${marcados === 1 ? "item concluído" : "itens concluídos"}, aguardando registro`}
         </span>
         <span className="ml-auto shrink-0 text-xs font-medium text-zinc-500 dark:text-zinc-400">
@@ -199,13 +210,24 @@ export function PainelRegistrosPendentes(props: {
           pode levar meses. Marque o que você já concluiu para o planejamento não cobrar de novo.
         </p>
         <ul className="space-y-1.5">
-          {componentes.map((c) => (
+          {componentes.map((c, i) => (
             <LinhaComponente
               key={c.componente.codigo}
               componente={c.componente}
               registrado={c.registrado}
               marcado={c.marcado}
               onAlternar={() => alternar(c.componente.codigo)}
+              // Um link por guia, depois do último item do tipo.
+              guia={
+                componentes[i + 1]?.componente.tipo !== c.componente.tipo && (
+                  <LinkGuia
+                    tipo={c.componente.tipo}
+                    matriz={props.matriz.matriz}
+                    onAbrir={props.onAbrirGuia}
+                    noPainel
+                  />
+                )
+              }
             />
           ))}
           {temExtensao && (
@@ -214,6 +236,7 @@ export function PainelRegistrosPendentes(props: {
               matriz={props.matriz}
               marcacoes={props.marcacoes}
               onMudar={props.onMudar}
+              onAbrirGuia={props.onAbrirGuia}
             />
           )}
         </ul>

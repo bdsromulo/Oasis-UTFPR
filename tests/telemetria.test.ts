@@ -20,6 +20,7 @@ const base: EstadoTela = {
   comoUsarAberta: false,
   sobreAberta: false,
   giAberta: false,
+  guia: null,
   aba: "situacao",
   abaSituacao: "painel",
   abaPlanejamento: "cursar",
@@ -46,6 +47,11 @@ describe("caminhoDaTela", () => {
 
   it("mostra o check-in quando ele está visível", () => {
     expect(caminhoDaTela({ ...base, checkinVisivel: true })).toBe("/checkin");
+  });
+
+  it("mede o guia só pelo tipo, antes dos outros casos", () => {
+    const tudo = { ...base, comoUsarAberta: true, sobreAberta: true, giAberta: true, checkinVisivel: true };
+    expect(caminhoDaTela({ ...tudo, guia: "enade" })).toBe("/guia/enade");
   });
 
   it("segue a mesma precedência de telas cheias do App", () => {
