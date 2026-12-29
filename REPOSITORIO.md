@@ -331,7 +331,8 @@ Enade (TASK-23). Os textos são escritos à mão a partir de fontes oficiais.
   do mesmo arquivo, com nome, endereço `https` e `consultadaEm` no formato AAAA-MM-DD.
   Uma regra aceita uma fonte só. Quando a informação vem de duas, escreva duas regras.
   Leia a regra no documento, nunca de memória.
-- **Horas exigidas saem da matriz.** Não as digite nesses arquivos. As matérias do
+- **Horas exigidas saem da matriz.** Não as digite nesses arquivos. Na extensão, vale o
+  total do histórico do aluno quando ele o traz. As matérias do
   guia de extensão também saem da matriz, por `creditaExtensao`.
 - `chave` marca um assunto. A regra ou o contato do curso ocupa o lugar do geral que
   tem a mesma chave.
@@ -341,18 +342,29 @@ Enade (TASK-23). Os textos são escritos à mão a partir de fontes oficiais.
   precisa de `depois`.
 - `confirmar: true` mostra a etiqueta "Falta confirmar com o curso". Use quando as
   fontes divergem ou não respondem.
+- `grupo` só vale em `passos`. Os passos de mesmo grupo aparecem sob um subtítulo, com
+  numeração própria, na ordem da primeira aparição. Numa lista, ou todos os passos têm
+  grupo ou nenhum tem, já contando os do geral. O estágio usa "Antes de começar",
+  "Durante o estágio", "Ao terminar" e "Se vai validar trabalho ou pesquisa".
+- **Matéria em curso não entra na conta do guia** nem na do painel de registros pendentes.
+  A Minha Situação a conta como aprovada e diz isso no rodapé da linha.
 - E-mail de contato é sempre `@utfpr.edu.br`.
 
-Para incluir um curso:
+Para incluir um curso, a matriz dele precisa já estar no app, com os dados validados.
 
 1. Crie `data/guias/<curso>.json` com `curso`, `matrizes`, `fontes` e `guias`.
+   Extensão e estágio não têm passos no `geral.json`, então o curso precisa trazer os seus.
+   O contato do Enade usa a chave `coordenacao`, só com o que a página do curso publica.
 2. Em `src/domain/guias/indice.ts`, inclua o nome do arquivo no tipo de `GUIAS_POR_MATRIZ`
    e uma entrada por matriz com os guias que ela tem. Matriz sem extensão obrigatória
-   não recebe o guia de extensão.
+   não recebe o guia de extensão. Antes de listar o `enade`, confira no manual do ano se o
+   curso foi avaliado e escreva a frase dele em `oQueE`, como nos cursos que já existem.
 3. Em `src/domain/guias/carregar.ts`, inclua o arquivo em `CARREGADORES`. O carregamento
    é sob demanda, por causa do teto do pacote inicial.
 4. Em `tests/guias.test.ts`, inclua o arquivo e as matrizes novas nos testes dos
    arquivos reais e rode a suíte. O validador é `src/domain/guias/validar.ts`.
+   Os testes também recusam ponto e vírgula, dois pontos, travessão, hífen entre espaços,
+   "não é X, é Y", "ENADE" em maiúsculas e horas exigidas nos textos.
 5. Confira a tela no navegador e abra cada link de fonte.
 
 ### Hierarquia de conjuntos na matriz
