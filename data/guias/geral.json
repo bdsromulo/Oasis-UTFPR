@@ -48,10 +48,11 @@
     },
     "extensao": {
       "oQueE": [
-        { "texto": "Extensão é atividade ligada à sua formação que envolve a comunidade de fora da UTFPR. Você precisa participar de forma ativa.", "fonte": "resolucao-conjunta-2-2025" }
+        { "texto": "Extensão é atividade ligada à sua formação que envolve a comunidade de fora da UTFPR. Você precisa participar de forma ativa.", "fonte": "resolucao-conjunta-2-2025" },
+        { "texto": "Matéria extensionista é a matéria ligada a um projeto, programa ou atividade de extensão.", "fonte": "resolucao-conjunta-2-2025" }
       ],
       "conta": [
-        { "texto": "Matéria extensionista, que é a matéria ligada a um projeto ou atividade de extensão. Com a aprovação, as horas dela entram sozinhas no histórico.", "fonte": "resolucao-conjunta-2-2025" },
+        { "texto": "Matéria extensionista. Com a aprovação, as horas dela entram sozinhas no histórico.", "fonte": "resolucao-conjunta-2-2025", "chave": "materia-extensionista" },
         { "texto": "Programas, projetos, cursos, oficinas e eventos de extensão registrados na UTFPR.", "fonte": "resolucao-conjunta-2-2025" },
         { "texto": "Extensão feita em outra instituição de ensino superior, se o professor responsável aprovar.", "fonte": "resolucao-conjunta-2-2025" },
         { "texto": "Cada hora comprovada em certificado ou declaração vale uma hora de extensão.", "fonte": "resolucao-conjunta-2-2025" }
@@ -73,7 +74,8 @@
       ],
       "erros": [
         { "texto": "Começar antes de todos assinarem. O início não pode ser anterior à assinatura do Termo de Compromisso.", "fonte": "regulamento-estagios-2020" },
-        { "texto": "Aceitar mais de 6 horas por dia ou 30 por semana. Esse é o limite do estágio no ensino superior.", "fonte": "regulamento-estagios-2020" }
+        { "texto": "Aceitar mais de 6 horas por dia ou 30 por semana. Esse é o limite do estágio no ensino superior.", "fonte": "regulamento-estagios-2020" },
+        { "texto": "Passar de dois anos na mesma empresa. O limite soma períodos separados e só não vale para estagiário com deficiência.", "fonte": "regulamento-estagios-2020" }
       ]
     },
     "enade": {

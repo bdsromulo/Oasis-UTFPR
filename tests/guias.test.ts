@@ -346,9 +346,13 @@ describe("conteúdo de complementares, extensão e estágio", () => {
 
   it("a validação de trabalho em EC segue a norma e avisa da divergência", async () => {
     for (const n of [962, 844]) {
-      const regra = (await guia("estagio", n)).conta.find((r) => r.texto.includes("8º período"));
-      expect(regra?.confirmar).toBe(true);
-      expect(regra?.texto).toContain("9º");
+      const g = await guia("estagio", n);
+      const norma = g.conta.find((r) => r.texto.includes("8º período"))!;
+      const pagina = g.conta.find((r) => r.texto.includes("9º período"))!;
+      expect([norma.confirmar, pagina.confirmar]).toEqual([true, true]);
+      // Cada período aponta para o documento que o diz, e os dois aparecem em Fontes.
+      expect(g.fontes[norma.fonte].nome).toContain("nº 4/2026");
+      expect(g.fontes[pagina.fonte].nome).toContain("validação");
     }
   });
 
@@ -361,11 +365,52 @@ describe("conteúdo de complementares, extensão e estágio", () => {
   it("a conversão tem as oito linhas da norma, iguais nos dois cursos", async () => {
     const [si, ec] = await Promise.all([guia("complementares", 981), guia("complementares", 962)]);
     const linhas = si.conversao.map((r) => r.texto);
-    expect(linhas).toHaveLength(8);
+    expect(linhas).toEqual([
+      "Competição vale 10 horas por dia ou fase.",
+      "Centro acadêmico ou colegiado vale 90 horas por ano.",
+      "Trabalho como mesário vale 30 horas por dia.",
+      "Evento vale 2 horas por sessão ou 10 horas por dia.",
+      "Cada palestra ou artigo apresentado em evento vale 10 horas.",
+      "Cada artigo publicado vale 30 horas.",
+      "Cada visita técnica vale 10 horas.",
+      "Estágio não obrigatório, projeto ou trabalho na área vale 80 horas por mês.",
+    ]);
     expect(ec.conversao.map((r) => r.texto)).toEqual(linhas);
-    const horas = [/10 horas por dia ou fase/, /90 horas por ano/, /30 horas por dia/, /2 horas por sessão ou 10 horas por dia/,
-      /10 horas/, /30 horas/, /10 horas/, /80 horas por mês/];
-    horas.forEach((re, i) => expect(linhas[i]).toMatch(re));
+  });
+
+  it("o estágio de SI traz o limite do trabalho já encerrado e a rescisão", async () => {
+    for (const n of [981, 806]) {
+      const g = await guia("estagio", n);
+      expect(g.conta.some((r) => r.texto.includes("dois anos atrás"))).toBe(true);
+      expect(g.erros.some((r) => r.texto.includes("termo de rescisão") && r.texto.includes("relatório final"))).toBe(true);
+      expect(g.passos.some((r) => r.texto.includes("400h") && r.texto.includes("Estágio 1 e Estágio 2"))).toBe(true);
+    }
+  });
+
+  it("o cadastro no sistema de estágio vem antes dos documentos, a confirmar", async () => {
+    for (const n of [981, 806, 962, 844]) {
+      const { passos, erros } = await guia("estagio", n);
+      const cadastro = passos.findIndex((r) => r.texto.includes("estagio.utfpr.edu.br"));
+      expect(cadastro).toBeGreaterThanOrEqual(0);
+      expect(passos[cadastro].confirmar).toBe(true);
+      expect(cadastro).toBeLessThan(passos.findIndex((r) => r.texto.startsWith("Reúna")));
+      expect(erros.some((r) => r.texto.includes("dois anos na mesma empresa"))).toBe(true);
+    }
+  });
+
+  it("em EC a empresa também envia a declaração", async () => {
+    const { passos } = await guia("estagio", 962);
+    expect(passos[0].texto).toContain("Declaração Comprobatória");
+  });
+
+  it("a matéria extensionista que conta sozinha é a da matriz do aluno", async () => {
+    for (const n of [981, 962]) {
+      const materias = (await guia("extensao", n)).conta.filter((r) => r.texto.startsWith("Matéria extensionista"));
+      expect(materias.map((r) => r.texto.slice(0, 36))).toEqual([
+        `Matéria extensionista da matriz ${n}.`,
+        "Matéria extensionista de fora da mat",
+      ]);
+    }
   });
 
   it("nenhum texto repete as horas exigidas, que saem da matriz", () => {

@@ -32,6 +32,11 @@
       "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-engenharia-de-computacao/area-academica/estagio",
       "consultadaEm": "2026-12-29"
     },
+    "validacao-ec": {
+      "nome": "Página de validação de trabalho como estágio do curso",
+      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-engenharia-de-computacao/area-academica/estagio/visao-geral-das-possibilidades-de-estagio/validacao-estagio-curricular-obrigatorio-por-meio-de-atividades-profissionais-exercidas-ha-pelo-menos-12-meses-nos-ultimos-2-anos",
+      "consultadaEm": "2026-12-29"
+    },
     "estagio-ec-empresa": {
       "nome": "Página de estágio obrigatório em empresa do curso",
       "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-engenharia-de-computacao/area-academica/estagio/visao-geral-das-possibilidades-de-estagio/estagio-curricular-obrigatorio-convencional",
@@ -89,10 +94,11 @@
     "extensao": {
       "conta": [
         { "texto": "Estágio não obrigatório, TCC, prestação de serviço, pesquisa, inovação, código livre e extensão do PET, se a comissão de extensão do curso aprovar.", "fonte": "extensao-ec" },
-        { "texto": "Matéria extensionista de fora da matriz 962 pode não contar. Consulte o professor responsável antes da matrícula.", "fonte": "extensao-ec" }
+        { "texto": "Matéria extensionista da matriz 962. Com a aprovação, as horas dela entram sozinhas no histórico.", "fonte": "extensao-ec", "chave": "materia-extensionista" },
+        { "texto": "Matéria extensionista de fora da matriz 962 pode não contar. Consulte o professor responsável antes da matrícula.", "fonte": "extensao-ec", "chave": "materia-extensionista" }
       ],
       "passos": [
-        { "texto": "Se escolher matérias, use a lista desta página. Com a aprovação, você não precisa pedir nada.", "fonte": "extensao-ec" },
+        { "texto": "Se escolher matérias, use a lista desta página. Você não precisa pedir o registro delas.", "fonte": "extensao-ec" },
         { "texto": "Se escolher projetos, cursos, oficinas ou eventos, procure no catálogo do Departamento de Extensão (DEPEX).", "fonte": "depex-ct" },
         { "texto": "Ao terminar, consiga o certificado emitido pelo DEPEX.", "fonte": "extensao-ec" },
         { "texto": "Envie os certificados por e-mail ao professor responsável. Escreva quantos são, as horas de cada um e o tipo de atividade.", "fonte": "extensao-ec" },
@@ -113,22 +119,25 @@
         { "texto": "Estágio não obrigatório que virou obrigatório por um termo aditivo, do 6º período em diante.", "fonte": "norma-estagio-ec" },
         { "texto": "Pesquisa, extensão, inovação ou PET na UTFPR, como bolsista ou voluntário, do 6º período em diante. Envie o plano e o comprovante de vínculo antes de começar.", "fonte": "norma-estagio-ec" },
         { "texto": "Trabalho atual na área como empregado registrado, autônomo, produtor rural ou empresário, do 6º período em diante. Envie o plano e a prova de que o trabalho é da área.", "fonte": "norma-estagio-ec" },
-        { "texto": "Trabalho na área que você já fez, por validação. A norma de 2026 pede no mínimo o 8º período, mas a página do curso diz 9º. Pergunte ao professor responsável antes de pedir.", "fonte": "norma-estagio-ec", "confirmar": true }
+        { "texto": "Trabalho na área que você já fez, por validação. A norma de 2026 pede no mínimo o 8º período.", "fonte": "norma-estagio-ec", "confirmar": true },
+        { "texto": "Para essa mesma validação, a página do curso ainda diz 9º período. Pergunte ao professor responsável qual vale.", "fonte": "validacao-ec", "confirmar": true }
       ],
       "naoConta": [
         { "texto": "Horas do estágio obrigatório não valem de novo em outra exigência do curso.", "fonte": "norma-estagio-ec" },
         { "texto": "Horas de um quarto contrato. O curso soma no máximo três.", "fonte": "norma-estagio-ec" }
       ],
       "passos": [
-        { "texto": "Consiga a vaga e confira se a empresa é homologada. Se não for, ela precisa se cadastrar no sistema de estágio da UTFPR.", "fonte": "estagio-ec" },
+        { "texto": "Consiga a vaga e confira se a empresa é homologada. Se não for, ela precisa se cadastrar no sistema de estágio da UTFPR e enviar ao professor responsável a Declaração Comprobatória de Atividades e Condições Gerais de Ambiente de Trabalho.", "fonte": "estagio-ec" },
         { "texto": "Escolha um professor orientador do departamento de Informática (DAINF), do de Eletrônica (DAELN) ou que dê aula no curso.", "fonte": "norma-estagio-ec" },
+        { "texto": "Faça o seu cadastro em estagio.utfpr.edu.br, se ainda não tem. A norma do curso pede esse cadastro, mas desde 05/10/2026 os novos contratos começam no Portal do Aluno. Pergunte ao professor responsável se ele ainda é necessário.", "fonte": "norma-estagio-ec", "confirmar": true },
         { "texto": "Reúna o Termo de Compromisso e o Plano de Estágio, assinados por você, pelo supervisor e pela empresa. Você pode gerar os dois no Portal do Aluno.", "fonte": "estagio-ec" },
         { "texto": "Marque por e-mail um atendimento com o professor responsável. Ele é obrigatório para começar qualquer estágio e serve para conferir os documentos.", "fonte": "estagio-ec" },
         { "texto": "Coloque os documentos assinados no Portal do Aluno, na opção Estágio, pelo menos 5 dias úteis antes do início. A UTFPR não assina com data retroativa.", "fonte": "estagio-ec" },
         { "texto": "Comece só depois que todos assinarem e a divisão de estágio (DIEEM) homologar.", "fonte": "norma-estagio-ec" },
         { "texto": "Depois das primeiras 100h do estágio obrigatório, combine com o orientador a visita à empresa, presencial ou remota.", "fonte": "norma-estagio-ec" },
         { "texto": "A cada 6 meses, no máximo, envie ao orientador o seu relatório parcial e o do supervisor.", "fonte": "norma-estagio-ec" },
-        { "texto": "No fim, entregue ao orientador o relatório final em PDF, assinado por você e pelo supervisor. Ele dá a nota e avisa o professor responsável.", "fonte": "norma-estagio-ec" },
+        { "texto": "No fim do estágio obrigatório, entregue ao orientador o relatório final em PDF, assinado por você e pelo supervisor. Ele dá a nota e avisa o professor responsável.", "fonte": "norma-estagio-ec" },
+        { "texto": "No fim do não obrigatório, entregue ao orientador o relatório final e faça as correções que ele pedir.", "fonte": "norma-estagio-ec" },
         { "texto": "No estágio obrigatório, pergunte se ainda vale a entrega de cinco documentos no Moodle em até 60 dias depois do fim. A página do curso diz que quem perde o prazo perde o estágio, mas a norma de 2026 não cita essa entrega.", "fonte": "estagio-ec-empresa", "confirmar": true },
         { "texto": "Se vai validar trabalho já feito, comprove pelo menos as horas de estágio da sua matriz, escreva o relatório e peça a avaliação de dois professores do curso. Depois envie tudo ao professor responsável.", "fonte": "norma-estagio-ec" }
       ],
