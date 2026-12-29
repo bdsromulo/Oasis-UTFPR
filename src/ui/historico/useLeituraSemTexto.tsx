@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { PerfilAluno } from "../../domain/tipos";
 import { dadosDoCursoPorMatriz } from "../../domain/dadosCurso";
+import { HistoricoNaoMapeado } from "../../domain/historico/cursoNaoMapeado";
 import type { Conferencia } from "../../domain/historico/conferencia";
 import { LeituraCancelada, type ProgressoDaLeitura } from "../../domain/historico/semTexto";
 import type { EstadoDaLeitura } from "./DialogoLeituraSemTexto";
@@ -68,6 +69,13 @@ export function useLeituraSemTexto(validar: (textos: string[]) => Promise<Perfil
       if (!controle.signal.aborted) setEstado({ passo: "conferir", perfil, conferencia });
     } catch (e) {
       if (controle.signal.aborted || e instanceof LeituraCancelada) return;
+      // A leitura deu certo. Quem falta é o curso, e isso tem tela própria (TASK-113).
+      if (e instanceof HistoricoNaoMapeado) {
+        pedido.current?.rejeitar(e);
+        pedido.current = null;
+        setEstado(null);
+        return;
+      }
       setEstado({ passo: "erro", mensagem: e instanceof Error ? e.message : String(e) });
     }
   }

@@ -8,7 +8,8 @@ import { useContarJanela } from "./hooks/useContarJanela";
 import { caminhoDaTela, medidasDeEntrada, telemetria } from "./telemetria";
 import type { OfertaSemestre, PerfilAluno } from "../domain/tipos";
 import { parseHistorico } from "../domain/historico/parser";
-import { motivoDaRecusa, recusaPorMatrizDesconhecida } from "../domain/historico/recusa";
+import { HistoricoNaoMapeado, identificarNaoMapeado, type CursoNaoMapeado } from "../domain/historico/cursoNaoMapeado";
+import { motivoDaRecusa } from "../domain/historico/recusa";
 import { carregarCargasDoCampus, codigosForaDaMatriz, type CargasDoCampus } from "../domain/cargasDoCampus";
 import { matriculadasPresumiveis, perfilComPresuncao, perfilComRegistros } from "../domain/motor/presuncao";
 import { perfilComEquivalenciasAutomaticas } from "../domain/motor/equivalenciaAutomatica";
@@ -45,7 +46,7 @@ import { TelaPossoCursar } from "./telas/PossoCursar";
 import { TelaGrade } from "./telas/Grade";
 import { TelaLayoutGNH } from "./telas/LayoutGNH";
 import { TelaCatalogo, type CategoriaCatalogo } from "./telas/Catalogo";
-import { TelaCheckin, type DadosCheckin } from "./telas/Checkin";
+import { dadosParaEntrar, TelaCheckin, type DadosCheckin } from "./telas/Checkin";
 import { TelaConfiguracoes, type Preferencias } from "./telas/Configuracoes";
 import { MiniGrade, type PreviewTurma } from "./MiniGrade";
 import { ModalGradeMagica } from "./telas/ModalGradeMagica";
@@ -60,6 +61,9 @@ import { SidebarNavegacao, type AbaPrincipal } from "./SidebarNavegacao";
  */
 const TutorialFicha = lazy(() => import("./telas/TutorialFicha").then((m) => ({ default: m.TutorialFicha })));
 const TelaCompletar = lazy(() => import("./telas/TelaCompletar").then((m) => ({ default: m.TelaCompletar })));
+const TelaCursoNaoMapeado = lazy(() =>
+  import("./telas/TelaCursoNaoMapeado").then((m) => ({ default: m.TelaCursoNaoMapeado })),
+);
 // Turma de outro curso (TASK-79): o modal e as turmas do câmpus só baixam no primeiro clique.
 const InclusaoOutroCurso = lazy(() =>
   import("./telas/InclusaoOutroCurso").then((m) => ({ default: m.InclusaoOutroCurso })),
@@ -348,6 +352,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const [giAberta, setGiAberta] = useState(false);
   const [sobreAberta, setSobreAberta] = useState(false);
   const [comoUsarAberta, setComoUsarAberta] = useState(false);
+  /** Histórico de curso sem matriz (TASK-113). O arquivo fica só na memória, para o formulário. */
+  const [naoMapeado, setNaoMapeado] = useState<{ caso: CursoNaoMapeado; arquivo: File | null } | null>(null);
   // Com histórico carregado, a matriz detectada no próprio PDF é a fonte de
   // verdade do curso. Isso também corrige sessões antigas salvas como BSI por
   // padrão apesar de conterem um histórico da matriz 844.
@@ -796,6 +802,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   useCamadaHistorico(menuMobileAberto, () => setMenuMobileAberto(false), "menuMobileAberto");
   useCamadaHistorico(giAberta, () => setGiAberta(false), "giAberta");
   useCamadaHistorico(sobreAberta, () => setSobreAberta(false), "sobreAberta");
+  useCamadaHistorico(naoMapeado !== null, () => setNaoMapeado(null), "naoMapeado");
   useCamadaHistorico(comoUsarAberta, () => setComoUsarAberta(false), "comoUsarAberta");
   useCamadaModal(mobileGradeDrawerAberto, () => setMobileGradeDrawerAberto(false), "mobileGradeDrawerAberto");
   useCamadaHistorico(menuComandosAberto, () => setMenuComandosAberto(false), "menuComandosAberto");
@@ -809,12 +816,13 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         comoUsarAberta,
         sobreAberta,
         giAberta,
+        naoMapeadoAberto: naoMapeado !== null,
         aba,
         abaSituacao,
         abaPlanejamento,
       }),
     );
-  }, [perfil, checkinConcluido, comoUsarAberta, sobreAberta, giAberta, aba, abaSituacao, abaPlanejamento]);
+  }, [perfil, checkinConcluido, comoUsarAberta, sobreAberta, giAberta, naoMapeado, aba, abaSituacao, abaPlanejamento]);
   const medidas = medidasDeEntrada({
     temPerfil: !!perfil,
     checkinConcluido,
@@ -901,18 +909,22 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   }
 
   /** Transforma o texto lido em perfil, ou explica por que o arquivo não serve. */
-  async function perfilDoTexto(textos: string[]): Promise<PerfilAluno> {
+  async function perfilDoTexto(textos: string[], incerto = false): Promise<PerfilAluno> {
     const p = parseHistorico(textos);
     const recusa = motivoDaRecusa(textos, p);
     if (recusa) throw new Error(recusa);
     const cursoDoHistorico = dadosDoCursoPorMatriz(p.matriz);
-    if (p.matriz && !cursoDoHistorico) throw new Error(recusaPorMatrizDesconhecida(p));
+    if (!cursoDoHistorico) {
+      // Sem isto o histórico entrava como Sistemas de Informação, com todas as contas erradas.
+      const caso = identificarNaoMapeado(textos, p.matriz, incerto);
+      if (p.matriz || (caso.cursoId && caso.falta === "curso")) throw new HistoricoNaoMapeado(caso);
+    }
     // Baixa a matriz durante a prévia, para a troca de curso não esperar por ela.
     if (cursoDoHistorico) await carregarMatrizDoCurso(cursoDoHistorico);
     return p;
   }
 
-  const leituraSemTexto = useLeituraSemTexto(perfilDoTexto);
+  const leituraSemTexto = useLeituraSemTexto((textos) => perfilDoTexto(textos, true));
 
   async function analisarPDFParaPreview(arq: File): Promise<PerfilAluno> {
     // O pdf.js é o maior módulo da aplicação e só é necessário quando o aluno
@@ -923,8 +935,18 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     const linhas = await extrairLinhas(dados.slice(0));
     // Microsoft Print to PDF e histórico escaneado não têm texto. O aluno decide se quer que o
     // Oásis tente ler assim mesmo (TASK-107).
-    if (semTextoIndexavel(linhas)) return leituraSemTexto.pedir(dados);
-    return perfilDoTexto(linhas.map((l) => l.texto));
+    const semTexto = semTextoIndexavel(linhas);
+    try {
+      if (semTexto) return await leituraSemTexto.pedir(dados);
+      return await perfilDoTexto(linhas.map((l) => l.texto));
+    } catch (e) {
+      if (!(e instanceof HistoricoNaoMapeado)) throw e;
+      setNaoMapeado({ caso: e.caso, arquivo: semTexto ? null : arq });
+      setModalConfigAberto(false);
+      window.scrollTo({ top: 0, behavior: "auto" });
+      // Quem pediu a leitura trata isto como desistência e não mostra erro.
+      throw new LeituraCancelada();
+    }
   }
 
   function confirmarNovoPerfil(p: PerfilAluno) {
@@ -1151,6 +1173,11 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   function handleTrocarUsuario() {
     apagarRascunhos();
     esquecerConta();
+    zerarSessao();
+  }
+
+  /** Tira perfil, grades e simulador. Os rascunhos e a conta ficam, porque a pessoa é a mesma. */
+  function zerarSessao() {
     localStorage.removeItem(CHAVE_PERFIL);
     sessionStorage.removeItem(CHAVE_PERFIL);
     localStorage.removeItem(CHAVE_CHECKIN);
@@ -1169,6 +1196,52 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     setModelagemSimulador(MODELAGEM_VAZIA);
     setGradeParaSimulador(null);
     localStorage.removeItem(CHAVE_GRADE_SIMULADOR);
+  }
+
+  /** Sai da tela de curso não mapeado direto para o Planejamento do curso (TASK-113). */
+  function entrarSoComGrade(cursoId: string) {
+    const dados = dadosParaEntrar(cursoId);
+    if (!dados) return;
+    setNaoMapeado(null);
+    const qtd = Object.values(todasCestasPorSemestre)
+      .flatMap((cestas) => Object.values(cestas))
+      .reduce((total, turmas) => total + turmas.length, 0);
+    const anterior = {
+      perfil, presumidas, marcacoesRegistro, preferencias, checkinConcluido, gradeAtiva, selecao,
+      cestas: todasCestasPorSemestre, exclusoes: todasExclusoesPorSemestre,
+      ritmoSimulador, exclusoesSimulador, modelagemSimulador, gradeParaSimulador,
+    };
+    if (perfil || qtd > 0) zerarSessao();
+    handleContinuarSemRegistro(dados);
+    if (!perfil && qtd === 0) return;
+    avisarRemocao(toasts, {
+      chave: "trocar-curso",
+      titulo: perfil ? "Histórico anterior removido" : "Grades anteriores removidas",
+      descricao: `Você saiu de ${dadosCurso.rotuloCurto}.`,
+      desfazer: () => {
+        setPreferencias(anterior.preferencias);
+        if (anterior.perfil) salvarPerfil(anterior.perfil, anterior.preferencias.privado);
+        setPerfil(anterior.perfil);
+        setPresumidas(anterior.presumidas);
+        setMarcacoesRegistro(anterior.marcacoesRegistro);
+        setTodasCestasPorSemestre(anterior.cestas);
+        localStorage.setItem(CHAVE_CESTAS_POR_SEMESTRE, JSON.stringify(anterior.cestas));
+        setTodasExclusoesPorSemestre(anterior.exclusoes);
+        localStorage.setItem(CHAVE_EXCLUSOES_POR_SEMESTRE, JSON.stringify(anterior.exclusoes));
+        setGradeAtiva(anterior.gradeAtiva);
+        setSelecao(anterior.selecao);
+        setRitmoSimulador(anterior.ritmoSimulador);
+        setExclusoesSimulador(anterior.exclusoesSimulador);
+        setModelagemSimulador(anterior.modelagemSimulador);
+        setGradeParaSimulador(anterior.gradeParaSimulador);
+        if (anterior.gradeParaSimulador) {
+          localStorage.setItem(CHAVE_GRADE_SIMULADOR, JSON.stringify(anterior.gradeParaSimulador));
+        }
+        setCheckinConcluido(anterior.checkinConcluido);
+        if (anterior.checkinConcluido) localStorage.setItem(CHAVE_CHECKIN, "true");
+        else localStorage.removeItem(CHAVE_CHECKIN);
+      },
+    });
   }
 
   /** Troca de curso na Tier 3. As grades são do curso que sai, e o aviso permite voltar. */
@@ -1251,6 +1324,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       setSobreAberta(false);
       setComoUsarAberta(false);
       setGiAberta(false);
+      setNaoMapeado(null);
       setModalConfigAberto(false);
       fn();
     };
@@ -1407,7 +1481,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   // A barra de abas do celular existe sempre que a pessoa está dentro da
   // plataforma. As telas de material do projeto têm o próprio "Voltar".
   const navMobileVisivel =
-    (!!perfil || checkinConcluido) && !sobreAberta && !giAberta && !comoUsarAberta;
+    (!!perfil || checkinConcluido) && !sobreAberta && !giAberta && !comoUsarAberta && !naoMapeado;
 
   const barraGradeMobileVisivel =
     (!!perfil || checkinConcluido) &&
@@ -1415,7 +1489,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     abaPlanejamento === "cursar" &&
     !sobreAberta &&
     !giAberta &&
-    !comoUsarAberta;
+    !comoUsarAberta &&
+    !naoMapeado;
 
   /** Contexto do reporte geral, montado quando o formulário abre. Só dado público da tela. */
   function contextoDaTela(): ContextoReporte {
@@ -1612,7 +1687,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       {/* Uma linha só, com o detalhe sob demanda. A versão anterior ocupava
           um quarto da tela do celular antes de qualquer conteúdo. O essencial
           (planejamento, turmas prováveis, vão mudar) continua sempre visível. */}
-      {dentroDaPlataforma && descritorSemestre.estado === "planejamento" && !sobreAberta && !comoUsarAberta && (
+      {dentroDaPlataforma && descritorSemestre.estado === "planejamento" && !sobreAberta && !comoUsarAberta && !naoMapeado && (
         <details className="group mb-5 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
           <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2.5 px-3.5 py-2.5 [&::-webkit-details-marker]:hidden">
             <IconClipboard className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
@@ -1642,7 +1717,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         </details>
       )}
 
-      {dentroDaPlataforma && descritorSemestre.estado === "corrente" && !sobreAberta && !comoUsarAberta && (
+      {dentroDaPlataforma && descritorSemestre.estado === "corrente" && !sobreAberta && !comoUsarAberta && !naoMapeado && (
         <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
           <IconClipboard className="mt-0.5 h-4 w-4 shrink-0 text-orange-700 dark:text-orange-400" />
           <p className="leading-relaxed">
@@ -1684,6 +1759,15 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
           </Botao>
           <TelaGestaoInformacao />
         </div>
+      ) : naoMapeado ? (
+        <Suspense fallback={<CarregadorPontos classe="text-zinc-400" rotulo="Carregando a página" />}>
+          <TelaCursoNaoMapeado
+            caso={naoMapeado.caso}
+            historico={naoMapeado.arquivo}
+            onSoGrade={entrarSoComGrade}
+            onVoltar={() => setNaoMapeado(null)}
+          />
+        </Suspense>
       ) : !perfil && !checkinConcluido ? (
         /* Se não tem perfil nem fez checkin (ou trocou de usuário), mostra Checkin */
         <TelaCheckin
