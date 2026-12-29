@@ -983,6 +983,26 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Sugestões de projetos da UTFPR que podem ser usados para validar** cada exigência: projetos e programas de extensão, equipes de competição, empresas juniores, PET, iniciação científica, monitoria e eventos. Para cada um: o que é, que exigência costuma validar (complementar, extensão ou estágio) e onde se inscrever. Esses projetos abrem e fecham, então a lista fica em arquivo de dados curado (ex.: `data/apoio/bsi.json`) com fonte e data de verificação por item, e a tela mostra essa data.
   - **Encaixe:** mesma estrutura visual da TASK-54 (`TelaComoUsar.tsx`). A TASK-54 explica o que cada conceito é; esta explica como cumprir. Linkar uma à outra, sem repetir o conteúdo.
   - **Relações:** TASK-54 (conceitos), TASK-64 (marcar como concluído enquanto o registro não sai), TASK-22 (o aviso de pendência do motor pode apontar para o guia) e TASK-09 (eletivas e extensões já validadas por alunos).
+  - **Ampliado em 29/12/2026.** O dono pediu o Enade junto dos três primeiros guias. Desenho em `docs/superpowers/specs/2026-12-29-guias-de-horas-design.md`, branch `task-23-guias-de-horas`.
+  - **Feito (29/12/2026).** Guias de Atividades Complementares, Extensão, Estágio e Enade para Sistemas de Informação (981 e 806) e Engenharia de Computação (962 e 844). A 806 e a 844 não exigem extensão e ficam sem esse guia. Os textos estão em `data/guias/`, com fonte e data de consulta em cada regra, e a tela é `src/ui/telas/TelaGuia.tsx`. Chega-se a ela pela Minha Situação, pelo painel de registros pendentes, pelo Ctrl+K e por link próprio (`?guia=estagio&matriz=981`), que abre sem histórico. No painel, "ENADE" passou a ser escrito "Enade".
+  - **Onde.** Só na branch `task-23-guias-de-horas`. Ainda não foi ao sandbox nem à produção. Falta o aval do dono sobre os textos. O aviso no sino de Novidades fica para a promoção à produção.
+  - **Perguntas em aberto para a coordenação de Sistemas de Informação.**
+    1. Quem é o responsável pela extensão e qual é o e-mail?
+    2. Como o aluno pede o registro das horas de extensão?
+    3. Matéria extensionista de fora da matriz conta?
+    4. Quem responde hoje pelo estágio obrigatório?
+    5. O formulário de envio e o cadastro no sistema de estágio ainda valem depois da mudança para o Portal do Aluno?
+    6. Na 806, o estágio começa no 4º e no 5º período, como diz a página do curso, ou no 5º e no 6º, como traz a matriz?
+  - **Perguntas em aberto para a coordenação de Engenharia de Computação.**
+    1. A validação de trabalho como estágio começa no 8º ou no 9º período?
+    2. A entrega de cinco documentos no Moodle em até 60 dias ainda vale?
+    3. O termo e o plano vão pelo Portal do Aluno ou por e-mail ao professor responsável, como diz o art. 7º da IN COENC-CT nº 4/2026?
+    4. O cadastro em estagio.utfpr.edu.br ainda é necessário?
+  - **Pendências.**
+    - O guia de eletivas, item `b)` desta tarefa, não foi feito.
+    - As eletivas extensionistas e as demais matérias de fora da matriz não entram na lista do guia de extensão. O guia traz só a regra em texto.
+    - Os outros cursos não têm guia.
+    - A matriz 962 traz nomes de matérias com as palavras embaralhadas, e a lista de extensão deixa isso à vista. Em `data/eng-comp/matriz-962.json`, a FCH7SF aparece como "Política, Paraná Instituições E Cidadania No" e a FCH7XB como "Presença Tecnologia, Africana No Brasil: Trabalho E Cultura". O conserto é no leitor da matriz e pede tarefa própria.
 
 - **TASK-08 — Seção de Feedbacks, Acervo e Documentações de Professores:**
   - Dentro da página própria da disciplina/turma, abrir espaço (via repositório auxiliar ou marcações locais) para agregar documentações antigas, ementas detalhadas e feedbacks construtivos da vivência dos estudantes.

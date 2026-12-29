@@ -54,6 +54,7 @@ oasis-utfpr/
 │   ├── matriz-981.json       # Matriz curricular de BSI 981
 │   ├── matriz-806.json       # Matriz curricular de BSI 806 (matriz antiga)
 │   ├── reviews.json          # Acervo de avaliações da comunidade (Estrategia.md §6), regenerado por Action
+│   ├── guias/                # Guias de complementares, extensão, estágio e Enade, escritos à mão (§4)
 │   ├── turmas/               # Ofertas semestrais de BSI
 │       ├── 2026-1.json       # Oferta primária gerada via PDF do Portal do Aluno
 │       └── 2025-2.json       # Oferta secundária (Grade na Hora)
@@ -318,6 +319,41 @@ Quatro coisas que **não** mudam, e não devem ser "corrigidas":
   `CHAVE_CESTA_EXCLUSOES`, `CHAVE_GRADE`) ficam onde estão. Eles apontam para
   dados gravados por versões antigas, num semestre que já passou; trocá-los
   arquiva o planejamento de quem migra num período em que ele nunca existiu.
+
+### Guias de horas (`data/guias/`)
+
+A tela do guia explica como cumprir Atividades Complementares, Extensão, Estágio e
+Enade (TASK-23). Os textos são escritos à mão a partir de fontes oficiais.
+
+- `geral.json` guarda o que vale para a UTFPR inteira. Cada curso tem o seu arquivo,
+  com as matrizes que ele cobre.
+- **Fonte e data são obrigatórias.** Toda regra e todo contato apontam para uma fonte
+  do mesmo arquivo, com nome, endereço `https` e `consultadaEm` no formato AAAA-MM-DD.
+  Uma regra aceita uma fonte só. Quando a informação vem de duas, escreva duas regras.
+  Leia a regra no documento, nunca de memória.
+- **Horas exigidas saem da matriz.** Não as digite nesses arquivos. As matérias do
+  guia de extensão também saem da matriz, por `creditaExtensao`.
+- `chave` marca um assunto. A regra ou o contato do curso ocupa o lugar do geral que
+  tem a mesma chave.
+- `matrizes` restringe o item a algumas matrizes do arquivo. Sem o campo, vale para todas.
+- `ate` é o último dia em que a regra vale. `depois` é o texto que entra no lugar dela
+  a partir do dia seguinte. Sem `depois`, a regra some. Regra com `chave` e `ate`
+  precisa de `depois`.
+- `confirmar: true` mostra a etiqueta "Falta confirmar com o curso". Use quando as
+  fontes divergem ou não respondem.
+- E-mail de contato é sempre `@utfpr.edu.br`.
+
+Para incluir um curso:
+
+1. Crie `data/guias/<curso>.json` com `curso`, `matrizes`, `fontes` e `guias`.
+2. Em `src/domain/guias/indice.ts`, inclua o nome do arquivo no tipo de `GUIAS_POR_MATRIZ`
+   e uma entrada por matriz com os guias que ela tem. Matriz sem extensão obrigatória
+   não recebe o guia de extensão.
+3. Em `src/domain/guias/carregar.ts`, inclua o arquivo em `CARREGADORES`. O carregamento
+   é sob demanda, por causa do teto do pacote inicial.
+4. Em `tests/guias.test.ts`, inclua o arquivo e as matrizes novas nos testes dos
+   arquivos reais e rode a suíte. O validador é `src/domain/guias/validar.ts`.
+5. Confira a tela no navegador e abra cada link de fonte.
 
 ### Hierarquia de conjuntos na matriz
 
