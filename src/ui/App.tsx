@@ -972,6 +972,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     setPresumidas(semearPresumidas(p));
     setCheckinConcluido(true);
     localStorage.setItem(CHAVE_CHECKIN, "true");
+    // O guia tem precedência na tela e esconderia o que mudou.
+    setGuiaAberto(null);
     setAba("situacao");
     setAbaSituacao("painel");
   }
@@ -1061,6 +1063,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       ...MODELAGEM_VAZIA,
       ...((dados.modelagemSimulador as Partial<ValorModelagem> | undefined) ?? {}),
     });
+    setGuiaAberto(null);
     setAba(perfilImportado ? "situacao" : "planejamento");
     setAbaSituacao("painel");
     setAbaPlanejamento("cursar");
@@ -1165,6 +1168,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     setSelecao([]);
     setPreferencias({ tema: "sistema", layout: "oasis", semestreAtivo: SEMESTRE_PLANEJAMENTO });
     setLayout("oasis");
+    setGuiaAberto(null);
     setAba("planejamento");
     setAbaPlanejamento("cursar");
     setRitmoSimulador(5);
@@ -1188,6 +1192,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     setTodasExclusoesPorSemestre({ [semestreAtivo]: { A: { disciplinas: [], professores: [] } } });
     setGradeAtiva("A");
     setSelecao([]);
+    setGuiaAberto(null);
     setAba("planejamento");
     setAbaPlanejamento("cursar");
     setRitmoSimulador(5);
@@ -1468,7 +1473,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   /** Contexto do reporte geral, montado quando o formulário abre. Só dado público da tela. */
   function contextoDaTela(): ContextoReporte {
     const { origem, selecao } = telaDoReporte({
-      guia: guiaAberto ? TITULO_GUIA[guiaAberto.tipo] : null,
+      guia: guiaAberto && { titulo: TITULO_GUIA[guiaAberto.tipo], matriz: guiaAberto.matriz },
       dentroDaPlataforma,
       comoUsar: comoUsarAberta,
       sobre: sobreAberta,

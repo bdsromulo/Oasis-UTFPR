@@ -7,11 +7,11 @@ import siJson from "../data/guias/sistemas-de-informacao.json";
 import matriz981Json from "../data/matriz-981.json";
 import matriz962Json from "../data/eng-comp/matriz-962.json";
 import matriz968Json from "../data/eng-eletronica/matriz-968.json";
-import { GUIAS_POR_MATRIZ } from "../src/domain/guias/indice";
 import { progressoDoAluno, progressoDoGuia } from "../src/domain/guias/progresso";
 import { resolverGuia } from "../src/domain/guias/resolver";
 import type { ArquivoGuias, Contato, GuiaResolvido, TipoGuia } from "../src/domain/guias/tipos";
-import { perfilComRegistros } from "../src/domain/motor/presuncao";
+import type { MarcacoesRegistro } from "../src/domain/motor/componentesRegistro";
+import { perfilComPresuncao, perfilComRegistros } from "../src/domain/motor/presuncao";
 import type { Matriz, PerfilAluno } from "../src/domain/tipos";
 import { comandosDosGuias } from "../src/ui/comandos";
 import { telaDoReporte, type TelaVisivel } from "../src/ui/feedback/abrirReporte";
@@ -84,6 +84,7 @@ const tela = (guia: GuiaResolvido, matriz: Matriz, perfil: PerfilAluno | null) =
       guia,
       matriz,
       progresso: progressoDoAluno(guia.tipo, perfil, matriz),
+      matrizDoAluno: perfil?.matriz ?? null,
       onCopiarLink: () => undefined,
     }),
   );
@@ -107,6 +108,14 @@ describe("progresso do guia", () => {
   it("faltam nunca fica negativo", () => {
     const perfil = perfilFicticio(m962, { extensao: { chTotal: 420, chCursada: 500, chFaltante: 0 } });
     expect(progressoDoGuia("extensao", perfil, m962).faltam).toBe(0);
+  });
+
+  it("a exigência de extensão vem do histórico, e da matriz quando ele não a traz", () => {
+    const com = (chTotal: number) =>
+      progressoDoGuia("extensao", perfilFicticio(m981, { extensao: { chTotal, chCursada: 60, chFaltante: 0 } }), m981);
+    expect(com(300)).toMatchObject({ exigidas: 300, faltam: 240 });
+    expect(com(0).exigidas).toBe(m981.cargas.extensao);
+    expect(progressoDoGuia("extensao", perfilFicticio(m981), m981).exigidas).toBe(m981.cargas.extensao);
   });
 
   it("estágio soma as horas da matriz", () => {
@@ -200,12 +209,50 @@ describe("tela do guia", () => {
       "Conversão em horas",
       "Como validar",
       "Para quem enviar",
-      "Matérias que dão extensão",
       "Erros comuns",
+      "Matérias que dão extensão",
       "Fontes",
     ].map((t) => html.indexOf(`>${t}<`));
     expect(posicoes.every((p) => p >= 0)).toBe(true);
     expect([...posicoes].sort((a, b) => a - b)).toEqual(posicoes);
+  });
+
+  it("cada grupo de passos tem subtítulo e numeração própria, na ordem da primeira aparição", () => {
+    const passo = (texto: string, grupo?: string) => ({ texto, fonte: "f", ...(grupo ? { grupo } : {}) });
+    const html = tela(
+      guiaFicticio("estagio", {
+        passos: [passo("p1", "Antes"), passo("p2", "Durante"), passo("p3", "Antes")],
+      }),
+      m981,
+      null,
+    );
+    expect(html.match(/<ol/g)).toHaveLength(2);
+    expect(texto(html)).toContain("Como validar Antes p1 p3 Durante p2");
+    expect(html).toMatch(/<h4[^>]*>Antes<\/h4>/);
+    const semGrupo = tela(guiaFicticio("estagio", { passos: [passo("p1"), passo("p2")] }), m981, null);
+    expect(semGrupo.match(/<ol/g)).toHaveLength(1);
+    expect(semGrupo).not.toContain("<h4");
+  });
+
+  it("avisa quando o guia é de outra matriz que a do aluno", () => {
+    const guia = guiaFicticio("estagio", { matriz: 962 });
+    expect(texto(tela(guia, m962, perfilFicticio(m981)))).toContain("Este guia é da matriz 962. A sua é a 981.");
+    expect(texto(tela(guia, m962, perfilFicticio(m962)))).not.toContain("Este guia é da matriz");
+    expect(texto(tela(guia, m962, null))).not.toContain("Este guia é da matriz");
+  });
+
+  it("o título recebe o foco por código e fica fora da ordem do Tab", () => {
+    expect(tela(enade981, m981, null)).toMatch(/<h2[^>]*tabindex="-1"[^>]*>Enade</);
+  });
+
+  it("no Enade o e-mail da coordenação é para tirar dúvida, sem promessa de envio", () => {
+    const html = tela(
+      guiaFicticio("enade", { contatos: [{ funcao: "Coordenação", fonte: "f", email: "c@utfpr.edu.br" }] }),
+      m981,
+      null,
+    );
+    expect(html).toContain("Quem procurar");
+    expect(html).toContain("mailto:c@utfpr.edu.br");
   });
 
   it("regra a confirmar leva a etiqueta", () => {
@@ -305,7 +352,7 @@ describe("caminhos até o guia", () => {
 
   it("o reporte geral diz que o aluno estava no guia", () => {
     const t: TelaVisivel = {
-      guia: "Enade",
+      guia: { titulo: "Enade", matriz: 962 },
       dentroDaPlataforma: false,
       comoUsar: false,
       sobre: false,
@@ -315,8 +362,26 @@ describe("caminhos até o guia", () => {
       secaoPlanejamento: "cursar",
       semestre: "2027.1",
     };
-    expect(telaDoReporte(t)).toEqual({ origem: "outra", selecao: { Tela: "Guia de Enade" } });
+    expect(telaDoReporte(t)).toEqual({ origem: "outra", selecao: { Tela: "Guia de Enade", "Matriz do guia": "962" } });
     expect(telaDoReporte({ ...t, guia: null }).selecao).toEqual({ Tela: "Início" });
+  });
+});
+
+describe("importar, sair e limpar com o guia aberto", () => {
+  const app = readFileSync(new URL("../src/ui/App.tsx", import.meta.url), "utf8");
+  it.each(["confirmarNovoPerfil", "confirmarSavefile", "handleLimparDados", "handleTrocarUsuario"])(
+    "%s fecha o guia",
+    (nome) => {
+      const inicio = app.indexOf(`  function ${nome}(`);
+      expect(inicio).toBeGreaterThan(0);
+      const corpo = app.slice(inicio, app.indexOf("\n  }", inicio));
+      expect(corpo).toContain("setPerfil(");
+      expect(corpo).toContain("setGuiaAberto(null)");
+    },
+  );
+
+  it("nenhuma outra função troca o perfil", () => {
+    expect(app.match(/\bsetPerfil\(/g)).toHaveLength(4);
   });
 });
 
@@ -358,17 +423,6 @@ function semBotaoAninhado(html: string) {
   for (const [marca] of html.matchAll(/<button[ >]|<\/button>/g)) {
     abertos += marca.startsWith("</") ? -1 : 1;
     expect(abertos).toBeLessThanOrEqual(1);
-  }
-}
-
-/** Liga guias que o índice ainda não lista, e devolve o índice ao que era. */
-function comGuias<T>(matriz: number, tipos: TipoGuia[], fn: () => T): T {
-  const antes = GUIAS_POR_MATRIZ[matriz].tipos;
-  GUIAS_POR_MATRIZ[matriz].tipos = tipos;
-  try {
-    return fn();
-  } finally {
-    GUIAS_POR_MATRIZ[matriz].tipos = antes;
   }
 }
 
@@ -424,31 +478,29 @@ describe("Minha Situação com guia", () => {
 
   it("matéria presumida aprovada não vira registro nas linhas com guia", () => {
     const presumido = perfilFicticio(m981, { aprovadas: new Set(["ICSX50", "ENADEI", "ENADEC"]) });
-    const html = comGuias(981, ["complementares", "enade"], () => situacao(m981, presumido, perfilFicticio(m981)));
+    const html = situacao(m981, presumido, perfilFicticio(m981));
     expect(linha(html, "Atividades Complementares")).toContain("a fazer");
     expect(linha(html, "Enade")).toContain("sem registro no histórico");
   });
 
   it("Complementares mostra a fazer, concluído ou aguardando registro", () => {
-    comGuias(981, ["complementares"], () => {
-      expect(linha(situacao(m981), "Atividades Complementares")).toContain("a fazer");
-      const feito = perfilFicticio(m981, { aprovadas: new Set(["ICSX50"]) });
-      expect(linha(situacao(m981, feito), "Atividades Complementares")).toContain("concluído");
-      const declarado = perfilComRegistros(
-        perfilFicticio(m981),
-        { componentes: ["ICSX50"], extensao: null },
-        m981,
-      )!;
-      const html = situacao(m981, declarado);
-      expect(linha(html, "Atividades Complementares")).toContain("Concluído, aguardando registro");
-      expect(html).toContain('aria-label="Como validar as Atividades Complementares"');
-      semBotaoAninhado(html);
-    });
+    expect(linha(situacao(m981), "Atividades Complementares")).toContain("a fazer");
+    const feito = perfilFicticio(m981, { aprovadas: new Set(["ICSX50"]) });
+    expect(linha(situacao(m981, feito), "Atividades Complementares")).toContain("concluído");
+    const declarado = perfilComRegistros(
+      perfilFicticio(m981),
+      { componentes: ["ICSX50"], extensao: null },
+      m981,
+    )!;
+    const html = situacao(m981, declarado);
+    expect(linha(html, "Atividades Complementares")).toContain("Concluído, aguardando registro");
+    expect(html).toContain('aria-label="Como validar as Atividades Complementares"');
+    semBotaoAninhado(html);
   });
 
   it("Extensão e Estágio ganham o link quando têm guia", () => {
     const perfil = perfilFicticio(m981, { extensao: { chTotal: 300, chCursada: 0, chFaltante: 300 } });
-    const html = comGuias(981, ["extensao", "estagio"], () => situacao(m981, perfil));
+    const html = situacao(m981, perfil);
     expect(linha(html, "Extensão Universitária")).toContain("Como validar");
     expect(linha(html, "Estágio Curricular")).toContain("Como validar");
     semBotaoAninhado(html);
@@ -461,16 +513,96 @@ describe("Minha Situação com guia", () => {
     expect(linha(html, "Atividades Complementares")).toBe("");
     expect(html).toContain("Cada linha abre a lista de matérias");
   });
+});
 
-  it("as linhas novas não mudam o progresso geral", () => {
-    const perfil = perfilFicticio(m981, { aprovadas: new Set(["ENADEI", "ICSX50"]) });
-    const geral = (html: string) => texto(html.slice(0, html.indexOf('id="titulo-categorias"')));
-    const sem = comGuias(981, [], () => situacao(m981, perfil));
-    const com = comGuias(981, ["complementares", "enade"], () => situacao(m981, perfil));
-    expect(linha(com, "Enade")).not.toBe("");
-    expect(linha(sem, "Enade")).toBe("");
-    expect(geral(com)).toContain("Progresso Geral do Curso");
-    expect(geral(com)).toBe(geral(sem));
+/**
+ * O mesmo aluno nas três telas. A Minha Situação conta a matéria em curso como
+ * aprovada, e o painel e o guia ficam no que está registrado.
+ */
+describe("o mesmo aluno na Minha Situação, no painel e no guia", () => {
+  const SEM_MARCACAO: MarcacoesRegistro = { componentes: [], extensao: null };
+  const emCurso = (codigo: string, nome: string) => ({ codigo, nome, turma: "S01", situacao: "Cursando" });
+
+  function telas(real: PerfilAluno, tipo: TipoGuia, marcacoes = SEM_MARCACAO) {
+    const presumido = perfilComPresuncao(real, real.matriculadas.map((m) => m.codigo), m981);
+    const doGuia = perfilComRegistros(real, marcacoes, m981)!;
+    return {
+      situacao: situacao(m981, perfilComRegistros(presumido, marcacoes, m981)!, doGuia),
+      painel: texto(
+        renderToStaticMarkup(
+          createElement(PainelRegistrosPendentes, { perfil: real, matriz: m981, marcacoes, onMudar: () => undefined }),
+        ),
+      ),
+      guia: texto(tela(guiaFicticio(tipo), m981, doGuia)),
+    };
+  }
+
+  const comExtensao = (over: Partial<PerfilAluno> = {}) =>
+    perfilFicticio(m981, {
+      extensao: { chTotal: 330, chCursada: 60, chFaltante: 270 },
+      matriculadas: [emCurso("ICSX20", "Trabalho De Integração 1")],
+      ...over,
+    });
+
+  it("extensão com ICSX20 em curso", () => {
+    const t = telas(comExtensao(), "extensao");
+    const naLinha = linha(t.situacao, "Extensão Universitária");
+    expect(naLinha).toContain("120 / 330h");
+    expect(naLinha).toContain("60h registradas no histórico e 60h de matéria em curso");
+    expect(naLinha).not.toContain("aguardando registro");
+    expect(t.painel).toContain("60h de 330h registradas no histórico");
+    expect(t.guia).toContain("60 / 330h registradas");
+    expect(t.guia).toContain("Matéria em curso ainda não entra nesta conta.");
+  });
+
+  it("extensão com matéria em curso e horas declaradas separa as três parcelas", () => {
+    const t = telas(comExtensao(), "extensao", {
+      componentes: [],
+      extensao: { horas: 40, registradasAoDeclarar: 60 },
+    });
+    expect(linha(t.situacao, "Extensão Universitária")).toContain(
+      "60h registradas no histórico, 60h de matéria em curso e 40h declaradas por você",
+    );
+    expect(t.guia).toContain("60 / 330h registradas");
+    expect(t.guia).toContain("40h declaradas por você");
+  });
+
+  it("matéria em curso que não muda a conta não gera aviso", () => {
+    const semExtensao = comExtensao({ matriculadas: [emCurso("ICSF20", "Matéria sem extensão")] });
+    const completo = comExtensao({ extensao: { chTotal: 330, chCursada: 330, chFaltante: 0 } });
+    const cancelada = comExtensao({
+      matriculadas: [{ ...emCurso("ICSX20", "Trabalho De Integração 1"), situacao: "Cancelado" }],
+    });
+    for (const perfil of [semExtensao, completo, cancelada]) {
+      expect(telas(perfil, "extensao").guia).not.toContain("em curso");
+    }
+    expect(linha(telas(semExtensao, "extensao").situacao, "Extensão Universitária")).toContain(
+      "Atividades extensionistas registradas no histórico",
+    );
+  });
+
+  it("estágio com ICSX51 em curso", () => {
+    const real = perfilFicticio(m981, { matriculadas: [emCurso("ICSX51", "Estágio 1")] });
+    const t = telas(real, "estagio");
+    const naLinha = linha(t.situacao, "Estágio Curricular");
+    expect(naLinha).toContain("1 de 2");
+    expect(naLinha).toContain("Estágio 1 em curso, contado como feito");
+    expect(t.painel).not.toContain("Registrado no histórico");
+    expect(t.guia).toContain("0 / 400h registradas");
+    expect(t.guia).toContain("Matéria em curso ainda não entra nesta conta.");
+    // o estágio parado não gera o aviso, e o já registrado também não
+    expect(telas(perfilFicticio(m981), "estagio").guia).not.toContain("em curso");
+    const feito = perfilFicticio(m981, { aprovadas: new Set(["ICSX51"]), matriculadas: real.matriculadas });
+    expect(telas(feito, "estagio").guia).not.toContain("em curso");
+    expect(linha(telas(feito, "estagio").situacao, "Estágio Curricular")).toContain("obrigatórios para concluir");
+  });
+
+  it("curso sem guia mantém o rodapé do estágio", () => {
+    const estagio = m968.disciplinas.find((d) => /est[áa]gio/i.test(d.nome) && d.conjunto === null)!;
+    const real = perfilFicticio(m968, { matriculadas: [emCurso(estagio.codigo, estagio.nome)] });
+    const html = situacao(m968, perfilComPresuncao(real, [estagio.codigo], m968)!, real);
+    expect(linha(html, "Estágio Curricular")).toContain("obrigatórios para concluir o curso");
+    expect(linha(html, "Estágio Curricular")).not.toContain("em curso");
   });
 });
 
@@ -486,7 +618,7 @@ describe("registros pendentes com guia", () => {
       }),
     );
   it("um link por tipo, com o assunto no rótulo e fora da caixa de marcar", () => {
-    const html = comGuias(981, ["complementares", "extensao", "estagio", "enade"], () => painel(m981));
+    const html = painel(m981);
     const botoes = (html.match(/<button[\s\S]*?<\/button>/g) ?? []).map((b) => texto(b).trim());
     expect(botoes).toEqual([
       "Como validar o estágio",

@@ -1,5 +1,5 @@
 // Guia de como cumprir complementares, extensão, estágio e Enade (TASK-23).
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { creditaExtensao } from "../../domain/cursos";
 import { carregarMatrizDoCurso, dadosDoCursoPorMatriz, esquecerFalhasDeMatriz } from "../../domain/dadosCurso";
 import { carregarGuia } from "../../domain/guias/carregar";
@@ -23,6 +23,8 @@ const ESTADO: Record<EstadoItem, string> = {
 
 const LINK = "inline-flex min-h-11 items-center underline underline-offset-2";
 
+const SUBTITULO = "pt-1 font-semibold text-zinc-900 dark:text-zinc-100";
+
 function Secao(props: { titulo: string; children: ReactNode }) {
   return (
     <section className="space-y-2">
@@ -45,9 +47,8 @@ function TextoDaRegra({ regra }: { regra: Regra }) {
   );
 }
 
-function SecaoDeRegras(props: { titulo: string; regras: Regra[]; formato: "texto" | "lista" | "passos" }) {
+function SecaoDeRegras(props: { titulo: string; regras: Regra[]; formato: "texto" | "lista" }) {
   if (props.regras.length === 0) return null;
-  const Lista = props.formato === "passos" ? "ol" : "ul";
   return (
     <Secao titulo={props.titulo}>
       {props.formato === "texto" ? (
@@ -57,14 +58,37 @@ function SecaoDeRegras(props: { titulo: string; regras: Regra[]; formato: "texto
           </p>
         ))
       ) : (
-        <Lista className={`space-y-1.5 pl-5 ${props.formato === "passos" ? "list-decimal" : "list-disc"}`}>
+        <ul className="list-disc space-y-1.5 pl-5">
           {props.regras.map((regra, i) => (
             <li key={i}>
               <TextoDaRegra regra={regra} />
             </li>
           ))}
-        </Lista>
+        </ul>
       )}
+    </Secao>
+  );
+}
+
+/** Cada grupo tem subtítulo e numeração próprios. Passos sem grupo formam uma lista só. */
+function Passos({ titulo, passos }: { titulo: string; passos: Regra[] }) {
+  if (passos.length === 0) return null;
+  const grupos = new Map<string | undefined, Regra[]>();
+  for (const passo of passos) grupos.set(passo.grupo, [...(grupos.get(passo.grupo) ?? []), passo]);
+  return (
+    <Secao titulo={titulo}>
+      {[...grupos].map(([grupo, regras]) => (
+        <div key={grupo ?? ""} className="space-y-1.5">
+          {grupo && <h4 className={SUBTITULO}>{grupo}</h4>}
+          <ol className="list-decimal space-y-1.5 pl-5">
+            {regras.map((regra, i) => (
+              <li key={i}>
+                <TextoDaRegra regra={regra} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
     </Secao>
   );
 }
@@ -84,6 +108,7 @@ function Progresso({ tipo, progresso }: { tipo: TipoGuia; progresso: ProgressoGu
           </p>
           <p>{progresso.faltam > 0 ? `faltam ${progresso.faltam}h` : "horas completas"}</p>
           {progresso.declaradas > 0 && <p className="w-full">{`${progresso.declaradas}h declaradas por você`}</p>}
+          {progresso.emCurso && <p className="w-full">Matéria em curso ainda não entra nesta conta.</p>}
         </div>
       )}
       {progresso.itens.length > 0 && (
@@ -107,10 +132,12 @@ function Contatos({ guia }: { guia: GuiaResolvido }) {
   if (guia.contatos.length === 0) return null;
   // O amarelo marca a ação principal, e só há uma quando há um único destinatário.
   const comEmail = guia.contatos.filter((c) => c.email).length;
+  // No Enade não há comprovante a enviar.
+  const recebeEnvio = comEmail > 0 && guia.tipo !== "enade";
   const unico = comEmail === 1;
   const assunto = encodeURIComponent(`${TITULO_GUIA[guia.tipo]}, ${guia.curso}, matriz ${guia.matriz}`);
   return (
-    <Secao titulo={comEmail > 0 ? "Para quem enviar" : "Quem procurar"}>
+    <Secao titulo={recebeEnvio ? "Para quem enviar" : "Quem procurar"}>
       <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
         {guia.contatos.map((c, i) => (
           <li key={i} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
@@ -145,7 +172,7 @@ function ListaDeMaterias({ titulo, materias }: { titulo: string; materias: Disci
   if (materias.length === 0) return null;
   return (
     <>
-      <h4 className="pt-1 font-semibold text-zinc-900 dark:text-zinc-100">{titulo}</h4>
+      <h4 className={SUBTITULO}>{titulo}</h4>
       <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
         {materias.map((d) => (
           <li key={d.codigo} className="flex items-baseline gap-3 py-1.5">
@@ -179,16 +206,31 @@ export function ConteudoDoGuia(props: {
   guia: GuiaResolvido;
   matriz: Matriz;
   progresso: ProgressoGuia | null;
+  /** nulo sem histórico */
+  matrizDoAluno: number | null;
   onCopiarLink: () => void;
 }): ReactNode {
-  const { guia, matriz, progresso } = props;
+  const { guia, matriz, progresso, matrizDoAluno } = props;
   const fontes = Object.entries(guia.fontes);
+  // O conteúdo monta de novo a cada guia aberto, trocado ou recarregado. A rolagem
+  // é do App, então o foco não mexe nela.
+  const tituloRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => tituloRef.current?.focus({ preventScroll: true }), [guia.tipo, guia.matriz]);
   return (
     <article className="max-w-2xl space-y-6 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl font-bold text-zinc-900 dark:text-white">{TITULO_GUIA[guia.tipo]}</h2>
+          <h2
+            ref={tituloRef}
+            tabIndex={-1}
+            className="font-display text-2xl font-bold text-zinc-900 dark:text-white"
+          >
+            {TITULO_GUIA[guia.tipo]}
+          </h2>
           <p>{`${guia.curso}, matriz ${guia.matriz}`}</p>
+          {matrizDoAluno !== null && matrizDoAluno !== guia.matriz && (
+            <p>{`Este guia é da matriz ${guia.matriz}. A sua é a ${matrizDoAluno}.`}</p>
+          )}
         </div>
         <Botao variante="sutil" onClick={props.onCopiarLink} classe="min-h-11">
           <IconCopy className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -202,14 +244,10 @@ export function ConteudoDoGuia(props: {
       <SecaoDeRegras titulo="O que conta" regras={guia.conta} formato="lista" />
       <SecaoDeRegras titulo="O que não conta" regras={guia.naoConta} formato="lista" />
       <SecaoDeRegras titulo="Conversão em horas" regras={guia.conversao} formato="lista" />
-      <SecaoDeRegras
-        titulo={guia.tipo === "enade" ? "Como cumprir" : "Como validar"}
-        regras={guia.passos}
-        formato="passos"
-      />
+      <Passos titulo={guia.tipo === "enade" ? "Como cumprir" : "Como validar"} passos={guia.passos} />
       <Contatos guia={guia} />
-      {guia.tipo === "extensao" && <MateriasExtensionistas matriz={matriz} />}
       <SecaoDeRegras titulo="Erros comuns" regras={guia.erros} formato="lista" />
+      {guia.tipo === "extensao" && <MateriasExtensionistas matriz={matriz} />}
 
       {fontes.length > 0 && (
         <Secao titulo="Fontes">
@@ -281,6 +319,7 @@ export function TelaGuia({ tipo, matriz, perfil }: { tipo: TipoGuia; matriz: num
       guia={guia}
       matriz={atual.dados.matriz}
       progresso={progressoDoAluno(tipo, perfil, atual.dados.matriz)}
+      matrizDoAluno={perfil?.matriz ?? null}
       onCopiarLink={copiarLink}
     />
   );
