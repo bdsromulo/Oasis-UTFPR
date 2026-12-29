@@ -4,6 +4,7 @@ import { exigeExtensao } from "../../domain/cursos";
 import {
   componentesDeRegistro,
   extensaoDeclaravel,
+  extensaoExigida,
   extensaoRegistrada,
   registradoNoHistorico,
   type ComponenteRegistro,
@@ -107,7 +108,7 @@ function LinhaExtensao(props: {
   onAbrirGuia?: AbrirGuia;
 }) {
   const registradas = extensaoRegistrada(props.perfil);
-  const exigida = props.perfil.extensao?.chTotal || props.matriz.cargas.extensao;
+  const exigida = extensaoExigida(props.perfil, props.matriz);
   const declaravel = extensaoDeclaravel(props.perfil, props.matriz);
   const declaradas = Math.min(props.marcacoes.extensao?.horas ?? 0, declaravel);
 

@@ -23,6 +23,7 @@ import {
   componentesDeRegistro,
   declaradoNoPerfil,
   estagiosDaMatriz,
+  extensaoRegistrada,
 } from "../../domain/motor/componentesRegistro";
 import { temGuia, TITULO_GUIA } from "../../domain/guias/indice";
 import { progressoDoGuia } from "../../domain/guias/progresso";
@@ -178,6 +179,9 @@ function LinhaRegistro(props: {
   );
 }
 
+/** "a, b e c" */
+const enumerar = (partes: string[]) => partes.join(", ").replace(/, ([^,]*)$/, " e $1");
+
 export function TelaSituacao(props: {
   perfil: PerfilAluno | null;
   /** histórico e declarações, sem as matérias presumidas do planejamento. Ausente vale `perfil` */
@@ -188,6 +192,7 @@ export function TelaSituacao(props: {
   onAbrirGuia?: AbrirGuia;
 }) {
   const { perfil, matriz, onAbrirCatalogo } = props;
+  const semPresuncao = props.perfilDoGuia ?? perfil;
   const abrirFicha = useAbrirFicha();
   const concluidasMapa = useMemo(() => {
     const mapa: Record<string, { codigo: string; nome: string; cht?: number | null }[]> = {
@@ -245,11 +250,15 @@ export function TelaSituacao(props: {
       ch: e.horas,
       feito: cumpre(e.codigo, perfil, mapa),
       declarado: declaradoNoPerfil(e.codigo, perfil),
+      // Feito só porque a matéria em curso conta como aprovada.
+      emCurso: cumpre(e.codigo, perfil, mapa) && !cumpre(e.codigo, semPresuncao, mapa),
     }));
-  }, [perfil, matriz]);
+  }, [perfil, semPresuncao, matriz]);
 
   const qtdEstagio = estagios.filter((e) => e.feito).length;
   const estagiosDeclarados = estagios.filter((e) => e.declarado);
+  // Só com guia, que é a tela em que o mesmo estágio aparece sem registro.
+  const estagiosEmCurso = temGuia("estagio", matriz.matriz) ? estagios.filter((e) => e.emCurso) : [];
 
   // Régua única, compartilhada com o Simulador de Formatura: as duas telas
   // respondem "quanto do curso já fiz" e precisam do mesmo número.
@@ -284,6 +293,9 @@ export function TelaSituacao(props: {
     (tipo) => temGuia(tipo, matriz.matriz) && componentesDeRegistro(matriz).some((c) => c.tipo === tipo),
   );
   const obr = painel.obrigatorias;
+  const extDeclaradas = perfil.extensao?.chDeclarada ?? 0;
+  const extRegistradas = extensaoRegistrada(semPresuncao) - (semPresuncao?.extensao?.chDeclarada ?? 0);
+  const extEmCurso = (painel.extensao?.cumprido ?? 0) - extDeclaradas - extRegistradas;
 
   // A exigência do bloco de trilhas varia por curso: BSI pede 3 trilhas dentro
   // de 345h; Eng. Comp. pede 2 dentro de 270h. Ambos saem da descrição do curso
@@ -496,13 +508,16 @@ export function TelaSituacao(props: {
             onAbrirCatalogo={onAbrirCatalogo}
             guia={linkDoGuia("extensao")}
             rodape={
-              (perfil.extensao?.chDeclarada ?? 0) > 0 ? (
+              extDeclaradas > 0 || extEmCurso > 0 ? (
                 <span className="flex flex-wrap items-center gap-1.5">
                   <span>
-                    {painel.extensao.cumprido - perfil.extensao!.chDeclarada!}h registradas no histórico e{" "}
-                    {perfil.extensao!.chDeclarada}h declaradas por você
+                    {enumerar([
+                      `${extRegistradas}h registradas no histórico`,
+                      ...(extEmCurso > 0 ? [`${extEmCurso}h de matéria em curso`] : []),
+                      ...(extDeclaradas > 0 ? [`${extDeclaradas}h declaradas por você`] : []),
+                    ])}
                   </span>
-                  <SeloAguardandoRegistro />
+                  {extDeclaradas > 0 && <SeloAguardandoRegistro />}
                 </span>
               ) : (
                 "Atividades extensionistas registradas no histórico"
@@ -518,10 +533,21 @@ export function TelaSituacao(props: {
           categoria="todas"
           onAbrirCatalogo={onAbrirCatalogo}
           rodape={
-            estagiosDeclarados.length > 0 ? (
+            estagiosDeclarados.length > 0 || estagiosEmCurso.length > 0 ? (
               <span className="flex flex-wrap items-center gap-1.5">
-                <span>{estagiosDeclarados.map((e) => e.rotulo).join(" e ")}</span>
-                <SeloAguardandoRegistro />
+                {estagiosEmCurso.length > 0 && (
+                  <span>
+                    {`${estagiosEmCurso.map((e) => e.rotulo).join(" e ")} em curso, ${
+                      estagiosEmCurso.length === 1 ? "contado como feito" : "contados como feitos"
+                    }`}
+                  </span>
+                )}
+                {estagiosDeclarados.length > 0 && (
+                  <>
+                    <span>{estagiosDeclarados.map((e) => e.rotulo).join(" e ")}</span>
+                    <SeloAguardandoRegistro />
+                  </>
+                )}
               </span>
             ) : (
               estagios.map((e) => `${e.rotulo} (${e.ch}h)`).join(" e ") + ", obrigatórios para concluir o curso"

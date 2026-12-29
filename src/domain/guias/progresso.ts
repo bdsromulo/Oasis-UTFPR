@@ -1,29 +1,49 @@
 // Quanto o aluno já cumpriu do que o guia explica. Só lê o que o motor calcula.
-import { componentesDeRegistro, declaradoNoPerfil, registradoNoHistorico } from "../motor/componentesRegistro";
+import {
+  componentesDeRegistro,
+  declaradoNoPerfil,
+  extensaoExigida,
+  registradoNoHistorico,
+} from "../motor/componentesRegistro";
+import { perfilComPresuncao } from "../motor/presuncao";
 import type { Matriz, PerfilAluno } from "../tipos";
 import type { TipoGuia } from "./tipos";
 
 export type EstadoItem = "registrado" | "declarado" | "sem-registro";
 
 export interface ProgressoGuia {
-  /** horas da matriz. Zero no Enade, como os três campos abaixo. */
+  /** horas da matriz ou, na extensão, do histórico quando ele traz o total. Zero no Enade, como os três campos abaixo. */
   exigidas: number;
   registradas: number;
   declaradas: number;
   faltam: number;
   /** componentes da matriz. Vazio na extensão. */
   itens: { codigo: string; rotulo: string; horas: number; estado: EstadoItem }[];
+  /**
+   * Há matéria em curso que diminuiria o que falta. Ela fica fora desta conta,
+   * e a Minha Situação já a conta como aprovada.
+   */
+  emCurso: boolean;
 }
 
 /** `perfil` é o do histórico com as declarações do aluno. */
 export function progressoDoGuia(tipo: TipoGuia, perfil: PerfilAluno, matriz: Matriz): ProgressoGuia {
+  const conta = contar(tipo, perfil, matriz);
+  const aprovandoTudo = perfilComPresuncao(perfil, perfil.matriculadas.map((m) => m.codigo), matriz)!;
+  return {
+    ...conta,
+    emCurso: aprovandoTudo !== perfil && contar(tipo, aprovandoTudo, matriz).faltam < conta.faltam,
+  };
+}
+
+function contar(tipo: TipoGuia, perfil: PerfilAluno, matriz: Matriz): Omit<ProgressoGuia, "emCurso"> {
   let exigidas = 0;
   let registradas = 0;
   let declaradas = 0;
   let itens: ProgressoGuia["itens"] = [];
 
   if (tipo === "extensao") {
-    exigidas = matriz.cargas.extensao;
+    exigidas = extensaoExigida(perfil, matriz);
     declaradas = perfil.extensao?.chDeclarada ?? 0;
     // `chCursada` já inclui o declarado.
     registradas = (perfil.extensao?.chCursada ?? 0) - declaradas;
