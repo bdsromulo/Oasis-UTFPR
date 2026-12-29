@@ -81,10 +81,12 @@
     "enade": {
       "oQueE": [
         { "texto": "O Enade não soma horas.", "fonte": "manual-enade-2026" },
-        { "texto": "É obrigatório para quem está habilitado, e a pendência impede a colação de grau.", "fonte": "manual-enade-2026" }
+        { "texto": "É obrigatório para quem está habilitado, e a pendência impede a colação de grau.", "fonte": "manual-enade-2026" },
+        { "texto": "No Enade 2026, ingressante habilitado é quem começou o curso em 2026 e tinha até 25% da carga horária cumprida em 30/09/2026.", "fonte": "manual-enade-2026" },
+        { "texto": "No bacharelado, concluinte habilitado é quem previa ter 80% ou mais da carga horária cumprida e não ia colar grau até 31/08/2026. Também é quem previa cumprir 100% do curso até julho de 2027.", "fonte": "manual-enade-2026" }
       ],
       "passos": [
-        { "texto": "Se você era concluinte habilitado e faltou à prova, peça dispensa no Sistema Enade de 13/01 a 05/02/2027, com justificativa.", "fonte": "manual-enade-2026", "ate": "2027-02-05", "depois": "O prazo de dispensa do Enade 2026 terminou. Consulte o cronograma do Enade e a coordenação do curso." },
+        { "texto": "Se você era concluinte habilitado e faltou à prova, peça dispensa no Sistema Enade (enade.inep.gov.br/enade) de 13/01 a 05/02/2027, com justificativa.", "fonte": "manual-enade-2026", "ate": "2027-02-05", "depois": "O prazo de dispensa do Enade 2026 terminou. Consulte o cronograma do Enade e a coordenação do curso." },
         { "texto": "Se o pedido de dispensa for negado, o recurso vai de 17/02 a 03/03/2027.", "fonte": "manual-enade-2026", "ate": "2027-03-03" },
         { "texto": "A coordenação do curso inscreve os estudantes habilitados.", "fonte": "manual-enade-2026" },
         { "texto": "No Enade 2026, o ingressante habilitado respondia só ao questionário, de 01/10 a 18/12/2026.", "fonte": "manual-enade-2026" },

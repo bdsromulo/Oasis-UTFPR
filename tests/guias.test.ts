@@ -11,7 +11,7 @@ import { carregarGuia } from "../src/domain/guias/carregar";
 import { GUIAS_POR_MATRIZ, lerLinkDeGuia, linkDeGuia, temGuia, TITULO_GUIA } from "../src/domain/guias/indice";
 import { hojeLocal, resolverGuia } from "../src/domain/guias/resolver";
 import type { ArquivoGuias, GuiaResolvido, TipoGuia } from "../src/domain/guias/tipos";
-import { validarArquivoGuias } from "../src/domain/guias/validar";
+import { passosMisturados, validarArquivoGuias } from "../src/domain/guias/validar";
 import type { Matriz } from "../src/domain/tipos";
 
 const fonte = { nome: "Fonte", url: "https://www.utfpr.edu.br/x", consultadaEm: "2026-12-29" };
@@ -227,6 +227,16 @@ describe("validador", () => {
     expect(com({ fontes: { c: { ...fonte, link: "x" } } } as object)).toHaveLength(1);
   });
 
+  it("aceita grupo em todos os passos e acusa a lista misturada", () => {
+    const passos = (...grupos: (string | undefined)[]) =>
+      com({ guias: { estagio: { passos: grupos.map((grupo) => ({ texto: "ok", fonte: "c", ...(grupo !== undefined && { grupo }) })) } } });
+    expect(passos("Antes", "Depois")).toEqual([]);
+    expect(passos(undefined, undefined)).toEqual([]);
+    expect(passos("Antes", undefined)).toHaveLength(1);
+    expect(passos(" ")).toHaveLength(1);
+    expect(com({ guias: { estagio: { conta: [{ texto: "ok", fonte: "c", grupo: "Antes" }] } } })).toHaveLength(1);
+  });
+
   it("acusa texto vazio", () => {
     expect(comRegra({ texto: "  " })).toHaveLength(1);
     expect(comRegra({ ate: "2027-02-05", depois: "" })).toHaveLength(1);
@@ -398,6 +408,67 @@ describe("conteúdo de complementares, extensão e estágio", () => {
     }
   });
 
+  it("nenhum guia junta passos com e sem grupo depois de somar o geral e o curso", async () => {
+    // hoje e depois de todos os prazos, porque regra vencida pode sair da lista
+    for (const [tipo, n] of todos)
+      for (const dia of [HOJE, "2099-01-01"]) expect(passosMisturados((await carregarGuia(tipo, n, dia)).passos)).toBe(false);
+  });
+
+  it("os passos do estágio seguem os quatro grupos, na ordem", async () => {
+    for (const n of [981, 806, 962, 844]) {
+      const { passos } = await guia("estagio", n);
+      const grupos = passos.map((p) => p.grupo);
+      expect([...new Set(grupos)]).toEqual([
+        "Antes de começar",
+        "Durante o estágio",
+        "Ao terminar",
+        "Se vai validar trabalho ou pesquisa",
+      ]);
+      expect(grupos).toEqual([...grupos].sort((a, b) => [...new Set(grupos)].indexOf(a) - [...new Set(grupos)].indexOf(b)));
+    }
+  });
+
+  it("o prazo de 5 dias úteis vem antes do caminho de envio, que é o Portal para estágio em empresa", async () => {
+    for (const n of [981, 806, 962, 844]) {
+      const { passos, fontes } = await guia("estagio", n);
+      const prazo = passos.findIndex((r) => r.texto.includes("5 dias úteis"));
+      const portal = passos.findIndex((r) => r.texto.includes("na opção Estágio"));
+      expect(prazo).toBeGreaterThan(0);
+      expect(portal).toBe(prazo + 1);
+      expect(passos[portal].texto).toContain("estágio em empresa");
+      expect(passos.filter((r) => r.texto.includes("na opção Estágio"))).toHaveLength(1);
+      expect(Object.keys(fontes)).toContain("estagios-utfpr");
+    }
+  });
+
+  it("em EC a correção reinicia o prazo e pesquisa e trabalho atual dispensam o termo", async () => {
+    const { passos, fontes } = await guia("estagio", 962);
+    expect(passos.find((r) => r.texto.includes("5 dias úteis"))!.texto).toContain("versão final");
+    const dispensa = passos.filter((r) => r.texto.includes("não precisa do Termo de Compromisso"));
+    expect(dispensa.length).toBeGreaterThan(0);
+    for (const r of dispensa) expect(r.grupo).toBe("Se vai validar trabalho ou pesquisa");
+    expect(Object.keys(fontes)).toContain("norma-estagio-ec");
+  });
+
+  it("o Enade explica quem é habilitado, dá o endereço do sistema e o contato do curso", async () => {
+    for (const n of [981, 806, 962, 844]) {
+      const g = await guia("enade", n);
+      const oQueE = g.oQueE.map((r) => r.texto).join(" ");
+      expect(oQueE).toContain("até 25%");
+      expect(oQueE).toContain("80% ou mais");
+      expect(g.passos[0].texto).toContain("enade.inep.gov.br/enade");
+      expect(g.contatos).toHaveLength(1);
+    }
+    expect((await guia("enade", 962)).contatos[0].email).toBe("coenc-ct@utfpr.edu.br");
+    const si = (await guia("enade", 981)).contatos[0];
+    expect(si.email).toBeUndefined();
+    expect(si.observacao).toContain("(41) 3310-4646");
+  });
+
+  it("o link do PPC da 981 abre o PDF", () => {
+    expect((siReal as unknown as ArquivoGuias).fontes["ppc-981"].url).toMatch(/\.pdf\/@@display-file\/file$/);
+  });
+
   it("em EC a empresa também envia a declaração", async () => {
     const { passos } = await guia("estagio", 962);
     expect(passos[0].texto).toContain("Declaração Comprobatória");
@@ -427,7 +498,7 @@ describe("conteúdo de complementares, extensão e estágio", () => {
 
   it.each(todos)("%s na %i segue as regras de texto", async (tipo, n) => {
     const g = await guia(tipo, n);
-    const tudo = [...textos(g), ...g.contatos.flatMap((c) => [c.funcao, c.observacao ?? ""])];
+    const tudo = [...textos(g), ...g.passos.map((p) => p.grupo ?? ""), ...g.contatos.flatMap((c) => [c.funcao, c.observacao ?? ""])];
     for (const t of tudo) expect(t).not.toMatch(/[;:—–]| - |ENADE|não é .+, é /);
     expect(g.passos.length).toBeGreaterThan(0);
   });

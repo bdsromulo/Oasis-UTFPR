@@ -22,6 +22,8 @@ export interface Regra {
   /** texto que entra depois de `ate`. Sem ele, a regra some */
   depois?: string;
   confirmar?: boolean;
+  /** só em `passos`. A tela junta os passos de mesmo grupo sob um subtítulo */
+  grupo?: string;
 }
 
 export interface Contato {

@@ -11,7 +11,7 @@ const SECOES: Record<keyof ConteudoGuia, true> = {
   oQueE: true, conta: true, naoConta: true, conversao: true, passos: true, erros: true, contatos: true,
 };
 const CAMPOS_REGRA: Record<keyof Regra, true> = {
-  texto: true, fonte: true, chave: true, matrizes: true, ate: true, depois: true, confirmar: true,
+  texto: true, fonte: true, chave: true, matrizes: true, ate: true, depois: true, confirmar: true, grupo: true,
 };
 const CAMPOS_CONTATO: Record<keyof Contato, true> = {
   funcao: true, fonte: true, chave: true, email: true, nome: true, observacao: true, matrizes: true,
@@ -22,6 +22,11 @@ function dataExiste(texto: string): boolean {
   if (!DATA.test(texto)) return false;
   const data = new Date(`${texto}T00:00:00Z`);
   return !Number.isNaN(data.getTime()) && data.toISOString().startsWith(texto);
+}
+
+/** Verdadeiro quando só uma parte dos passos tem grupo. */
+export function passosMisturados(passos: Regra[] = []): boolean {
+  return passos.some((p) => p.grupo !== undefined) && passos.some((p) => p.grupo === undefined);
 }
 
 /** Lista os problemas encontrados. Vazia quando o arquivo está certo. */
@@ -67,8 +72,14 @@ export function validarArquivoGuias(a: ArquivoGuias): string[] {
         if (regra.chave !== undefined && regra.ate !== undefined && regra.depois === undefined) {
           erros.push(`${onde}: regra com chave e ate precisa de depois`);
         }
+        if (regra.grupo !== undefined) {
+          exigirTexto(regra.grupo, `${onde}.grupo`);
+          if (secao !== "passos") erros.push(`${onde}: grupo só vale em passos`);
+        }
       });
     }
+    // A lista já junta com o geral é conferida em tests/guias.test.ts.
+    if (passosMisturados(passos)) erros.push(`${tipo}.passos: há passos com e sem grupo`);
     contatos.forEach((contato, i) => {
       const onde = `${tipo}.contatos[${i}]`;
       conferirNomes(contato, CAMPOS_CONTATO, onde);

@@ -47,6 +47,11 @@
       "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-engenharia-de-computacao/area-academica/estagio/visao-geral-das-possibilidades-de-estagio/estagio-curricular-obrigatorio-convencional",
       "consultadaEm": "2026-12-29"
     },
+    "contato-ec": {
+      "nome": "Página de contato do curso",
+      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-engenharia-de-computacao/contato",
+      "consultadaEm": "2026-12-29"
+    },
     "manual-enade-2026": {
       "nome": "Manual do Estudante da UTFPR para o Enade 2026",
       "url": "https://www.utfpr.edu.br/enade/enade-manuais-do-estudante-utfpr/manual-do-estudante-utfpr-enade-2026-bacharelados-e-tecnologias-04.pdf/@@display-file/file",
@@ -122,8 +127,8 @@
       "conta": [
         { "texto": "Estágio na área em empresa homologada, que é a empresa aprovada pela UTFPR para receber estagiários.", "fonte": "norma-estagio-ec" },
         { "texto": "Estágio não obrigatório que virou obrigatório por um termo aditivo, do 6º período em diante.", "fonte": "norma-estagio-ec" },
-        { "texto": "Pesquisa, extensão, inovação ou PET na UTFPR, como bolsista ou voluntário, do 6º período em diante. Envie o plano e o comprovante de vínculo antes de começar.", "fonte": "norma-estagio-ec" },
-        { "texto": "Trabalho atual na área como empregado registrado, autônomo, produtor rural ou empresário, do 6º período em diante. Envie o plano e a prova de que o trabalho é da área.", "fonte": "norma-estagio-ec" },
+        { "texto": "Pesquisa, extensão, inovação ou PET na UTFPR, como bolsista ou voluntário, do 6º período em diante.", "fonte": "norma-estagio-ec" },
+        { "texto": "Trabalho atual na área como empregado registrado, autônomo, produtor rural ou empresário, do 6º período em diante.", "fonte": "norma-estagio-ec" },
         { "texto": "Trabalho na área que você já fez, por validação. A norma de 2026 pede no mínimo o 8º período.", "fonte": "norma-estagio-ec", "confirmar": true },
         { "texto": "Para essa mesma validação, a página do curso ainda diz 9º período. Pergunte ao professor responsável qual vale.", "fonte": "validacao-ec", "confirmar": true }
       ],
@@ -132,20 +137,21 @@
         { "texto": "Horas de um quarto contrato. O curso soma no máximo três.", "fonte": "norma-estagio-ec" }
       ],
       "passos": [
-        { "texto": "Consiga a vaga e confira se a empresa é homologada. Se não for, ela precisa se cadastrar no sistema de estágio da UTFPR e enviar ao professor responsável a Declaração Comprobatória de Atividades e Condições Gerais de Ambiente de Trabalho.", "fonte": "estagio-ec" },
-        { "texto": "Escolha um professor orientador do departamento de Informática (DAINF), do de Eletrônica (DAELN) ou que dê aula no curso.", "fonte": "norma-estagio-ec" },
-        { "texto": "Faça o seu cadastro em estagio.utfpr.edu.br, se ainda não tem. A norma do curso pede esse cadastro. Com a mudança para o Portal do Aluno, explicada mais abaixo, pergunte ao professor responsável se ele ainda é necessário.", "fonte": "norma-estagio-ec", "confirmar": true },
-        { "texto": "Reúna o Termo de Compromisso e o Plano de Estágio, assinados por você, pelo supervisor e pela empresa. Você pode gerar os dois no Portal do Aluno.", "fonte": "estagio-ec" },
-        { "texto": "Marque por e-mail um atendimento com o professor responsável. Ele é obrigatório para começar qualquer estágio e serve para conferir os documentos.", "fonte": "estagio-ec" },
-        { "texto": "Coloque os documentos assinados no Portal do Aluno, na opção Estágio. A UTFPR adota esse caminho desde 05/10/2026.", "fonte": "estagios-utfpr" },
-        { "texto": "A norma do curso, porém, manda enviar o termo e o plano ao professor responsável por e-mail institucional ou em atendimento presencial, e a página do curso manda usar o Portal, então confirme com ele o caminho.", "fonte": "norma-estagio-ec", "confirmar": true },
-        { "texto": "Envie os documentos pelo menos 5 dias úteis antes do início, porque a UTFPR não assina com data retroativa. Comece só depois que todos assinarem e a divisão de estágio (DIEEM) homologar.", "fonte": "norma-estagio-ec" },
-        { "texto": "Depois das primeiras 100h do estágio obrigatório, combine com o orientador a visita à empresa, presencial ou remota.", "fonte": "norma-estagio-ec" },
-        { "texto": "A cada 6 meses, no máximo, envie ao orientador o seu relatório parcial e o do supervisor.", "fonte": "norma-estagio-ec" },
-        { "texto": "No fim do estágio obrigatório, entregue ao orientador o relatório final em PDF, assinado por você e pelo supervisor. Ele dá a nota e avisa o professor responsável.", "fonte": "norma-estagio-ec" },
-        { "texto": "No fim do não obrigatório, entregue ao orientador o relatório final e faça as correções que ele pedir.", "fonte": "norma-estagio-ec" },
-        { "texto": "No estágio obrigatório, pergunte se ainda vale a entrega de cinco documentos no Moodle em até 60 dias depois do fim. A página do curso diz que quem perde o prazo perde o estágio, mas a norma de 2026 não cita essa entrega.", "fonte": "estagio-ec-empresa", "confirmar": true },
-        { "texto": "Se vai validar trabalho já feito, comprove pelo menos as horas de estágio da sua matriz, escreva o relatório e peça a avaliação de dois professores do curso. Depois envie tudo ao professor responsável.", "fonte": "norma-estagio-ec" }
+        { "texto": "Consiga a vaga e confira se a empresa é homologada. Se não for, ela precisa se cadastrar no sistema de estágio da UTFPR e enviar ao professor responsável a Declaração Comprobatória de Atividades e Condições Gerais de Ambiente de Trabalho.", "fonte": "estagio-ec", "grupo": "Antes de começar" },
+        { "texto": "Escolha um professor orientador do departamento de Informática (DAINF), do de Eletrônica (DAELN) ou que dê aula no curso.", "fonte": "norma-estagio-ec", "grupo": "Antes de começar" },
+        { "texto": "Faça o seu cadastro em estagio.utfpr.edu.br, como pede a norma do curso. O envio mudou para o Portal do Aluno, então pergunte se o cadastro ainda é necessário.", "fonte": "norma-estagio-ec", "grupo": "Antes de começar", "confirmar": true },
+        { "texto": "Reúna o Termo de Compromisso e o Plano de Estágio, assinados por você, pelo supervisor e pela empresa. Você pode gerar os dois no Portal do Aluno.", "fonte": "estagio-ec", "grupo": "Antes de começar" },
+        { "texto": "Marque por e-mail o atendimento com o professor responsável, que é obrigatório em qualquer estágio e serve para conferir os documentos.", "fonte": "estagio-ec", "grupo": "Antes de começar" },
+        { "texto": "Envie os documentos pelo menos 5 dias úteis antes do início. Se precisar corrigir algo, o prazo conta da versão final.", "fonte": "norma-estagio-ec", "grupo": "Antes de começar" },
+        { "texto": "No estágio em empresa, envie pelo Portal do Aluno, na opção Estágio. É a regra da UTFPR desde 05/10/2026, mas a norma do curso fala em e-mail ou atendimento presencial. Confirme com o professor responsável.", "fonte": "estagios-utfpr", "grupo": "Antes de começar", "confirmar": true },
+        { "texto": "Comece só depois que todos assinarem e a divisão de estágio (DIEEM) homologar. A UTFPR não assina com data retroativa.", "fonte": "norma-estagio-ec", "grupo": "Antes de começar" },
+        { "texto": "No obrigatório, combine com o orientador a visita à empresa, presencial ou remota, depois das primeiras 100h.", "fonte": "norma-estagio-ec", "grupo": "Durante o estágio" },
+        { "texto": "A cada 6 meses, no máximo, envie ao orientador o seu relatório parcial e o do supervisor.", "fonte": "norma-estagio-ec", "grupo": "Durante o estágio" },
+        { "texto": "Entregue ao orientador o relatório final. No obrigatório, ele vai em PDF, assinado por você e pelo supervisor, e recebe nota. No não obrigatório, faça as correções que o orientador pedir.", "fonte": "norma-estagio-ec", "grupo": "Ao terminar" },
+        { "texto": "No obrigatório, pergunte se ainda vale entregar cinco documentos no Moodle em até 60 dias depois do fim. Pela página do curso, quem perde o prazo perde o estágio. A norma de 2026 não cita essa entrega.", "fonte": "estagio-ec-empresa", "grupo": "Ao terminar", "confirmar": true },
+        { "texto": "Para usar pesquisa, extensão, inovação ou PET, envie ao professor responsável o Plano de Estágio e o comprovante de vínculo antes de começar. Você não precisa do Termo de Compromisso.", "fonte": "norma-estagio-ec", "grupo": "Se vai validar trabalho ou pesquisa" },
+        { "texto": "Para usar o trabalho atual, envie o Plano de Estágio e a prova de que ele é da área. Aqui você também não precisa do Termo de Compromisso.", "fonte": "norma-estagio-ec", "grupo": "Se vai validar trabalho ou pesquisa" },
+        { "texto": "Para validar trabalho já feito, comprove pelo menos as horas de estágio da sua matriz, escreva o relatório e peça a avaliação de dois professores do curso, do DAINF ou do DAELN. Depois envie tudo ao professor responsável.", "fonte": "norma-estagio-ec", "grupo": "Se vai validar trabalho ou pesquisa" }
       ],
       "erros": [
         { "texto": "Marcar estágio no horário das matérias em que você está matriculado.", "fonte": "norma-estagio-ec" },
@@ -161,6 +167,9 @@
     "enade": {
       "oQueE": [
         { "texto": "Em 2026 o curso de Engenharia de Computação foi avaliado no Enade.", "fonte": "manual-enade-2026" }
+      ],
+      "contatos": [
+        { "funcao": "Coordenação de Engenharia de Computação", "email": "coenc-ct@utfpr.edu.br", "fonte": "contato-ec", "chave": "coordenacao" }
       ]
     }
   }

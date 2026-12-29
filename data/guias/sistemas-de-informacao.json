@@ -14,7 +14,7 @@
     },
     "ppc-981": {
       "nome": "Projeto pedagógico da matriz 981",
-      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-sistemas-de-informacao/banco-de-ppcs-bacharelado-em-sistemas-de-informacao-curitiba/ppc-matriz-981-2024.pdf",
+      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-sistemas-de-informacao/banco-de-ppcs-bacharelado-em-sistemas-de-informacao-curitiba/ppc-matriz-981-2024.pdf/@@display-file/file",
       "consultadaEm": "2026-12-29"
     },
     "resolucao-conjunta-2-2025": {
@@ -124,18 +124,18 @@
         { "texto": "Trabalho do qual você já saiu só pode ser validado se foi até dois anos atrás.", "fonte": "estagio-si" }
       ],
       "passos": [
-        { "texto": "Consiga a vaga e confira se a empresa é homologada. Se não for, ela precisa se cadastrar no sistema de estágio e pedir por e-mail uma reunião com o professor responsável.", "fonte": "estagio-si" },
-        { "texto": "Escolha um professor orientador do departamento de Informática (DAINF), do de Eletrônica (DAELN) ou que dê aula no curso.", "fonte": "estagio-si" },
-        { "texto": "Faça o seu cadastro em estagio.utfpr.edu.br, se ainda não tem. A página do curso pede esse cadastro. Com a mudança para o Portal do Aluno, explicada mais abaixo, pergunte ao professor responsável se ele ainda é necessário.", "fonte": "estagio-si", "confirmar": true },
-        { "texto": "Reúna o Termo de Compromisso, feito pela empresa, e o Plano de Estágio, feito por você com os dados do orientador. Você, o supervisor e a empresa assinam.", "fonte": "estagio-si" },
-        { "texto": "Envie os dois documentos pelo menos 5 dias úteis antes do início. A UTFPR não assina com data retroativa.", "fonte": "estagio-si" },
-        { "texto": "Use o Portal do Aluno, na opção Estágio, para enviar. Essa é a regra da UTFPR desde 05/10/2026, mas a página do curso ainda indica um formulário. Pergunte ao professor responsável se ele ainda é necessário.", "fonte": "estagios-utfpr", "confirmar": true },
-        { "texto": "No estágio obrigatório, marque uma visita ou videochamada com o orientador e o supervisor depois das primeiras 100h.", "fonte": "estagio-si" },
-        { "texto": "A cada 6 meses, envie ao orientador o seu relatório parcial e o do supervisor, assinados.", "fonte": "estagio-si" },
-        { "texto": "Envie ao orientador o relatório final em PDF, assinado por você e pelo supervisor, com cópia para o e-mail do estágio. No obrigatório, envie poucos dias antes do fim. No não obrigatório, envie depois de terminar.", "fonte": "estagio-si" },
-        { "texto": "No estágio obrigatório, aguarde a nota. O orientador avalia, e o professor responsável faz a sua matrícula no estágio e lança o resultado.", "fonte": "estagio-si" },
-        { "texto": "Se vai validar trabalho, envie por e-mail a cópia da carteira de trabalho e um relatório de pelo menos um ano, assinado por você e pela empresa. Peça o modelo ao professor responsável.", "fonte": "estagio-si" },
-        { "texto": "Se vai validar pesquisa ou extensão, peça ao orientador a declaração de que você terminou as 400h, com nota para Estágio 1 e Estágio 2. Envie por e-mail ao professor responsável a declaração e o relatório final assinado pelo orientador.", "fonte": "estagio-si" }
+        { "texto": "Consiga a vaga e confira se a empresa é homologada. Se não for, ela precisa se cadastrar no sistema de estágio e pedir por e-mail uma reunião com o professor responsável.", "fonte": "estagio-si", "grupo": "Antes de começar" },
+        { "texto": "Escolha um professor orientador do departamento de Informática (DAINF), do de Eletrônica (DAELN) ou que dê aula no curso.", "fonte": "estagio-si", "grupo": "Antes de começar" },
+        { "texto": "Faça o seu cadastro em estagio.utfpr.edu.br, como pede a página do curso. O envio agora é pelo Portal do Aluno, então pergunte ao professor responsável se esse cadastro ainda é necessário.", "fonte": "estagio-si", "grupo": "Antes de começar", "confirmar": true },
+        { "texto": "Reúna o Termo de Compromisso, feito pela empresa, e o Plano de Estágio, feito por você com os dados do orientador. Você, o supervisor e a empresa assinam.", "fonte": "estagio-si", "grupo": "Antes de começar" },
+        { "texto": "Envie os dois documentos pelo menos 5 dias úteis antes do início. A UTFPR não assina com data retroativa.", "fonte": "estagio-si", "grupo": "Antes de começar" },
+        { "texto": "No estágio em empresa, envie pelo Portal do Aluno, na opção Estágio. É a regra da UTFPR desde 05/10/2026, mas a página do curso ainda indica um formulário. Pergunte ao professor responsável se ele ainda é necessário.", "fonte": "estagios-utfpr", "grupo": "Antes de começar", "confirmar": true },
+        { "texto": "No obrigatório, marque uma visita ou videochamada com o orientador e o supervisor depois das primeiras 100h.", "fonte": "estagio-si", "grupo": "Durante o estágio" },
+        { "texto": "A cada 6 meses, envie ao orientador o seu relatório parcial e o do supervisor, assinados.", "fonte": "estagio-si", "grupo": "Durante o estágio" },
+        { "texto": "Envie ao orientador o relatório final em PDF, assinado por você e pelo supervisor, com cópia para o e-mail do estágio. No obrigatório, envie poucos dias antes do fim. No não obrigatório, envie depois de terminar.", "fonte": "estagio-si", "grupo": "Ao terminar" },
+        { "texto": "No obrigatório, aguarde a nota. O orientador avalia, e o professor responsável faz a sua matrícula no estágio e lança o resultado.", "fonte": "estagio-si", "grupo": "Ao terminar" },
+        { "texto": "Para validar trabalho, envie por e-mail ao professor responsável a cópia da carteira de trabalho e um relatório de pelo menos um ano, assinado por você e pela empresa. Peça a ele o modelo.", "fonte": "estagio-si", "grupo": "Se vai validar trabalho ou pesquisa" },
+        { "texto": "Para validar pesquisa ou extensão, peça ao orientador a declaração de que você terminou as 400h, com nota para Estágio 1 e Estágio 2. Envie por e-mail ao professor responsável a declaração e o relatório final assinado pelo orientador.", "fonte": "estagio-si", "grupo": "Se vai validar trabalho ou pesquisa" }
       ],
       "erros": [
         { "texto": "Marcar estágio no horário das aulas. Não pode nem no estágio remoto.", "fonte": "estagio-si" },
@@ -151,6 +151,9 @@
     "enade": {
       "oQueE": [
         { "texto": "Em 2026 o curso de Sistemas de Informação foi avaliado no Enade.", "fonte": "manual-enade-2026" }
+      ],
+      "contatos": [
+        { "funcao": "Coordenação de Sistemas de Informação", "observacao": "A página do curso não traz e-mail da coordenação. O telefone do departamento de Informática é (41) 3310-4646.", "fonte": "contato-si", "chave": "coordenacao" }
       ]
     }
   }
