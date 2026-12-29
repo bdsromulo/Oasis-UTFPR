@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { PerfilAluno } from "../../domain/tipos";
 import type { SavefileOasis } from "../../domain/savefile";
 import { Botao, Badge } from "../componentes";
+import { OpcaoMedicao } from "./AvisoMedicao";
 import { formatarCoeficiente } from "../../domain/coeficientes";
 import {
   IconFileText,
@@ -370,6 +371,8 @@ export function TelaConfiguracoes(props: {
               )}
             </div>
           )}
+
+          <OpcaoMedicao />
 
           {/* Savefile: o PDF nunca é copiado; só o perfil já lido e o planejamento. */}
           <div className="space-y-3 rounded-xl border border-zinc-200/80 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">

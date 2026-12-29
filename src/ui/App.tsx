@@ -119,6 +119,8 @@ import {
   IconX,
 } from "./icons";
 import { ModalNovidades } from "./telas/ModalNovidades";
+import { AvisoMedicao } from "./telas/AvisoMedicao";
+import { analytics } from "./analytics";
 import { MenuComandos } from "./MenuComandos";
 import { atalhoAbreMenu, GRUPO_DISCIPLINAS, type Comando } from "./comandos";
 import { nomeLegivel } from "./textos";
@@ -1125,6 +1127,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     apagarRascunhos();
     esquecerConta();
     localStorage.clear();
+    analytics.esquecer();
     sessionStorage.removeItem(CHAVE_PERFIL);
     setPerfil(null);
     setPresumidas([]);
@@ -2158,7 +2161,14 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         onExportarSavefile={exportarSavefile}
         onAnalisarSavefile={analisarSavefile}
         onConfirmarSavefile={confirmarSavefile}
-        onTrocarUsuario={soOferta ? handleTrocarCurso : handleTrocarUsuario}
+        onTrocarUsuario={
+          soOferta
+            ? handleTrocarCurso
+            : () => {
+                handleTrocarUsuario();
+                analytics.esquecer();
+              }
+        }
         cursoSoOferta={soOferta ? dadosCurso.rotulo : undefined}
         onLimparDados={handleLimparDados}
         carregandoPDF={carregando}
@@ -2317,6 +2327,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       )}
 
       {leituraSemTexto.dialogo}
+
+      <AvisoMedicao acimaDaBarraMobile={barraGradeMobileVisivel} acimaDaNavMobile={navMobileVisivel} />
 
       {/* A pilha de avisos fecha a árvore: fica acima de tudo e sobe quando a
           barra de grade flutuante do mobile está na tela. */}
