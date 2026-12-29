@@ -372,6 +372,15 @@ describe("conteúdo de complementares, extensão e estágio", () => {
     expect((await regra(806)).map((r) => !!r.confirmar)).toEqual([true]);
   });
 
+  it("as complementares dizem que não há divisão por categorias, nas quatro matrizes", async () => {
+    for (const n of [981, 806, 962, 844]) {
+      const textos = (await guia("complementares", n)).conta.map((r) => r.texto);
+      expect(textos).toContain(
+        "Você não precisa dividir as horas entre categorias. Pode completar tudo com um tipo só de atividade da lista.",
+      );
+    }
+  });
+
   it("a conversão tem as oito linhas da norma, iguais nos dois cursos", async () => {
     const [si, ec] = await Promise.all([guia("complementares", 981), guia("complementares", 962)]);
     const linhas = si.conversao.map((r) => r.texto);
