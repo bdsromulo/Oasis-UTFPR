@@ -2,6 +2,21 @@
   "curso": null,
   "matrizes": [],
   "fontes": {
+    "resolucao-179-2022": {
+      "nome": "Resolução COGEP nº 179/2022, regulamento das Atividades Complementares",
+      "url": "https://sei.utfpr.edu.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_documento=3167866&id_orgao_publicacao=0",
+      "consultadaEm": "2026-12-29"
+    },
+    "resolucao-conjunta-2-2025": {
+      "nome": "Resolução Conjunta COGEP e COEMP nº 2/2025, regulamento da extensão nos cursos",
+      "url": "https://sei.utfpr.edu.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_documento=5578341&id_orgao_publicacao=0",
+      "consultadaEm": "2026-12-29"
+    },
+    "regulamento-estagios-2020": {
+      "nome": "Resolução Conjunta nº 1/2020, regulamento dos estágios",
+      "url": "https://sei.utfpr.edu.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_documento=1608522&id_orgao_publicacao=0",
+      "consultadaEm": "2026-12-29"
+    },
     "manual-enade-2026": {
       "nome": "Manual do Estudante da UTFPR para o Enade 2026",
       "url": "https://www.utfpr.edu.br/enade/enade-manuais-do-estudante-utfpr/manual-do-estudante-utfpr-enade-2026-bacharelados-e-tecnologias-04.pdf/@@display-file/file",
@@ -9,27 +24,70 @@
     }
   },
   "guias": {
+    "complementares": {
+      "oQueE": [
+        { "texto": "São atividades que você faz ao longo do curso para completar a sua formação.", "fonte": "resolucao-179-2022" }
+      ],
+      "conta": [
+        { "texto": "Vale o que você fez depois de entrar no curso.", "fonte": "resolucao-179-2022" },
+        { "texto": "Se você mudou de curso, pode aproveitar o que fez no curso de origem, desde que siga as regras do curso atual.", "fonte": "resolucao-179-2022" }
+      ],
+      "naoConta": [
+        { "texto": "Horas do TCC, quando ele é obrigatório no curso.", "fonte": "resolucao-179-2022" },
+        { "texto": "Horas do estágio obrigatório.", "fonte": "resolucao-179-2022" },
+        { "texto": "Horas que você vai usar para cumprir a extensão.", "fonte": "resolucao-179-2022" }
+      ],
+      "passos": [
+        { "texto": "Junte os comprovantes das atividades.", "fonte": "resolucao-179-2022", "chave": "comprovantes" },
+        { "texto": "Quando cumprir as exigências, peça a validação ao professor responsável.", "fonte": "resolucao-179-2022", "chave": "envio" },
+        { "texto": "Aguarde o resultado. O professor responsável confere os comprovantes, faz a sua matrícula em Atividades Complementares e lança aprovado ou reprovado.", "fonte": "resolucao-179-2022" }
+      ],
+      "erros": [
+        { "texto": "Deixar para o fim do semestre. O professor só pode fazer a matrícula até a data limite do calendário acadêmico.", "fonte": "resolucao-179-2022" }
+      ]
+    },
+    "extensao": {
+      "oQueE": [
+        { "texto": "Extensão é atividade ligada à sua formação que envolve a comunidade de fora da UTFPR. Você precisa participar de forma ativa.", "fonte": "resolucao-conjunta-2-2025" }
+      ],
+      "conta": [
+        { "texto": "Matéria extensionista, que é a matéria ligada a um projeto ou atividade de extensão. Com a aprovação, as horas dela entram sozinhas no histórico.", "fonte": "resolucao-conjunta-2-2025" },
+        { "texto": "Programas, projetos, cursos, oficinas e eventos de extensão registrados na UTFPR.", "fonte": "resolucao-conjunta-2-2025" },
+        { "texto": "Extensão feita em outra instituição de ensino superior, se o professor responsável aprovar.", "fonte": "resolucao-conjunta-2-2025" },
+        { "texto": "Cada hora comprovada em certificado ou declaração vale uma hora de extensão.", "fonte": "resolucao-conjunta-2-2025" }
+      ],
+      "naoConta": [
+        { "texto": "Horas de Atividades Complementares.", "fonte": "resolucao-conjunta-2-2025" },
+        { "texto": "Atividade que não envolve a comunidade de fora da UTFPR.", "fonte": "resolucao-conjunta-2-2025" }
+      ],
+      "erros": [
+        { "texto": "Começar uma atividade de extensão de fora do seu curso sem perguntar antes se ela pode contar.", "fonte": "resolucao-conjunta-2-2025" }
+      ]
+    },
+    "estagio": {
+      "oQueE": [
+        { "texto": "O estágio obrigatório faz parte do currículo e é exigido para concluir o curso. O não obrigatório é opcional.", "fonte": "regulamento-estagios-2020" }
+      ],
+      "naoConta": [
+        { "texto": "Extensão que você já usou para cumprir as horas de extensão do curso.", "fonte": "regulamento-estagios-2020" }
+      ],
+      "erros": [
+        { "texto": "Começar antes de todos assinarem. O início não pode ser anterior à assinatura do Termo de Compromisso.", "fonte": "regulamento-estagios-2020" },
+        { "texto": "Aceitar mais de 6 horas por dia ou 30 por semana. Esse é o limite do estágio no ensino superior.", "fonte": "regulamento-estagios-2020" }
+      ]
+    },
     "enade": {
       "oQueE": [
         { "texto": "O Enade não soma horas.", "fonte": "manual-enade-2026" },
         { "texto": "É obrigatório para quem está habilitado, e a pendência impede a colação de grau.", "fonte": "manual-enade-2026" }
       ],
       "passos": [
+        { "texto": "Se você era concluinte habilitado e faltou à prova, peça dispensa no Sistema Enade de 13/01 a 05/02/2027, com justificativa.", "fonte": "manual-enade-2026", "ate": "2027-02-05", "depois": "O prazo de dispensa do Enade 2026 terminou. Consulte o cronograma do Enade e a coordenação do curso." },
+        { "texto": "Se o pedido de dispensa for negado, o recurso vai de 17/02 a 03/03/2027.", "fonte": "manual-enade-2026", "ate": "2027-03-03" },
         { "texto": "A coordenação do curso inscreve os estudantes habilitados.", "fonte": "manual-enade-2026" },
         { "texto": "No Enade 2026, o ingressante habilitado respondia só ao questionário, de 01/10 a 18/12/2026.", "fonte": "manual-enade-2026" },
         { "texto": "No Enade 2026, o concluinte habilitado preenchia o cadastro e o questionário de 01/06 a 29/11/2026.", "fonte": "manual-enade-2026" },
-        { "texto": "No Enade 2026, o concluinte habilitado fazia a prova, aplicada em 29/11/2026.", "fonte": "manual-enade-2026" },
-        {
-          "texto": "Se você era concluinte habilitado e faltou à prova, peça dispensa de 13/01 a 05/02/2027, com justificativa.",
-          "fonte": "manual-enade-2026",
-          "ate": "2027-02-05",
-          "depois": "O prazo de dispensa do Enade 2026 terminou. Consulte o cronograma do Enade e a coordenação do curso."
-        },
-        {
-          "texto": "Se o pedido de dispensa for negado, o recurso vai de 17/02 a 03/03/2027.",
-          "fonte": "manual-enade-2026",
-          "ate": "2027-03-03"
-        }
+        { "texto": "No Enade 2026, o concluinte habilitado fazia a prova, aplicada em 29/11/2026.", "fonte": "manual-enade-2026" }
       ],
       "contatos": [
         { "funcao": "Coordenação do curso", "fonte": "manual-enade-2026", "chave": "coordenacao" }

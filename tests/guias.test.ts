@@ -2,11 +2,17 @@ import { describe, expect, it } from "vitest";
 import geralReal from "../data/guias/geral.json";
 import siReal from "../data/guias/sistemas-de-informacao.json";
 import ecReal from "../data/guias/engenharia-de-computacao.json";
+import matriz981 from "../data/matriz-981.json";
+import matriz806 from "../data/matriz-806.json";
+import matriz962 from "../data/eng-comp/matriz-962.json";
+import matriz844 from "../data/eng-comp/matriz-844.json";
+import { exigeExtensao } from "../src/domain/cursos";
 import { carregarGuia } from "../src/domain/guias/carregar";
 import { GUIAS_POR_MATRIZ, lerLinkDeGuia, linkDeGuia, temGuia, TITULO_GUIA } from "../src/domain/guias/indice";
 import { hojeLocal, resolverGuia } from "../src/domain/guias/resolver";
-import type { ArquivoGuias, GuiaResolvido } from "../src/domain/guias/tipos";
+import type { ArquivoGuias, GuiaResolvido, TipoGuia } from "../src/domain/guias/tipos";
 import { validarArquivoGuias } from "../src/domain/guias/validar";
+import type { Matriz } from "../src/domain/tipos";
 
 const fonte = { nome: "Fonte", url: "https://www.utfpr.edu.br/x", consultadaEm: "2026-12-29" };
 
@@ -286,5 +292,98 @@ describe("arquivos reais", () => {
 
   it("recusa matriz sem guia", async () => {
     await expect(carregarGuia("enade", 968, "2026-12-29")).rejects.toThrow("968");
+  });
+});
+
+describe("conteúdo de complementares, extensão e estágio", () => {
+  const matrizes = { 981: matriz981, 806: matriz806, 962: matriz962, 844: matriz844 } as unknown as Record<number, Matriz>;
+  const HOJE = "2026-12-29";
+  const guia = (tipo: TipoGuia, matriz: number) => carregarGuia(tipo, matriz, HOJE);
+  const todos = Object.entries(GUIAS_POR_MATRIZ).flatMap(([m, { tipos }]) => tipos.map((t) => [t, Number(m)] as const));
+
+  it.each([[981, true], [962, true], [806, false], [844, false]])("extensão na %i: %s", (n, tem) => {
+    expect(temGuia("extensao", n)).toBe(tem);
+    expect(exigeExtensao(matrizes[n])).toBe(tem);
+  });
+
+  it("as quatro matrizes têm complementares, estágio e Enade", () => {
+    for (const n of [981, 806, 962, 844])
+      for (const tipo of ["complementares", "estagio", "enade"] as const) expect(temGuia(tipo, n)).toBe(true);
+  });
+
+  it.each([
+    ["complementares", 981, "complementares-bsi-ct@utfpr.edu.br"],
+    ["complementares", 806, "complementares-bsi-ct@utfpr.edu.br"],
+    ["complementares", 962, "prac-coenc-ct@utfpr.edu.br"],
+    ["complementares", 844, "prac-coenc-ct@utfpr.edu.br"],
+    ["extensao", 962, "praext-coenc-ct@utfpr.edu.br"],
+    ["estagio", 981, "estagio-bsi-ct@utfpr.edu.br"],
+    ["estagio", 806, "estagio-bsi-ct@utfpr.edu.br"],
+  ] as const)("contato de %s na %i", async (tipo, n, email) => {
+    expect((await guia(tipo, n)).contatos.map((c) => c.email)).toEqual([email]);
+  });
+
+  it("a extensão da 981 não inventa e-mail e diz o que falta confirmar", async () => {
+    const g = await guia("extensao", 981);
+    expect(g.contatos.map((c) => c.email)).toEqual([undefined]);
+    expect(g.contatos[0].funcao).toMatch(/coordenação/i);
+    expect(g.passos.some((r) => r.confirmar)).toBe(true);
+  });
+
+  it.each([962, 844])("o estágio da %i tem um contato por inicial do nome", async (n) => {
+    const { contatos } = await guia("estagio", n);
+    expect(contatos.map((c) => c.observacao)).toEqual(["Nome com inicial de A a K", "Nome com inicial de L a Z"]);
+    expect(contatos.every((c) => c.nome && c.email)).toBe(true);
+  });
+
+  it("o estágio de SI não mostra nome de professor", async () => {
+    for (const n of [981, 806]) {
+      const g = await guia("estagio", n);
+      expect(g.contatos.every((c) => c.nome === undefined)).toBe(true);
+      expect(JSON.stringify([textos(g), g.contatos])).not.toMatch(/Kuroishi|Pelisson|Hino/);
+    }
+  });
+
+  it("a validação de trabalho em EC segue a norma e avisa da divergência", async () => {
+    for (const n of [962, 844]) {
+      const regra = (await guia("estagio", n)).conta.find((r) => r.texto.includes("8º período"));
+      expect(regra?.confirmar).toBe(true);
+      expect(regra?.texto).toContain("9º");
+    }
+  });
+
+  it("o período do estágio de SI só fica a confirmar na 806", async () => {
+    const regra = async (n: number) => (await guia("estagio", n)).oQueE.filter((r) => r.texto.includes("4º período"));
+    expect((await regra(981)).map((r) => !!r.confirmar)).toEqual([false]);
+    expect((await regra(806)).map((r) => !!r.confirmar)).toEqual([true]);
+  });
+
+  it("a conversão tem as oito linhas da norma, iguais nos dois cursos", async () => {
+    const [si, ec] = await Promise.all([guia("complementares", 981), guia("complementares", 962)]);
+    const linhas = si.conversao.map((r) => r.texto);
+    expect(linhas).toHaveLength(8);
+    expect(ec.conversao.map((r) => r.texto)).toEqual(linhas);
+    const horas = [/10 horas por dia ou fase/, /90 horas por ano/, /30 horas por dia/, /2 horas por sessão ou 10 horas por dia/,
+      /10 horas/, /30 horas/, /10 horas/, /80 horas por mês/];
+    horas.forEach((re, i) => expect(linhas[i]).toMatch(re));
+  });
+
+  it("nenhum texto repete as horas exigidas, que saem da matriz", () => {
+    for (const arquivo of [geralReal, siReal, ecReal] as unknown as ArquivoGuias[])
+      for (const { conversao: _, ...resto } of Object.values(arquivo.guias))
+        expect(JSON.stringify(resto)).not.toMatch(/\b(90|180|30|330|420|200|360)\s*(h\b|horas)/);
+  });
+
+  it("no Enade, a dispensa e o recurso abrem os passos", async () => {
+    const { passos } = await guia("enade", 981);
+    expect(passos[0].texto).toContain("dispensa");
+    expect(passos[1].texto).toContain("recurso");
+  });
+
+  it.each(todos)("%s na %i segue as regras de texto", async (tipo, n) => {
+    const g = await guia(tipo, n);
+    const tudo = [...textos(g), ...g.contatos.flatMap((c) => [c.funcao, c.observacao ?? ""])];
+    for (const t of tudo) expect(t).not.toMatch(/[;:—–]| - |ENADE|não é .+, é /);
+    expect(g.passos.length).toBeGreaterThan(0);
   });
 });

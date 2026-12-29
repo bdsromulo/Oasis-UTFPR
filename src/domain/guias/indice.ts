@@ -13,10 +13,10 @@ export const GUIAS_POR_MATRIZ: Record<
   number,
   { arquivo: "sistemas-de-informacao" | "engenharia-de-computacao"; tipos: TipoGuia[] }
 > = {
-  981: { arquivo: "sistemas-de-informacao", tipos: ["enade"] },
-  806: { arquivo: "sistemas-de-informacao", tipos: ["enade"] },
-  962: { arquivo: "engenharia-de-computacao", tipos: ["enade"] },
-  844: { arquivo: "engenharia-de-computacao", tipos: ["enade"] },
+  981: { arquivo: "sistemas-de-informacao", tipos: ["complementares", "extensao", "estagio", "enade"] },
+  806: { arquivo: "sistemas-de-informacao", tipos: ["complementares", "estagio", "enade"] },
+  962: { arquivo: "engenharia-de-computacao", tipos: ["complementares", "extensao", "estagio", "enade"] },
+  844: { arquivo: "engenharia-de-computacao", tipos: ["complementares", "estagio", "enade"] },
 };
 
 export function temGuia(tipo: TipoGuia, matriz: number): boolean {

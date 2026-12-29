@@ -106,10 +106,11 @@ function Progresso({ tipo, progresso }: { tipo: TipoGuia; progresso: ProgressoGu
 function Contatos({ guia }: { guia: GuiaResolvido }) {
   if (guia.contatos.length === 0) return null;
   // O amarelo marca a ação principal, e só há uma quando há um único destinatário.
-  const unico = guia.contatos.filter((c) => c.email).length === 1;
+  const comEmail = guia.contatos.filter((c) => c.email).length;
+  const unico = comEmail === 1;
   const assunto = encodeURIComponent(`${TITULO_GUIA[guia.tipo]}, ${guia.curso}, matriz ${guia.matriz}`);
   return (
-    <Secao titulo={guia.tipo === "enade" ? "Quem procurar" : "Para quem enviar"}>
+    <Secao titulo={comEmail > 0 ? "Para quem enviar" : "Quem procurar"}>
       <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
         {guia.contatos.map((c, i) => (
           <li key={i} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">

@@ -2,6 +2,41 @@
   "curso": "Engenharia de Computação",
   "matrizes": [962, 844],
   "fontes": {
+    "instrucao-complementares-ec": {
+      "nome": "Instrução Normativa COENC-CT nº 2/2024, Atividades Complementares",
+      "url": "https://sei.utfpr.edu.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_documento=4646034&id_orgao_publicacao=0",
+      "consultadaEm": "2026-12-29"
+    },
+    "complementares-ec": {
+      "nome": "Página de Atividades Complementares do curso",
+      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-engenharia-de-computacao/area-academica/atividades-complementares",
+      "consultadaEm": "2026-12-29"
+    },
+    "extensao-ec": {
+      "nome": "Página de extensão do curso",
+      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-engenharia-de-computacao/area-academica/atividades-de-extensao",
+      "consultadaEm": "2026-12-29"
+    },
+    "depex-ct": {
+      "nome": "Departamento de Extensão do Câmpus Curitiba (DEPEX)",
+      "url": "https://utfpr.curitiba.br/extensao/",
+      "consultadaEm": "2026-12-29"
+    },
+    "norma-estagio-ec": {
+      "nome": "Instrução Normativa COENC-CT nº 4/2026, estágio",
+      "url": "https://sei.utfpr.edu.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_documento=6102739&id_orgao_publicacao=0",
+      "consultadaEm": "2026-12-29"
+    },
+    "estagio-ec": {
+      "nome": "Página de estágio do curso",
+      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-engenharia-de-computacao/area-academica/estagio",
+      "consultadaEm": "2026-12-29"
+    },
+    "estagio-ec-empresa": {
+      "nome": "Página de estágio obrigatório em empresa do curso",
+      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-engenharia-de-computacao/area-academica/estagio/visao-geral-das-possibilidades-de-estagio/estagio-curricular-obrigatorio-convencional",
+      "consultadaEm": "2026-12-29"
+    },
     "manual-enade-2026": {
       "nome": "Manual do Estudante da UTFPR para o Enade 2026",
       "url": "https://www.utfpr.edu.br/enade/enade-manuais-do-estudante-utfpr/manual-do-estudante-utfpr-enade-2026-bacharelados-e-tecnologias-04.pdf/@@display-file/file",
@@ -9,6 +44,105 @@
     }
   },
   "guias": {
+    "complementares": {
+      "oQueE": [
+        { "texto": "São obrigatórias no currículo do curso.", "fonte": "instrucao-complementares-ec" }
+      ],
+      "conta": [
+        { "texto": "Esporte em academia ou escola.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Arte, cultura e idiomas, como curso de música ou de língua estrangeira.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Cursos e minicursos da área, como aluno ou instrutor.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Competições esportivas, culturais e técnicas, como a Maratona de Programação.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Centro acadêmico e colegiado de curso da UTFPR.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Trabalho como mesário nas eleições.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Atividades beneficentes.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Eventos técnicos e científicos, como semana acadêmica e congresso. Vale participar, organizar, palestrar ou apresentar artigo.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Artigo científico publicado, desde que ele não seja usado como TCC.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Visitas técnicas.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Monitoria de matérias do curso.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Estágio não obrigatório na área do curso.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Projetos de pesquisa, extensão, inovação, pré-incubação e PET, como bolsista ou voluntário, se você não os usou como estágio obrigatório.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Trabalho na área do curso, se você não o usou como estágio obrigatório.", "fonte": "instrucao-complementares-ec" }
+      ],
+      "conversao": [
+        { "texto": "Competição vale 10 horas por dia ou fase.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Centro acadêmico ou colegiado vale 90 horas por ano.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Trabalho como mesário vale 30 horas por dia.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Evento vale 2 horas por sessão ou 10 horas por dia.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Cada palestra ou artigo apresentado em evento vale 10 horas.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Cada artigo publicado vale 30 horas.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Cada visita técnica vale 10 horas.", "fonte": "instrucao-complementares-ec" },
+        { "texto": "Estágio não obrigatório, projeto ou trabalho na área vale 80 horas por mês.", "fonte": "instrucao-complementares-ec" }
+      ],
+      "passos": [
+        { "texto": "Guarde o comprovante de cada atividade.", "fonte": "instrucao-complementares-ec", "chave": "comprovantes" },
+        { "texto": "Some as horas escritas nos comprovantes. Se algum não traz horas, use a conversão desta página.", "fonte": "instrucao-complementares-ec", "chave": "comprovantes" },
+        { "texto": "Quando completar as horas da sua matriz, digitalize os comprovantes e envie tudo por e-mail ao professor responsável.", "fonte": "complementares-ec", "chave": "envio" }
+      ],
+      "erros": [
+        { "texto": "Enviar comprovantes aos poucos. O curso pede a documentação quando você completa as horas.", "fonte": "complementares-ec" }
+      ],
+      "contatos": [
+        { "funcao": "Professora responsável pelas Atividades Complementares (PRAC)", "nome": "Ana Cristina Barreiras Kochem Vendramin", "email": "prac-coenc-ct@utfpr.edu.br", "fonte": "complementares-ec" }
+      ]
+    },
+    "extensao": {
+      "conta": [
+        { "texto": "Estágio não obrigatório, TCC, prestação de serviço, pesquisa, inovação, código livre e extensão do PET, se a comissão de extensão do curso aprovar.", "fonte": "extensao-ec" },
+        { "texto": "Matéria extensionista de fora da matriz 962 pode não contar. Consulte o professor responsável antes da matrícula.", "fonte": "extensao-ec" }
+      ],
+      "passos": [
+        { "texto": "Se escolher matérias, use a lista desta página. Com a aprovação, você não precisa pedir nada.", "fonte": "extensao-ec" },
+        { "texto": "Se escolher projetos, cursos, oficinas ou eventos, procure no catálogo do Departamento de Extensão (DEPEX).", "fonte": "depex-ct" },
+        { "texto": "Ao terminar, consiga o certificado emitido pelo DEPEX.", "fonte": "extensao-ec" },
+        { "texto": "Envie os certificados por e-mail ao professor responsável. Escreva quantos são, as horas de cada um e o tipo de atividade.", "fonte": "extensao-ec" },
+        { "texto": "Escolha o tipo pelos artigos 5º e 6º da Resolução Conjunta nº 2/2025. Na dúvida, use o mais parecido.", "fonte": "extensao-ec" },
+        { "texto": "Se fez matéria extensionista de fora da matriz 962, peça as horas por e-mail e diga qual é a matéria. Ela já precisa estar aprovada no histórico, em Enriquecimento Curricular.", "fonte": "extensao-ec" },
+        { "texto": "Se fez estágio não obrigatório, TCC, pesquisa ou outra atividade que depende da comissão, preencha o formulário da página de extensão do curso. Ele abre todo semestre.", "fonte": "extensao-ec" }
+      ],
+      "contatos": [
+        { "funcao": "Professor responsável pela extensão (PRAExt)", "nome": "Ricardo Lüders", "email": "praext-coenc-ct@utfpr.edu.br", "fonte": "extensao-ec" }
+      ]
+    },
+    "estagio": {
+      "oQueE": [
+        { "texto": "O obrigatório pode começar no 6º período. O não obrigatório pode começar no 1º.", "fonte": "norma-estagio-ec" }
+      ],
+      "conta": [
+        { "texto": "Estágio na área em empresa homologada, que é a empresa aprovada pela UTFPR para receber estagiários.", "fonte": "norma-estagio-ec" },
+        { "texto": "Estágio não obrigatório que virou obrigatório por um termo aditivo, do 6º período em diante.", "fonte": "norma-estagio-ec" },
+        { "texto": "Pesquisa, extensão, inovação ou PET na UTFPR, como bolsista ou voluntário, do 6º período em diante. Envie o plano e o comprovante de vínculo antes de começar.", "fonte": "norma-estagio-ec" },
+        { "texto": "Trabalho atual na área como empregado registrado, autônomo, produtor rural ou empresário, do 6º período em diante. Envie o plano e a prova de que o trabalho é da área.", "fonte": "norma-estagio-ec" },
+        { "texto": "Trabalho na área que você já fez, por validação. A norma de 2026 pede no mínimo o 8º período, mas a página do curso diz 9º. Pergunte ao professor responsável antes de pedir.", "fonte": "norma-estagio-ec", "confirmar": true }
+      ],
+      "naoConta": [
+        { "texto": "Horas do estágio obrigatório não valem de novo em outra exigência do curso.", "fonte": "norma-estagio-ec" },
+        { "texto": "Horas de um quarto contrato. O curso soma no máximo três.", "fonte": "norma-estagio-ec" }
+      ],
+      "passos": [
+        { "texto": "Consiga a vaga e confira se a empresa é homologada. Se não for, ela precisa se cadastrar no sistema de estágio da UTFPR.", "fonte": "estagio-ec" },
+        { "texto": "Escolha um professor orientador do departamento de Informática (DAINF), do de Eletrônica (DAELN) ou que dê aula no curso.", "fonte": "norma-estagio-ec" },
+        { "texto": "Reúna o Termo de Compromisso e o Plano de Estágio, assinados por você, pelo supervisor e pela empresa. Você pode gerar os dois no Portal do Aluno.", "fonte": "estagio-ec" },
+        { "texto": "Marque por e-mail um atendimento com o professor responsável. Ele é obrigatório para começar qualquer estágio e serve para conferir os documentos.", "fonte": "estagio-ec" },
+        { "texto": "Coloque os documentos assinados no Portal do Aluno, na opção Estágio, pelo menos 5 dias úteis antes do início. A UTFPR não assina com data retroativa.", "fonte": "estagio-ec" },
+        { "texto": "Comece só depois que todos assinarem e a divisão de estágio (DIEEM) homologar.", "fonte": "norma-estagio-ec" },
+        { "texto": "Depois das primeiras 100h do estágio obrigatório, combine com o orientador a visita à empresa, presencial ou remota.", "fonte": "norma-estagio-ec" },
+        { "texto": "A cada 6 meses, no máximo, envie ao orientador o seu relatório parcial e o do supervisor.", "fonte": "norma-estagio-ec" },
+        { "texto": "No fim, entregue ao orientador o relatório final em PDF, assinado por você e pelo supervisor. Ele dá a nota e avisa o professor responsável.", "fonte": "norma-estagio-ec" },
+        { "texto": "No estágio obrigatório, pergunte se ainda vale a entrega de cinco documentos no Moodle em até 60 dias depois do fim. A página do curso diz que quem perde o prazo perde o estágio, mas a norma de 2026 não cita essa entrega.", "fonte": "estagio-ec-empresa", "confirmar": true },
+        { "texto": "Se vai validar trabalho já feito, comprove pelo menos as horas de estágio da sua matriz, escreva o relatório e peça a avaliação de dois professores do curso. Depois envie tudo ao professor responsável.", "fonte": "norma-estagio-ec" }
+      ],
+      "erros": [
+        { "texto": "Marcar estágio no horário das matérias em que você está matriculado.", "fonte": "norma-estagio-ec" },
+        { "texto": "Atrasar os relatórios parciais do estágio não obrigatório. Depois de 60 dias de atraso, o contrato pode ser cancelado.", "fonte": "norma-estagio-ec" },
+        { "texto": "Mudar horário ou atividades sem fazer um termo aditivo.", "fonte": "norma-estagio-ec" },
+        { "texto": "Sair antes do prazo sem o termo de rescisão. Sem ele, você não registra outro estágio.", "fonte": "norma-estagio-ec" }
+      ],
+      "contatos": [
+        { "funcao": "Professor responsável pelo estágio (PRAE)", "nome": "Jamil Farhat", "email": "jamilfarhat@utfpr.edu.br", "observacao": "Nome com inicial de A a K", "fonte": "estagio-ec" },
+        { "funcao": "Professor responsável pelo estágio (PRAE)", "nome": "Mauro Fonseca", "email": "maurofonseca@utfpr.edu.br", "observacao": "Nome com inicial de L a Z", "fonte": "estagio-ec" }
+      ]
+    },
     "enade": {
       "oQueE": [
         { "texto": "Em 2026 o curso de Engenharia de Computação foi avaliado no Enade.", "fonte": "manual-enade-2026" }

@@ -187,7 +187,7 @@ describe("tela do guia", () => {
         conversao: regra("d"),
         passos: regra("e"),
         erros: regra("f"),
-        contatos: [{ funcao: "Extensão", fonte: "f" }],
+        contatos: [{ funcao: "Extensão", fonte: "f", email: "x@utfpr.edu.br" }],
         fontes: { f: fonte },
       }),
       m981,
@@ -238,8 +238,11 @@ describe("tela do guia", () => {
     expect(html).not.toContain("bg-utfpr-500");
   });
 
-  it("sem e-mail não há link", () => {
-    expect(comContatos([{ funcao: "Coordenação do curso", fonte: "f" }])).not.toContain("mailto:");
+  it("sem e-mail não há link nem promessa de envio", () => {
+    const html = comContatos([{ funcao: "Coordenação do curso", fonte: "f" }]);
+    expect(html).not.toContain("mailto:");
+    expect(html).toContain("Quem procurar");
+    expect(html).not.toContain("Para quem enviar");
   });
 
   it("o mailto leva só destinatário e assunto", () => {
@@ -288,9 +291,14 @@ describe("caminhos até o guia", () => {
   it("o menu de comandos lista um item por guia da matriz", () => {
     const abertos: string[] = [];
     const itens = comandosDosGuias(981, (tipo, matriz) => abertos.push(`${tipo}/${matriz}`));
-    expect(itens.map((c) => [c.grupo, c.rotulo])).toEqual([["Ajuda", "Guia de Enade"]]);
-    expect(itens[0].termos).toEqual(["horas", "certificado", "validar"]);
-    itens[0].executar();
+    expect(itens.map((c) => [c.grupo, c.rotulo])).toEqual([
+      ["Ajuda", "Guia de Atividades Complementares"],
+      ["Ajuda", "Guia de Extensão"],
+      ["Ajuda", "Guia de Estágio"],
+      ["Ajuda", "Guia de Enade"],
+    ]);
+    expect(itens[2].termos).toEqual(["horas", "certificado", "validar", "PRAE"]);
+    itens[3].executar();
     expect(abertos).toEqual(["enade/981"]);
     expect(comandosDosGuias(968, () => undefined)).toEqual([]);
   });
@@ -379,6 +387,14 @@ describe("link para o guia", () => {
 });
 
 describe("Minha Situação com guia", () => {
+  it("a linha de Complementares aparece com o índice real", () => {
+    for (const matriz of [m981, m962]) {
+      const html = situacao(matriz);
+      expect(linha(html, "Atividades Complementares")).toContain("a fazer");
+      expect(linha(html, "Atividades Complementares")).toContain("Como validar");
+    }
+  });
+
   it("a linha do Enade traz o link e não é botão", () => {
     const html = situacao(m981);
     expect(html).toContain('aria-label="Como funciona o Enade"');

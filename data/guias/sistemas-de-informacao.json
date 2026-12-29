@@ -2,6 +2,46 @@
   "curso": "Sistemas de Informação",
   "matrizes": [981, 806],
   "fontes": {
+    "instrucao-complementares-si": {
+      "nome": "Instrução Normativa COSIS-CT nº 2/2025, Atividades Complementares",
+      "url": "https://sei.utfpr.edu.br/sei/modulos/pesquisa/md_pesq_documento_consulta_externa.php?9LibXMqGnN7gSpLFOOgUQFziRouBJ5VnVL5b7-UrE5RJ_-t_Qej_m9ngcxb9KKoRptUnujpAbIg054E9-KUXfflNLH3G8YrTRZG-ThGcWL2rzWUaIoZjlouU9OkSrUuu",
+      "consultadaEm": "2026-12-29"
+    },
+    "complementares-si": {
+      "nome": "Página de Atividades Complementares do curso",
+      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-sistemas-de-informacao/area-academica/atividades-complementares",
+      "consultadaEm": "2026-12-29"
+    },
+    "ppc-981": {
+      "nome": "Projeto pedagógico da matriz 981",
+      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-sistemas-de-informacao/banco-de-ppcs-bacharelado-em-sistemas-de-informacao-curitiba/ppc-matriz-981-2024.pdf",
+      "consultadaEm": "2026-12-29"
+    },
+    "resolucao-conjunta-2-2025": {
+      "nome": "Resolução Conjunta COGEP e COEMP nº 2/2025, regulamento da extensão nos cursos",
+      "url": "https://sei.utfpr.edu.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_documento=5578341&id_orgao_publicacao=0",
+      "consultadaEm": "2026-12-29"
+    },
+    "extensao-si": {
+      "nome": "Página de extensão do curso, ainda sem conteúdo",
+      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-sistemas-de-informacao/area-academica/extensao",
+      "consultadaEm": "2026-12-29"
+    },
+    "contato-si": {
+      "nome": "Página de contato do curso",
+      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-sistemas-de-informacao/contato",
+      "consultadaEm": "2026-12-29"
+    },
+    "estagio-si": {
+      "nome": "Página de estágio do curso",
+      "url": "https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/curitiba/ct-sistemas-de-informacao/area-academica/estagio-curricular",
+      "consultadaEm": "2026-12-29"
+    },
+    "estagios-utfpr": {
+      "nome": "Estágios na UTFPR",
+      "url": "https://www.utfpr.edu.br/estagios",
+      "consultadaEm": "2026-12-29"
+    },
     "manual-enade-2026": {
       "nome": "Manual do Estudante da UTFPR para o Enade 2026",
       "url": "https://www.utfpr.edu.br/enade/enade-manuais-do-estudante-utfpr/manual-do-estudante-utfpr-enade-2026-bacharelados-e-tecnologias-04.pdf/@@display-file/file",
@@ -9,6 +49,101 @@
     }
   },
   "guias": {
+    "complementares": {
+      "oQueE": [
+        { "texto": "São obrigatórias no currículo do curso.", "fonte": "instrucao-complementares-si" }
+      ],
+      "conta": [
+        { "texto": "Esporte em academia ou escola.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Arte, cultura e idiomas, como curso de música ou de língua estrangeira.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Cursos e minicursos da área, como aluno ou instrutor.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Competições esportivas, culturais e técnicas, como a Maratona de Programação.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Centro acadêmico e colegiado de curso da UTFPR.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Trabalho como mesário nas eleições.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Atividades beneficentes.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Eventos técnicos e científicos, como semana acadêmica e congresso. Vale participar, organizar, palestrar ou apresentar artigo.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Artigo científico publicado, desde que ele não seja usado como TCC.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Visitas técnicas.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Monitoria de matérias do curso.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Estágio não obrigatório na área do curso.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Projetos de pesquisa, extensão, inovação, pré-incubação e PET, como bolsista ou voluntário, se você não os usou como estágio obrigatório.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Trabalho na área do curso, se você não o usou como estágio obrigatório.", "fonte": "instrucao-complementares-si" }
+      ],
+      "conversao": [
+        { "texto": "Competição vale 10 horas por dia ou fase.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Centro acadêmico ou colegiado vale 90 horas por ano.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Trabalho como mesário vale 30 horas por dia.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Evento vale 2 horas por sessão ou 10 horas por dia.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Cada palestra ou artigo apresentado em evento vale 10 horas.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Cada artigo publicado vale 30 horas.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Cada visita técnica vale 10 horas.", "fonte": "instrucao-complementares-si" },
+        { "texto": "Estágio não obrigatório, projeto ou trabalho na área vale 80 horas por mês.", "fonte": "instrucao-complementares-si" }
+      ],
+      "passos": [
+        { "texto": "Guarde o comprovante de cada atividade.", "fonte": "instrucao-complementares-si", "chave": "comprovantes" },
+        { "texto": "Some as horas escritas nos comprovantes. Se algum não traz horas, use a conversão desta página.", "fonte": "instrucao-complementares-si", "chave": "comprovantes" },
+        { "texto": "Quando completar as horas da sua matriz, digitalize os comprovantes e envie tudo por e-mail ao professor responsável.", "fonte": "complementares-si", "chave": "envio" }
+      ],
+      "erros": [
+        { "texto": "Enviar comprovantes aos poucos. O curso pede a documentação quando você completa as horas.", "fonte": "complementares-si" }
+      ],
+      "contatos": [
+        { "funcao": "Professor responsável pelas Atividades Complementares (PRAC)", "nome": "Paulo Roberto Bueno", "email": "complementares-bsi-ct@utfpr.edu.br", "fonte": "complementares-si" }
+      ]
+    },
+    "extensao": {
+      "oQueE": [
+        { "texto": "Você pode cumprir as horas com matérias, com projetos ou com os dois. Dá para começar a partir do 2º período.", "fonte": "ppc-981" }
+      ],
+      "conta": [
+        { "texto": "Projetos ligados ao departamento de Informática. O projeto pedagógico cita PETECO, PET-CoCE, Emili@s, TIChers e Clube de Programação, entre outros. A lista pode mudar.", "fonte": "ppc-981" },
+        { "texto": "Matéria extensionista de fora da matriz 981 pode contar. O curso ainda não publicou como isso funciona hoje, então pergunte antes da matrícula.", "fonte": "ppc-981", "confirmar": true }
+      ],
+      "passos": [
+        { "texto": "Curse Trabalho de Integração 1. Ela é obrigatória e já dá uma parte das horas.", "fonte": "ppc-981" },
+        { "texto": "Complete o resto com as optativas da lista desta página, com projetos, programas e eventos de extensão ou com os dois.", "fonte": "ppc-981" },
+        { "texto": "Antes de entrar em um projeto, fale com a coordenação. O curso ainda não publicou quem registra essas horas, como pedir e o que enviar.", "fonte": "extensao-si", "confirmar": true },
+        { "texto": "Peça a quem acompanha a atividade um certificado ou uma declaração com as horas e guarde o documento.", "fonte": "resolucao-conjunta-2-2025" }
+      ],
+      "contatos": [
+        { "funcao": "Coordenação de Sistemas de Informação", "observacao": "O curso ainda não publicou quem responde pela extensão nem um e-mail para isso. O telefone do departamento de Informática é (41) 3310-4646.", "fonte": "contato-si" }
+      ]
+    },
+    "estagio": {
+      "oQueE": [
+        { "texto": "São dois. O Estágio 1 pode começar no 4º período e o Estágio 2 no 5º.", "fonte": "ppc-981", "matrizes": [981] },
+        { "texto": "São dois. A página do curso libera o Estágio 1 no 4º período e o Estágio 2 no 5º, mas a matriz 806 traz cada um no período seguinte. Confirme com o professor responsável.", "fonte": "estagio-si", "matrizes": [806], "confirmar": true },
+        { "texto": "O curso sugere fazer os dois em sequência a partir do 5º período. Assim você entrega um relatório final só.", "fonte": "estagio-si" }
+      ],
+      "conta": [
+        { "texto": "Estágio na área em empresa homologada, que é a empresa aprovada pela UTFPR para receber estagiários.", "fonte": "estagio-si" },
+        { "texto": "Estágio não obrigatório que virou obrigatório por um termo aditivo.", "fonte": "estagio-si" },
+        { "texto": "Pesquisa, extensão, inovação ou desenvolvimento tecnológico em programa ou projeto da UTFPR, como bolsista ou voluntário, feito do 5º período em diante.", "fonte": "estagio-si" },
+        { "texto": "Trabalho na área como empregado registrado, autônomo ou empresário, se o professor responsável aceitar. Você precisa estar no 5º período ou depois e ter pelo menos um ano seguido de trabalho, com no mínimo 400h depois de chegar ao 5º período.", "fonte": "estagio-si" }
+      ],
+      "passos": [
+        { "texto": "Consiga a vaga e confira se a empresa é homologada. Se não for, ela precisa se cadastrar no sistema de estágio e pedir por e-mail uma reunião com o professor responsável.", "fonte": "estagio-si" },
+        { "texto": "Escolha um professor orientador do departamento de Informática (DAINF), do de Eletrônica (DAELN) ou que dê aula no curso.", "fonte": "estagio-si" },
+        { "texto": "Reúna o Termo de Compromisso, feito pela empresa, e o Plano de Estágio, feito por você com os dados do orientador. Você, o supervisor e a empresa assinam.", "fonte": "estagio-si" },
+        { "texto": "Envie os dois documentos pelo menos 5 dias úteis antes do início. A UTFPR não assina com data retroativa.", "fonte": "estagio-si" },
+        { "texto": "Use o Portal do Aluno, na opção Estágio, para enviar. Essa é a regra da UTFPR desde 05/10/2026, mas a página do curso ainda indica um formulário. Pergunte ao professor responsável se ele ainda é necessário.", "fonte": "estagios-utfpr", "confirmar": true },
+        { "texto": "No estágio obrigatório, marque uma visita ou videochamada com o orientador e o supervisor depois das primeiras 100h.", "fonte": "estagio-si" },
+        { "texto": "A cada 6 meses, envie ao orientador o seu relatório parcial e o do supervisor, assinados.", "fonte": "estagio-si" },
+        { "texto": "Perto do fim, envie ao orientador o relatório final em PDF, assinado por você e pelo supervisor, com cópia para o e-mail do estágio.", "fonte": "estagio-si" },
+        { "texto": "Aguarde a nota. O orientador avalia, e o professor responsável faz a sua matrícula no estágio e lança o resultado.", "fonte": "estagio-si" },
+        { "texto": "Se vai validar trabalho, envie por e-mail a cópia da carteira de trabalho e um relatório de pelo menos um ano, assinado por você e pela empresa. Peça o modelo ao professor responsável.", "fonte": "estagio-si" },
+        { "texto": "Se vai validar pesquisa ou extensão, peça ao orientador a declaração das horas com a nota. Depois envie o relatório final por e-mail.", "fonte": "estagio-si" }
+      ],
+      "erros": [
+        { "texto": "Marcar estágio no horário das aulas. Não pode nem no estágio remoto.", "fonte": "estagio-si" },
+        { "texto": "Combinar horário flexível. O horário precisa estar definido nos documentos.", "fonte": "estagio-si" },
+        { "texto": "Deixar menos de 30 minutos entre o estágio presencial e a aula. O curso pede esse tempo para o deslocamento.", "fonte": "estagio-si" },
+        { "texto": "Atrasar o relatório de 6 meses. Com pendência, a UTFPR não encaminha novo contrato nem termo aditivo.", "fonte": "estagio-si" }
+      ],
+      "contatos": [
+        { "funcao": "Professor responsável pelo estágio (PRAE)", "email": "estagio-bsi-ct@utfpr.edu.br", "fonte": "estagio-si" }
+      ]
+    },
     "enade": {
       "oQueE": [
         { "texto": "Em 2026 o curso de Sistemas de Informação foi avaliado no Enade.", "fonte": "manual-enade-2026" }
