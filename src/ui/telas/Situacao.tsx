@@ -19,7 +19,15 @@ import {
 } from "../../domain/cursos";
 import { nomeLegivel } from "../textos";
 import { useAbrirFicha } from "../feedback/abrirFicha";
-import { declaradoNoPerfil, estagiosDaMatriz } from "../../domain/motor/componentesRegistro";
+import {
+  componentesDeRegistro,
+  declaradoNoPerfil,
+  estagiosDaMatriz,
+} from "../../domain/motor/componentesRegistro";
+import { temGuia, TITULO_GUIA } from "../../domain/guias/indice";
+import { progressoDoGuia } from "../../domain/guias/progresso";
+import type { TipoGuia } from "../../domain/guias/tipos";
+import { LinkGuia, type AbrirGuia } from "./LinkGuia";
 import { cumpre } from "../../domain/motor/elegiveis";
 import { criarMapaIdentidade } from "../../domain/motor/identidade";
 import { SeloAguardandoRegistro } from "./PainelRegistrosPendentes";
@@ -43,6 +51,12 @@ export function renderizarTextoComCodigos(texto: string, matriz: Matriz) {
   });
 }
 
+const ESTADO_NA_LINHA = {
+  registrado: "registrado",
+  declarado: "aguardando registro",
+  "sem-registro": "sem registro",
+};
+
 /**
  * Uma linha da lista de categorias. Antes eram seis cartões em grade, cada um
  * com número grande, barra e um "Exibir Lista". Numa lista só as barras ficam
@@ -63,6 +77,8 @@ function LinhaProgresso(props: {
   valor?: ReactNode;
   /** substitui o "faltam Xh" */
   situacao?: string;
+  /** link do guia. Fica fora do botão da linha, alinhado ao título. */
+  guia?: ReactNode;
 }) {
   const completo = props.cumprido >= props.exigido && props.exigido > 0;
   const falta = Math.max(0, props.exigido - props.cumprido);
@@ -102,6 +118,59 @@ function LinhaProgresso(props: {
           </span>
         </span>
       </button>
+      {props.guia && <div className="-mt-3 px-5 pb-1">{props.guia}</div>}
+    </li>
+  );
+}
+
+/**
+ * Complementares e Enade não entram nas horas por categoria, então a linha não
+ * abre o Catálogo nem soma ao progresso geral. Só existe em matriz com guia.
+ */
+function LinhaRegistro(props: {
+  tipo: "complementares" | "enade";
+  perfil: PerfilAluno;
+  matriz: Matriz;
+  onAbrirGuia?: AbrirGuia;
+}) {
+  const { itens, exigidas } = progressoDoGuia(props.tipo, props.perfil, props.matriz);
+  if (itens.length === 0) return null;
+  const concluido = itens.every((i) => i.estado === "registrado");
+  const declarado = !concluido && itens.every((i) => i.estado !== "sem-registro");
+  // No Enade são duas provas. Quando só uma saiu do lugar, a linha diz qual.
+  const misto = itens.some((i) => i.estado !== itens[0].estado);
+
+  return (
+    <li>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-5 pt-4">
+        <span className="min-w-0">
+          <span className="block text-sm font-semibold text-zinc-900 dark:text-zinc-100">{TITULO_GUIA[props.tipo]}</span>
+          <span className="mt-0.5 block text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+            {props.tipo === "complementares"
+              ? `${exigidas}h na matriz`
+              : misto
+                ? itens.map((i) => `${nomeLegivel(i.rotulo)} ${ESTADO_NA_LINHA[i.estado]}`).join(" e ")
+                : "Prova sem carga horária"}
+          </span>
+        </span>
+        <span className="text-right text-xs text-zinc-500 dark:text-zinc-400">
+          {concluido ? (
+            <span className="flex items-center justify-end gap-1 font-medium text-emerald-700 dark:text-emerald-400">
+              <IconCheck className="h-3.5 w-3.5" />
+              concluído
+            </span>
+          ) : declarado ? (
+            <SeloAguardandoRegistro />
+          ) : props.tipo === "enade" ? (
+            "sem registro no histórico"
+          ) : (
+            "a fazer"
+          )}
+        </span>
+      </div>
+      <div className="px-5 pb-1">
+        <LinkGuia tipo={props.tipo} matriz={props.matriz.matriz} onAbrir={props.onAbrirGuia} />
+      </div>
     </li>
   );
 }
@@ -111,6 +180,7 @@ export function TelaSituacao(props: {
   matriz: Matriz;
   onAbrirConfiguracoes?: () => void;
   onAbrirCatalogo?: (cat: CategoriaCatalogo) => void;
+  onAbrirGuia?: AbrirGuia;
 }) {
   const { perfil, matriz, onAbrirCatalogo } = props;
   const abrirFicha = useAbrirFicha();
@@ -200,6 +270,14 @@ export function TelaSituacao(props: {
   }
 
   const painel = montarPainel(perfil, matriz);
+  // Nulo sem guia, para a linha de curso sem guia não ganhar nem o espaço dele.
+  const linkDoGuia = (tipo: TipoGuia) =>
+    props.onAbrirGuia && temGuia(tipo, matriz.matriz) ? (
+      <LinkGuia tipo={tipo} matriz={matriz.matriz} onAbrir={props.onAbrirGuia} />
+    ) : null;
+  const linhasDeRegistro = (["complementares", "enade"] as const).filter(
+    (tipo) => temGuia(tipo, matriz.matriz) && componentesDeRegistro(matriz).some((c) => c.tipo === tipo),
+  );
   const obr = painel.obrigatorias;
 
   // A exigência do bloco de trilhas varia por curso: BSI pede 3 trilhas dentro
@@ -305,7 +383,9 @@ export function TelaSituacao(props: {
           <h2 id="titulo-categorias" className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">
             Progresso por categoria
           </h2>
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">Cada linha abre a lista de matérias</span>
+          <span className="text-xs text-zinc-500 dark:text-zinc-400">
+            {linhasDeRegistro.length > 0 ? "As linhas de matérias abrem a lista" : "Cada linha abre a lista de matérias"}
+          </span>
         </div>
         <ul className="divide-y divide-zinc-100 border-t border-zinc-100 dark:divide-zinc-800 dark:border-zinc-800">
         {obr && (
@@ -409,6 +489,7 @@ export function TelaSituacao(props: {
             concluidas={concluidasMapa.extensao}
             categoria="extensao"
             onAbrirCatalogo={onAbrirCatalogo}
+            guia={linkDoGuia("extensao")}
             rodape={
               (perfil.extensao?.chDeclarada ?? 0) > 0 ? (
                 <span className="flex flex-wrap items-center gap-1.5">
@@ -426,6 +507,7 @@ export function TelaSituacao(props: {
         )}
         <LinhaProgresso
           titulo="Estágio Curricular"
+          guia={linkDoGuia("estagio")}
           cumprido={qtdEstagio}
           exigido={estagios.length}
           categoria="todas"
@@ -467,6 +549,9 @@ export function TelaSituacao(props: {
             </span>
           }
         />
+        {linhasDeRegistro.map((tipo) => (
+          <LinhaRegistro key={tipo} tipo={tipo} perfil={perfil} matriz={matriz} onAbrirGuia={props.onAbrirGuia} />
+        ))}
         </ul>
       </section>
 

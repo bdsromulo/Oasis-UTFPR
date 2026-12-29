@@ -1844,6 +1844,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                     matriz={matriz}
                     marcacoes={marcacoesRegistro}
                     onMudar={setMarcacoesRegistro}
+                    onAbrirGuia={abrirGuia}
                   />
                 )}
 
@@ -1852,6 +1853,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                     perfil={perfilEfetivo}
                     matriz={matriz}
                     onAbrirConfiguracoes={() => setModalConfigAberto(true)}
+                    onAbrirGuia={abrirGuia}
                     onAbrirCatalogo={(cat) => {
                       setCategoriaCatalogo(cat);
                       setAbaSituacao("catalogo");
@@ -2072,6 +2074,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                 onMudarPresumidas={setPresumidas}
                 marcacoesRegistro={marcacoesRegistro}
                 onMudarMarcacoesRegistro={setMarcacoesRegistro}
+                onAbrirGuia={abrirGuia}
                 cargasDoCampus={cargasDoCampus}
                 matriz={matriz}
                 ofertas={semestresDisponiveis.map((sem) => todasOfertas[sem]).filter(Boolean)}

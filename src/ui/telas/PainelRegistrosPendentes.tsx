@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Matriz, PerfilAluno } from "../../domain/tipos";
 import { exigeExtensao } from "../../domain/cursos";
 import {
@@ -11,6 +12,7 @@ import {
 import { Badge } from "../componentes";
 import { IconCheck, IconHourglass } from "../icons";
 import { nomeLegivel } from "../textos";
+import { LinkGuia, type AbrirGuia } from "./LinkGuia";
 
 /**
  * O que o aluno concluiu e o histórico ainda não registra (TASK-64).
@@ -51,6 +53,8 @@ function LinhaComponente(props: {
   registrado: boolean;
   marcado: boolean;
   onAlternar: () => void;
+  /** link do guia, fora do rótulo para o clique não marcar a caixa */
+  guia?: ReactNode;
 }) {
   const { componente: c, registrado, marcado } = props;
   return (
@@ -90,6 +94,7 @@ function LinhaComponente(props: {
           )
         )}
       </label>
+      {props.guia}
     </li>
   );
 }
@@ -99,6 +104,7 @@ function LinhaExtensao(props: {
   matriz: Matriz;
   marcacoes: MarcacoesRegistro;
   onMudar: (m: MarcacoesRegistro) => void;
+  onAbrirGuia?: AbrirGuia;
 }) {
   const registradas = extensaoRegistrada(props.perfil);
   const exigida = props.perfil.extensao?.chTotal || props.matriz.cargas.extensao;
@@ -145,6 +151,10 @@ function LinhaExtensao(props: {
           {declaradas > 0 && <SeloAguardandoRegistro />}
         </>
       )}
+      {/* Sem guia o invólucro fica vazio e some, para a linha não ganhar respiro. */}
+      <span className="basis-full empty:hidden">
+        <LinkGuia tipo="extensao" matriz={props.matriz.matriz} onAbrir={props.onAbrirGuia} />
+      </span>
     </li>
   );
 }
@@ -155,6 +165,7 @@ export function PainelRegistrosPendentes(props: {
   matriz: Matriz;
   marcacoes: MarcacoesRegistro;
   onMudar: (marcacoes: MarcacoesRegistro) => void;
+  onAbrirGuia?: AbrirGuia;
 }) {
   const componentes = componentesDeRegistro(props.matriz).map((c) => ({
     componente: c,
@@ -199,13 +210,19 @@ export function PainelRegistrosPendentes(props: {
           pode levar meses. Marque o que você já concluiu para o planejamento não cobrar de novo.
         </p>
         <ul className="space-y-1.5">
-          {componentes.map((c) => (
+          {componentes.map((c, i) => (
             <LinhaComponente
               key={c.componente.codigo}
               componente={c.componente}
               registrado={c.registrado}
               marcado={c.marcado}
               onAlternar={() => alternar(c.componente.codigo)}
+              // Um link por guia, depois do último item do tipo.
+              guia={
+                componentes[i + 1]?.componente.tipo !== c.componente.tipo && (
+                  <LinkGuia tipo={c.componente.tipo} matriz={props.matriz.matriz} onAbrir={props.onAbrirGuia} />
+                )
+              }
             />
           ))}
           {temExtensao && (
@@ -214,6 +231,7 @@ export function PainelRegistrosPendentes(props: {
               matriz={props.matriz}
               marcacoes={props.marcacoes}
               onMudar={props.onMudar}
+              onAbrirGuia={props.onAbrirGuia}
             />
           )}
         </ul>
