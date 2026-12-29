@@ -120,41 +120,40 @@ function LinhaExtensao(props: {
   }
 
   return (
-    <li className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-zinc-200/90 bg-white/60 p-2.5 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
-      <span className="min-w-0 basis-full sm:basis-auto sm:flex-1">
-        <span className="block font-semibold text-zinc-900 dark:text-zinc-100">Extensão Universitária</span>
-        <span className="block text-zinc-500 dark:text-zinc-400">
-          {registradas}h de {exigida}h registradas no histórico
+    <li>
+      <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-zinc-200/90 bg-white/60 p-2.5 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
+        <span className="min-w-0 basis-full sm:basis-auto sm:flex-1">
+          <span className="block font-semibold text-zinc-900 dark:text-zinc-100">Extensão Universitária</span>
+          <span className="block text-zinc-500 dark:text-zinc-400">
+            {registradas}h de {exigida}h registradas no histórico
+          </span>
         </span>
-      </span>
-      {declaravel === 0 ? (
-        <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
-          <IconCheck className="h-3.5 w-3.5" />
-          Registrada no histórico
-        </span>
-      ) : (
-        <>
-          <label className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
-            <span>Horas feitas e não lançadas</span>
-            <input
-              type="number"
-              inputMode="numeric"
-              min={0}
-              max={declaravel}
-              step={1}
-              value={declaradas || ""}
-              placeholder="0"
-              onChange={(ev) => mudar(ev.target.value)}
-              className="h-11 w-20 rounded-lg border border-zinc-300 bg-white px-2 text-right text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
-            />
-          </label>
-          {declaradas > 0 && <SeloAguardandoRegistro />}
-        </>
-      )}
-      {/* Sem guia o invólucro fica vazio e some, para a linha não ganhar respiro. */}
-      <span className="basis-full empty:hidden">
-        <LinkGuia tipo="extensao" matriz={props.matriz.matriz} onAbrir={props.onAbrirGuia} />
-      </span>
+        {declaravel === 0 ? (
+          <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
+            <IconCheck className="h-3.5 w-3.5" />
+            Registrada no histórico
+          </span>
+        ) : (
+          <>
+            <label className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
+              <span>Horas feitas e não lançadas</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={declaravel}
+                step={1}
+                value={declaradas || ""}
+                placeholder="0"
+                onChange={(ev) => mudar(ev.target.value)}
+                className="h-11 w-20 rounded-lg border border-zinc-300 bg-white px-2 text-right text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              />
+            </label>
+            {declaradas > 0 && <SeloAguardandoRegistro />}
+          </>
+        )}
+      </div>
+      <LinkGuia tipo="extensao" matriz={props.matriz.matriz} onAbrir={props.onAbrirGuia} noPainel />
     </li>
   );
 }
@@ -220,7 +219,12 @@ export function PainelRegistrosPendentes(props: {
               // Um link por guia, depois do último item do tipo.
               guia={
                 componentes[i + 1]?.componente.tipo !== c.componente.tipo && (
-                  <LinkGuia tipo={c.componente.tipo} matriz={props.matriz.matriz} onAbrir={props.onAbrirGuia} />
+                  <LinkGuia
+                    tipo={c.componente.tipo}
+                    matriz={props.matriz.matriz}
+                    onAbrir={props.onAbrirGuia}
+                    noPainel
+                  />
                 )
               }
             />

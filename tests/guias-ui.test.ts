@@ -332,11 +332,11 @@ describe("o guia e as outras telas de material no App", () => {
   });
 });
 
-const situacao = (matriz: Matriz, perfil = perfilFicticio(matriz)) =>
+const situacao = (matriz: Matriz, perfil = perfilFicticio(matriz), perfilDoGuia = perfil) =>
   renderToStaticMarkup(
     createElement(ProvedorFicha, {
       abrir: () => undefined,
-      children: createElement(TelaSituacao, { perfil, matriz, onAbrirGuia: () => undefined }),
+      children: createElement(TelaSituacao, { perfil, perfilDoGuia, matriz, onAbrirGuia: () => undefined }),
     }),
   );
 
@@ -364,7 +364,7 @@ function comGuias<T>(matriz: number, tipos: TipoGuia[], fn: () => T): T {
   }
 }
 
-describe("link Como validar", () => {
+describe("link para o guia", () => {
   it("chama o guia do tipo e da matriz", () => {
     const abertos: string[] = [];
     const botao = LinkGuia({ tipo: "enade", matriz: 981, onAbrir: (t, m) => abertos.push(`${t}/${m}`) });
@@ -381,10 +381,11 @@ describe("link Como validar", () => {
 describe("Minha Situação com guia", () => {
   it("a linha do Enade traz o link e não é botão", () => {
     const html = situacao(m981);
-    expect(html).toContain('aria-label="Como validar Enade"');
+    expect(html).toContain('aria-label="Como funciona o Enade"');
     expect(linha(html, "Enade")).toContain("sem registro no histórico");
     expect(linha(html, "Enade")).not.toMatch(/a fazer|ENADE/);
-    expect(linha(html, "Enade")).toContain("Como validar");
+    expect(linha(html, "Enade")).toContain("Como funciona");
+    expect(linha(html, "Enade")).not.toContain("Como validar");
     expect(html).toContain("As linhas de matérias abrem a lista");
     semBotaoAninhado(html);
   });
@@ -394,10 +395,22 @@ describe("Minha Situação com guia", () => {
     expect(linha(situacao(m981, registrado), "Enade")).toContain(
       "Enade ingressante registrado e Enade concluinte sem registro",
     );
+    // A coluna da direita não pode negar a linha inteira quando só uma prova falta.
+    expect(linha(situacao(m981, registrado), "Enade")).toContain("1 de 2");
+    expect(linha(situacao(m981, registrado), "Enade")).not.toContain("sem registro no histórico");
+    const soDeclarado = perfilComRegistros(perfilFicticio(m981), { componentes: ["ENADEI"], extensao: null }, m981)!;
+    expect(linha(situacao(m981, soDeclarado), "Enade")).toContain("1 de 2");
     const todos = perfilFicticio(m981, { aprovadas: new Set(["ENADEI", "ENADEC"]) });
     expect(linha(situacao(m981, todos), "Enade")).toContain("concluído");
     const declarado = perfilComRegistros(registrado, { componentes: ["ENADEC"], extensao: null }, m981)!;
     expect(linha(situacao(m981, declarado), "Enade")).toContain("Concluído, aguardando registro");
+  });
+
+  it("matéria presumida aprovada não vira registro nas linhas com guia", () => {
+    const presumido = perfilFicticio(m981, { aprovadas: new Set(["ICSX50", "ENADEI", "ENADEC"]) });
+    const html = comGuias(981, ["complementares", "enade"], () => situacao(m981, presumido, perfilFicticio(m981)));
+    expect(linha(html, "Atividades Complementares")).toContain("a fazer");
+    expect(linha(html, "Enade")).toContain("sem registro no histórico");
   });
 
   it("Complementares mostra a fazer, concluído ou aguardando registro", () => {
@@ -412,7 +425,7 @@ describe("Minha Situação com guia", () => {
       )!;
       const html = situacao(m981, declarado);
       expect(linha(html, "Atividades Complementares")).toContain("Concluído, aguardando registro");
-      expect(html).toContain('aria-label="Como validar Atividades Complementares"');
+      expect(html).toContain('aria-label="Como validar as Atividades Complementares"');
       semBotaoAninhado(html);
     });
   });
@@ -456,23 +469,27 @@ describe("registros pendentes com guia", () => {
         onAbrirGuia: () => undefined,
       }),
     );
-  const vezes = (html: string, tipo: string) => html.split(`aria-label="Como validar ${tipo}"`).length - 1;
-
-  it("um link por tipo, fora do rótulo da caixa", () => {
+  it("um link por tipo, com o assunto no rótulo e fora da caixa de marcar", () => {
     const html = comGuias(981, ["complementares", "extensao", "estagio", "enade"], () => painel(m981));
-    for (const tipo of ["Estágio", "Atividades Complementares", "Enade", "Extensão"]) {
-      expect(vezes(html, tipo)).toBe(1);
-    }
+    const botoes = (html.match(/<button[\s\S]*?<\/button>/g) ?? []).map((b) => texto(b).trim());
+    expect(botoes).toEqual([
+      "Como validar o estágio",
+      "Como validar as Atividades Complementares",
+      "Como funciona o Enade",
+      "Como validar a extensão",
+    ]);
     for (const rotulo of html.match(/<label[\s\S]*?<\/label>/g)!) expect(rotulo).not.toContain("<button");
   });
 
   it("curso sem guia fica sem link", () => {
-    expect(painel(m968)).not.toContain("Como validar");
+    expect(painel(m968)).not.toContain("<button");
   });
 
   it("o App entrega o atalho às três telas, e o Simulador repassa ao painel", () => {
     const ler = (c: string) => readFileSync(new URL(`../src/ui/${c}`, import.meta.url), "utf8");
     expect(ler("App.tsx").match(/onAbrirGuia=\{abrirGuia\}/g)).toHaveLength(3);
+    // As linhas com guia leem o histórico sem as matérias presumidas do planejamento.
+    expect(ler("App.tsx")).toMatch(/<TelaSituacao[^>]*perfilDoGuia=\{perfilDoGuia\}/);
     expect(ler("telas/TelaSimuladorFormatura.tsx")).toContain("onAbrirGuia={props.onAbrirGuia}");
   });
 });

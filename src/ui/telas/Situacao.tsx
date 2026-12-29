@@ -136,8 +136,9 @@ function LinhaRegistro(props: {
   const { itens, exigidas } = progressoDoGuia(props.tipo, props.perfil, props.matriz);
   if (itens.length === 0) return null;
   const concluido = itens.every((i) => i.estado === "registrado");
-  const declarado = !concluido && itens.every((i) => i.estado !== "sem-registro");
-  // No Enade são duas provas. Quando só uma saiu do lugar, a linha diz qual.
+  const feitos = itens.filter((i) => i.estado !== "sem-registro").length;
+  const declarado = !concluido && feitos === itens.length;
+  // No Enade são duas provas. Quando só uma está feita, o rodapé diz qual.
   const misto = itens.some((i) => i.estado !== itens[0].estado);
 
   return (
@@ -161,6 +162,8 @@ function LinhaRegistro(props: {
             </span>
           ) : declarado ? (
             <SeloAguardandoRegistro />
+          ) : feitos > 0 ? (
+            `${feitos} de ${itens.length}`
           ) : props.tipo === "enade" ? (
             "sem registro no histórico"
           ) : (
@@ -177,6 +180,8 @@ function LinhaRegistro(props: {
 
 export function TelaSituacao(props: {
   perfil: PerfilAluno | null;
+  /** histórico e declarações, sem as matérias presumidas do planejamento. Ausente vale `perfil` */
+  perfilDoGuia?: PerfilAluno | null;
   matriz: Matriz;
   onAbrirConfiguracoes?: () => void;
   onAbrirCatalogo?: (cat: CategoriaCatalogo) => void;
@@ -550,7 +555,13 @@ export function TelaSituacao(props: {
           }
         />
         {linhasDeRegistro.map((tipo) => (
-          <LinhaRegistro key={tipo} tipo={tipo} perfil={perfil} matriz={matriz} onAbrirGuia={props.onAbrirGuia} />
+          <LinhaRegistro
+            key={tipo}
+            tipo={tipo}
+            perfil={props.perfilDoGuia ?? perfil}
+            matriz={matriz}
+            onAbrirGuia={props.onAbrirGuia}
+          />
         ))}
         </ul>
       </section>

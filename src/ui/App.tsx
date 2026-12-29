@@ -299,6 +299,19 @@ function lerPerfil(): PerfilAluno | null {
   }
 }
 
+/**
+ * Rola a página depois que a pilha de camadas assenta. Fechar uma camada desfaz uma entrada
+ * do histórico, e o navegador restaura a rolagem antiga ao receber esse popstate. O rAF de fora
+ * deixa o commit e a decisão da pilha acontecerem antes de perguntar se há volta pendente.
+ */
+function rolarDepoisDoHistorico(rolar: () => void) {
+  requestAnimationFrame(() => {
+    pilhaDeCamadas.depoisDoHistorico(() => {
+      requestAnimationFrame(rolar);
+    });
+  });
+}
+
 function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const toasts = useToasts();
   const [perfil, setPerfil] = useState<PerfilAluno | null>(lerPerfil);
@@ -382,16 +395,10 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       setAba("situacao");
       setAbaSituacao("painel");
       setMenuAvaliacaoAberto(true);
-      // O fechamento do tutorial desfaz uma entrada do histórico, e o navegador restaura a rolagem
-      // ao receber esse popstate. Por isso a rolagem espera a pilha assentar. O rAF de fora deixa
-      // o commit e a decisão da pilha acontecerem antes de perguntar se há volta pendente.
-      requestAnimationFrame(() => {
-        pilhaDeCamadas.depoisDoHistorico(() => {
-          requestAnimationFrame(() => {
-            const reduzir = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-            document.getElementById(ID_MENU_AVALIACAO)?.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
-          });
-        });
+      // O fechamento do tutorial desfaz uma entrada do histórico.
+      rolarDepoisDoHistorico(() => {
+        const reduzir = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById(ID_MENU_AVALIACAO)?.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
       });
     });
   }, [fecharTutorial]);
@@ -1271,13 +1278,8 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     setGiAberta(false);
     setModalConfigAberto(false);
     setGuiaAberto({ tipo, matriz: matrizDoGuia });
-    // Trocar de guia pelo Ctrl+K desfaz a entrada do menu no histórico, e o navegador pode
-    // restaurar a rolagem antiga. A rolagem espera a pilha assentar, como no atalho do tutorial.
-    requestAnimationFrame(() => {
-      pilhaDeCamadas.depoisDoHistorico(() => {
-        requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "auto" }));
-      });
-    });
+    // Trocar de guia pelo Ctrl+K desfaz a entrada do menu no histórico.
+    rolarDepoisDoHistorico(() => window.scrollTo({ top: 0, behavior: "auto" }));
   }
 
   const dentroDaPlataforma = !!perfil || checkinConcluido;
@@ -1851,6 +1853,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
                 {abaSituacao === "painel" && (
                   <TelaSituacao
                     perfil={perfilEfetivo}
+                    perfilDoGuia={perfilDoGuia}
                     matriz={matriz}
                     onAbrirConfiguracoes={() => setModalConfigAberto(true)}
                     onAbrirGuia={abrirGuia}
