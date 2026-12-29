@@ -11,6 +11,7 @@ import { parseHistorico } from "../domain/historico/parser";
 import { HistoricoNaoMapeado, identificarNaoMapeado, type CursoNaoMapeado } from "../domain/historico/cursoNaoMapeado";
 import { motivoDaRecusa } from "../domain/historico/recusa";
 import { carregarCargasDoCampus, codigosForaDaMatriz, type CargasDoCampus } from "../domain/cargasDoCampus";
+import { semAproveitamentoDuplicado } from "../domain/motor/aproveitamento";
 import { matriculadasPresumiveis, perfilComPresuncao, perfilComRegistros } from "../domain/motor/presuncao";
 import { perfilComEquivalenciasAutomaticas } from "../domain/motor/equivalenciaAutomatica";
 import {
@@ -320,7 +321,8 @@ function rolarDepoisDoHistorico(rolar: () => void) {
 
 function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   const toasts = useToasts();
-  const [perfil, setPerfil] = useState<PerfilAluno | null>(lerPerfil);
+  // Como saiu do PDF. É o que se guarda e exporta; as telas leem `perfil`, abaixo.
+  const [perfilDoHistorico, setPerfil] = useState<PerfilAluno | null>(lerPerfil);
   const [checkinConcluido, setCheckinConcluido] = useState<boolean>(
     () => localStorage.getItem(CHAVE_CHECKIN) === "true" && cursoSalvoExiste(lerPreferencias(localStorage)),
   );
@@ -377,13 +379,17 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   // Com histórico carregado, a matriz detectada no próprio PDF é a fonte de
   // verdade do curso. Isso também corrige sessões antigas salvas como BSI por
   // padrão apesar de conterem um histórico da matriz 844.
-  const cursoDoPerfil = dadosDoCursoPorMatriz(perfil?.matriz);
+  const cursoDoPerfil = dadosDoCursoPorMatriz(perfilDoHistorico?.matriz);
   const cursoAtivo = cursoDoPerfil?.id ?? preferencias.curso ?? "bsi-981";
   const dadosCurso = useMemo(() => dadosDoCurso(cursoAtivo), [cursoAtivo]);
   // A matriz do curso chega por chunk próprio (TASK-102). Até ela chegar, a tela
   // inteira espera no Suspense de main.tsx, porque quase tudo abaixo calcula sobre
   // ela. Com a matriz já baixada, o `use` devolve na hora e nada pisca.
   use(carregarMatrizDoCurso(dadosCurso));
+  const perfil = useMemo(
+    () => semAproveitamentoDuplicado(perfilDoHistorico, dadosCurso.matriz),
+    [perfilDoHistorico, dadosCurso],
+  );
 
   // Atalho do tutorial para o menu do semestre: só com perfil, avaliação aberta e algo a avaliar.
   const rotuloAvaliacao = useMemo(() => {
@@ -703,7 +709,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
 
   // Migra o histórico entre localStorage e sessionStorage ao alternar o modo privado.
   useEffect(() => {
-    if (perfil) salvarPerfil(perfil, preferencias.privado);
+    if (perfilDoHistorico) salvarPerfil(perfilDoHistorico, preferencias.privado);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preferencias.privado]);
 
@@ -1005,7 +1011,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
   /** Savefile do estado atual. Serve à exportação e à cópia do Oásis no reporte. */
   function montarSavefileAtual(): SavefileOasis {
     return criarSavefile({
-      perfil,
+      perfil: perfilDoHistorico,
       preferencias: {
         campus: preferencias.campus,
         curso: preferencias.curso,
@@ -1240,7 +1246,7 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
       .flatMap((cestas) => Object.values(cestas))
       .reduce((total, turmas) => total + turmas.length, 0);
     const anterior = {
-      perfil, presumidas, marcacoesRegistro, preferencias, checkinConcluido, gradeAtiva, selecao,
+      perfil: perfilDoHistorico, presumidas, marcacoesRegistro, preferencias, checkinConcluido, gradeAtiva, selecao,
       cestas: todasCestasPorSemestre, exclusoes: todasExclusoesPorSemestre,
       ritmoSimulador, exclusoesSimulador, modelagemSimulador, gradeParaSimulador,
     };
