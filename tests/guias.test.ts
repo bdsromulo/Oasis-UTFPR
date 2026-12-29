@@ -461,8 +461,9 @@ describe("conteúdo de complementares, extensão e estágio", () => {
     }
     expect((await guia("enade", 962)).contatos[0].email).toBe("coenc-ct@utfpr.edu.br");
     const si = (await guia("enade", 981)).contatos[0];
-    expect(si.email).toBeUndefined();
-    expect(si.observacao).toContain("(41) 3310-4646");
+    expect(si.nome).toBe("Mariangela de Oliveira Gomes Setti");
+    expect(si.email).toBe("mariangelasetti@utfpr.edu.br");
+    expect(si.observacao).toContain("(41) 3310-4748");
   });
 
   it("o link do PPC da 981 abre o PDF", () => {

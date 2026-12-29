@@ -355,6 +355,8 @@ Para incluir um curso, a matriz dele precisa já estar no app, com os dados vali
 1. Crie `data/guias/<curso>.json` com `curso`, `matrizes`, `fontes` e `guias`.
    Extensão e estágio não têm passos no `geral.json`, então o curso precisa trazer os seus.
    O contato do Enade usa a chave `coordenacao`, só com o que a página do curso publica.
+   As páginas da UTFPR montam parte do conteúdo por JavaScript. Confira os contatos no
+   navegador.
 2. Em `src/domain/guias/indice.ts`, inclua o nome do arquivo no tipo de `GUIAS_POR_MATRIZ`
    e uma entrada por matriz com os guias que ela tem. Matriz sem extensão obrigatória
    não recebe o guia de extensão. Antes de listar o `enade`, confira no manual do ano se o
