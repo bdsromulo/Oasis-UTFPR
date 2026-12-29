@@ -22,6 +22,11 @@
       "url": "https://utfpr.curitiba.br/extensao/",
       "consultadaEm": "2026-12-29"
     },
+    "estagios-utfpr": {
+      "nome": "Estágios na UTFPR",
+      "url": "https://www.utfpr.edu.br/estagios",
+      "consultadaEm": "2026-12-29"
+    },
     "norma-estagio-ec": {
       "nome": "Instrução Normativa COENC-CT nº 4/2026, estágio",
       "url": "https://sei.utfpr.edu.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_documento=6102739&id_orgao_publicacao=0",
@@ -129,10 +134,11 @@
       "passos": [
         { "texto": "Consiga a vaga e confira se a empresa é homologada. Se não for, ela precisa se cadastrar no sistema de estágio da UTFPR e enviar ao professor responsável a Declaração Comprobatória de Atividades e Condições Gerais de Ambiente de Trabalho.", "fonte": "estagio-ec" },
         { "texto": "Escolha um professor orientador do departamento de Informática (DAINF), do de Eletrônica (DAELN) ou que dê aula no curso.", "fonte": "norma-estagio-ec" },
-        { "texto": "Faça o seu cadastro em estagio.utfpr.edu.br, se ainda não tem. A norma do curso pede esse cadastro, mas desde 05/10/2026 os novos contratos começam no Portal do Aluno. Pergunte ao professor responsável se ele ainda é necessário.", "fonte": "norma-estagio-ec", "confirmar": true },
+        { "texto": "Faça o seu cadastro em estagio.utfpr.edu.br, se ainda não tem. A norma do curso pede esse cadastro. Com a mudança para o Portal do Aluno, explicada mais abaixo, pergunte ao professor responsável se ele ainda é necessário.", "fonte": "norma-estagio-ec", "confirmar": true },
         { "texto": "Reúna o Termo de Compromisso e o Plano de Estágio, assinados por você, pelo supervisor e pela empresa. Você pode gerar os dois no Portal do Aluno.", "fonte": "estagio-ec" },
         { "texto": "Marque por e-mail um atendimento com o professor responsável. Ele é obrigatório para começar qualquer estágio e serve para conferir os documentos.", "fonte": "estagio-ec" },
-        { "texto": "Coloque os documentos assinados no Portal do Aluno, na opção Estágio, pelo menos 5 dias úteis antes do início. A UTFPR não assina com data retroativa.", "fonte": "estagio-ec" },
+        { "texto": "Coloque os documentos assinados no Portal do Aluno, na opção Estágio. A UTFPR adota esse caminho desde 05/10/2026.", "fonte": "estagios-utfpr" },
+        { "texto": "A norma do curso, porém, manda enviar o termo e o plano ao professor responsável por e-mail institucional ou em atendimento presencial, pelo menos 5 dias úteis antes do início, então confirme com ele o caminho.", "fonte": "norma-estagio-ec", "confirmar": true },
         { "texto": "Comece só depois que todos assinarem e a divisão de estágio (DIEEM) homologar.", "fonte": "norma-estagio-ec" },
         { "texto": "Depois das primeiras 100h do estágio obrigatório, combine com o orientador a visita à empresa, presencial ou remota.", "fonte": "norma-estagio-ec" },
         { "texto": "A cada 6 meses, no máximo, envie ao orientador o seu relatório parcial e o do supervisor.", "fonte": "norma-estagio-ec" },

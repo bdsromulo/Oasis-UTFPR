@@ -66,7 +66,7 @@ describe("painel do que aguarda registro", () => {
     for (const texto of ["ICSX51", "ICSX52", "ICSX50", "ENADEI", "ENADEC", "Extensão Universitária"]) {
       expect(html).toContain(texto);
     }
-    expect(html).toContain("ENADE ingressante");
+    expect(html).toContain("Enade ingressante");
     expect(html).toContain("Sem carga horária");
     expect(html).toContain("60h de 330h registradas no histórico");
     expect(html).not.toContain("Concluído, aguardando registro");

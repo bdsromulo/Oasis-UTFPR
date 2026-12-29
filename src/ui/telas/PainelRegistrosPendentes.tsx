@@ -194,7 +194,7 @@ export function PainelRegistrosPendentes(props: {
         <IconHourglass className="h-4 w-4 shrink-0 text-zinc-500 dark:text-zinc-400" />
         <span className="font-semibold text-zinc-900 dark:text-zinc-100">
           {marcados === 0
-            ? "Concluiu estágio, atividades complementares, ENADE ou extensão e o histórico ainda não mostra?"
+            ? "Concluiu estágio, atividades complementares, Enade ou extensão e o histórico ainda não mostra?"
             : `${marcados} ${marcados === 1 ? "item concluído" : "itens concluídos"}, aguardando registro`}
         </span>
         <span className="ml-auto shrink-0 text-xs font-medium text-zinc-500 dark:text-zinc-400">

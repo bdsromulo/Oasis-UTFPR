@@ -100,8 +100,8 @@ describe("componentes lidos da matriz de cada curso", () => {
     expect(codigos(m806, "estagio")).toEqual(["CSX51", "CSX52"]);
     expect(codigos(m806, "complementares")).toEqual(["CSX50"]);
     expect(componentesDeRegistro(m806).filter((c) => c.tipo === "enade").map((c) => c.rotulo)).toEqual([
-      "ENADE ingressante",
-      "ENADE concluinte",
+      "Enade ingressante",
+      "Enade concluinte",
     ]);
   });
 

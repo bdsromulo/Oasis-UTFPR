@@ -32,7 +32,7 @@ export function progressoDoGuia(tipo: TipoGuia, perfil: PerfilAluno, matriz: Mat
       .filter((c) => c.tipo === tipo)
       .map((c) => ({
         codigo: c.codigo,
-        rotulo: c.rotulo.replace("ENADE", "Enade"),
+        rotulo: c.rotulo,
         horas: c.horas,
         // O declarado vem antes, porque `registradoNoHistorico` aceita os dois.
         estado: declaradoNoPerfil(c.codigo, perfil)

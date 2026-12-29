@@ -34,9 +34,9 @@ const RE_ESTAGIO = /est[áa]gio/i;
 const RE_COMPLEMENTARES = /atividades?\s+complementares/i;
 
 function rotuloDoEnade(texto: string): string {
-  if (/concluinte/i.test(texto)) return "ENADE concluinte";
-  if (/ingressante/i.test(texto)) return "ENADE ingressante";
-  return "ENADE";
+  if (/concluinte/i.test(texto)) return "Enade concluinte";
+  if (/ingressante/i.test(texto)) return "Enade ingressante";
+  return "Enade";
 }
 
 /**
