@@ -146,7 +146,7 @@ function Marca({ tipo, children }: { tipo: Documento; children: ReactNode }) {
   );
 }
 
-function Dobra(props: { titulo: string; children: ReactNode }) {
+export function Dobra(props: { titulo: string; children: ReactNode }) {
   return (
     <details className="group border-t border-zinc-200 first:border-t-0 dark:border-zinc-800">
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 font-medium text-zinc-900 transition-colors hover:bg-zinc-50 dark:text-zinc-100 dark:hover:bg-zinc-800/40 [&::-webkit-details-marker]:hidden">
@@ -159,76 +159,80 @@ function Dobra(props: { titulo: string; children: ReactNode }) {
   );
 }
 
-/** Passo a passo do Portal para baixar a matriz e o histórico. */
-export function ComoBaixar() {
+/** Os três passos no Portal, sem moldura, para caber também numa dobra. */
+export function PassosParaBaixar() {
+  return (
+    <ol className="space-y-6">
+      <Passo numero={1} titulo="No computador, abra o Portal do Aluno">
+        <Print
+          arquivo="portal-menu.webp"
+          alt="Menu do Portal do Aluno com Matrizes Curriculares marcado em azul e Histórico Completo marcado em verde"
+          largura={637}
+          altura={219}
+          classe="w-full max-w-xl"
+        />
+        <p className="flex flex-wrap gap-x-5 gap-y-1">
+          <Marca tipo="matriz">Matrizes Curriculares</Marca>
+          <Marca tipo="historico">Histórico Completo</Marca>
+        </p>
+        <p>Abra a matriz com o número que está no topo do seu histórico.</p>
+      </Passo>
+
+      <Passo numero={2} titulo="Clique em Imprimir">
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="space-y-2">
+            <Print
+              arquivo="portal-matriz.webp"
+              alt="Topo da página da matriz, com o ícone de impressora no canto esquerdo marcado em azul"
+              largura={783}
+              altura={251}
+            />
+            <Marca tipo="matriz">Na matriz, a impressora do canto</Marca>
+          </div>
+          <div className="space-y-2">
+            <Print
+              arquivo="portal-historico.webp"
+              alt="Topo da página do histórico, com o botão Imprimir marcado em verde"
+              largura={696}
+              altura={222}
+            />
+            <Marca tipo="historico">No histórico, o botão Imprimir</Marca>
+          </div>
+        </div>
+      </Passo>
+
+      <Passo numero={3} titulo="Salve como PDF, em papel A3">
+        <div className="grid items-start gap-4 md:grid-cols-2">
+          <Print
+            arquivo="imprimir-a3.webp"
+            alt="Janela de impressão do Chrome, em Mais definições, com o tamanho do papel em A3"
+            largura={546}
+            altura={566}
+            classe="w-full max-w-xs"
+          />
+          <div className="space-y-3">
+            <p className="font-medium text-zinc-900 dark:text-zinc-100">Em Destino</p>
+            <p className="flex items-center gap-2">
+              <IconCheckCircle className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <span>Use <strong className="font-semibold">Salvar como PDF</strong></span>
+            </p>
+            <p className="flex items-center gap-2">
+              <IconX className="h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
+              <span>Não use <strong className="font-semibold">Microsoft Print to PDF</strong></span>
+            </p>
+            <p>O tamanho do papel fica em Mais definições.</p>
+          </div>
+        </div>
+      </Passo>
+    </ol>
+  );
+}
+
+function ComoBaixar() {
   return (
     <section aria-label="Como baixar" className="space-y-3">
       <h3 className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">Como baixar</h3>
-      <Card>
-        <ol className="space-y-6">
-          <Passo numero={1} titulo="No computador, abra o Portal do Aluno">
-            <Print
-              arquivo="portal-menu.webp"
-              alt="Menu do Portal do Aluno com Matrizes Curriculares marcado em azul e Histórico Completo marcado em verde"
-              largura={637}
-              altura={219}
-              classe="w-full max-w-xl"
-            />
-            <p className="flex flex-wrap gap-x-5 gap-y-1">
-              <Marca tipo="matriz">Matrizes Curriculares</Marca>
-              <Marca tipo="historico">Histórico Completo</Marca>
-            </p>
-            <p>Abra a matriz com o número que está no topo do seu histórico.</p>
-          </Passo>
-
-          <Passo numero={2} titulo="Clique em Imprimir">
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="space-y-2">
-                <Print
-                  arquivo="portal-matriz.webp"
-                  alt="Topo da página da matriz, com o ícone de impressora no canto esquerdo marcado em azul"
-                  largura={783}
-                  altura={251}
-                />
-                <Marca tipo="matriz">Na matriz, a impressora do canto</Marca>
-              </div>
-              <div className="space-y-2">
-                <Print
-                  arquivo="portal-historico.webp"
-                  alt="Topo da página do histórico, com o botão Imprimir marcado em verde"
-                  largura={696}
-                  altura={222}
-                />
-                <Marca tipo="historico">No histórico, o botão Imprimir</Marca>
-              </div>
-            </div>
-          </Passo>
-
-          <Passo numero={3} titulo="Salve como PDF, em papel A3">
-            <div className="grid items-start gap-4 md:grid-cols-2">
-              <Print
-                arquivo="imprimir-a3.webp"
-                alt="Janela de impressão do Chrome, em Mais definições, com o tamanho do papel em A3"
-                largura={546}
-                altura={566}
-                classe="w-full max-w-xs"
-              />
-              <div className="space-y-3">
-                <p className="font-medium text-zinc-900 dark:text-zinc-100">Em Destino</p>
-                <p className="flex items-center gap-2">
-                  <IconCheckCircle className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                  <span>Use <strong className="font-semibold">Salvar como PDF</strong></span>
-                </p>
-                <p className="flex items-center gap-2">
-                  <IconX className="h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
-                  <span>Não use <strong className="font-semibold">Microsoft Print to PDF</strong></span>
-                </p>
-                <p>O tamanho do papel fica em Mais definições.</p>
-              </div>
-            </div>
-          </Passo>
-        </ol>
-      </Card>
+      <Card><PassosParaBaixar /></Card>
     </section>
   );
 }
