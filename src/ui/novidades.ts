@@ -30,9 +30,21 @@ export interface ItemNovidade {
  * Trocar isto reacende o ponto de novidade no sino para toda a base. `App.tsx` monta a chave
  * do `localStorage` a partir daqui, e uma chave nova nunca foi lida por ninguém.
  */
-export const VERSAO_NOVIDADES = "todos_os_campus_2026_12_v1";
+export const VERSAO_NOVIDADES = "guias_de_horas_2026_12_v1";
 
 export const NOVIDADES: ItemNovidade[] = [
+  {
+    id: "guias-de-horas",
+    titulo: "Guias de horas, estágio e Enade",
+    icone: "check",
+    destaque: true,
+    resumo:
+      "Veja o que conta, quais documentos juntar e onde entregar para validar Atividades Complementares, extensão e estágio. Há também um guia do Enade.",
+    detalhes: [
+      "Vale para Sistemas de Informação e Engenharia de Computação. O guia de extensão só aparece nas matrizes que exigem extensão.",
+      "Em Minha Situação, toque em Como validar.",
+    ],
+  },
   {
     id: "outros-campus",
     titulo: "O Oásis agora atende os 13 câmpus",

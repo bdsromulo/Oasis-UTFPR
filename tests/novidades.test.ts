@@ -33,6 +33,14 @@ describe("conteúdo das novidades", () => {
     expect(html).toContain("13 câmpus");
   });
 
+  it("anuncia os guias de horas com o nome do atalho", () => {
+    const html = renderizar();
+
+    expect(html).toContain('data-novidade="guias-de-horas"');
+    expect(html).toContain("Como validar");
+    expect(fonte("src/ui/telas/LinkGuia.tsx")).toContain('"Como validar"');
+  });
+
   it("leva ao envio de curso por um link", () => {
     expect(renderizar()).toMatch(/<a [^>]*href="[^"]*enviar-curso\/"[^>]*>Enviar meu curso/);
   });
@@ -94,6 +102,7 @@ describe("a versão dispara o modal de novo", () => {
     expect(VERSAO_NOVIDADES).not.toBe("redesign_design_2026_12_v1");
     expect(VERSAO_NOVIDADES).not.toBe("reviews_pausa_2026_12_v1");
     expect(VERSAO_NOVIDADES).not.toBe("avaliar_professor_2026_12_v1");
+    expect(VERSAO_NOVIDADES).not.toBe("todos_os_campus_2026_12_v1");
   });
 
   it("a chave do App interpola a versão, em vez de repetir o slug à mão", () => {

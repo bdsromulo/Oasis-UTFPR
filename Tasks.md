@@ -173,7 +173,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Pedido do dono (29/12/2026).** Quem sobe o histórico de um curso sem matriz não pode bater num erro e largar o site. A tela explica, convida a mapear o curso para si e para os colegas e traz o formulário logo abaixo. Quem não quiser enviar monta só a grade.
   - **Feito.** `src/ui/telas/TelaCursoNaoMapeado.tsx` abre no lugar do erro, com o curso identificado em `src/domain/historico/cursoNaoMapeado.ts` e o histórico já na conferência do formulário da TASK-106. Vale na página inicial, nas Configurações e no PDF sem texto. Matriz antiga de curso mapeado leva à grade e ao e-mail.
   - **Desenho.** `docs/superpowers/specs/2026-12-29-curso-nao-mapeado-design.md`.
-  - **Pendência.** Conferência do dono no sandbox.
+  - **Onde.** Na produção desde 29/12/2026, por decisão do dono.
 
 - **TASK-112 — Google Analytics com consentimento:**
   - **Pedido do dono (29/12/2026).** Ter estatísticas mais completas que as do GoatCounter, sem back-end. Ele criou a propriedade `G-7HCS6RG7LY`. O GoatCounter continua como contagem geral, porque quem recusa ou bloqueia não aparece no Google.
@@ -998,7 +998,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Relações:** TASK-54 (conceitos), TASK-64 (marcar como concluído enquanto o registro não sai), TASK-22 (o aviso de pendência do motor pode apontar para o guia) e TASK-09 (eletivas e extensões já validadas por alunos).
   - **Ampliado em 29/12/2026.** O dono pediu o Enade junto dos três primeiros guias. Desenho em `docs/superpowers/specs/2026-12-29-guias-de-horas-design.md`, branch `task-23-guias-de-horas`.
   - **Feito (29/12/2026).** Guias de Atividades Complementares, Extensão, Estágio e Enade para Sistemas de Informação (981 e 806) e Engenharia de Computação (962 e 844). A 806 e a 844 não exigem extensão e ficam sem esse guia. Os textos estão em `data/guias/`, com fonte e data de consulta em cada regra, e a tela é `src/ui/telas/TelaGuia.tsx`. Chega-se a ela pela Minha Situação, pelo painel de registros pendentes, pelo Ctrl+K e por link próprio (`?guia=estagio&matriz=981`), que abre sem histórico. No painel, "ENADE" passou a ser escrito "Enade".
-  - **Onde.** No sandbox desde 29/12/2026, com o aval do dono para o envio. Ainda não foi à produção. O aviso no sino de Novidades fica para a promoção à produção.
+  - **Onde.** Na produção desde 29/12/2026, por decisão do dono, com o aviso no sino de Novidades.
   - **Perguntas em aberto para a coordenação de Sistemas de Informação.**
     1. Quem é o responsável pela extensão e qual é o e-mail?
     2. Como o aluno pede o registro das horas de extensão?
@@ -1146,7 +1146,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Sintoma.** Na trilha Banco de Dados da 981, ICSB56 (Ciência de Dados) e ICSB53 (Introdução à Ciência de Dados) apareciam com OK para quem só cursou a primeira. O bloco das trilhas mostrava 390 de 345h.
   - **Causa.** O próprio Portal consignou a ICSB53 a partir da ICSB56, com a mesma nota, e somou as 60h outra vez no Resumo Optativas.
   - **Correção (29/12/2026).** `semAproveitamentoDuplicado` (`src/domain/motor/aproveitamento.ts`) mantém só a cursada e desconta a carga repetida do conjunto, do bloco e do Quadro Resumo. O bloco passa a mostrar 330 de 345h. O histórico guardado não muda. Testes em `tests/aproveitamento-duplicado.test.ts`.
-  - **Pendência.** Integrar ao sandbox e promover à produção.
+  - **Onde.** Conferido pelo dono no sandbox e na produção desde 29/12/2026.
 
 - **BUG-19 — Falhas de tela achadas na bateria de testes de 22/12/2026:**
   - **Como foi achado.** 504 telas abertas em Chromium, Firefox e WebKit, nos nove cursos, em computador e celular, claro e escuro. Mais 74 ações com clique em cada navegador e uma passada no Chrome do dono.
