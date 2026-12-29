@@ -1142,6 +1142,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Validador.** Linha com classe desconhecida agora é erro de leitura, e a cobertura conta a linha de turma sem depender da classe. Página com nome de curso diferente do combo bloqueia a rodada. As divergências entre cursos aparecem no resumo da publicação. As quatro rodadas foram refeitas com 0 erros e saíram iguais ao publicado, fora o campo novo.
   - **Promovida à produção em 20/12/2026.**
 
+- **BUG-20 — Matéria consignada em dobro contava duas vezes na trilha:**
+  - **Sintoma.** Na trilha Banco de Dados da 981, ICSB56 (Ciência de Dados) e ICSB53 (Introdução à Ciência de Dados) apareciam com OK para quem só cursou a primeira. O bloco das trilhas mostrava 390 de 345h.
+  - **Causa.** O próprio Portal consignou a ICSB53 a partir da ICSB56, com a mesma nota, e somou as 60h outra vez no Resumo Optativas.
+  - **Correção (29/12/2026).** `semAproveitamentoDuplicado` (`src/domain/motor/aproveitamento.ts`) mantém só a cursada e desconta a carga repetida do conjunto, do bloco e do Quadro Resumo. O bloco passa a mostrar 330 de 345h. O histórico guardado não muda. Testes em `tests/aproveitamento-duplicado.test.ts`.
+  - **Pendência.** Integrar ao sandbox e promover à produção.
+
 - **BUG-19 — Falhas de tela achadas na bateria de testes de 22/12/2026:**
   - **Como foi achado.** 504 telas abertas em Chromium, Firefox e WebKit, nos nove cursos, em computador e celular, claro e escuro. Mais 74 ações com clique em cada navegador e uma passada no Chrome do dono.
   - **Modais.** Configurações, Sugestão de Grade, "Como o Oásis calcula", importar de outro semestre, grade ampliada e mini-grade do celular não fechavam com Esc nem se anunciavam a leitor de tela. Todos usam `useCamadaModal`. O aviso nativo da Sugestão de Grade virou mensagem dentro do modal.
