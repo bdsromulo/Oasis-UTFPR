@@ -12,16 +12,15 @@
     "enade": {
       "oQueE": [
         { "texto": "O Enade não soma horas.", "fonte": "manual-enade-2026" },
-        { "texto": "Ele é obrigatório só para quem está habilitado, e a pendência impede a colação de grau.", "fonte": "manual-enade-2026" },
-        { "texto": "Em 2026 os cursos de Sistemas de Informação e de Engenharia de Computação foram avaliados.", "fonte": "manual-enade-2026" }
+        { "texto": "É obrigatório para quem está habilitado, e a pendência impede a colação de grau.", "fonte": "manual-enade-2026" }
       ],
       "passos": [
-        { "texto": "A coordenação do curso faz a sua inscrição.", "fonte": "manual-enade-2026" },
-        { "texto": "Se você está habilitado, preencha o cadastro e o questionário no sistema do Enade.", "fonte": "manual-enade-2026" },
-        { "texto": "No Enade 2026, o ingressante habilitado respondia só ao questionário.", "fonte": "manual-enade-2026" },
+        { "texto": "A coordenação do curso inscreve os estudantes habilitados.", "fonte": "manual-enade-2026" },
+        { "texto": "No Enade 2026, o ingressante habilitado respondia só ao questionário, de 01/10 a 18/12/2026.", "fonte": "manual-enade-2026" },
+        { "texto": "No Enade 2026, o concluinte habilitado preenchia o cadastro e o questionário de 01/06 a 29/11/2026.", "fonte": "manual-enade-2026" },
         { "texto": "No Enade 2026, o concluinte habilitado fazia a prova, aplicada em 29/11/2026.", "fonte": "manual-enade-2026" },
         {
-          "texto": "Se você estava habilitado e faltou à prova, peça dispensa de 13/01 a 05/02/2027, com justificativa.",
+          "texto": "Se você era concluinte habilitado e faltou à prova, peça dispensa de 13/01 a 05/02/2027, com justificativa.",
           "fonte": "manual-enade-2026",
           "ate": "2027-02-05",
           "depois": "O prazo de dispensa do Enade 2026 terminou. Consulte o cronograma do Enade e a coordenação do curso."
@@ -33,7 +32,7 @@
         }
       ],
       "contatos": [
-        { "funcao": "Coordenação do curso", "fonte": "manual-enade-2026" }
+        { "funcao": "Coordenação do curso", "fonte": "manual-enade-2026", "chave": "coordenacao" }
       ]
     }
   }

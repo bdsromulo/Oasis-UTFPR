@@ -62,6 +62,36 @@ describe("resolver", () => {
     expect(textos(resolverGuia(g, c, "estagio", 962, "2026-12-29"))).toEqual(["um do curso", "dois", "três"]);
   });
 
+  it("o contato do curso substitui o geral de mesma chave, no lugar dele", () => {
+    const g: ArquivoGuias = {
+      ...geral,
+      guias: {
+        enade: {
+          contatos: [
+            { funcao: "Coordenação geral", fonte: "g", chave: "coordenacao" },
+            { funcao: "Outro geral", fonte: "g" },
+          ],
+        },
+      },
+    };
+    const c: ArquivoGuias = {
+      ...curso,
+      guias: {
+        enade: {
+          contatos: [
+            { funcao: "Extra do curso", fonte: "c" },
+            { funcao: "Coordenação do curso", fonte: "c", chave: "coordenacao" },
+          ],
+        },
+      },
+    };
+    expect(resolverGuia(g, c, "enade", 962, "2026-12-29").contatos.map((x) => x.funcao)).toEqual([
+      "Coordenação do curso",
+      "Outro geral",
+      "Extra do curso",
+    ]);
+  });
+
   it("regra de outra matriz não aparece", () => {
     expect(textos(resolverGuia(geral, curso, "estagio", 962, "2026-12-29"))).toContain("só da 962");
     const de844 = resolverGuia(geral, curso, "estagio", 844, "2026-12-29");
@@ -154,6 +184,43 @@ describe("validador", () => {
     expect(comContato({ matrizes: [981] })).toHaveLength(1);
   });
 
+  it("acusa data que não existe", () => {
+    expect(comRegra({ ate: "2027-02-30" })).toHaveLength(1);
+    expect(com({ fontes: { c: { ...fonte, consultadaEm: "2026-11-31" } } })).toHaveLength(1);
+    expect(comRegra({ ate: "2028-02-29" })).toEqual([]);
+  });
+
+  it("exige depois em regra com chave e prazo", () => {
+    expect(comRegra({ chave: "a", ate: "2027-02-05" })).toHaveLength(1);
+    expect(comRegra({ chave: "a", ate: "2027-02-05", depois: "acabou" })).toEqual([]);
+  });
+
+  it("acusa campo desconhecido no arquivo", () => {
+    expect(com({ matriz: 962 } as object)).toHaveLength(1);
+  });
+
+  it("acusa tipo de guia desconhecido", () => {
+    expect(com({ guias: { estagios: {} } } as object)).toHaveLength(1);
+  });
+
+  it("acusa seção desconhecida no guia", () => {
+    expect(com({ guias: { enade: { paso: [] } } } as object)).toHaveLength(1);
+  });
+
+  it("acusa campo desconhecido na regra", () => {
+    expect(comRegra({ Ate: "2027-02-05" })).toHaveLength(1);
+    expect(comRegra({ matriz: 962 })).toHaveLength(1);
+  });
+
+  it("acusa campo desconhecido no contato", () => {
+    expect(comContato({ "e-mail": "x@utfpr.edu.br" })).toHaveLength(1);
+    expect(comContato({ chave: "coordenacao" })).toEqual([]);
+  });
+
+  it("acusa campo desconhecido na fonte", () => {
+    expect(com({ fontes: { c: { ...fonte, link: "x" } } } as object)).toHaveLength(1);
+  });
+
   it("acusa texto vazio", () => {
     expect(comRegra({ texto: "  " })).toHaveLength(1);
     expect(comRegra({ ate: "2027-02-05", depois: "" })).toHaveLength(1);
@@ -173,9 +240,27 @@ describe("arquivos reais", () => {
     for (const arquivo of [geralArquivo, ...Object.values(porNome)]) expect(validarArquivoGuias(arquivo)).toEqual([]);
   });
 
-  it("não repetem chave de fonte entre o geral e o curso", () => {
+  it("chave de fonte repetida entre o geral e o curso aponta para a mesma fonte", () => {
     for (const arquivo of Object.values(porNome))
-      expect(Object.keys(arquivo.fontes).filter((k) => k in geralArquivo.fontes)).toEqual([]);
+      for (const [chave, dela] of Object.entries(arquivo.fontes))
+        if (chave in geralArquivo.fontes) expect(dela).toEqual(geralArquivo.fontes[chave]);
+  });
+
+  it("o geral não cita curso e cada curso diz que foi avaliado", async () => {
+    expect(JSON.stringify(geralArquivo)).not.toMatch(/Sistemas de Informação|Engenharia de Computação/);
+    for (const [matriz, curso] of [[981, "Sistemas de Informação"], [962, "Engenharia de Computação"]] as const) {
+      const guia = await carregarGuia("enade", matriz, "2026-12-29");
+      expect(textos(guia)).toContain(`Em 2026 o curso de ${curso} foi avaliado no Enade.`);
+    }
+  });
+
+  it("não manda preencher o que já venceu", async () => {
+    for (const matriz of [981, 806, 962, 844]) {
+      const texto = textos(await carregarGuia("enade", matriz, "2026-12-29")).join(" ");
+      expect(texto).not.toMatch(/preencha/i);
+      expect(texto).toContain("01/06 a 29/11/2026");
+      expect(texto).toContain("01/10 a 18/12/2026");
+    }
   });
 
   it("o arquivo de cada matriz do índice declara a matriz", () => {

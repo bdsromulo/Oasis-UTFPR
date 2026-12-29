@@ -1,7 +1,28 @@
 // Confere um arquivo de guias. Cada arquivo cita só as próprias fontes.
-import type { ArquivoGuias } from "./tipos";
+import { TITULO_GUIA } from "./indice";
+import type { ArquivoGuias, ConteudoGuia, Contato, Fonte, Regra } from "./tipos";
 
-const DATA = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+const DATA = /^\d{4}-\d{2}-\d{2}$/;
+
+// O tipo Record obriga a lista a acompanhar as interfaces.
+const CAMPOS_ARQUIVO: Record<keyof ArquivoGuias, true> = { curso: true, matrizes: true, fontes: true, guias: true };
+const CAMPOS_FONTE: Record<keyof Fonte, true> = { nome: true, url: true, consultadaEm: true };
+const SECOES: Record<keyof ConteudoGuia, true> = {
+  oQueE: true, conta: true, naoConta: true, conversao: true, passos: true, erros: true, contatos: true,
+};
+const CAMPOS_REGRA: Record<keyof Regra, true> = {
+  texto: true, fonte: true, chave: true, matrizes: true, ate: true, depois: true, confirmar: true,
+};
+const CAMPOS_CONTATO: Record<keyof Contato, true> = {
+  funcao: true, fonte: true, chave: true, email: true, nome: true, observacao: true, matrizes: true,
+};
+
+/** Falso também para data no formato certo que não existe, como 30 de fevereiro. */
+function dataExiste(texto: string): boolean {
+  if (!DATA.test(texto)) return false;
+  const data = new Date(`${texto}T00:00:00Z`);
+  return !Number.isNaN(data.getTime()) && data.toISOString().startsWith(texto);
+}
 
 /** Lista os problemas encontrados. Vazia quando o arquivo está certo. */
 export function validarArquivoGuias(a: ArquivoGuias): string[] {
@@ -9,11 +30,18 @@ export function validarArquivoGuias(a: ArquivoGuias): string[] {
   const exigirTexto = (valor: string | undefined, onde: string) => {
     if (!valor?.trim()) erros.push(`${onde}: texto vazio`);
   };
+  const conferirNomes = (objeto: object, conhecidos: object, onde: string) => {
+    for (const nome of Object.keys(objeto)) {
+      if (!Object.hasOwn(conhecidos, nome)) erros.push(`${onde}: nome desconhecido "${nome}"`);
+    }
+  };
 
+  conferirNomes(a, CAMPOS_ARQUIVO, "arquivo");
   for (const [chave, fonte] of Object.entries(a.fontes)) {
+    conferirNomes(fonte, CAMPOS_FONTE, `fontes.${chave}`);
     exigirTexto(fonte.nome, `fontes.${chave}.nome`);
     if (!fonte.url.startsWith("https://")) erros.push(`fontes.${chave}: URL sem https://`);
-    if (!DATA.test(fonte.consultadaEm)) erros.push(`fontes.${chave}: consultadaEm fora de AAAA-MM-DD`);
+    if (!dataExiste(fonte.consultadaEm)) erros.push(`fontes.${chave}: consultadaEm não é data AAAA-MM-DD`);
   }
 
   const conferirOrigem = (item: { fonte: string; matrizes?: number[] }, onde: string) => {
@@ -23,19 +51,27 @@ export function validarArquivoGuias(a: ArquivoGuias): string[] {
     }
   };
 
+  conferirNomes(a.guias, TITULO_GUIA, "guias");
   for (const [tipo, conteudo] of Object.entries(a.guias)) {
-    const { contatos = [], ...listas } = conteudo;
-    for (const [lista, regras] of Object.entries(listas)) {
+    conferirNomes(conteudo, SECOES, tipo);
+    const { contatos = [], oQueE, conta, naoConta, conversao, passos, erros: comuns } = conteudo;
+    for (const [secao, regras = []] of Object.entries({ oQueE, conta, naoConta, conversao, passos, erros: comuns })) {
       regras.forEach((regra, i) => {
-        const onde = `${tipo}.${lista}[${i}]`;
+        const onde = `${tipo}.${secao}[${i}]`;
+        conferirNomes(regra, CAMPOS_REGRA, onde);
         conferirOrigem(regra, onde);
         exigirTexto(regra.texto, onde);
         if (regra.depois !== undefined) exigirTexto(regra.depois, `${onde}.depois`);
-        if (regra.ate !== undefined && !DATA.test(regra.ate)) erros.push(`${onde}: ate fora de AAAA-MM-DD`);
+        if (regra.ate !== undefined && !dataExiste(regra.ate)) erros.push(`${onde}: ate não é data AAAA-MM-DD`);
+        // Sem `depois`, o assunto que substituiu a regra geral sumiria da tela ao vencer.
+        if (regra.chave !== undefined && regra.ate !== undefined && regra.depois === undefined) {
+          erros.push(`${onde}: regra com chave e ate precisa de depois`);
+        }
       });
     }
     contatos.forEach((contato, i) => {
       const onde = `${tipo}.contatos[${i}]`;
+      conferirNomes(contato, CAMPOS_CONTATO, onde);
       conferirOrigem(contato, onde);
       exigirTexto(contato.funcao, onde);
       if (contato.email !== undefined && !contato.email.endsWith("@utfpr.edu.br")) {

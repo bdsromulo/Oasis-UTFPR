@@ -1,6 +1,18 @@
 {
   "curso": "Sistemas de Informação",
   "matrizes": [981, 806],
-  "fontes": {},
-  "guias": {}
+  "fontes": {
+    "manual-enade-2026": {
+      "nome": "Manual do Estudante da UTFPR para o Enade 2026",
+      "url": "https://www.utfpr.edu.br/enade/enade-manuais-do-estudante-utfpr/manual-do-estudante-utfpr-enade-2026-bacharelados-e-tecnologias-04.pdf/@@display-file/file",
+      "consultadaEm": "2026-12-29"
+    }
+  },
+  "guias": {
+    "enade": {
+      "oQueE": [
+        { "texto": "Em 2026 o curso de Sistemas de Informação foi avaliado no Enade.", "fonte": "manual-enade-2026" }
+      ]
+    }
+  }
 }

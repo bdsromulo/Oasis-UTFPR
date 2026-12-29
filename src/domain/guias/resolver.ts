@@ -1,5 +1,7 @@
 // Junta a regra geral com a do curso para uma matriz numa data.
-import type { ArquivoGuias, Contato, GuiaResolvido, Regra, TipoGuia } from "./tipos";
+import type { ArquivoGuias, ConteudoGuia, Contato, GuiaResolvido, Regra, TipoGuia } from "./tipos";
+
+type SecaoDeRegras = Exclude<keyof ConteudoGuia, "contatos">;
 
 export function resolverGuia(
   geral: ArquivoGuias,
@@ -11,35 +13,35 @@ export function resolverGuia(
   const daMatriz = <T extends { matrizes?: number[] }>(itens: T[] = []): T[] =>
     itens.filter((item) => !item.matrizes || item.matrizes.includes(matriz));
 
-  const juntar = (lista: Exclude<keyof GuiaResolvido, "tipo" | "curso" | "matriz" | "fontes" | "contatos">): Regra[] => {
-    const gerais = daMatriz(geral.guias[tipo]?.[lista]);
-    const doCurso = daMatriz(curso.guias[tipo]?.[lista]);
-    const mesmaChave = (a: Regra, b: Regra) => a.chave !== undefined && a.chave === b.chave;
+  /** O item do curso ocupa o lugar do geral de mesma chave. O resto do curso vem depois. */
+  const juntar = <T extends { chave?: string; matrizes?: number[] }>(gerais?: T[], doCurso?: T[]): T[] => {
+    const base = daMatriz(gerais);
+    const proprios = daMatriz(doCurso);
+    const mesmaChave = (a: T, b: T) => a.chave !== undefined && a.chave === b.chave;
     return [
-      // A regra do curso ocupa o lugar da geral que ela substitui.
-      ...gerais.flatMap((g) => {
-        const substitutas = doCurso.filter((c) => mesmaChave(c, g));
-        return substitutas.length ? substitutas : [g];
+      ...base.flatMap((g) => {
+        const substitutos = proprios.filter((c) => mesmaChave(c, g));
+        return substitutos.length ? substitutos : [g];
       }),
-      ...doCurso.filter((c) => !gerais.some((g) => mesmaChave(c, g))),
-    ].flatMap((regra) => {
+      ...proprios.filter((c) => !base.some((g) => mesmaChave(c, g))),
+    ];
+  };
+
+  const secao = (nome: SecaoDeRegras): Regra[] =>
+    juntar(geral.guias[tipo]?.[nome], curso.guias[tipo]?.[nome]).flatMap((regra) => {
       if (!regra.ate || hoje <= regra.ate) return [regra];
       return regra.depois ? [{ ...regra, texto: regra.depois }] : [];
     });
-  };
 
   const regras = {
-    oQueE: juntar("oQueE"),
-    conta: juntar("conta"),
-    naoConta: juntar("naoConta"),
-    conversao: juntar("conversao"),
-    passos: juntar("passos"),
-    erros: juntar("erros"),
+    oQueE: secao("oQueE"),
+    conta: secao("conta"),
+    naoConta: secao("naoConta"),
+    conversao: secao("conversao"),
+    passos: secao("passos"),
+    erros: secao("erros"),
   };
-  const contatos: Contato[] = [
-    ...daMatriz(geral.guias[tipo]?.contatos),
-    ...daMatriz(curso.guias[tipo]?.contatos),
-  ];
+  const contatos: Contato[] = juntar(geral.guias[tipo]?.contatos, curso.guias[tipo]?.contatos);
   const citadas = new Set([...Object.values(regras).flat(), ...contatos].map((item) => item.fonte));
   const fontes = Object.fromEntries(
     Object.entries({ ...geral.fontes, ...curso.fontes }).filter(([chave]) => citadas.has(chave)),

@@ -27,6 +27,8 @@ export interface Regra {
 export interface Contato {
   funcao: string;
   fonte: string;
+  /** o curso substitui o contato geral que tem a mesma chave */
+  chave?: string;
   email?: string;
   nome?: string;
   observacao?: string;
