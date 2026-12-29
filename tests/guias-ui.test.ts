@@ -369,7 +369,7 @@ describe("caminhos até o guia", () => {
 
 describe("importar, sair e limpar com o guia aberto", () => {
   const app = readFileSync(new URL("../src/ui/App.tsx", import.meta.url), "utf8");
-  it.each(["confirmarNovoPerfil", "confirmarSavefile", "handleLimparDados", "handleTrocarUsuario"])(
+  it.each(["confirmarNovoPerfil", "confirmarSavefile", "handleLimparDados", "zerarSessao", "entrarSoComGrade"])(
     "%s fecha o guia",
     (nome) => {
       const inicio = app.indexOf(`  function ${nome}(`);
@@ -380,8 +380,14 @@ describe("importar, sair e limpar com o guia aberto", () => {
     },
   );
 
+  it("histórico de curso não mapeado também fecha o guia", () => {
+    const abertura = app.indexOf("setNaoMapeado({");
+    expect(abertura).toBeGreaterThan(0);
+    expect(app.slice(app.lastIndexOf("catch (e)", abertura), abertura)).toContain("setGuiaAberto(null)");
+  });
+
   it("nenhuma outra função troca o perfil", () => {
-    expect(app.match(/\bsetPerfil\(/g)).toHaveLength(4);
+    expect(app.match(/\bsetPerfil\(/g)).toHaveLength(5);
   });
 });
 

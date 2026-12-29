@@ -6,6 +6,7 @@
 // quadros, nos prints e no formulário. O que é regra ou detalhe fica recolhido no fim.
 import { useRef, useState, type ReactNode } from "react";
 import { cursoDoCatalogo } from "../../domain/catalogo";
+import type { EnvioCurso } from "../../domain/feedback/envioCurso";
 import { Badge, Botao, Card, Chevron, LinkBotao } from "../componentes";
 import { EscolhaDoCurso } from "../feedback/EscolhaDoCurso";
 import { COR_DO_DOCUMENTO, FormularioCurso, type Documento } from "../feedback/FormularioCurso";
@@ -158,8 +159,128 @@ function Dobra(props: { titulo: string; children: ReactNode }) {
   );
 }
 
-export function TelaCompletar(props: { cursoId: string | null }) {
+/** Passo a passo do Portal para baixar a matriz e o histórico. */
+export function ComoBaixar() {
+  return (
+    <section aria-label="Como baixar" className="space-y-3">
+      <h3 className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">Como baixar</h3>
+      <Card>
+        <ol className="space-y-6">
+          <Passo numero={1} titulo="No computador, abra o Portal do Aluno">
+            <Print
+              arquivo="portal-menu.webp"
+              alt="Menu do Portal do Aluno com Matrizes Curriculares marcado em azul e Histórico Completo marcado em verde"
+              largura={637}
+              altura={219}
+              classe="w-full max-w-xl"
+            />
+            <p className="flex flex-wrap gap-x-5 gap-y-1">
+              <Marca tipo="matriz">Matrizes Curriculares</Marca>
+              <Marca tipo="historico">Histórico Completo</Marca>
+            </p>
+            <p>Abra a matriz com o número que está no topo do seu histórico.</p>
+          </Passo>
+
+          <Passo numero={2} titulo="Clique em Imprimir">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="space-y-2">
+                <Print
+                  arquivo="portal-matriz.webp"
+                  alt="Topo da página da matriz, com o ícone de impressora no canto esquerdo marcado em azul"
+                  largura={783}
+                  altura={251}
+                />
+                <Marca tipo="matriz">Na matriz, a impressora do canto</Marca>
+              </div>
+              <div className="space-y-2">
+                <Print
+                  arquivo="portal-historico.webp"
+                  alt="Topo da página do histórico, com o botão Imprimir marcado em verde"
+                  largura={696}
+                  altura={222}
+                />
+                <Marca tipo="historico">No histórico, o botão Imprimir</Marca>
+              </div>
+            </div>
+          </Passo>
+
+          <Passo numero={3} titulo="Salve como PDF, em papel A3">
+            <div className="grid items-start gap-4 md:grid-cols-2">
+              <Print
+                arquivo="imprimir-a3.webp"
+                alt="Janela de impressão do Chrome, em Mais definições, com o tamanho do papel em A3"
+                largura={546}
+                altura={566}
+                classe="w-full max-w-xs"
+              />
+              <div className="space-y-3">
+                <p className="font-medium text-zinc-900 dark:text-zinc-100">Em Destino</p>
+                <p className="flex items-center gap-2">
+                  <IconCheckCircle className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <span>Use <strong className="font-semibold">Salvar como PDF</strong></span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <IconX className="h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
+                  <span>Não use <strong className="font-semibold">Microsoft Print to PDF</strong></span>
+                </p>
+                <p>O tamanho do papel fica em Mais definições.</p>
+              </div>
+            </div>
+          </Passo>
+        </ol>
+      </Card>
+    </section>
+  );
+}
+
+/** Regras, privacidade e o caminho por e-mail. Fica sempre abaixo do formulário, que aponta para cá. */
+export function DetalhesDoEnvio({ curso }: { curso: EnvioCurso["curso"] }) {
   const { copiado, copiar } = useCopiarEmail();
+  return (
+    <Card classe="overflow-hidden !p-0">
+      <Dobra titulo="Regras e privacidade do envio">
+        <ul className="list-disc space-y-1.5 pl-5">
+          {REGRAS.map((r) => <li key={r}>{r}</li>)}
+        </ul>
+        <h4 className="pt-1 font-medium text-zinc-900 dark:text-zinc-100">O que é enviado</h4>
+        <dl className="divide-y divide-zinc-200 dark:divide-zinc-800">
+          {INFORMACOES.map((i) => (
+            <div key={i.nome} className="flex flex-col gap-x-4 py-2 sm:flex-row sm:items-baseline">
+              <dt className="font-medium text-zinc-900 sm:w-48 sm:shrink-0 dark:text-zinc-100">{i.nome}</dt>
+              <dd className="min-w-0 flex-1">{i.descricao}</dd>
+            </div>
+          ))}
+        </dl>
+      </Dobra>
+      <Dobra titulo="O que acontece depois">
+        <p>
+          A matriz vira dados e é conferida com o PDF e com o histórico. Quando não sobra nenhum erro, o curso passa pelo site de teste e
+          entra aqui com a etiqueta Visão completa.
+        </p>
+      </Dobra>
+      <Dobra titulo="Prefiro enviar por e-mail">
+        <p>
+          Anexe a matriz e o histórico. Para mandar o histórico coberto, cubra os dados no formulário acima e baixe o
+          arquivo.
+        </p>
+        <p>Se você só puder mandar a matriz, mande assim mesmo. O curso espera até alguém enviar um histórico.</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <LinkBotao href={linkDoPedido(curso?.nome, curso?.campus, curso?.codigo)}>
+            <IconMail className="h-4 w-4 shrink-0" />
+            Escrever o e-mail
+          </LinkBotao>
+          <Botao variante="sutil" onClick={copiar} classe="min-h-11">
+            {copiado ? <IconCheck className="h-4 w-4 shrink-0" /> : <IconCopy className="h-4 w-4 shrink-0" />}
+            <span>{copiado ? "Endereço copiado" : "Copiar o endereço"}</span>
+          </Botao>
+        </div>
+        <p>Endereço: {EMAIL_CONTATO}</p>
+      </Dobra>
+    </Card>
+  );
+}
+
+export function TelaCompletar(props: { cursoId: string | null }) {
   const envioRef = useRef<HTMLElement>(null);
   const [cursoId, setCursoId] = useState(props.cursoId);
   const achado = cursoDoCatalogo(cursoId);
@@ -195,74 +316,7 @@ export function TelaCompletar(props: { cursoId: string | null }) {
         </Botao>
       </section>
 
-      <section aria-label="Como baixar" className="space-y-3">
-        <h3 className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">Como baixar</h3>
-        <Card>
-          <ol className="space-y-6">
-            <Passo numero={1} titulo="No computador, abra o Portal do Aluno">
-              <Print
-                arquivo="portal-menu.webp"
-                alt="Menu do Portal do Aluno com Matrizes Curriculares marcado em azul e Histórico Completo marcado em verde"
-                largura={637}
-                altura={219}
-                classe="w-full max-w-xl"
-              />
-              <p className="flex flex-wrap gap-x-5 gap-y-1">
-                <Marca tipo="matriz">Matrizes Curriculares</Marca>
-                <Marca tipo="historico">Histórico Completo</Marca>
-              </p>
-              <p>Abra a matriz com o número que está no topo do seu histórico.</p>
-            </Passo>
-
-            <Passo numero={2} titulo="Clique em Imprimir">
-              <div className="grid gap-4 md:grid-cols-2">
-                <div className="space-y-2">
-                  <Print
-                    arquivo="portal-matriz.webp"
-                    alt="Topo da página da matriz, com o ícone de impressora no canto esquerdo marcado em azul"
-                    largura={783}
-                    altura={251}
-                  />
-                  <Marca tipo="matriz">Na matriz, a impressora do canto</Marca>
-                </div>
-                <div className="space-y-2">
-                  <Print
-                    arquivo="portal-historico.webp"
-                    alt="Topo da página do histórico, com o botão Imprimir marcado em verde"
-                    largura={696}
-                    altura={222}
-                  />
-                  <Marca tipo="historico">No histórico, o botão Imprimir</Marca>
-                </div>
-              </div>
-            </Passo>
-
-            <Passo numero={3} titulo="Salve como PDF, em papel A3">
-              <div className="grid items-start gap-4 md:grid-cols-2">
-                <Print
-                  arquivo="imprimir-a3.webp"
-                  alt="Janela de impressão do Chrome, em Mais definições, com o tamanho do papel em A3"
-                  largura={546}
-                  altura={566}
-                  classe="w-full max-w-xs"
-                />
-                <div className="space-y-3">
-                  <p className="font-medium text-zinc-900 dark:text-zinc-100">Em Destino</p>
-                  <p className="flex items-center gap-2">
-                    <IconCheckCircle className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                    <span>Use <strong className="font-semibold">Salvar como PDF</strong></span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <IconX className="h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
-                    <span>Não use <strong className="font-semibold">Microsoft Print to PDF</strong></span>
-                  </p>
-                  <p>O tamanho do papel fica em Mais definições.</p>
-                </div>
-              </div>
-            </Passo>
-          </ol>
-        </Card>
-      </section>
+      <ComoBaixar />
 
       <section ref={envioRef} aria-label="Envie aqui" className="scroll-mt-20 space-y-3">
         <h3 className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">Envie aqui</h3>
@@ -273,46 +327,7 @@ export function TelaCompletar(props: { cursoId: string | null }) {
         />
       </section>
 
-      <Card classe="overflow-hidden !p-0">
-        <Dobra titulo="Regras e privacidade do envio">
-          <ul className="list-disc space-y-1.5 pl-5">
-            {REGRAS.map((r) => <li key={r}>{r}</li>)}
-          </ul>
-          <h4 className="pt-1 font-medium text-zinc-900 dark:text-zinc-100">O que é enviado</h4>
-          <dl className="divide-y divide-zinc-200 dark:divide-zinc-800">
-            {INFORMACOES.map((i) => (
-              <div key={i.nome} className="flex flex-col gap-x-4 py-2 sm:flex-row sm:items-baseline">
-                <dt className="font-medium text-zinc-900 sm:w-48 sm:shrink-0 dark:text-zinc-100">{i.nome}</dt>
-                <dd className="min-w-0 flex-1">{i.descricao}</dd>
-              </div>
-            ))}
-          </dl>
-        </Dobra>
-        <Dobra titulo="O que acontece depois">
-          <p>
-            A matriz vira dados e é conferida com o PDF e com o histórico. Quando não sobra nenhum erro, o curso passa pelo site de teste e
-            entra aqui com a etiqueta Visão completa.
-          </p>
-        </Dobra>
-        <Dobra titulo="Prefiro enviar por e-mail">
-          <p>
-            Anexe a matriz e o histórico. Para mandar o histórico coberto, cubra os dados no formulário acima e baixe o
-            arquivo.
-          </p>
-          <p>Se você só puder mandar a matriz, mande assim mesmo. O curso espera até alguém enviar um histórico.</p>
-          <div className="flex flex-wrap items-center gap-2">
-            <LinkBotao href={linkDoPedido(curso?.nome, curso?.campus, curso?.codigo)}>
-              <IconMail className="h-4 w-4 shrink-0" />
-              Escrever o e-mail
-            </LinkBotao>
-            <Botao variante="sutil" onClick={copiar} classe="min-h-11">
-              {copiado ? <IconCheck className="h-4 w-4 shrink-0" /> : <IconCopy className="h-4 w-4 shrink-0" />}
-              <span>{copiado ? "Endereço copiado" : "Copiar o endereço"}</span>
-            </Botao>
-          </div>
-          <p>Endereço: {EMAIL_CONTATO}</p>
-        </Dobra>
-      </Card>
+      <DetalhesDoEnvio curso={curso} />
     </div>
   );
 }

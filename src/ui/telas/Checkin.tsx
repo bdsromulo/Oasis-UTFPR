@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { buscarCursos, CAMPI, CAMPUS_PADRAO, campusPorId, CURSOS_MAPEADOS, idDoCurso } from "../../domain/catalogo";
+import { buscarCursos, CAMPI, CAMPUS_PADRAO, campusPorId, cursoDoCatalogo, CURSOS_MAPEADOS, idDoCurso } from "../../domain/catalogo";
 import type { SavefileOasis } from "../../domain/savefile";
 import { Card, Botao, Badge, CarregadorPontos, LinkBotao } from "../componentes";
 import { linkDeEnvio } from "../rotaDeEnvio";
@@ -118,6 +118,15 @@ const CURSOS_DISPONIVEIS = [
   { nome: "Design", matrizes: ["976"] },
   { nome: "Design Gráfico", matrizes: ["970"] },
 ];
+
+/** O que o check-in guarda para entrar sem histórico num curso do catálogo. Nulo se ele não existe. */
+export function dadosParaEntrar(cursoId: string): DadosCheckin | null {
+  const achado = cursoDoCatalogo(cursoId);
+  if (!achado) return null;
+  const chave = CURSOS_MAPEADOS[cursoId];
+  const matriz = MATRIZES_DO_CURSO[chave]?.find((opcao) => opcao.disponivel)?.numero ?? "";
+  return { campus: achado.campus.id, curso: chave ?? cursoId, matriz };
+}
 
 interface Props {
   carregando: boolean;

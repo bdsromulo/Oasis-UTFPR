@@ -169,6 +169,12 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
 
 ### Em Revisão
 
+- **TASK-113 — Tela para o histórico de curso não mapeado:**
+  - **Pedido do dono (29/12/2026).** Quem sobe o histórico de um curso sem matriz não pode bater num erro e largar o site. A tela explica, convida a mapear o curso para si e para os colegas e traz o formulário logo abaixo. Quem não quiser enviar monta só a grade.
+  - **Feito.** `src/ui/telas/TelaCursoNaoMapeado.tsx` abre no lugar do erro, com o curso identificado em `src/domain/historico/cursoNaoMapeado.ts` e o histórico já na conferência do formulário da TASK-106. Vale na página inicial, nas Configurações e no PDF sem texto. Matriz antiga de curso mapeado leva à grade e ao e-mail.
+  - **Desenho.** `docs/superpowers/specs/2026-12-29-curso-nao-mapeado-design.md`.
+  - **Pendência.** Conferência do dono no sandbox.
+
 - **TASK-112 — Google Analytics com consentimento:**
   - **Pedido do dono (29/12/2026).** Ter estatísticas mais completas que as do GoatCounter, sem back-end. Ele criou a propriedade `G-7HCS6RG7LY`. O GoatCounter continua como contagem geral, porque quem recusa ou bloqueia não aparece no Google.
   - **Feito.** `src/ui/analytics.ts` baixa o script do Google só depois do aceite e recebe as mesmas telas e eventos da TASK-92. O aviso e o interruptor das Configurações ficam em `src/ui/telas/AvisoMedicao.tsx`. Recusar depois para o envio e apaga os cookies. Limpar os dados e trocar de usuário voltam a perguntar.
@@ -992,7 +998,7 @@ Toda tarefa — seja **Feature** ou **Bug** — carrega exatamente um destes sta
   - **Relações:** TASK-54 (conceitos), TASK-64 (marcar como concluído enquanto o registro não sai), TASK-22 (o aviso de pendência do motor pode apontar para o guia) e TASK-09 (eletivas e extensões já validadas por alunos).
   - **Ampliado em 29/12/2026.** O dono pediu o Enade junto dos três primeiros guias. Desenho em `docs/superpowers/specs/2026-12-29-guias-de-horas-design.md`, branch `task-23-guias-de-horas`.
   - **Feito (29/12/2026).** Guias de Atividades Complementares, Extensão, Estágio e Enade para Sistemas de Informação (981 e 806) e Engenharia de Computação (962 e 844). A 806 e a 844 não exigem extensão e ficam sem esse guia. Os textos estão em `data/guias/`, com fonte e data de consulta em cada regra, e a tela é `src/ui/telas/TelaGuia.tsx`. Chega-se a ela pela Minha Situação, pelo painel de registros pendentes, pelo Ctrl+K e por link próprio (`?guia=estagio&matriz=981`), que abre sem histórico. No painel, "ENADE" passou a ser escrito "Enade".
-  - **Onde.** Só na branch `task-23-guias-de-horas`. Ainda não foi ao sandbox nem à produção. Falta o aval do dono sobre os textos. O aviso no sino de Novidades fica para a promoção à produção.
+  - **Onde.** No sandbox desde 29/12/2026, com o aval do dono para o envio. Ainda não foi à produção. O aviso no sino de Novidades fica para a promoção à produção.
   - **Perguntas em aberto para a coordenação de Sistemas de Informação.**
     1. Quem é o responsável pela extensão e qual é o e-mail?
     2. Como o aluno pede o registro das horas de extensão?
