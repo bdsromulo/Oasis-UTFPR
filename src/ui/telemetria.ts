@@ -1,3 +1,4 @@
+import type { TipoGuia } from "../domain/guias/tipos";
 import type { AbaPrincipal } from "./SidebarNavegacao";
 
 // Medição de telas e cursos no GoatCounter (TASK-92).
@@ -18,6 +19,8 @@ export type EstadoTela = {
   comoUsarAberta: boolean;
   sobreAberta: boolean;
   giAberta: boolean;
+  /** tipo do guia aberto. A matriz fica de fora. */
+  guia: TipoGuia | null;
   aba: AbaPrincipal;
   abaSituacao: "painel" | "catalogo" | "trilhas";
   abaPlanejamento: "cursar" | "grade";
@@ -25,6 +28,7 @@ export type EstadoTela = {
 
 /** Caminho virtual da tela visível. A precedência repete a do `App.tsx`. */
 export function caminhoDaTela(e: EstadoTela): string {
+  if (e.guia) return `/guia/${e.guia}`;
   if (e.comoUsarAberta) return "/como-usar";
   if (e.sobreAberta) return "/sobre";
   if (e.giAberta) return "/gestao-informacao";

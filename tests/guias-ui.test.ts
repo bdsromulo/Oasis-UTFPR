@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -301,5 +302,25 @@ describe("caminhos até o guia", () => {
     };
     expect(telaDoReporte(t)).toEqual({ origem: "outra", selecao: { Tela: "Guia de Enade" } });
     expect(telaDoReporte({ ...t, guia: null }).selecao).toEqual({ Tela: "Início" });
+  });
+});
+
+// O guia tem precedência no App. Quem abre outra tela de material precisa fechá-lo.
+describe("o guia e as outras telas de material no App", () => {
+  const app = readFileSync(new URL("../src/ui/App.tsx", import.meta.url), "utf8");
+
+  it("todo ponto que abre Como usar ou Sobre também fecha o guia", () => {
+    const aberturas = [...app.matchAll(/set(?:ComoUsar|Sobre)Aberta\(true\)/g)];
+    expect(aberturas.length).toBeGreaterThanOrEqual(6);
+    for (const a of aberturas) {
+      // o corpo da função que faz a abertura, da seta até a chamada
+      expect(app.slice(app.lastIndexOf("=>", a.index), a.index)).toContain("setGuiaAberto(null)");
+    }
+  });
+
+  it("toda condição que exclui Como usar também exclui o guia", () => {
+    const condicoes = app.match(/(?:!\w+\s*&&\s*)*!comoUsarAberta(?:\s*&&\s*!\w+)*/g) ?? [];
+    expect(condicoes.length).toBeGreaterThanOrEqual(4);
+    for (const c of condicoes) expect(c).toContain("!guiaAberto");
   });
 });

@@ -825,12 +825,13 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
         comoUsarAberta,
         sobreAberta,
         giAberta,
+        guia: guiaAberto?.tipo ?? null,
         aba,
         abaSituacao,
         abaPlanejamento,
       }),
     );
-  }, [perfil, checkinConcluido, comoUsarAberta, sobreAberta, giAberta, aba, abaSituacao, abaPlanejamento]);
+  }, [perfil, checkinConcluido, comoUsarAberta, sobreAberta, giAberta, guiaAberto, aba, abaSituacao, abaPlanejamento]);
   const medidas = medidasDeEntrada({
     temPerfil: !!perfil,
     checkinConcluido,
@@ -1270,7 +1271,13 @@ function Aplicacao({ retornoLogin }: { retornoLogin: RetornoLogin | null }) {
     setGiAberta(false);
     setModalConfigAberto(false);
     setGuiaAberto({ tipo, matriz: matrizDoGuia });
-    window.scrollTo({ top: 0, behavior: "auto" });
+    // Trocar de guia pelo Ctrl+K desfaz a entrada do menu no histórico, e o navegador pode
+    // restaurar a rolagem antiga. A rolagem espera a pilha assentar, como no atalho do tutorial.
+    requestAnimationFrame(() => {
+      pilhaDeCamadas.depoisDoHistorico(() => {
+        requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "auto" }));
+      });
+    });
   }
 
   const dentroDaPlataforma = !!perfil || checkinConcluido;
