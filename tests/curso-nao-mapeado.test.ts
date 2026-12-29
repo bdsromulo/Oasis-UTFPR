@@ -54,12 +54,13 @@ describe("tela", () => {
 
   it("explica, convida e já traz o formulário na mesma tela", () => {
     const html = tela(novo);
-    expect(html).toContain("Seu curso ainda não está mapeado");
+    expect(html).toMatch(/<h2[^>]*text-3xl[^>]*>Seu curso ainda não está mapeado, mas tudo bem/);
     expect(html).toMatch(/para você e para seus colegas/);
     expect(html).toContain("Basta preencher o formulário abaixo");
     expect(html).toContain("Escolher a matriz");
     expect(html).toContain("Só montar minha grade");
-    expect(html.indexOf("Só montar minha grade")).toBeLessThan(html.indexOf("Escolher a matriz"));
+    // Um passo por vez. O resto aparece depois da matriz.
+    for (const depois of ["E-mail para resposta", "Quero enviar do meu jeito", ">Enviar<"]) expect(html).not.toContain(depois);
     expect(html.match(/bg-utfpr-500/g)).toHaveLength(1);
   });
 
@@ -68,7 +69,7 @@ describe("tela", () => {
     const comArquivo = renderToStaticMarkup(createElement(TelaCursoNaoMapeado, {
       caso: novo, historico: new File(["%PDF"], "h.pdf"), onSoGrade: nada, onVoltar: nada,
     }));
-    expect(comArquivo).toContain("já está no formulário");
+    expect(comArquivo).toContain("já está aqui e não saiu do seu aparelho");
     expect(comArquivo).not.toContain("não tem texto");
   });
 

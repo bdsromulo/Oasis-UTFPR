@@ -15,6 +15,10 @@ Quem sobe o histórico de um curso que o Oásis não conhece recebe hoje um erro
 
 Matriz antiga de curso já mapeado não tem formulário. A tela explica, destaca a grade e oferece o e-mail.
 
+## Ajuste do dono no mesmo dia
+
+Depois de ver a tela no sandbox, ele pediu o título grande e centralizado, com "mas tudo bem", e menos informação. O formulário passou a abrir só com a matriz, e o histórico, o e-mail e o Enviar aparecem quando ela é aceita. O passo a passo ficou recolhido e a grade foi para o fim. O texto convida a enviar agora, sem prometer que o mapeamento sai na hora, porque ele depende de conferência.
+
 ## Caminhos considerados
 
 - **Tela própria com o formulário nela (escolhida).** Guarda o arquivo lido e mostra as duas saídas juntas.

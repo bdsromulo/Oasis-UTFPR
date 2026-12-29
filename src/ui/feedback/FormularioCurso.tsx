@@ -61,11 +61,11 @@ const FALHA: Record<Motivo, string> = {
   invalido: "Não deu para aceitar o pedido. Confira os campos e tente de novo.",
 };
 
-function EscolherPdf(props: { rotulo: string; ocupado?: string; desabilitado?: boolean; onEscolher: (a: File) => void }) {
+function EscolherPdf(props: { rotulo: string; destaque?: boolean; ocupado?: string; desabilitado?: boolean; onEscolher: (a: File) => void }) {
   const entrada = useRef<HTMLInputElement>(null);
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Botao onClick={() => entrada.current?.click()} desabilitado={props.desabilitado || !!props.ocupado} classe="min-h-11">
+      <Botao variante={props.destaque ? "primario" : "sutil"} onClick={() => entrada.current?.click()} desabilitado={props.desabilitado || !!props.ocupado} classe="min-h-11">
         <IconFileText className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span>{props.rotulo}</span>
       </Botao>
@@ -145,6 +145,11 @@ export function FormularioCurso(props: {
   onTrocarCurso: (id: string | null) => void;
   /** Histórico que a pessoa já escolheu na importação. Abre na conferência, sem enviar nada. */
   historicoInicial?: File | null;
+  /**
+   * Um passo por vez, para quem veio da importação (TASK-113). Começa só pela matriz, e a
+   * conferência do histórico, o e-mail e o Enviar aparecem quando ela é aceita.
+   */
+  porPassos?: { ajuda: ReactNode; regras: ReactNode };
 }) {
   const ids = useId();
   const [id, setId] = useState(novoId);
@@ -173,6 +178,9 @@ export function FormularioCurso(props: {
   const revisao = useRevisaoHistorico();
   const [caminho, setCaminho] = useState<Caminho>("cobrir");
   const abriuInicial = useRef(false);
+  /** Fica ligado depois da primeira matriz aceita, para trocar o arquivo não esconder o resto. */
+  const [passouDaMatriz, setPassouDaMatriz] = useState(false);
+  const soMatriz = !!props.porPassos && !passouDaMatriz;
   useEffect(() => {
     if (!props.historicoInicial || abriuInicial.current) return;
     abriuInicial.current = true;
@@ -230,6 +238,7 @@ export function FormularioCurso(props: {
       if (recusa) throw new Error(recusa);
       // O nome do arquivo pode trazer o nome da pessoa, então ele não segue.
       const anexo = await codificarArquivo(new Blob([arquivo], { type: "application/pdf" }), "matriz.pdf");
+      setPassouDaMatriz(true);
       setMatriz({ nome: arquivo.name, anexo, cabecalho: lerCabecalho(linhas), semTexto, incerto });
       setErros([]);
       // Adianta a pergunta que o envio faz ao receptor. Não leva nada da pessoa.
@@ -372,6 +381,7 @@ export function FormularioCurso(props: {
     setId(novoId());
     setAbertoEm(Date.now());
     setMatriz(null);
+    setPassouDaMatriz(false);
     setTroca(null);
     setConfirmado(null);
     setIdentificar(false);
@@ -398,12 +408,13 @@ export function FormularioCurso(props: {
     <div className="relative space-y-6">
       <fieldset disabled={enviando} className="min-w-0 space-y-4 disabled:opacity-60">
         {props.escolhaDoCurso}
-        <div className="grid items-stretch gap-3 md:grid-cols-2">
+        <div className={`grid items-stretch gap-3 ${soMatriz ? "" : "md:grid-cols-2"}`}>
           <div className={`rounded-xl border-2 p-4 ${COR_DO_DOCUMENTO.matriz.quadro}`}>
-            <h4 className={TITULO}>Matriz curricular</h4>
+            <h4 className={TITULO}>{soMatriz ? "Comece pela matriz do curso" : "Matriz curricular"}</h4>
             <p className="mb-3">A lista de matérias do curso, salva do Portal. O diagrama da matriz não serve.</p>
             <EscolherPdf
               rotulo={matriz ? "Trocar a matriz" : "Escolher a matriz"}
+              destaque={soMatriz}
               ocupado={lendoMatriz ? "Conferindo a matriz" : undefined}
               onEscolher={(a) => void escolherMatriz(a)}
             />
@@ -415,9 +426,16 @@ export function FormularioCurso(props: {
               </p>
             )}
             {erroMatriz && <Aviso>{erroMatriz}</Aviso>}
+            {soMatriz && (
+              <p className="mt-3">
+                {props.historicoInicial
+                  ? "Depois é só conferir o seu histórico, que já está aqui e não saiu do seu aparelho, e deixar um e-mail."
+                  : "Depois você escolhe o histórico e deixa um e-mail. O PDF que você abriu não tem texto, então gere outro com Salvar como PDF."}
+              </p>
+            )}
           </div>
 
-          <div className={`rounded-xl border-2 p-4 ${COR_DO_DOCUMENTO.historico.quadro}`}>
+          {!soMatriz && <div className={`rounded-xl border-2 p-4 ${COR_DO_DOCUMENTO.historico.quadro}`}>
             <h4 className={TITULO}>Histórico completo</h4>
             <p>Ele traz regras que a matriz não mostra, como quantas trilhas validar.</p>
             <div role="radiogroup" aria-label="Como enviar o histórico" className="mb-3 mt-1">
@@ -439,8 +457,9 @@ export function FormularioCurso(props: {
             {revisao.erro && <Aviso>{revisao.erro}</Aviso>}
             {erroPronto && <Aviso>{erroPronto}</Aviso>}
             {pronto && <p role="status" className="mt-2 break-words">{pronto.nome} será enviado sem nenhuma mudança.</p>}
-          </div>
+          </div>}
         </div>
+        {props.porPassos && (soMatriz || (!comHistorico && !pronto && !revisao.lendo)) && props.porPassos.ajuda}
 
         {duvidas.length > 0 && confirmado?.id !== cursoId && (
           <DuvidaDeCurso
@@ -511,7 +530,7 @@ export function FormularioCurso(props: {
           </div>
         )}
 
-        {comHistorico && (
+        {comHistorico && !soMatriz && (
           <div className="space-y-3">
             <RevisaoDoHistorico revisao={revisao} />
             <p className={CLASSE_DICA}>
@@ -521,7 +540,7 @@ export function FormularioCurso(props: {
           </div>
         )}
 
-        <div>
+        {!soMatriz && <div>
           <Opcao marcada={identificar} onMudar={mudarIdentificacao}>
             {comHistorico ? "Quero me identificar. Meu nome deixa de ser coberto e vai junto." : "Quero me identificar."}
           </Opcao>
@@ -563,7 +582,7 @@ export function FormularioCurso(props: {
           <p id={`${ids}-dica-email`} className={`mt-1 ${CLASSE_DICA}`}>
             Serve só para responder você. Nunca é publicado.
           </p>
-        </div>
+        </div>}
       </fieldset>
 
       {/* Isca contra robôs, fora da tela, do leitor de tela e do Tab. */}
@@ -576,7 +595,7 @@ export function FormularioCurso(props: {
 
       {etapa && <AvisoDeEnvio etapa={etapa} />}
 
-      <div className="space-y-3">
+      {!soMatriz && <div className="space-y-3">
         {erros.length > 0 && (
           <ul role="alert" className="space-y-1 text-sm text-red-700 dark:text-red-300">
             {erros.map((e) => <li key={e}>{e}</li>)}
@@ -610,7 +629,8 @@ export function FormularioCurso(props: {
         <p className={CLASSE_DICA}>
           Ao enviar, você concorda com as regras do envio, logo abaixo, e com a <LinkPrivacidade />.
         </p>
-      </div>
+        {props.porPassos?.regras}
+      </div>}
     </div>
   );
 }
