@@ -142,10 +142,10 @@ Regras de composição:
 ## 12. Privacidade e confiança
 
 - O histórico escolar é lido **só no navegador**. Nenhuma feature nova envia dado de aluno a lugar nenhum, nem para log. Há três exceções, todas pedidas pelo aluno. A primeira é a cópia limpa do Oásis no reporte, sem nome, RA, CR nem notas. A segunda, na fase 2, é a review de professor. A terceira é o histórico de curso sem matriz (TASK-106). O caminho padrão refaz o PDF como imagem coberta, que a pessoa confere antes do envio. O outro manda o PDF dela como está, só quando ela escolhe esse caminho e autoriza, por decisão do dono em 22/12/2026. Fora desse caso, o PDF original nunca sai do aparelho.
-- Métrica é o GoatCounter, sem cookies. Rastreador novo não entra sem decisão do dono.
+- Métrica é o GoatCounter, sem cookies, para todos os acessos, e o Google Analytics só para quem aceita (TASK-112). Tela e evento novos passam por `src/ui/telemetria.ts`, e nunca levam dado do aluno nem o endereço real da aba. Rastreador novo não entra sem decisão do dono.
 - Nunca commitar PDF de histórico, nem nome de aluno em teste. Use o histórico sintético dos testes.
 
-- A política de privacidade fica em `public/privacidade/index.html`, com texto aprovado pelo dono em 22/12/2026. Feature que mude o que sai do navegador atualiza a página e a data, e o texto novo passa por ele.
+- A política de privacidade fica em `public/privacidade/index.html`, com texto aprovado pelo dono em 22/12/2026 e atualizado com o aval dele em 29/12/2026. Feature que mude o que sai do navegador atualiza a página e a data, e o texto novo passa por ele.
 
 ## 13. Checklist de PR de interface
 

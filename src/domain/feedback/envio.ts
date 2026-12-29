@@ -5,7 +5,6 @@ import { URL_RECEPTOR, receptorConfigurado } from "./receptor";
 // O endereço mora em receptor.ts, para o botão flutuante não puxar este arquivo para o JS inicial.
 export { URL_RECEPTOR, receptorConfigurado };
 
-declare const __OASIS_BETA__: boolean;
 
 export const LIMITES = {
   comentario: 2000,
