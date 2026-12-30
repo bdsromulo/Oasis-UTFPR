@@ -2,7 +2,8 @@
  * Desenha o histórico com as tarjas (TASK-106). Só roda no navegador e chega sob demanda.
  *
  * Cada página vira pixels num canvas e a tarja é pintada por cima. O PDF enviado sai desses
- * mesmos canvas, então o texto original não vai junto e a pessoa envia o que viu.
+ * mesmos canvas, então a pessoa envia o que viu. O texto que ficou à mostra vai junto, invisível,
+ * para o arquivo continuar selecionável (BUG-34). O texto coberto não vai.
  */
 import { abrirPdf } from "./erro-do-pdf";
 import * as pdfjs from "pdfjs-dist";
@@ -12,11 +13,13 @@ import {
   montarLinhas,
   palavraEm,
   type ItemDeTexto,
+  type Letra,
   type LinhaPosicionada,
   type Marca,
   type Regua,
   type Retangulo,
 } from "./cobertura";
+import { trechosVisiveis, type TrechoDeTexto } from "./camadaDeTexto";
 import { avancosExatos, type Glifo } from "./glifos";
 import { pdfDeImagens } from "./pdfDeImagens";
 
@@ -36,7 +39,8 @@ export interface HistoricoAberto {
   desenhar(pagina: number, tarjas: Retangulo[]): Promise<HTMLCanvasElement>;
   /** Palavra sob o ponto, dado como fração da largura e da altura da página. */
   palavra(pagina: number, fx: number, fy: number): Marca | null;
-  gerarPdf(telas: HTMLCanvasElement[]): Promise<Blob>;
+  /** `mascaras` são as que deram origem às tarjas das telas. */
+  gerarPdf(telas: HTMLCanvasElement[], mascaras: boolean[][]): Promise<Blob>;
   fechar(): void;
 }
 
@@ -242,6 +246,34 @@ function caixasDasImagens(ops: Operacoes, inicial: Matriz): Caixa[] {
   return caixas;
 }
 
+/**
+ * Diferença de brilho, de 0 a 255, que separa uma letra desenhada de uma área lisa. É baixa porque
+ * letra fina em corpo pequeno sai clara. Não olha a cor do fundo, já que há histórico em modo escuro.
+ */
+const CONTRASTE_MINIMO = 12;
+
+/** Diz se a letra aparece no desenho pronto. Sob tarja ou caixa a área é lisa. */
+function leitorDeLetras(tela: HTMLCanvasElement, viewport: pdfjs.PageViewport): (l: Letra) => boolean {
+  const { width, height } = tela;
+  const { data } = tela.getContext("2d")!.getImageData(0, 0, width, height);
+  return (l) => {
+    const [ax, ay] = viewport.convertToViewportPoint(l.x, l.y + l.altura * 0.05);
+    const [bx, by] = viewport.convertToViewportPoint(l.x + l.largura, l.y + l.altura * 0.65);
+    const [x0, x1] = [Math.max(0, Math.floor(ax)), Math.min(width, Math.ceil(bx))];
+    const [y0, y1] = [Math.max(0, Math.floor(by)), Math.min(height, Math.ceil(ay))];
+    let [menor, maior] = [255, 0];
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const p = (y * width + x) * 4;
+        const brilho = data[p] * 0.3 + data[p + 1] * 0.59 + data[p + 2] * 0.11;
+        menor = Math.min(menor, brilho);
+        maior = Math.max(maior, brilho);
+      }
+    }
+    return maior - menor >= CONTRASTE_MINIMO;
+  };
+}
+
 function paraJpeg(tela: HTMLCanvasElement): Promise<Uint8Array> {
   return new Promise((resolver, rejeitar) =>
     tela.toBlob(
@@ -341,7 +373,15 @@ export async function abrirHistorico(dados: ArrayBuffer): Promise<HistoricoAbert
       return palavraEm(linhas, n, x, y);
     },
 
-    async gerarPdf(telas) {
+    async gerarPdf(telas, mascaras) {
+      const textosDaPagina = (i: number): TrechoDeTexto[] => {
+        // Em página girada a posição do texto não acompanha a imagem. Ela segue só como imagem.
+        if (paginas[i].rotate % 360 !== 0) return [];
+        // O PDF novo começa em zero, e a folha original pode ter outra origem.
+        const [origemX, origemY] = paginas[i].view;
+        return trechosVisiveis(linhas, mascaras, i + 1, leitorDeLetras(telas[i], vista(i + 1)))
+          .map((t) => ({ ...t, x: t.x - origemX, y: t.y - origemY }));
+      };
       const folhas = [];
       for (let i = 0; i < telas.length; i++) {
         const { width, height } = paginas[i].getViewport({ scale: 1 });
@@ -349,6 +389,7 @@ export async function abrirHistorico(dados: ArrayBuffer): Promise<HistoricoAbert
           jpeg: await paraJpeg(telas[i]),
           pixels: { largura: telas[i].width, altura: telas[i].height },
           pontos: { largura: width, altura: height },
+          textos: textosDaPagina(i),
         });
       }
       return new Blob([pdfDeImagens(folhas) as BlobPart], { type: "application/pdf" });

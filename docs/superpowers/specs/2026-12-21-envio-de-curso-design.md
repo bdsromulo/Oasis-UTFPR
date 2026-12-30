@@ -45,6 +45,10 @@ Formulário no Google Forms, leitura automática da matriz recebida, envio para 
 - **Espera.** Um aviso fixo mostra a etapa e os segundos. A consulta ao receptor é feita quando a matriz é escolhida.
 - **Histórico obrigatório.** O PDF da matriz não diz quantas trilhas validar nem que extensão conta. Nas 9 matrizes atendidas, a regra das trilhas está no histórico de 6 e em nenhum PDF de matriz. Basta um histórico por matriz, e pode ser de alguém no começo do curso. Quem só tem a matriz manda por e-mail, e o curso espera um histórico.
 
+## Mudança de 30/12/2026, a pedido do dono (BUG-34)
+
+- **Texto selecionável.** O PDF coberto continua feito das imagens e ganha uma camada de texto invisível só com as letras à mostra. A letra entra quando a máscara a libera e quando ela aparece no desenho pronto. Assim o texto que a pessoa já tinha tapado com uma caixa no PDF dela também fica de fora.
+
 ## Depende do dono
 
 Promover à produção. A versão nova de `curso.js` foi publicada por ele em 22/12/2026. O envio real foi testado por ele em 22/12/2026. O dono publicou o Apps Script e aprovou a página de privacidade, com os textos novos, em 22/12/2026.

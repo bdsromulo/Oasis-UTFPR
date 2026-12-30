@@ -1,4 +1,4 @@
-// O PDF que sai do aparelho é montado aqui, só com imagens (TASK-106).
+// O PDF que sai do aparelho é montado aqui (TASK-106). O texto por cima está em camada-de-texto.test.ts.
 import { describe, expect, it } from "vitest";
 import { pdfDeImagens } from "../src/domain/historico/pdfDeImagens";
 import * as pdfjs from "./pdfjs-node";
@@ -12,7 +12,7 @@ const JPEG = Uint8Array.from(
 );
 
 describe("PDF de imagens", () => {
-  it("abre com as páginas no tamanho certo e sem nenhum texto", async () => {
+  it("abre com as páginas no tamanho certo e sem texto quando nenhum é passado", async () => {
     const pdf = pdfDeImagens([
       { jpeg: JPEG, pixels: { largura: 1, altura: 1 }, pontos: { largura: 595.5, altura: 842 } },
       { jpeg: JPEG, pixels: { largura: 1, altura: 1 }, pontos: { largura: 842, altura: 595 } },

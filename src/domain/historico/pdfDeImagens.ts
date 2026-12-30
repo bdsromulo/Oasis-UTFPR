@@ -1,11 +1,15 @@
-// PDF mínimo, com uma imagem JPEG por página e mais nada (TASK-106). Escrito à mão para não
-// trazer biblioteca. Sem camada de texto e sem metadados, não há o que recuperar sob a tarja.
+// PDF mínimo, com uma imagem JPEG por página e, por cima, o texto que ficou à mostra (TASK-106,
+// BUG-34). Escrito à mão para não trazer biblioteca. O texto coberto e os metadados do original
+// não entram, então não há o que recuperar sob a tarja.
+import { operacoesDeTexto, type TrechoDeTexto } from "./camadaDeTexto";
 
 export interface PaginaDeImagem {
   jpeg: Uint8Array;
   pixels: { largura: number; altura: number };
   /** Tamanho da página, em pontos do PDF. */
   pontos: { largura: number; altura: number };
+  /** Texto à mostra, em pontos, com a origem no canto de baixo. Fica selecionável e invisível. */
+  textos?: TrechoDeTexto[];
 }
 
 export function pdfDeImagens(paginas: PaginaDeImagem[]): Uint8Array {
@@ -27,14 +31,15 @@ export function pdfDeImagens(paginas: PaginaDeImagem[]): Uint8Array {
 
   escrever("%PDF-1.4\n");
   objeto("<< /Type /Catalog /Pages 2 0 R >>");
-  const filhos = paginas.map((_, i) => `${3 + i * 3} 0 R`).join(" ");
+  const filhos = paginas.map((_, i) => `${4 + i * 3} 0 R`).join(" ");
   objeto(`<< /Type /Pages /Count ${paginas.length} /Kids [${filhos}] >>`);
-  paginas.forEach(({ jpeg, pixels, pontos }, i) => {
-    const n = 3 + i * 3;
-    const desenho = `q ${pontos.largura} 0 0 ${pontos.altura} 0 0 cm /I Do Q`;
+  objeto("<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>");
+  paginas.forEach(({ jpeg, pixels, pontos, textos = [] }, i) => {
+    const n = 4 + i * 3;
+    const desenho = `q ${pontos.largura} 0 0 ${pontos.altura} 0 0 cm /I Do Q\n${operacoesDeTexto(textos)}`;
     objeto(
       `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pontos.largura} ${pontos.altura}] /Contents ${n + 1} 0 R ` +
-        `/Resources << /XObject << /I ${n + 2} 0 R >> >> >>`,
+        `/Resources << /XObject << /I ${n + 2} 0 R >> /Font << /T 3 0 R >> >> >>`,
     );
     objeto(`<< /Length ${desenho.length} >>\nstream\n${desenho}\nendstream`);
     objeto(

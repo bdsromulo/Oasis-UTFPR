@@ -21,7 +21,7 @@ export interface EnvioCurso {
   /** Nulo só enquanto a pessoa não escolheu. Não passa na validação. */
   curso: { id: string; nome: string; campus: string; codigo: string } | null;
   matriz: AnexoCodificado | null;
-  /** PDF de imagens montado das telas que a pessoa revisou, ou o PDF dela como estava */
+  /** PDF montado das telas que a pessoa revisou, com o texto à mostra selecionável, ou o PDF dela como estava */
   historico: AnexoCodificado | null;
   /** JSON de dadosDoHistorico, ou DADOS_NAO_LIDOS. */
   dados: string | null;

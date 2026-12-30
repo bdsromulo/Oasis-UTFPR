@@ -1,6 +1,6 @@
 // Envio da matriz e do histórico de um curso sem matriz (TASK-106).
 // O histórico tem dois caminhos. No primeiro, o PDF original não sai do aparelho e o que segue é
-// o PDF de imagens montado das páginas que a pessoa conferiu em RevisaoDoHistorico. No segundo,
+// o PDF montado das páginas que a pessoa conferiu em RevisaoDoHistorico. No segundo,
 // que ela escolhe e autoriza, vai o PDF dela, sem mudança. Nos dois, o cabeçalho é lido aqui no
 // aparelho só para avisar se o documento ou o curso parecem trocados (TASK-108).
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";

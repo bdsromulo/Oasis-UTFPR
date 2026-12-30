@@ -49,7 +49,7 @@ export function useRevisaoHistorico() {
       tarjas[n] = { chave: JSON.stringify(retangulos), retangulos };
     }
     const visiveis = linhas.map((l, i) => textoVisivel(l, mascaras[i]));
-    return { tarjas, motivos: conferirCobertura(visiveis, aberto.perfil, opcoes.identificar) };
+    return { tarjas, mascaras, motivos: conferirCobertura(visiveis, aberto.perfil, opcoes.identificar) };
   }, [aberto, opcoes]);
 
   const total = aberto?.doc.paginas ?? 0;
@@ -165,8 +165,8 @@ export function useRevisaoHistorico() {
     descobrirTexto: (termo: string) => mudar((o) => ({ ...o, termos: o.termos.filter((t) => t !== termo) })),
 
     async gerarPdf(): Promise<Blob> {
-      if (!aberto || !emDia) throw new Error("As páginas ainda estão sendo atualizadas.");
-      return aberto.doc.gerarPdf(Array.from({ length: total }, (_, i) => telas[i + 1].canvas));
+      if (!aberto || !plano || !emDia) throw new Error("As páginas ainda estão sendo atualizadas.");
+      return aberto.doc.gerarPdf(Array.from({ length: total }, (_, i) => telas[i + 1].canvas), plano.mascaras);
     },
   };
 }
