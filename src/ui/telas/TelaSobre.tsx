@@ -460,6 +460,10 @@ export function TelaSobre(props: { onAbrirGestaoInformacao: () => void }) {
               aceitar ser conferido. Contribuições, correções e relatos de erro são
               bem-vindos pelo repositório.
             </p>
+            <p>
+              O desenvolvimento do projeto contou com o apoio e o uso de modelos de
+              linguagem (LLMs).
+            </p>
             <div className="pt-1">
               <LinkSocial href={REPO_URL} rotulo="Repositório do Oásis UTFPR no GitHub">
                 <IconGithub className="h-4.5 w-4.5" />
