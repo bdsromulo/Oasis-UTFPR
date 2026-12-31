@@ -121,6 +121,33 @@ A primeira versão das avaliações de disciplinas e professores esteve no ar de
 dezembro de 2026 e saiu da interface para ser repensada. O registro está em
 `docs/arquivo/reviews-v1.md`.
 
+## Licença
+
+Copyright (C) 2026 Rômulo Silva
+
+- **Código**: [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`).
+  Vale para `src/`, `tools/`, `scripts/`, `tests/`, os arquivos de configuração e os
+  textos da interface que estão dentro do código.
+- **Textos e documentação**: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt). Vale para este
+  README, os demais arquivos Markdown da raiz e a pasta `docs/`.
+
+O código tem termos adicionais no arquivo [NOTICE](NOTICE), previstos na seção 7 da AGPL.
+Quem redistribuir o Oásis ou uma versão dele precisa mostrar na interface o crédito
+"Baseado no Oásis UTFPR, criado por Rômulo Silva", com link para este repositório.
+
+As duas permitem usar, modificar e redistribuir, inclusive com fim comercial, desde que
+o crédito e a mesma licença sejam mantidos. Quem modificar o código e oferecer o
+resultado pela internet também precisa oferecer o código-fonte modificado aos usuários.
+
+Ficam fora das duas licenças:
+
+- os dados e documentos de origem da UTFPR, incluindo o que deriva deles em `data/`
+- as avaliações da comunidade em `data/reviews.json`
+- o nome e a marca da UTFPR, e o nome e os ícones do Oásis
+- a foto em `public/creditos/` e as capturas de tela em `public/ajuda/`
+- materiais de terceiros, que seguem as próprias licenças, como as dependências do npm
+  e a skill em `.claude/skills/i-have-adhd/` (MIT)
+
 ## Aviso
 
 Projeto independente, feito por aluno. Não é um sistema oficial da UTFPR.
